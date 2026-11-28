@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mythlings:mythlite_ore",
+    "mythlings:deepslate_mythlite_ore",
+    "mythlings:raw_mythlite_block",
+    "mythlings:mythlite_block"
+  ]
+}

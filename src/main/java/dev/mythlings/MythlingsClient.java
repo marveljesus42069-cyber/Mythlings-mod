@@ -1,0 +1,24 @@
+package dev.mythlings;
+
+import dev.mythlings.client.MythlingRenderer;
+import dev.mythlings.client.ClientCaught;
+import dev.mythlings.core.Species;
+import dev.mythlings.net.CaughtPayload;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.renderer.entity.ThrownItemRenderer;
+
+public class MythlingsClient implements ClientModInitializer {
+    @Override
+    public void onInitializeClient() {
+        // Every species has its own model spec + texture pair (normal and shiny).
+        for (Species s : Species.all()) {
+            EntityRendererRegistry.register(Mythlings.SPECIES_TYPES.get(s.id()), ctx -> new MythlingRenderer(ctx, s));
+        }
+        ClientPlayNetworking.registerGlobalReceiver(CaughtPayload.TYPE, (payload, ctx) -> ClientCaught.set(payload.species()));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientCaught.clear());
+        EntityRendererRegistry.register(Mythlings.ORB_PROJECTILE, ThrownItemRenderer::new);
+    }
+}

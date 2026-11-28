@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "pattern": [
+    "###",
+    "###",
+    "###"
+  ],
+  "key": {
+    "#": "mythlings:raw_mythlite"
+  },
+  "result": {
+    "id": "mythlings:raw_mythlite_block",
+    "count": 1
+  }
+}

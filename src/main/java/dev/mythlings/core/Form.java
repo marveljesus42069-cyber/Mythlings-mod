@@ -1,0 +1,65 @@
+package dev.mythlings.core;
+
+import java.util.*;
+
+/**
+ * A transformation of ONE species. Only species listed here can transform: not every Mythling has a form.
+ * Each form is its own model + texture (+ shiny texture), authored at final world size; `scale` is the hitbox/reach ratio.
+ */
+public record Form(String id, String baseId, FormKind kind, String displayName, float scale,
+                   double hpMult, double atkMult, double defMult, double spdMult,
+                   List<String> extraAbilityIds, String blurb) {
+
+    private static final Map<String, Form> BY_ID = new LinkedHashMap<>();
+    private static void add(String id, String base, FormKind k, String name, float scale,
+                            double hp, double atk, double def, double spd, String blurb, String... abilities) {
+        BY_ID.put(id, new Form(id, base, k, name, scale, hp, atk, def, spd, List.of(abilities), blurb));
+    }
+
+    static {
+        // ---- MEGA (first batch of 6; target 40) ----
+        add("mega_kettlebum", "kettlebum", FormKind.MEGA, "Mega Kettlebum", 1.6f, 1.15, 1.40, 1.30, 1.00,
+            "Boils over into a full steam locomotive with a cannon for a spout.", "steam_cannon", "boiler_burst");
+        add("mega_murgle", "murgle", FormKind.MEGA, "Mega Murgle", 1.7f, 1.15, 1.40, 1.15, 1.20,
+            "Grows a frill, a long spiked tail and a stare that stops hearts.", "basilisk_stare", "spine_volley");
+        add("mega_cragnash", "cragnash", FormKind.MEGA, "Mega Cragnash", 1.5f, 1.20, 1.30, 1.40, 0.95,
+            "Its shell becomes a walking fortress with three watchtowers.", "boulder_barrage", "bastion");
+        add("mega_flickerwick", "flickerwick", FormKind.MEGA, "Mega Flickerwick", 1.5f, 1.15, 1.45, 1.10, 1.15,
+            "A whole candelabra of flames, with a crown fire that never gutters.", "candelabra_volley", "inferno_wick");
+        add("mega_hexapuff", "hexapuff", FormKind.MEGA, "Mega Hexapuff", 1.6f, 1.20, 1.30, 1.25, 1.00,
+            "Swells into a spore-queen mushroom on eight stilt legs.", "spore_storm", "cap_slam");
+        add("mega_pudgeon", "pudgeon", FormKind.MEGA, "Mega Pudgeon", 1.7f, 1.10, 1.35, 1.10, 1.40,
+            "The wings finally match the bird. Storm-front wingspan.", "tempest_flap", "feather_barrage");
+
+        // ---- MAX (first batch of 5; target 30) ----
+        add("max_mossbucket", "mossbucket", FormKind.MAX, "MAX Mossbucket", 2.4f, 1.90, 1.40, 1.35, 0.80,
+            "A whole tree has been growing in that bucket the entire time.", "canopy_crash", "gush_barrel");
+        add("max_snorbo", "snorbo", FormKind.MAX, "MAX Snorbo", 2.6f, 1.90, 1.40, 1.30, 0.80,
+            "An armoured sea behemoth. The snorkel is now a periscope.", "tidal_crash", "snorkel_geyser");
+        add("max_dozzle", "dozzle", FormKind.MAX, "MAX Dozzle", 3.0f, 2.00, 1.30, 1.40, 0.75,
+            "A mountain of pillows. Still asleep. Still very dangerous.", "slumber_slam", "nightcap_whip");
+        add("max_frostnoggin", "frostnoggin", FormKind.MAX, "MAX Frostnoggin", 2.4f, 1.85, 1.45, 1.30, 0.80,
+            "A glacier-sized head with iceberg fists.", "avalanche", "glacier_hurl");
+        add("max_lumbershrug", "lumbershrug", FormKind.MAX, "MAX Lumbershrug", 2.0f, 1.80, 1.45, 1.35, 0.85,
+            "The elder tree that the whole forest grew around.", "elder_slam", "sap_barrage");
+    }
+
+    public static Form byId(String id) { return BY_ID.get(id); }
+    public static Collection<Form> all() { return Collections.unmodifiableCollection(BY_ID.values()); }
+    public static List<Form> forSpecies(String baseId) { return BY_ID.values().stream().filter(f -> f.baseId.equals(baseId)).toList(); }
+    public static Optional<Form> find(String baseId, FormKind kind) {
+        return BY_ID.values().stream().filter(f -> f.baseId.equals(baseId) && f.kind == kind).findFirst();
+    }
+
+    public int hp(Species s) { return (int) Math.round(s.hp() * hpMult); }
+    public int attack(Species s) { return (int) Math.round(s.attack() * atkMult); }
+    public int defense(Species s) { return (int) Math.round(s.defense() * defMult); }
+    public int speed(Species s) { return (int) Math.round(s.speed() * spdMult); }
+
+    /** Base kit plus the form's exclusive abilities. */
+    public List<Ability> abilities(Species s) {
+        List<Ability> out = new ArrayList<>(s.abilities());
+        for (String a : extraAbilityIds) out.add(Ability.byId(a));
+        return out;
+    }
+}

@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:blasting",
+  "category": "misc",
+  "ingredient": "mythlings:raw_mythlite",
+  "result": {
+    "id": "mythlings:mythlite_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 100
+}

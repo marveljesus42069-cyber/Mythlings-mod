@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mythlings:mythlite_block"
+  ],
+  "result": {
+    "id": "mythlings:mythlite_ingot",
+    "count": 9
+  }
+}

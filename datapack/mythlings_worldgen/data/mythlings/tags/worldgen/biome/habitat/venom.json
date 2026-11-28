@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "mythlings:mossbell_hollow",
+  "mythlings:hushwood",
+  "mythlings:glimmerfen",
+  "mythlings:nettlewild_basin",
+  "mythlings:lanternroot_caverns"
+ ]
+}

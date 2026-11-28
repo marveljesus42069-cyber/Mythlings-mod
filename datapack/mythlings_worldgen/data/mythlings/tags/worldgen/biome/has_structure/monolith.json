@@ -1,0 +1,10 @@
+{
+ "replace": false,
+ "values": [
+  "mythlings:cragwhistle_peaks",
+  "mythlings:emberlee_barrens",
+  "mythlings:plushfold_downs",
+  "mythlings:rimeglass_reach",
+  "mythlings:stormcrown_plateau"
+ ]
+}

@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:improved_orb",
+    "minecraft:diamond"
+  ],
+  "result": {
+    "id": "mythlings:advanced_orb",
+    "count": 1
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "mythlings",
+  "version": "${version}",
+  "name": "Mythlings",
+  "description": "Monster-collecting gameplay: custom creatures, orbs, real-time battles.",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["dev.mythlings.Mythlings"],
+    "client": ["dev.mythlings.MythlingsClient"]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.2",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

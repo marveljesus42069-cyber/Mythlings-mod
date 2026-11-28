@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:basic_orb",
+    "minecraft:gold_ingot"
+  ],
+  "result": {
+    "id": "mythlings:improved_orb",
+    "count": 1
+  }
+}

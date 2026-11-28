@@ -1,0 +1,112 @@
+{
+ "has_precipitation": true,
+ "temperature": 1.0,
+ "downfall": 0.9,
+ "effects": {
+  "sky_color": 8370296,
+  "fog_color": 6986314,
+  "water_color": 5216826,
+  "water_fog_color": 2050586,
+  "grass_color": 8370234,
+  "foliage_color": 5937706,
+  "particle": {
+   "options": {
+    "type": "minecraft:mycelium"
+   },
+   "probability": 0.01
+  }
+ },
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:cave_extra_underground",
+  "minecraft:canyon"
+ ],
+ "features": [
+  [],
+  [],
+  [
+   "mythlings:toadstool_boulder"
+  ],
+  [],
+  [],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_gold",
+   "minecraft:ore_redstone",
+   "minecraft:ore_diamond",
+   "minecraft:ore_lapis",
+   "minecraft:ore_copper"
+  ],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "mythlings:nettle_jungle",
+   "minecraft:trees_jungle",
+   "mythlings:nettle_bloom",
+   "minecraft:patch_grass_jungle"
+  ],
+  []
+ ],
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:spider",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:zombie",
+    "weight": 95,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:skeleton",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:creeper",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:enderman",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 4
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:parrot",
+    "weight": 6,
+    "minCount": 1,
+    "maxCount": 2
+   }
+  ],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [],
+  "misc": []
+ },
+ "spawn_costs": {}
+}

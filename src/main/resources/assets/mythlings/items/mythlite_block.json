@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "minecraft:model",
+    "model": "mythlings:block/mythlite_block"
+  }
+}

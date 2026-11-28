@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "BMB",
+    "LHL",
+    "BMB"
+  ],
+  "key": {
+    "B": "minecraft:breeze_rod",
+    "M": "mythlings:mythlite_block",
+    "L": "mythlings:mythlite_ingot",
+    "H": "minecraft:heavy_core"
+  },
+  "result": {
+    "id": "mythlings:max_crystal",
+    "count": 1
+  }
+}

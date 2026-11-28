@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": [
+    "mythlings:mythlite_ore",
+    "mythlings:deepslate_mythlite_ore"
+  ],
+  "result": {
+    "id": "mythlings:mythlite_ingot"
+  },
+  "experience": 1.0,
+  "cookingtime": 200
+}

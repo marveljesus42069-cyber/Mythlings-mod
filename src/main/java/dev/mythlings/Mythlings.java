@@ -1,0 +1,103 @@
+package dev.mythlings;
+
+import dev.mythlings.core.Species;
+import dev.mythlings.entity.MythlingEntity;
+import dev.mythlings.entity.OrbProjectile;
+import dev.mythlings.block.ModBlocks;
+import dev.mythlings.item.ModItems;
+import dev.mythlings.net.CaughtData;
+import dev.mythlings.net.CaughtPayload;
+import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
+import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
+import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.level.levelgen.GenerationStep;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.entity.event.v1.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+
+public class Mythlings implements ModInitializer {
+    public static final String MOD_ID = "mythlings";
+    public static final Map<String, EntityType<MythlingEntity>> SPECIES_TYPES = new LinkedHashMap<>();
+    public static EntityType<OrbProjectile> ORB_PROJECTILE;
+    private static final String STARTER_TAG = "mythlings_starter_orbs";
+
+    private static void registerCreativeTab() {
+        CreativeModeTab tab = FabricItemGroup.builder()
+                .title(Component.translatable("itemGroup.mythlings"))
+                .icon(() -> new ItemStack(ModItems.MYTHLITE_INGOT))
+                .displayItems((params, out) -> {
+                    for (var t : dev.mythlings.core.OrbTier.values()) out.accept(ModItems.ORBS.get(t));
+                    out.accept(ModItems.MEGA_CORE); out.accept(ModItems.MAX_CRYSTAL);
+                    out.accept(ModBlocks.MYTHLITE_ORE); out.accept(ModBlocks.DEEPSLATE_MYTHLITE_ORE);
+                    out.accept(ModItems.RAW_MYTHLITE); out.accept(ModItems.MYTHLITE_INGOT);
+                    out.accept(ModBlocks.RAW_MYTHLITE_BLOCK); out.accept(ModBlocks.MYTHLITE_BLOCK);
+                }).build();
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("main"), tab);
+    }
+
+    public static Identifier id(String path) { return Identifier.fromNamespaceAndPath(MOD_ID, path); }
+
+    @Override
+    public void onInitialize() {
+        ModBlocks.register();
+        ModItems.register();
+        registerCreativeTab();
+
+        // Mythlite ore generates in every overworld biome (the mod works without the datapack; the datapack's biomes only need
+        // to be tagged as overworld biomes). Feature JSON lives in data/mythlings/worldgen/*.
+        for (String f : new String[]{"ore_mythlite", "ore_mythlite_buried"}) {
+            BiomeModifications.addFeature(BiomeSelectors.foundInOverworld(), GenerationStep.Decoration.UNDERGROUND_ORES,
+                    ResourceKey.create(Registries.PLACED_FEATURE, id(f)));
+        }
+
+        // Caught marker sync (visual only).
+        PayloadTypeRegistry.playS2C().register(CaughtPayload.TYPE, CaughtPayload.CODEC);
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> CaughtData.sync(handler.getPlayer()));
+        ServerPlayerEvents.COPY_FROM.register((oldP, newP, alive) -> { CaughtData.copy(oldP, newP); CaughtData.sync(newP); });
+
+        // One genuine EntityType per species (shared behaviour class, species-driven data).
+        for (Species s : Species.all()) {
+            ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(s.id()));
+            EntityType<MythlingEntity> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
+                    EntityType.Builder.of(MythlingEntity::new, MobCategory.CREATURE)
+                            .sized(s.width(), s.height()).clientTrackingRange(10).build(key));
+            SPECIES_TYPES.put(s.id(), type);
+            FabricDefaultAttributeRegistry.register(type, MythlingEntity.attributes(s));
+        }
+
+        // World integration: natural spawns by habitat tag, legendary shrines, orb loot in datapack chests. All work without the datapack.
+        dev.mythlings.world.MythlingSpawns.register();
+        dev.mythlings.world.LegendaryEncounters.register();
+        dev.mythlings.world.ModLoot.register();
+
+        ResourceKey<EntityType<?>> orbKey = ResourceKey.create(Registries.ENTITY_TYPE, id("orb"));
+        ORB_PROJECTILE = Registry.register(BuiltInRegistries.ENTITY_TYPE, orbKey,
+                EntityType.Builder.<OrbProjectile>of(OrbProjectile::new, MobCategory.MISC)
+                        .sized(0.25f, 0.25f).clientTrackingRange(4).updateInterval(10).build(orbKey));
+
+        // Starter kit: 10 basic orbs, once per player (tag persists in player data).
+        ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
+            var player = handler.getPlayer();
+            if (!player.getTags().contains(STARTER_TAG)) {
+                player.addTag(STARTER_TAG);
+                player.getInventory().add(new ItemStack(ModItems.ORBS.get(dev.mythlings.core.OrbTier.BASIC), 10));
+            }
+        });
+    }
+}

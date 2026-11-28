@@ -1,0 +1,120 @@
+{
+ "has_precipitation": true,
+ "temperature": 0.85,
+ "downfall": 0.95,
+ "effects": {
+  "sky_color": 8376536,
+  "fog_color": 10477768,
+  "water_color": 3659440,
+  "water_fog_color": 876376,
+  "grass_color": 7327882,
+  "foliage_color": 5883002,
+  "particle": {
+   "options": {
+    "type": "minecraft:glow"
+   },
+   "probability": 0.008
+  }
+ },
+ "carvers": [
+  "minecraft:cave",
+  "minecraft:cave_extra_underground",
+  "minecraft:canyon"
+ ],
+ "features": [
+  [],
+  [],
+  [
+   "mythlings:froglight_boulder"
+  ],
+  [],
+  [],
+  [],
+  [
+   "minecraft:ore_dirt",
+   "minecraft:ore_gravel",
+   "minecraft:ore_granite_upper",
+   "minecraft:ore_diorite_upper",
+   "minecraft:ore_andesite_upper",
+   "minecraft:ore_tuff",
+   "minecraft:ore_coal_upper",
+   "minecraft:ore_coal_lower",
+   "minecraft:ore_iron_upper",
+   "minecraft:ore_iron_middle",
+   "minecraft:ore_gold",
+   "minecraft:ore_redstone",
+   "minecraft:ore_diamond",
+   "minecraft:ore_lapis",
+   "minecraft:ore_copper"
+  ],
+  [],
+  [
+   "minecraft:spring_water",
+   "minecraft:spring_lava"
+  ],
+  [
+   "mythlings:lantern_mangrove",
+   "mythlings:glimmer_lilies",
+   "minecraft:brown_mushroom_swamp",
+   "minecraft:red_mushroom_swamp",
+   "minecraft:patch_waterlily"
+  ],
+  []
+ ],
+ "spawners": {
+  "monster": [
+   {
+    "type": "minecraft:spider",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:zombie",
+    "weight": 95,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:skeleton",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:creeper",
+    "weight": 100,
+    "minCount": 4,
+    "maxCount": 4
+   },
+   {
+    "type": "minecraft:enderman",
+    "weight": 10,
+    "minCount": 1,
+    "maxCount": 4
+   }
+  ],
+  "creature": [
+   {
+    "type": "minecraft:frog",
+    "weight": 8,
+    "minCount": 2,
+    "maxCount": 3
+   }
+  ],
+  "ambient": [],
+  "axolotls": [],
+  "underground_water_creature": [],
+  "water_creature": [],
+  "water_ambient": [
+   {
+    "type": "minecraft:tropical_fish",
+    "weight": 8,
+    "minCount": 3,
+    "maxCount": 5
+   }
+  ],
+  "misc": []
+ },
+ "spawn_costs": {}
+}
