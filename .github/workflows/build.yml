@@ -16,7 +16,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.8.0' }
       - name: Build mod jar
-        run: gradle build --no-daemon --stacktrace
+        run: gradle assemble --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: mythlings-jar
