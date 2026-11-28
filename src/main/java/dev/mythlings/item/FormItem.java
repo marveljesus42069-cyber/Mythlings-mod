@@ -35,5 +35,5 @@ public class FormItem extends Item {
         return InteractionResult.FAIL;
     }
 
-    private static void say(Player p, String msg) { p.displayClientMessage(Component.literal(msg), true); }
+    private static void say(Player p, String msg) { p.sendOverlayMessage(Component.literal(msg)); }
 }

@@ -113,7 +113,7 @@ public class MythlingEntity extends PathfinderMob {
         Species s = species();
         goalSelector.addGoal(0, new FloatGoal(this));
         goalSelector.addGoal(2, new AbilityAttackGoal(this));
-        goalSelector.addGoal(3, new FollowOwnerGoal(this));
+        goalSelector.addGoal(3, new dev.mythlings.entity.ai.FollowOwnerGoal(this));
         switch (s.temperament()) {
             case PEACEFUL -> goalSelector.addGoal(1, new PanicGoal(this, 1.5));
             case SHY -> goalSelector.addGoal(1, new AvoidEntityGoal<>(this, Player.class, 8.0f, 1.0, 1.4,
@@ -412,7 +412,7 @@ public class MythlingEntity extends PathfinderMob {
             else spawnAtLocation(server, sealed);
             if (p instanceof ServerPlayer sp) {
                 CaughtData.markCaught(sp, species().id());
-                sp.displayClientMessage(Component.literal("Gotcha! " + species().displayName() + " was caught!"), true);
+                sp.sendOverlayMessage(Component.literal("Gotcha! " + species().displayName() + " was caught!"));
             }
             server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.5, getZ(), 30, 0.3, 0.4, 0.3, 0.06);
             server.sendParticles(ParticleTypes.FIREWORK, getX(), getY() + 0.5, getZ(), 20, 0.3, 0.4, 0.3, 0.1);
@@ -422,7 +422,7 @@ public class MythlingEntity extends PathfinderMob {
             server.sendParticles(ParticleTypes.POOF, getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.4, 0.4, 0.05);
             playSound(SoundEvents.ITEM_BREAK.value(), 0.9f, 0.7f);
             Player p = by != null ? server.getPlayerByUUID(by) : null;
-            if (p != null) p.displayClientMessage(Component.literal(seq.shakes() >= 3 ? "So close! It broke free!" : "Oh no! It broke free!"), true);
+            if (p != null) p.sendOverlayMessage(Component.literal(seq.shakes() >= 3 ? "So close! It broke free!" : "Oh no! It broke free!"));
         }
     }
 
@@ -514,7 +514,7 @@ public class MythlingEntity extends PathfinderMob {
         server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.5, 0.4, 0.05);
         playSound(SoundEvents.PLAYER_LEVELUP, 0.8f, 1.0f);
         Player o = owner != null ? server.getPlayerByUUID(owner) : null;
-        if (o != null) o.displayClientMessage(Component.literal(species().displayName() + " reached level " + p.level() + "!"), true);
+        if (o != null) o.sendOverlayMessage(Component.literal(species().displayName() + " reached level " + p.level() + "!"));
         for (Evolution.Link l : Evolution.next(species().id())) {
             if (l.trigger() == Evolution.Trigger.LEVEL && p.level() >= l.amount()) { evolve(l); return; }
         }

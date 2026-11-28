@@ -34,7 +34,7 @@ public final class LegendaryEncounters {
     private static final int CHECK_EVERY = 20;
 
     public static void register() {
-        ServerTickEvents.END_WORLD_TICK.register(level -> {
+        ServerTickEvents.END_LEVEL_TICK.register(level -> {
             if (level.getGameTime() % CHECK_EVERY != 0) return;
             for (ServerPlayer p : level.players()) if (!p.isSpectator()) tryWake(level, p);
         });
@@ -44,7 +44,7 @@ public final class LegendaryEncounters {
         BlockPos pp = player.blockPosition();
         for (LegendarySites.Site site : LegendarySites.all()) {
             ResourceKey<Structure> key = ResourceKey.create(Registries.STRUCTURE, Mythlings.id(site.structure()));
-            StructureStart start = level.structureManager().getStructureWithPieceAt(pp, key);
+            StructureStart start = level.structureManager().getStructureWithPieceAt(pp, h -> h.is(key));
             if (start == null || !start.isValid()) continue;
             BoundingBox box = start.getBoundingBox();
             int cx = (box.minX() + box.maxX()) / 2, cz = (box.minZ() + box.maxZ()) / 2;
@@ -66,12 +66,12 @@ public final class LegendaryEncounters {
         MythlingEntity m = type.create(level, EntitySpawnReason.EVENT);
         if (m == null) return;
         level.setBlockAndUpdate(altar, spent.defaultBlockState());
-        m.snapTo(altar.getX() + 0.5, altar.getY() + 1.0, altar.getZ() + 0.5, level.random.nextFloat() * 360f, 0f);
+        m.snapTo(altar.getX() + 0.5, altar.getY() + 1.0, altar.getZ() + 0.5, level.getRandom().nextFloat() * 360f, 0f);
         m.finalizeSpawn(level, level.getCurrentDifficultyAt(altar), EntitySpawnReason.EVENT, null);   // rolls level 90-120 + shiny
         m.setPersistenceRequired();
         level.addFreshEntity(m);
-        LightningBolt bolt = EntityType.LIGHTNING_BOLT.create(level, EntitySpawnReason.EVENT);
-        if (bolt != null) { bolt.snapTo(altar.getX() + 0.5, altar.getY(), altar.getZ() + 0.5); bolt.setVisualOnly(true); level.addFreshEntity(bolt); }
+        var boltType = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("lightning_bolt"));
+        if (boltType.create(level, EntitySpawnReason.EVENT) instanceof LightningBolt bolt) { bolt.snapTo(altar.getX() + 0.5, altar.getY(), altar.getZ() + 0.5); bolt.setVisualOnly(true); level.addFreshEntity(bolt); }
         level.playSound(null, altar, SoundEvents.ENDER_DRAGON_GROWL, SoundSource.HOSTILE, 3.0f, 0.7f);
         for (ServerPlayer p : level.players()) if (p.distanceToSqr(player) < 96 * 96)
             p.sendSystemMessage(Component.literal(site.omen()).withStyle(net.minecraft.ChatFormatting.GOLD, net.minecraft.ChatFormatting.ITALIC));

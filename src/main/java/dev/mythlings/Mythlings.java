@@ -9,7 +9,7 @@ import dev.mythlings.net.CaughtData;
 import dev.mythlings.net.CaughtPayload;
 import net.fabricmc.fabric.api.biome.v1.BiomeModifications;
 import net.fabricmc.fabric.api.biome.v1.BiomeSelectors;
-import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
+import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry;
 import net.fabricmc.fabric.api.entity.event.v1.ServerPlayerEvents;
 import net.minecraft.network.chat.Component;
@@ -17,7 +17,7 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.level.levelgen.GenerationStep;
 import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import net.fabricmc.api.ModInitializer;
-import net.fabricmc.fabric.api.entity.event.v1.FabricDefaultAttributeRegistry;
+import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayConnectionEvents;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -38,7 +38,7 @@ public class Mythlings implements ModInitializer {
     private static final String STARTER_TAG = "mythlings_starter_orbs";
 
     private static void registerCreativeTab() {
-        CreativeModeTab tab = FabricItemGroup.builder()
+        CreativeModeTab tab = FabricCreativeModeTab.builder()
                 .title(Component.translatable("itemGroup.mythlings"))
                 .icon(() -> new ItemStack(ModItems.MYTHLITE_INGOT))
                 .displayItems((params, out) -> {
@@ -67,7 +67,7 @@ public class Mythlings implements ModInitializer {
         }
 
         // Caught marker sync (visual only).
-        PayloadTypeRegistry.playS2C().register(CaughtPayload.TYPE, CaughtPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(CaughtPayload.TYPE, CaughtPayload.CODEC);
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> CaughtData.sync(handler.getPlayer()));
         ServerPlayerEvents.COPY_FROM.register((oldP, newP, alive) -> { CaughtData.copy(oldP, newP); CaughtData.sync(newP); });
 
@@ -94,7 +94,7 @@ public class Mythlings implements ModInitializer {
         // Starter kit: 10 basic orbs, once per player (tag persists in player data).
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> {
             var player = handler.getPlayer();
-            if (!player.getTags().contains(STARTER_TAG)) {
+            if (!player.entityTags().contains(STARTER_TAG)) {
                 player.addTag(STARTER_TAG);
                 player.getInventory().add(new ItemStack(ModItems.ORBS.get(dev.mythlings.core.OrbTier.BASIC), 10));
             }

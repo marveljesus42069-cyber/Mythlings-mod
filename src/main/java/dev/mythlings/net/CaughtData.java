@@ -11,7 +11,7 @@ import java.util.Set;
 public final class CaughtData {
     private CaughtData() {}
 
-    public static Set<String> get(ServerPlayer p) { return CaughtLog.speciesFrom(p.getTags()); }
+    public static Set<String> get(ServerPlayer p) { return CaughtLog.speciesFrom(p.entityTags()); }
 
     /** Records a catch; syncs only when it is new. */
     public static void markCaught(ServerPlayer p, String speciesId) {
@@ -22,6 +22,6 @@ public final class CaughtData {
 
     /** Respawning builds a fresh player object: carry the caught tags over. */
     public static void copy(ServerPlayer from, ServerPlayer to) {
-        for (String t : from.getTags()) if (t.startsWith(CaughtLog.PREFIX)) to.addTag(t);
+        for (String t : from.entityTags()) if (t.startsWith(CaughtLog.PREFIX)) to.addTag(t);
     }
 }

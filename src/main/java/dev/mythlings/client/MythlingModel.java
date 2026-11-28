@@ -53,7 +53,7 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
 
     private static ModelPart find(ModelPart from, String name) {
         if (from.hasChild(name)) return from.getChild(name);
-        for (ModelPart c : from.getAllParts().toList()) { if (c != from && c.hasChild(name)) return c.getChild(name); }
+        for (ModelPart c : from.getAllParts()) { if (c != from && c.hasChild(name)) return c.getChild(name); }
         return null;
     }
 

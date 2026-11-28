@@ -60,7 +60,7 @@ public class MythlingRenderer extends MobRenderer<MythlingEntity, MythlingRender
     // ---- Visual-only nameplate: caught marker, name, tier-coloured level and level pips ----
     @Override
     protected boolean shouldShowName(MythlingEntity e, double distanceToCameraSq) {
-        return Minecraft.renderNames() && distanceToCameraSq < 24 * 24 && !e.isInvisible() && e.captureSeq() == null;
+        return distanceToCameraSq < 24 * 24 && !e.isInvisible() && e.captureSeq() == null;
     }
 
     @Override
