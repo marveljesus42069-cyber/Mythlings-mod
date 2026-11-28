@@ -14,7 +14,7 @@ jobs:
           mkdir -p /tmp/out && javac -d /tmp/out src/main/java/dev/mythlings/core/*.java src/test/java/*.java
           for t in CoreTest CombatTest Stage4Test Stage5Test Stage5AssetTest AnimTest EvolutionTest LevelTest Stage6Test HabitatTest; do java -cp /tmp/out $t; done
       - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '9.5.1' }
+        with: { gradle-version: '9.8.0' }
       - name: Build mod jar
         run: gradle build --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
