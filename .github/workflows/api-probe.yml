@@ -16,15 +16,16 @@ jobs:
           MC=$(find ~/.gradle -name '*.jar' | grep -E 'minecraft.*26\.2' | grep -v sources | head -1); echo MC=$MC
           CP=$(find ~/.gradle -name '*.jar' | tr '\n' ':')
           p(){ echo "##### $1"; javap -cp "$CP" -public "$1" 2>&1 | grep -iE "$2" | head -20; }
-          p net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents "Event"
-          p net.minecraft.server.level.ServerLevel "DayTime|getGameTime|dayTime"
-          p net.minecraft.world.level.Level "DayTime|getGameTime|getRandom|dayTime"
-          p net.minecraft.world.entity.EntityType "LIGHTNING"
-          p net.minecraft.world.level.StructureManager "getStructureWithPieceAt|getStructureAt"
-          p net.minecraft.client.model.geom.ModelPart "getAllParts"
-          p net.minecraft.client.renderer.entity.EntityRenderer "shouldShowName"
-          p net.minecraft.world.entity.Entity "Tags|tags"
-          p net.minecraft.world.entity.player.Player "Message|message"
-          p net.minecraft.server.level.ServerPlayer "Message|message"
-          unzip -l $(find ~/.gradle -name 'fabric-*.jar' | head -200 | tr '\n' ' ' | awk '{print $1}') >/dev/null 2>&1
-          for j in $(find ~/.gradle -name 'fabric-*.jar'); do unzip -l $j 2>/dev/null | grep -E "FabricCreativeModeTab|FabricDefaultAttributeRegistry|PayloadTypeRegistry" ; done | head
+          p net.minecraft.world.level.Level "Time"
+          p net.minecraft.server.level.ServerLevel "Time|getLevel"
+          p net.minecraft.world.level.LevelAccessor "Time|getLevel"
+          p net.minecraft.world.level.LevelReader "Time"
+          p net.minecraft.world.entity.EntityType "ightning|ENDER_DRAGON"
+          p net.minecraft.world.entity.LightningBolt "class"
+          javap -cp "$CP" -protected net.minecraft.client.renderer.entity.EntityRenderer | grep -iE "shouldShowName|renderNames"
+          javap -cp "$CP" -protected net.minecraft.client.renderer.entity.LivingEntityRenderer | grep -iE "shouldShowName|renderNames"
+          p net.minecraft.client.Minecraft "renderNames|Names"
+          p net.minecraft.world.entity.player.Player "verlay|Message"
+          p net.minecraft.server.level.ServerPlayer "verlay|Message"
+          p net.minecraft.world.level.timeline.Timelines "x"
+          for c in $(unzip -l $MC | grep -oE "net/minecraft/[A-Za-z/]*(Time|Clock)[A-Za-z]*\.class" | head -30); do echo $c; done
