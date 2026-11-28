@@ -1,0 +1,30 @@
+name: api-probe
+on: workflow_dispatch
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '9.8.0' }
+      - run: gradle build --no-daemon -q || true
+      - name: probe
+        run: |
+          find ~/.gradle -name '*.jar' | grep -iE 'minecraft|fabric-(api|events|lifecycle|tick|level)' | head -40
+          MC=$(find ~/.gradle -name '*.jar' | grep -E 'minecraft.*26\.2' | grep -v sources | head -1); echo MC=$MC
+          CP=$(find ~/.gradle -name '*.jar' | tr '\n' ':')
+          p(){ echo "##### $1"; javap -cp "$CP" -public "$1" 2>&1 | grep -iE "$2" | head -20; }
+          p net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents "Event"
+          p net.minecraft.server.level.ServerLevel "DayTime|getGameTime|dayTime"
+          p net.minecraft.world.level.Level "DayTime|getGameTime|getRandom|dayTime"
+          p net.minecraft.world.entity.EntityType "LIGHTNING"
+          p net.minecraft.world.level.StructureManager "getStructureWithPieceAt|getStructureAt"
+          p net.minecraft.client.model.geom.ModelPart "getAllParts"
+          p net.minecraft.client.renderer.entity.EntityRenderer "shouldShowName"
+          p net.minecraft.world.entity.Entity "Tags|tags"
+          p net.minecraft.world.entity.player.Player "Message|message"
+          p net.minecraft.server.level.ServerPlayer "Message|message"
+          unzip -l $(find ~/.gradle -name 'fabric-*.jar' | head -200 | tr '\n' ' ' | awk '{print $1}') >/dev/null 2>&1
+          for j in $(find ~/.gradle -name 'fabric-*.jar'); do unzip -l $j 2>/dev/null | grep -E "FabricCreativeModeTab|FabricDefaultAttributeRegistry|PayloadTypeRegistry" ; done | head
