@@ -28,7 +28,7 @@ public class NamingTest {
             check(sites.size() >= 3 && sites.size() <= 5, "seed " + seed + " sites=" + sites.size());
             for (int i = 0; i < sites.size(); i++) {
                 check(sites.get(i).distanceFromOrigin() <= dev.mythlings.core.TitanPlanner.MAX_RADIUS, "inside 100k");
-                for (int j = 0; j < i; j++) check(Math.hypot(sites.get(i).x() - sites.get(j).x(), sites.get(i).z() - sites.get(j).z()) >= 4000, "gap");
+                for (int j = 0; j < i; j++) check(Math.hypot(sites.get(i).x() - sites.get(j).x(), sites.get(i).z() - sites.get(j).z()) >= TitanPlanner.MIN_TITAN_GAP, "gap");
             }
             check(dev.mythlings.core.TitanPlanner.findAll(seed, ter, () -> false).equals(sites), "deterministic");
         }
