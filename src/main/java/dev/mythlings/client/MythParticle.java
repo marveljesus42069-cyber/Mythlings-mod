@@ -34,7 +34,7 @@ public class MythParticle extends SingleQuadParticle {
         setSpriteFromAge(sprites);
     }
 
-    @Override public int getLightColor(float partialTick) { return 0xF000F0; }   // fullbright
+    @Override protected int getLightCoords(float partialTick) { return 0xF000F0; }   // fullbright
     @Override public SingleQuadParticle.Layer getLayer() { return SingleQuadParticle.Layer.TRANSLUCENT; }
 
     public record Provider(SpriteSet sprites, boolean ring) implements ParticleProvider<SimpleParticleType> {

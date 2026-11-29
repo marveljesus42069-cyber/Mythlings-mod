@@ -13,6 +13,4 @@ jobs:
       - name: probe
         run: |
           CP=$(find ~/.gradle -name '*.jar' | tr '\n' ':')
-          for j in $(find ~/.gradle -name 'fabric-particles*.jar'); do echo "## $j"; unzip -l $j | grep "\.class" | awk '{print $4}'; done
-          echo "##### Particle"; javap -cp "$CP" -protected net.minecraft.client.particle.Particle | grep -iE "light|class|render|extract"
-          echo "##### SingleQuadParticle"; javap -cp "$CP" -protected net.minecraft.client.particle.SingleQuadParticle | grep -iE "light|class|render|extract"
+          javap -cp "$CP" -public 'net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry' 'net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry$PendingParticleProvider' net.fabricmc.fabric.api.client.particle.v1.FabricSpriteSet
