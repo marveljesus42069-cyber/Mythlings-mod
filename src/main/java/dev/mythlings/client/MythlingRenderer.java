@@ -55,6 +55,10 @@ public class MythlingRenderer extends MobRenderer<MythlingEntity, MythlingRender
         state.airborne = !e.onGround() && !state.inWater;
         state.capture = e.captureSeq();
         state.captureT = e.captureTime(partialTick);
+        state.ridden = e.isBeingRidden();
+        state.ridePhase = state.ridden ? e.ridePhase() : dev.mythlings.core.RidePhase.GROUND;
+        state.rideT = e.rideProgress(partialTick);
+        state.rideSprint = state.ridden && e.rideSprinting();
     }
 
     // ---- Visual-only nameplate: caught marker, name, tier-coloured level and level pips ----

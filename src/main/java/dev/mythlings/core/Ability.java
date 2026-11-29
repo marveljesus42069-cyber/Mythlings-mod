@@ -118,6 +118,20 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("elder_slam", "Elder Slam", MythType.GROVE, AbilityKind.AREA, 100, 190, 0, 8.0, "minecraft:slowness", 100));
         ranged("sap_barrage", "Sap Barrage", MythType.GROVE, 90, 70, 13, "minecraft:slowness", 80);
 
+        // Space dragons
+        ranged("cosmic_bolt", "Cosmic Bolt", MythType.RADIANT, 80, 45, 15, "minecraft:glowing", 60);
+        add(new Ability("starburst", "Starburst", MythType.RADIANT, AbilityKind.AREA, 75, 150, 0, 5.0, "minecraft:blindness", 40));
+        melee("comet_rush", "Comet Rush", MythType.RADIANT, 70, 45, 3.5, null, 0);
+        add(new Ability("star_ward", "Star Ward", MythType.RADIANT, AbilityKind.SELF_GUARD, 0, 260, 0, 0, "minecraft:resistance", 120));
+        add(new Ability("astral_mend", "Astral Mend", MythType.RADIANT, AbilityKind.HEAL, 22, 380, 0, 0, null, 0));
+
+        ranged("plasma_orb", "Plasma Orb", MythType.VENOM, 78, 45, 14, "minecraft:poison", 80);
+        add(new Ability("xeno_pulse", "Xeno Pulse", MythType.VENOM, AbilityKind.AREA, 70, 150, 0, 5.0, "minecraft:slowness", 80));
+        melee("phase_lunge", "Phase Lunge", MythType.VENOM, 72, 40, 4.5, null, 0);
+        melee("tendril_lash", "Tendril Lash", MythType.VENOM, 60, 30, 3.8, "minecraft:weakness", 60);
+        add(new Ability("bio_shell", "Bio Shell", MythType.VENOM, AbilityKind.SELF_GUARD, 0, 260, 0, 0, "minecraft:resistance", 120));
+        add(new Ability("spore_mend", "Spore Mend", MythType.VENOM, AbilityKind.HEAL, 22, 380, 0, 0, null, 0));
+
         // <generated:ability-calls>
         gen0();
         gen1();

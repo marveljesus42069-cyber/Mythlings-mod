@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:greater_healing_potion",
+    "mythlings:greater_healing_potion",
+    "minecraft:diamond",
+    "mythlings:mythlite_ingot"
+  ],
+  "result": {
+    "id": "mythlings:supreme_healing_potion",
+    "count": 1
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:wheat",
+    "minecraft:sugar",
+    "mythlings:healing_berry"
+  ],
+  "result": {
+    "id": "mythlings:bond_treat",
+    "count": 2
+  }
+}

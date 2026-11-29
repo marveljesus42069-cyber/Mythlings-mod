@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:greater_healing_potion",
+    "minecraft:leather",
+    "minecraft:paper",
+    "mythlings:healing_berry"
+  ],
+  "result": {
+    "id": "mythlings:mythling_recovery_kit",
+    "count": 1
+  }
+}

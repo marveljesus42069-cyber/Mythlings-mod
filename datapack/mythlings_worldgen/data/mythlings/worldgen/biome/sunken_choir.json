@@ -1,116 +1,117 @@
 {
- "has_precipitation": false,
- "temperature": 0.4,
- "downfall": 0.0,
- "effects": {
-  "sky_color": 8364248,
-  "fog_color": 4872842,
-  "water_color": 7315696,
-  "water_fog_color": 2768762,
-  "grass_color": 10133642,
-  "foliage_color": 9080952,
-  "particle": {
-   "options": {
-    "type": "minecraft:glow"
-   },
-   "probability": 0.004
+  "has_precipitation": false,
+  "temperature": 0.4,
+  "downfall": 0.0,
+  "effects": {
+    "sky_color": 8364248,
+    "fog_color": 4872842,
+    "water_color": 7315696,
+    "water_fog_color": 2768762,
+    "grass_color": 10133642,
+    "foliage_color": 9080952,
+    "particle": {
+      "options": {
+        "type": "minecraft:glow"
+      },
+      "probability": 0.004
+    },
+    "mood_sound": {
+      "sound": "minecraft:ambient.cave",
+      "tick_delay": 6000,
+      "block_search_extent": 8,
+      "offset": 2.0
+    }
   },
-  "mood_sound": {
-   "sound": "minecraft:ambient.cave",
-   "tick_delay": 6000,
-   "block_search_extent": 8,
-   "offset": 2.0
-  }
- },
- "carvers": [
-  "minecraft:cave",
-  "minecraft:cave_extra_underground",
-  "minecraft:canyon"
- ],
- "features": [
-  [],
-  [],
-  [],
-  [],
-  [],
-  [],
-  [
-   "minecraft:ore_dirt",
-   "minecraft:ore_gravel",
-   "minecraft:ore_granite_upper",
-   "minecraft:ore_diorite_upper",
-   "minecraft:ore_andesite_upper",
-   "minecraft:ore_tuff",
-   "minecraft:ore_coal_upper",
-   "minecraft:ore_coal_lower",
-   "minecraft:ore_iron_upper",
-   "minecraft:ore_iron_middle",
-   "minecraft:ore_gold",
-   "minecraft:ore_redstone",
-   "minecraft:ore_diamond",
-   "minecraft:ore_lapis",
-   "minecraft:ore_copper",
-   "mythlings:calcite_choir"
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
   ],
-  [
-   "minecraft:amethyst_geode",
-   "minecraft:large_dripstone",
-   "minecraft:pointed_dripstone"
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
+      "minecraft:ore_copper",
+      "mythlings:calcite_choir"
+    ],
+    [
+      "minecraft:amethyst_geode",
+      "minecraft:large_dripstone",
+      "minecraft:pointed_dripstone"
+    ],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [],
+    []
   ],
-  [
-   "minecraft:spring_water",
-   "minecraft:spring_lava"
-  ],
-  [],
-  []
- ],
- "spawners": {
-  "monster": [
-   {
-    "type": "minecraft:spider",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:zombie",
-    "weight": 95,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:skeleton",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:creeper",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:enderman",
-    "weight": 10,
-    "minCount": 1,
-    "maxCount": 4
-   }
-  ],
-  "creature": [],
-  "ambient": [
-   {
-    "type": "minecraft:bat",
-    "weight": 6,
-    "minCount": 1,
-    "maxCount": 2
-   }
-  ],
-  "axolotls": [],
-  "underground_water_creature": [],
-  "water_creature": [],
-  "water_ambient": [],
-  "misc": []
- },
- "spawn_costs": {}
+  "spawners": {
+    "monster": [
+      {
+        "type": "minecraft:spider",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:zombie",
+        "weight": 95,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:skeleton",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 4
+      }
+    ],
+    "creature": [],
+    "ambient": [
+      {
+        "type": "minecraft:bat",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.35
 }

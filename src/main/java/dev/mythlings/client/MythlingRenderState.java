@@ -2,6 +2,7 @@ package dev.mythlings.client;
 
 import dev.mythlings.core.AnimStyle;
 import dev.mythlings.core.CaptureSeq;
+import dev.mythlings.core.RidePhase;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 
 public class MythlingRenderState extends LivingEntityRenderState {
@@ -15,4 +16,7 @@ public class MythlingRenderState extends LivingEntityRenderState {
     public boolean inWater;       // swimming pose
     public CaptureSeq capture;    // capture animation playing, or null
     public float captureT = -1f;  // ticks since the orb hit
+    public RidePhase ridePhase = RidePhase.GROUND;   // riding: takeoff / flight / glide / landing (GROUND when not flying)
+    public float rideT = 1f;      // 0..1 through a timed ride phase
+    public boolean ridden, rideSprint;
 }

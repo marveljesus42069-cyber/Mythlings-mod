@@ -1,120 +1,121 @@
 {
- "has_precipitation": true,
- "temperature": -0.4,
- "downfall": 0.5,
- "effects": {
-  "sky_color": 12180725,
-  "fog_color": 14938619,
-  "water_color": 7980799,
-  "water_fog_color": 3107496,
-  "grass_color": 10538952,
-  "foliage_color": 9421008,
-  "particle": {
-   "options": {
-    "type": "minecraft:snowflake"
-   },
-   "probability": 0.02
-  }
- },
- "carvers": [
-  "minecraft:cave",
-  "minecraft:cave_extra_underground",
-  "minecraft:canyon"
- ],
- "features": [
-  [],
-  [],
-  [
-   "mythlings:rime_boulder"
+  "has_precipitation": true,
+  "temperature": -0.4,
+  "downfall": 0.5,
+  "effects": {
+    "sky_color": 12180725,
+    "fog_color": 14938619,
+    "water_color": 7980799,
+    "water_fog_color": 3107496,
+    "grass_color": 10538952,
+    "foliage_color": 9421008,
+    "particle": {
+      "options": {
+        "type": "minecraft:snowflake"
+      },
+      "probability": 0.02
+    }
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
   ],
-  [],
-  [
-   "minecraft:ice_spike"
+  "features": [
+    [],
+    [],
+    [
+      "mythlings:rime_boulder"
+    ],
+    [],
+    [
+      "minecraft:ice_spike"
+    ],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
+      "minecraft:ore_copper",
+      "mythlings:rime_ice_vein"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "mythlings:glass_pine"
+    ],
+    [
+      "minecraft:freeze_top_layer"
+    ]
   ],
-  [],
-  [
-   "minecraft:ore_dirt",
-   "minecraft:ore_gravel",
-   "minecraft:ore_granite_upper",
-   "minecraft:ore_diorite_upper",
-   "minecraft:ore_andesite_upper",
-   "minecraft:ore_tuff",
-   "minecraft:ore_coal_upper",
-   "minecraft:ore_coal_lower",
-   "minecraft:ore_iron_upper",
-   "minecraft:ore_iron_middle",
-   "minecraft:ore_gold",
-   "minecraft:ore_redstone",
-   "minecraft:ore_diamond",
-   "minecraft:ore_lapis",
-   "minecraft:ore_copper",
-   "mythlings:rime_ice_vein"
-  ],
-  [],
-  [
-   "minecraft:spring_water",
-   "minecraft:spring_lava"
-  ],
-  [
-   "mythlings:glass_pine"
-  ],
-  [
-   "minecraft:freeze_top_layer"
-  ]
- ],
- "spawners": {
-  "monster": [
-   {
-    "type": "minecraft:spider",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:zombie",
-    "weight": 95,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:skeleton",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:creeper",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:enderman",
-    "weight": 10,
-    "minCount": 1,
-    "maxCount": 4
-   }
-  ],
-  "creature": [
-   {
-    "type": "minecraft:polar_bear",
-    "weight": 1,
-    "minCount": 1,
-    "maxCount": 1
-   },
-   {
-    "type": "minecraft:rabbit",
-    "weight": 4,
-    "minCount": 2,
-    "maxCount": 3
-   }
-  ],
-  "ambient": [],
-  "axolotls": [],
-  "underground_water_creature": [],
-  "water_creature": [],
-  "water_ambient": [],
-  "misc": []
- },
- "spawn_costs": {}
+  "spawners": {
+    "monster": [
+      {
+        "type": "minecraft:spider",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:zombie",
+        "weight": 95,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:skeleton",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 4
+      }
+    ],
+    "creature": [
+      {
+        "type": "minecraft:polar_bear",
+        "weight": 1,
+        "minCount": 1,
+        "maxCount": 1
+      },
+      {
+        "type": "minecraft:rabbit",
+        "weight": 4,
+        "minCount": 2,
+        "maxCount": 3
+      }
+    ],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.35
 }

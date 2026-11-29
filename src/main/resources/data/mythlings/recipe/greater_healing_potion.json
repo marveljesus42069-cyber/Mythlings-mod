@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:minor_healing_potion",
+    "mythlings:minor_healing_potion",
+    "minecraft:gold_ingot",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "mythlings:greater_healing_potion",
+    "count": 1
+  }
+}

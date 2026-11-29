@@ -40,7 +40,7 @@ public final class MythlingSpawns {
             boolean water = rule.band() == Habitat.Band.WATER;
             SpawnPlacements.register(t, water ? SpawnPlacementTypes.IN_WATER : SpawnPlacementTypes.ON_GROUND,
                     water ? Heightmap.Types.OCEAN_FLOOR : Heightmap.Types.MOTION_BLOCKING_NO_LEAVES,
-                    (et, level, reason, pos, random) -> Habitat.fits(rule, level.getLevel().getOverworldClockTime(), level.canSeeSky(pos),
+                    (et, level, reason, pos, random) -> Habitat.fits(rule, level.getLevel().getOverworldClockTime(), (level.canSeeSky(pos) || level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, pos.getX(), pos.getZ()) <= pos.getY() + 1),
                             level.getFluidState(pos).is(FluidTags.WATER), pos.getY(), level.getSeaLevel()));
 
             Predicate<BiomeSelectionContext> any = null;

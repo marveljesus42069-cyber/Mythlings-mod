@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "mythlings:healing_berry",
+    "mythlings:healing_berry",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "mythlings:minor_healing_potion",
+    "count": 1
+  }
+}

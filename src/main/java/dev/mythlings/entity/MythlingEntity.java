@@ -73,6 +73,13 @@ public class MythlingEntity extends PathfinderMob {
 
     private static final EntityDataAccessor<Integer> DATA_LEVEL = SynchedEntityData.defineId(MythlingEntity.class, EntityDataSerializers.INT);
 
+    // Riding: phase/sprint/bond packed by RidePhase.pack, plus the game tick the phase last changed (clients derive animation progress).
+    private static final EntityDataAccessor<Integer> DATA_RIDE = SynchedEntityData.defineId(MythlingEntity.class, EntityDataSerializers.INT);
+    private static final EntityDataAccessor<Integer> DATA_RIDE_START = SynchedEntityData.defineId(MythlingEntity.class, EntityDataSerializers.INT);
+    private final RideController ride = new RideController(this);
+    /** A seated rider sinks a little into the saddle area; tune this one number if riders look too high or low in game. */
+    private static final double SEAT_SINK = 0.25;
+
     private UUID owner;
     // Server only: capture in progress.
     private CaptureSeq captureSeq; private int captureTick; private OrbTier captureTier; private UUID captureBy; private OrbProjectile captureOrb;
@@ -81,6 +88,10 @@ public class MythlingEntity extends PathfinderMob {
     private Ability pendingAbility; private LivingEntity pendingTarget; private int pendingTicks;
     private final FormTimer formTimer = new FormTimer();   // server-side truth; DATA_FORM mirrors it for clients
     private final Map<String, Integer> cooldowns = new HashMap<>();
+    /** Owner's optional preferred move (ability id); null = fully automatic. Persisted. */
+    private String preferredMove = null;
+    private final dev.mythlings.core.Boosts boosts = new dev.mythlings.core.Boosts();
+    private final dev.mythlings.core.Bond bond = new dev.mythlings.core.Bond();
     /** Boss health bar: only for wild legendaries (a captured one has no bar). */
     private ServerBossEvent bossBar;
 
@@ -96,6 +107,8 @@ public class MythlingEntity extends PathfinderMob {
         builder.define(DATA_ANIM_START, 0);
         builder.define(DATA_CAPTURE_START, -1);
         builder.define(DATA_CAPTURE, 0);
+        builder.define(DATA_RIDE, 0);
+        builder.define(DATA_RIDE_START, 0);
     }
 
     public Species species() {
@@ -104,7 +117,9 @@ public class MythlingEntity extends PathfinderMob {
 
     /** Defense is applied by our own damage formula, so no vanilla ARMOR attribute (avoids double counting). */
     public static AttributeSupplier.Builder attributes(Species s) {
-        return PathfinderMob.createMobAttributes()
+        AttributeSupplier.Builder b = PathfinderMob.createMobAttributes();
+        if (Mounts.rideable(s)) b.add(Attributes.STEP_HEIGHT, 1.1);   // mounts climb full blocks like a horse, small ones keep the default
+        return b
                 .add(Attributes.MAX_HEALTH, s.hp())
                 .add(Attributes.ATTACK_DAMAGE, Math.max(1.0, s.attack() * 0.1))
                 .add(Attributes.MOVEMENT_SPEED, 0.15 + s.speed() * 0.002)
@@ -142,6 +157,13 @@ public class MythlingEntity extends PathfinderMob {
         if (level().isClientSide()) { ambientFx(); return; }
         if (captureSeq != null) { tickCapture(); return; }   // frozen inside the orb: no AI, no cooldowns, no regen
         if (!cooldowns.isEmpty()) cooldowns.replaceAll((k, v) -> Math.max(0, v - 1));
+        if (boosts.any()) tickBoosts();
+        bond.tick();
+        if (getControllingPassenger() instanceof ServerPlayer rider) ride.tick(rider);
+        else if (ride.phase() != RidePhase.GROUND || entityData.get(DATA_RIDE) != 0) ride.reset();
+        // Passive of the Alien Dragon, Xeno Hide: its alien biology shrugs off poison and wither.
+        if (tickCount % 10 == 0 && species().id().equals("alien_dragon")) { removeEffect(MobEffects.POISON); removeEffect(MobEffects.WITHER); }
+        if (owner != null && tickCount % 1200 == 0 && level().getPlayerByUUID(owner) instanceof Player op && op.distanceToSqr(this) < 256.0) bond.addPassive();
         if (pendingAbility != null && --pendingTicks <= 0) resolvePending();
         if (formTimer.tick()) endFormEffects();   // timer ran out
         updateBossBar();
@@ -166,7 +188,6 @@ public class MythlingEntity extends PathfinderMob {
                 if (random.nextInt(3) == 0) level().addParticle(ParticleTypes.CLOUD, getRandomX(1.0), getY() + 0.1, getRandomZ(1.0), 0, 0.01, 0);
             }
         }
-        telegraphFx(s);
         if (s.legendary() && random.nextInt(2) == 0 && dev.mythlings.world.ModParticles.MOTES.containsKey(s.id())) {
             double ang = tickCount * 0.12 + random.nextDouble();
             level().addParticle(dev.mythlings.world.ModParticles.MOTES.get(s.id()), getX() + Math.cos(ang) * getBbWidth() * 0.7, getY() + random.nextDouble() * getBbHeight(), getZ() + Math.sin(ang) * getBbWidth() * 0.7, 0, 0.02, 0);
@@ -229,6 +250,7 @@ public class MythlingEntity extends PathfinderMob {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (captureSeq != null) return false;   // untouchable while inside the orb
+        amount *= (float) boosts.takenMult();
         var attacker = source.getEntity();
         // Owners and their other Mythlings never hurt this one.
         if (owner != null && attacker != null) {
@@ -272,6 +294,22 @@ public class MythlingEntity extends PathfinderMob {
     }
 
     // ---------- Combat ----------
+    public dev.mythlings.core.Boosts boosts() { return boosts; }
+    public dev.mythlings.core.Bond bond() { return bond; }
+    public boolean hasCooldowns() { return cooldowns.values().stream().anyMatch(v -> v > 0); }
+    public void clearCooldowns() { cooldowns.clear(); }
+
+    /** Server only, called every tick while any boost is active: timers, extra cooldown recovery, movement speed, aura. */
+    private void tickBoosts() {
+        boosts.tick();
+        if (boosts.active(dev.mythlings.core.Boosts.Kind.SPEED)) {
+            if (!cooldowns.isEmpty() && tickCount % 2 == 0) cooldowns.replaceAll((k, v) -> Math.max(0, v - 1));   // abilities recharge 50% faster
+            if (tickCount % 20 == 0) addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, false, false));
+        }
+        if (tickCount % 20 == 0 && level() instanceof ServerLevel sl)
+            sl.sendParticles(ParticleTypes.GLOW, getX(), getY() + getBbHeight() * 0.6, getZ(), 3, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.01);
+    }
+
     public int cooldownLeft(String abilityId) { return cooldowns.getOrDefault(abilityId, 0); }
 
     /** Preferred fighting distance: ranged species keep their distance, melee species rush in. */
@@ -291,7 +329,7 @@ public class MythlingEntity extends PathfinderMob {
     public boolean tryAbility(LivingEntity target) {
         if (pendingAbility != null) return false;   // already mid-animation
         double hpFrac = getHealth() / getMaxHealth();
-        var pick = AbilityPicker.pick(abilities(), this::cooldownLeft, distanceTo(target), hpFrac, typesOf(target));
+        var pick = dev.mythlings.core.MoveChoice.choose(abilities(), preferredMove, this::cooldownLeft, distanceTo(target), hpFrac, typesOf(target));
         pick.ifPresent(a -> useAbility(a, target));
         return pick.isPresent();
     }
@@ -305,6 +343,7 @@ public class MythlingEntity extends PathfinderMob {
         entityData.set(DATA_ANIM_START, (int) level().getGameTime());
         pendingAbility = a; pendingTarget = target; pendingTicks = style.impactTick();
         if (style.legendaryOnly) playSound(SoundEvents.BEACON_POWER_SELECT, 0.9f, 0.6f);   // low charge-up cue for legendary moves
+        dev.mythlings.world.AttackFx.charge(this, a, style, target);                       // custom wind-up particles (all nearby players)
     }
 
     private void resolvePending() {
@@ -312,14 +351,12 @@ public class MythlingEntity extends PathfinderMob {
         pendingAbility = null; pendingTarget = null;
         if (a == null || !isAlive() || !(level() instanceof ServerLevel server)) return;
         AnimStyle style = AbilityAnims.of(a);
-        ParticleOptions fx = FX.get(a.type());
         boolean targetOk = target != null && target.isAlive();
         switch (a.kind()) {
             case MELEE -> {
-                if (!targetOk || distanceTo(target) > a.range() + 1.0) {      // dodged: the swing hits air
-                    server.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.5, getZ(), 4, 0.2, 0.1, 0.2, 0.01);
-                    return;
-                }
+                boolean miss = !targetOk || distanceTo(target) > a.range() + 1.0;
+                dev.mythlings.world.AttackFx.release(this, a, style, targetOk ? target : null, miss);
+                if (miss) return;                                              // dodged: the swing hits air
                 if (style == AnimStyle.CHARGE) {                              // the dash is physical, not just a pose
                     Vec3 dir = target.position().subtract(position()).multiply(1, 0, 1).normalize();
                     setDeltaMovement(dir.x * 0.6, 0.2, dir.z * 0.6);
@@ -329,20 +366,12 @@ public class MythlingEntity extends PathfinderMob {
             }
             case RANGED -> {
                 if (!targetOk || !hasLineOfSight(target)) return;
-                Vec3 from = getEyePosition(), to = target.getEyePosition();
-                for (int i = 1; i <= 10; i++) {
-                    Vec3 p = from.lerp(to, i / 10.0);
-                    server.sendParticles(fx, p.x, p.y, p.z, 2, 0.05, 0.05, 0.05, 0.0);
-                }
+                dev.mythlings.world.AttackFx.release(this, a, style, target, false);
                 playSound(SoundEvents.BLAZE_SHOOT, 0.6f, 1.4f);
                 hit(server, a, target);
             }
             case AREA -> {
-                for (int i = 0; i < 48; i++) {
-                    double ang = i / 48.0 * Math.PI * 2;
-                    server.sendParticles(fx, getX() + Math.cos(ang) * a.radius(), getY() + 0.3,
-                            getZ() + Math.sin(ang) * a.radius(), 1, 0, 0.1, 0, 0.0);
-                }
+                dev.mythlings.world.AttackFx.release(this, a, style, null, false);
                 playSound(SoundEvents.GENERIC_EXPLODE.value(), 0.6f, 1.6f);
                 for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class,
                         getBoundingBox().inflate(a.radius()), this::isValidEnemy)) {
@@ -351,12 +380,12 @@ public class MythlingEntity extends PathfinderMob {
             }
             case SELF_GUARD -> {
                 applyEffect(this, a);
-                server.sendParticles(fx, getX(), getY() + 1, getZ(), 15, 0.4, 0.5, 0.4, 0.05);
+                dev.mythlings.world.AttackFx.release(this, a, style, null, false);
                 playSound(SoundEvents.IRON_GOLEM_REPAIR, 0.8f, 1.0f);
             }
             case HEAL -> {
                 heal((float) (getMaxHealth() * a.power() / 100.0));
-                server.sendParticles(ParticleTypes.HEART, getX(), getY() + 1, getZ(), 6, 0.4, 0.4, 0.4, 0.0);
+                dev.mythlings.world.AttackFx.release(this, a, style, null, false);
                 playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.8f, 1.2f);
             }
         }
@@ -381,20 +410,6 @@ public class MythlingEntity extends PathfinderMob {
         return Math.min(1f, Math.max(0f, elapsed / s.ticks));
     }
 
-    /** Client: while a big move winds up, gather type-coloured particles toward the body. Legendary moves add a ring of light. */
-    private void telegraphFx(Species s) {
-        AnimStyle st = animStyle();
-        if (st == null || !st.telegraph) return;
-        float t = animProgress(0f);
-        if (t >= st.windup) return;
-        float k = 1f - t / (float) st.windup;
-        double ang = tickCount * 0.9, r = (getBbWidth() * 0.8 + 0.4) * k + 0.1;
-        double cy = getY() + getBbHeight() * (st.legendaryOnly ? 0.6 : 0.5);
-        level().addParticle(FX.get(s.type()), getX() + Math.cos(ang) * r, cy, getZ() + Math.sin(ang) * r, 0, 0.02, 0);
-        level().addParticle(FX.get(s.type()), getX() - Math.cos(ang) * r, cy, getZ() - Math.sin(ang) * r, 0, 0.02, 0);
-        if (st.legendaryOnly) level().addParticle(ParticleTypes.END_ROD, getX() + Math.cos(-ang * 0.6) * r * 1.4, cy + 0.3, getZ() + Math.sin(-ang * 0.6) * r * 1.4, 0, 0.03, 0);
-    }
-
     private boolean isValidEnemy(LivingEntity e) {
         if (e == this || !e.isAlive()) return false;
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return false;
@@ -408,12 +423,12 @@ public class MythlingEntity extends PathfinderMob {
     private void hit(ServerLevel server, Ability a, LivingEntity target) {
         double mult = TypeChart.multiplier(a.type(), typesOf(target));
         int def = target instanceof MythlingEntity m ? m.statDefense() : 50;
-        boolean crit = random.nextFloat() < 0.0625f;
+        boolean crit = random.nextFloat() < boosts.critChance(0.0625f);
         double dmg = DamageCalc.damage(a.power(), statAttack(), def, mult, isShiny(), crit);
         if (dmg > 0 && target.hurtServer(server, damageSources().mobAttack(this), (float) dmg)) {
             if (!target.isAlive()) awardKillXp(target);
             else if (a.effect() != null) applyEffect(target, a);
-            if (mult >= 2.0) server.sendParticles(ParticleTypes.CRIT, target.getX(), target.getY() + 1, target.getZ(), 10, 0.3, 0.4, 0.3, 0.2);
+            dev.mythlings.world.AttackFx.accent(this, a, target, crit, mult >= 2.0);   // custom burst on critical / super-effective hits
         }
     }
 
@@ -508,10 +523,103 @@ public class MythlingEntity extends PathfinderMob {
 
     // ---------- Ownership / data ----------
     public boolean isOwned() { return owner != null; }
+
+    /** Sneak + right-click with an empty hand (owner only) cycles the preferred move: Auto -> move 1 -> ... -> Auto. Never required. */
+    @Override
+    public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        // Right-click with an empty hand (not sneaking) climbs on a rideable Mythling, if its bond/level allow it.
+        if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && !player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && Mounts.rideable(species())) {
+            if (!level().isClientSide()) {
+                var r = Mounts.canMount(species(), owner != null && owner.equals(player.getUUID()), owner != null, isVehicle(), captureSeq != null || pendingAbility != null,
+                        mythLevel(), bond.level(), getHealth() / getMaxHealth());
+                if (r == Mounts.Result.OK) { setTarget(null); getNavigation().stop(); player.startRiding(this); }
+                else player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(Mounts.message(r, species())));
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && owner != null && owner.equals(player.getUUID())) {
+            if (!level().isClientSide()) {
+                preferredMove = dev.mythlings.core.MoveChoice.next(abilities(), preferredMove);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + " - " + dev.mythlings.core.MoveChoice.label(abilities(), preferredMove)));
+            }
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        return super.mobInteract(player, hand);
+    }
+    public String preferredMove() { return preferredMove; }
     public UUID getOwnerUuid() { return owner; }
     public void setOwnerUuid(UUID u) { this.owner = u; }
     public boolean isShiny() { return entityData.get(DATA_SHINY); }
     public void setShiny(boolean s) { entityData.set(DATA_SHINY, s); }
+
+    // ---------- Riding ----------
+    @Override public boolean canAddPassenger(Entity passenger) { return getPassengers().isEmpty() && Mounts.rideable(species()) && passenger instanceof Player; }
+
+    /** Only the owner steers, and only a Mythling that is rideable at all. */
+    @Override
+    public LivingEntity getControllingPassenger() {
+        return getFirstPassenger() instanceof Player p && owner != null && owner.equals(p.getUUID()) && Mounts.rideable(species()) ? p : null;
+    }
+
+    /** The server moves a ridden Mythling itself (RideController), so the rider's own client must not also simulate it. */
+    @Override public boolean isControlledByLocalInstance() { return getControllingPassenger() == null && super.isControlledByLocalInstance(); }
+
+    /** Vanilla travel would fight RideController while someone is steering. */
+    @Override public void travel(Vec3 input) { if (getControllingPassenger() != null) return; super.travel(input); }
+
+    /** Seat position from the real model (see MountSeats): centred on the back, rotated with the Mythling. */
+    @Override
+    protected Vec3 getPassengerAttachmentPoint(Entity passenger, net.minecraft.world.entity.EntityDimensions dimensions, float scale) {
+        Mounts.Profile pr = Mounts.of(species());
+        if (pr == null) return super.getPassengerAttachmentPoint(passenger, dimensions, scale);
+        return new Vec3(0, Math.max(0.2, pr.seatY() - SEAT_SINK), pr.seatZ()).yRot(-getYRot() * ((float) Math.PI / 180f));
+    }
+
+    /** A rider who leaves (or is thrown off) while the mount is airborne gets a soft landing instead of a long fall. */
+    @Override
+    protected void removePassenger(Entity passenger) {
+        super.removePassenger(passenger);
+        if (!level().isClientSide() && passenger instanceof LivingEntity le && ride.phase().airborne()) {
+            le.addEffect(new MobEffectInstance(MobEffects.SLOW_FALLING, 200, 0, false, false, true));
+            le.resetFallDistance();
+        }
+        if (!level().isClientSide() && getPassengers().isEmpty()) ride.reset();
+    }
+
+    /** Server only (called by RideController): the shockwave of a heavy landing, using the Mythling's own area move. */
+    public void rideStomp() {
+        if (!(level() instanceof ServerLevel server)) return;
+        Ability area = null;
+        for (Ability a : abilities()) if (a.kind() == AbilityKind.AREA && cooldownLeft(a.id()) == 0) { area = a; break; }
+        if (area == null) return;
+        cooldowns.put(area.id(), area.cooldownTicks());
+        dev.mythlings.world.AttackFx.release(this, area, AbilityAnims.of(area), null, false);
+        for (LivingEntity t : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(Math.max(3.0, area.radius())), e -> isValidEnemy(e) && !getPassengers().contains(e))) hit(server, area, t);
+    }
+
+    /** Server only: the rider left-clicked {@code target}. With Devoted bond or better the Mythling uses its chosen move on it. */
+    public boolean rideCommand(Player rider, LivingEntity target) {
+        if (getControllingPassenger() != rider || target == this || target == rider || !Mounts.abilities(species(), bond.level()).contains(Mounts.RideAbility.COMMAND_MOVE)) return false;
+        if (!isValidEnemy(target) || (target instanceof MythlingEntity o && owner != null && owner.equals(o.owner))) return false;
+        if (!tryAbility(target)) ((ServerPlayer) rider).sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + " is recharging."));
+        return true;
+    }
+
+    /** Server only: sync the riding phase to clients (the start tick only changes when the phase does). */
+    public void setRideData(int packed) {
+        int old = entityData.get(DATA_RIDE);
+        if (RidePhase.phaseOf(old) != RidePhase.phaseOf(packed)) entityData.set(DATA_RIDE_START, (int) level().getGameTime());
+        if (old != packed) entityData.set(DATA_RIDE, packed);
+    }
+    public RidePhase ridePhase() { return RidePhase.phaseOf(entityData.get(DATA_RIDE)); }
+    public boolean rideSprinting() { return RidePhase.sprintOf(entityData.get(DATA_RIDE)); }
+    /** 0..1 through a timed phase (takeoff, landing); 1 for open-ended ones. */
+    public float rideProgress(float partialTick) {
+        RidePhase p = ridePhase();
+        if (p.ticks <= 0) return 1f;
+        return Math.min(1f, Math.max(0f, ((int) level().getGameTime() - entityData.get(DATA_RIDE_START) + partialTick) / p.ticks));
+    }
+    public boolean isBeingRidden() { return getControllingPassenger() != null; }
 
     // ---------- Evolution ----------
     /** Server only. Replaces this Mythling with the evolved species, keeping owner, shiny, health fraction and name. Returns the new entity or null. */
@@ -543,8 +651,8 @@ public class MythlingEntity extends PathfinderMob {
     public String variantId() { Form f = activeForm(); return f != null ? f.id() : species().id(); }
     public FormTimer formTimer() { return formTimer; }
 
-    public int statAttack() { Form f = activeForm(); return Levels.scaled(f != null ? f.attack(species()) : species().attack(), mythLevel()); }
-    public int statDefense() { Form f = activeForm(); return Levels.scaled(f != null ? f.defense(species()) : species().defense(), mythLevel()); }
+    public int statAttack() { Form f = activeForm(); return (int) Math.round(Levels.scaled(f != null ? f.attack(species()) : species().attack(), mythLevel()) * boosts.attackMult()); }
+    public int statDefense() { Form f = activeForm(); return (int) Math.round(Levels.scaled(f != null ? f.defense(species()) : species().defense(), mythLevel()) * boosts.defenseMult()); }
 
     // ---------- Levels ----------
     public int mythLevel() { return entityData.get(DATA_LEVEL); }
@@ -696,6 +804,9 @@ public class MythlingEntity extends PathfinderMob {
         out.putInt("Level", mythLevel());
         out.putInt("Xp", xp);
         out.putInt("Wins", wins);
+        out.putString("Boosts", boosts.save());
+        out.putString("Bond", bond.save());
+        if (preferredMove != null) out.putString("PreferredMove", preferredMove);
         if (formTimer.active()) out.putString("Form", formTimer.formId());
         out.putInt("FormTicks", formTimer.remaining());
         out.putInt("FormCooldown", formTimer.cooldown());
@@ -710,6 +821,9 @@ public class MythlingEntity extends PathfinderMob {
         entityData.set(DATA_LEVEL, Levels.clamp(in.getIntOr("Level", Levels.LEGACY_LEVEL)));   // older saves have no level: they load as 50 (unchanged stats)
         xp = Math.max(0, in.getIntOr("Xp", 0));
         wins = Math.max(0, in.getIntOr("Wins", 0));
+        boosts.load(in.getStringOr("Boosts", ""));
+        bond.load(in.getStringOr("Bond", ""));
+        { String pm = in.getStringOr("PreferredMove", ""); preferredMove = pm.isEmpty() || Ability.byId(pm) == null ? null : pm; }
         if (formTimer.active()) entityData.set(DATA_FORM, formTimer.formId());
         applyFormAttributes(formTimer.active() ? Form.byId(formTimer.formId()) : null);
         owner = in.read("Owner", UUIDUtil.CODEC).orElse(null);

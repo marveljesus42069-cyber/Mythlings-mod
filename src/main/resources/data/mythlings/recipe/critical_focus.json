@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "mythlings:healing_berry",
+    "minecraft:golden_carrot",
+    "minecraft:glowstone_dust",
+    "minecraft:spider_eye"
+  ],
+  "result": {
+    "id": "mythlings:critical_focus",
+    "count": 1
+  }
+}

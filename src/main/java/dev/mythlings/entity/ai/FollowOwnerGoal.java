@@ -13,7 +13,7 @@ public class FollowOwnerGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (!m.isOwned() || m.getTarget() != null || !(m.level() instanceof ServerLevel level)) return false;
+        if (m.isVehicle() || !m.isOwned() || m.getTarget() != null || !(m.level() instanceof ServerLevel level)) return false;
         owner = level.getPlayerByUUID(m.getOwnerUuid());
         return owner != null && m.distanceTo(owner) > 6.0;
     }

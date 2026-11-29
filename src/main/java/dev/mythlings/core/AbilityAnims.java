@@ -36,6 +36,20 @@ public final class AbilityAnims {
         m(AnimStyle.FLARE, "pollen_tempest");
         m(AnimStyle.BURST, "time_stutter");
 
+        // Space dragons
+        m(AnimStyle.BEAM, "cosmic_bolt");
+        m(AnimStyle.BURST, "starburst");
+        m(AnimStyle.CHARGE, "comet_rush");
+        m(AnimStyle.CURL, "star_ward");
+        m(AnimStyle.MEND, "astral_mend");
+
+        m(AnimStyle.SPIT, "plasma_orb");
+        m(AnimStyle.BURST, "xeno_pulse");
+        m(AnimStyle.CHARGE, "phase_lunge");
+        m(AnimStyle.WHIP, "tendril_lash");
+        m(AnimStyle.CURL, "bio_shell");
+        m(AnimStyle.MEND, "spore_mend");
+
         // <generated:anim-calls>
         gen0();
         gen1();

@@ -21,7 +21,7 @@ public class ThreatScanGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (m.isOwned() || m.getTarget() != null || m.getRandom().nextInt(10) != 0) return false;
+        if (m.isVehicle() || m.isOwned() || m.getTarget() != null || m.getRandom().nextInt(10) != 0) return false;
         LivingEntity found = find();
         if (found == null) return false;
         m.setTarget(found);

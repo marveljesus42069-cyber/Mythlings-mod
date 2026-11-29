@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:burn_cure",
+    "mythlings:freeze_cure",
+    "mythlings:poison_cure",
+    "mythlings:paralysis_cure",
+    "mythlings:confusion_cure",
+    "mythlings:mythlite_ingot"
+  ],
+  "result": {
+    "id": "mythlings:full_status_remedy",
+    "count": 1
+  }
+}

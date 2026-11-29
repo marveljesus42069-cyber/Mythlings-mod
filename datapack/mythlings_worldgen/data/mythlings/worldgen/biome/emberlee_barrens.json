@@ -1,111 +1,112 @@
 {
- "has_precipitation": false,
- "temperature": 1.5,
- "downfall": 0.0,
- "effects": {
-  "sky_color": 14251082,
-  "fog_color": 11027754,
-  "water_color": 13197354,
-  "water_fog_color": 5906186,
-  "grass_color": 9071162,
-  "foliage_color": 9067050,
-  "particle": {
-   "options": {
-    "type": "minecraft:small_flame"
-   },
-   "probability": 0.003
-  }
- },
- "carvers": [
-  "minecraft:cave",
-  "minecraft:cave_extra_underground",
-  "minecraft:canyon"
- ],
- "features": [
-  [],
-  [],
-  [
-   "mythlings:slag_rock"
+  "has_precipitation": false,
+  "temperature": 1.5,
+  "downfall": 0.0,
+  "effects": {
+    "sky_color": 14251082,
+    "fog_color": 11027754,
+    "water_color": 13197354,
+    "water_fog_color": 5906186,
+    "grass_color": 9071162,
+    "foliage_color": 9067050,
+    "particle": {
+      "options": {
+        "type": "minecraft:small_flame"
+      },
+      "probability": 0.003
+    }
+  },
+  "carvers": [
+    "minecraft:cave",
+    "minecraft:cave_extra_underground",
+    "minecraft:canyon"
   ],
-  [],
-  [],
-  [],
-  [
-   "minecraft:ore_dirt",
-   "minecraft:ore_gravel",
-   "minecraft:ore_granite_upper",
-   "minecraft:ore_diorite_upper",
-   "minecraft:ore_andesite_upper",
-   "minecraft:ore_tuff",
-   "minecraft:ore_coal_upper",
-   "minecraft:ore_coal_lower",
-   "minecraft:ore_iron_upper",
-   "minecraft:ore_iron_middle",
-   "minecraft:ore_gold",
-   "minecraft:ore_redstone",
-   "minecraft:ore_diamond",
-   "minecraft:ore_lapis",
-   "minecraft:ore_copper",
-   "mythlings:magma_pocket"
+  "features": [
+    [],
+    [],
+    [
+      "mythlings:slag_rock"
+    ],
+    [],
+    [],
+    [],
+    [
+      "minecraft:ore_dirt",
+      "minecraft:ore_gravel",
+      "minecraft:ore_granite_upper",
+      "minecraft:ore_diorite_upper",
+      "minecraft:ore_andesite_upper",
+      "minecraft:ore_tuff",
+      "minecraft:ore_coal_upper",
+      "minecraft:ore_coal_lower",
+      "minecraft:ore_iron_upper",
+      "minecraft:ore_iron_middle",
+      "minecraft:ore_gold",
+      "minecraft:ore_redstone",
+      "minecraft:ore_diamond",
+      "minecraft:ore_lapis",
+      "minecraft:ore_copper",
+      "mythlings:magma_pocket"
+    ],
+    [],
+    [
+      "minecraft:spring_water",
+      "minecraft:spring_lava"
+    ],
+    [
+      "mythlings:cinder_tree",
+      "minecraft:patch_dead_bush"
+    ],
+    []
   ],
-  [],
-  [
-   "minecraft:spring_water",
-   "minecraft:spring_lava"
-  ],
-  [
-   "mythlings:cinder_tree",
-   "minecraft:patch_dead_bush"
-  ],
-  []
- ],
- "spawners": {
-  "monster": [
-   {
-    "type": "minecraft:spider",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:zombie",
-    "weight": 95,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:skeleton",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:creeper",
-    "weight": 100,
-    "minCount": 4,
-    "maxCount": 4
-   },
-   {
-    "type": "minecraft:enderman",
-    "weight": 10,
-    "minCount": 1,
-    "maxCount": 4
-   }
-  ],
-  "creature": [
-   {
-    "type": "minecraft:armadillo",
-    "weight": 6,
-    "minCount": 1,
-    "maxCount": 2
-   }
-  ],
-  "ambient": [],
-  "axolotls": [],
-  "underground_water_creature": [],
-  "water_creature": [],
-  "water_ambient": [],
-  "misc": []
- },
- "spawn_costs": {}
+  "spawners": {
+    "monster": [
+      {
+        "type": "minecraft:spider",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:zombie",
+        "weight": 95,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:skeleton",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:creeper",
+        "weight": 100,
+        "minCount": 4,
+        "maxCount": 4
+      },
+      {
+        "type": "minecraft:enderman",
+        "weight": 10,
+        "minCount": 1,
+        "maxCount": 4
+      }
+    ],
+    "creature": [
+      {
+        "type": "minecraft:armadillo",
+        "weight": 6,
+        "minCount": 1,
+        "maxCount": 2
+      }
+    ],
+    "ambient": [],
+    "axolotls": [],
+    "underground_water_creature": [],
+    "water_creature": [],
+    "water_ambient": [],
+    "misc": []
+  },
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.35
 }

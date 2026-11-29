@@ -24,6 +24,12 @@ public class MythlingsClient implements ClientModInitializer {
             net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(e.getValue(), sprites -> new dev.mythlings.client.MythParticle.Provider(sprites, false));
         for (var e : dev.mythlings.world.ModParticles.RINGS.entrySet())
             net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(e.getValue(), sprites -> new dev.mythlings.client.MythParticle.Provider(sprites, true));
+        // custom attack particles: one sprite sheet per kind, driven by FxPlayer from the attack_fx packets
+        for (var e : dev.mythlings.world.FxParticles.KINDS.entrySet())
+            net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry.getInstance().register(e.getValue(), sprites -> new dev.mythlings.client.FxParticle.Provider(sprites));
+        ClientPlayNetworking.registerGlobalReceiver(dev.mythlings.net.FxPayload.TYPE, (payload, ctx) -> dev.mythlings.client.FxPlayer.play(payload.event()));
+        net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> dev.mythlings.client.FxPlayer.tick());
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> dev.mythlings.client.FxPlayer.reset());
         EntityRendererRegistry.register(Mythlings.ORB_PROJECTILE, ThrownItemRenderer::new);
     }
 }

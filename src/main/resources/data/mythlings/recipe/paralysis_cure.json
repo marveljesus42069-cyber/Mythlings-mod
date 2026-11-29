@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "mythlings:healing_berry",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "mythlings:paralysis_cure",
+    "count": 1
+  }
+}

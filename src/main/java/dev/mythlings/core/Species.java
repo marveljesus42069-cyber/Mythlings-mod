@@ -25,7 +25,7 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Whistles when angry. Always angry.", "tackle", "piston_punch", "cog_catapult", "clatter_clap", "clank_guard");
         add("murgle", "Murgle", MythType.VENOM, Rarity.UNCOMMON, 16, 50, 35, 55, 0.7f, 0.6f, Temperament.AGGRESSIVE, MoveStyle.WALK,
             "Slimy, spiny and entirely too confident.", "toxic_spit", "tackle", "tail_prick", "slime_stomp");
-        add("auralith", "Auralith", MythType.RADIANT, Rarity.LEGENDARY, 150, 125, 115, 95, 1.8f, 3.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+        add("auralith", "Auralith", MythType.RADIANT, Rarity.LEGENDARY, 150, 125, 115, 95, 2.4f, 4.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "The dawn guardian. Its halo has never stopped turning.", "dawnbeam", "radiant_nova", "halo_cleave", "zenith_rush", "dawn_mend");
 
         // ---- Stage 4 batch: ordinary species ----
@@ -75,6 +75,15 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "A tower clock that learned to walk. Every hour it has ever kept is still ticking somewhere inside.", "minute_hand", "chime_blast", "pendulum_beam", "time_stutter", "stopped_clock", "rewind_mend");
         add("scorvane", "Scorvane", MythType.VENOM, Rarity.LEGENDARY, 120, 130, 95, 95, 2.4f, 2.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "Armour and venom grown into one animal. The crystals on its back are older than the cave.", "stinger_strike", "venom_lance", "miasma_bloom", "claw_crush", "chitin_ward", "antivenin_mend");
+
+        // ---- Space dragons (overhaul step 2b): regular species, NOT legendary. The Cosmic Dragon is the first FLYING mount. ----
+        add("cosmic_dragon", "Cosmic Dragon", MythType.RADIANT, Rarity.EPIC, 60, 95, 85, 80, 2.0f, 3.0f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A young star-drake. Its wings carry real constellations, and it will carry you among them once it trusts you.",
+            "cosmic_bolt", "starburst", "comet_rush", "gust_flap", "star_ward", "astral_mend");
+
+        add("alien_dragon", "Alien Dragon", MythType.VENOM, Rarity.RARE, 48, 88, 62, 92, 2.0f, 3.0f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Four eyes, no known origin. It phases through the air in short jumps, and poison simply does not take.",
+            "plasma_orb", "xeno_pulse", "phase_lunge", "tendril_lash", "bio_shell", "spore_mend");
 
         // <generated:species-calls>
         roster0();

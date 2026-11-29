@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:supreme_healing_potion",
+    "mythlings:dragon_heart",
+    "minecraft:nether_star"
+  ],
+  "result": {
+    "id": "mythlings:ancient_healing_elixir",
+    "count": 1
+  }
+}

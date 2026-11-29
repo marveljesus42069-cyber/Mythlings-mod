@@ -13,7 +13,7 @@ public class AbilityAttackGoal extends Goal {
 
     public AbilityAttackGoal(MythlingEntity m) { this.m = m; setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
-    @Override public boolean canUse() { LivingEntity t = m.getTarget(); return t != null && t.isAlive(); }
+    @Override public boolean canUse() { LivingEntity t = m.getTarget(); return !m.isVehicle() && t != null && t.isAlive(); }
     @Override public boolean canContinueToUse() { return canUse(); }
     @Override public void stop() { m.getNavigation().stop(); }
 

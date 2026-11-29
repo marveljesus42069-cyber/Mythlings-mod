@@ -13,50 +13,127 @@ def build(P, L, species):
                          ("f", (-1, -r + 2, r - 2, 2, 2 * r - 4, 2)), ("k", (-1, -r + 2, -r, 2, 2 * r - 4, 2))],
     }
 
-    # ====================================================== AURALITH  (dawn guardian)
+    # ====================================================== AURALITH  (dawn guardian, redesigned: bigger + radiant)
+    # Authored on the original grid, then scaled by S so every part keeps whole-pixel sizes at the new world size.
+    S = 1.4
+    def _r(v): return max(1, int(round(v * S)))
+    def _off(kw):
+        if kw.get("off"): kw["off"] = tuple(round(o * S, 2) for o in kw["off"])
+        return kw
+    def AP(name, x, y, z, w, h, d, col, **kw): return P(name, round(x * S, 2), round(y * S, 2), round(z * S, 2), _r(w), _r(h), _r(d), col, **_off(kw))
+    def AL(name, x, y, z, w, h, d, col, **kw): return L(name, round(x * S, 2), round(y * S, 2), round(z * S, 2), _r(w), _r(h), _r(d), col, **kw)
     A = []; a = A.append
+    # ---- legs: layered greaves, knee spikes, winged boots
     for s, n, role in ((-1, "L", "legA"), (1, "R", "legB")):
-        a(L(f"thigh{n}", s * 4.5, 18, 0, 5, 9, 5, "body", role=role, feat=("veins",)))
-        a(P(f"thighPlate{n}", s * 4.5, 11, 3, 5, 6, 1, "trim", parent=f"thigh{n}"))
-        a(P(f"knee{n}", s * 4.5, 8, 0, 6, 3, 6, "trim", parent=f"thigh{n}"))
-        a(L(f"shin{n}", s * 4.5, 9, 0, 4, 7, 4, "body", parent=f"thigh{n}"))
-        a(P(f"boot{n}", s * 4.5, 0, 1, 6, 4, 9, "trim", parent=f"shin{n}"))
-    a(P("pelvis", 0, 16, 0, 12, 3, 8, "trim", feat=("runes",)))
-    for i, x in enumerate((-4, 0, 4)): a(P(f"tasset{i}", x, 11, 4, 3, 6, 1, "trim", parent="pelvis"))
-    a(P("torso", 0, 19, 0, 12, 13, 7, "body", feat=("core", "veins")))
-    a(P("chestPlate", 0, 22, 3.5, 10, 8, 1, "trim", parent="torso", feat=("runes",)))
+        a(AL(f"thigh{n}", s * 4.5, 18, 0, 5, 9, 5, "body", role=role, feat=("veins",)))
+        a(AP(f"thighPlate{n}", s * 4.5, 11, 3, 5, 6, 1, "trim", parent=f"thigh{n}", feat=("stripes",)))
+        a(AP(f"knee{n}", s * 4.5, 8, 0, 6, 3, 6, "trim", parent=f"thigh{n}"))
+        a(AP(f"kneeSpike{n}", s * 4.5, 8.5, 3.5, 2, 2, 3, "glow", parent=f"thigh{n}"))
+        a(AL(f"shin{n}", s * 4.5, 9, 0, 4, 7, 4, "body", parent=f"thigh{n}"))
+        a(AP(f"greave{n}", s * 4.5, 3, 2.5, 5, 6, 1, "trim", parent=f"shin{n}", feat=("runes",)))
+        a(AP(f"boot{n}", s * 4.5, 0, 1, 6, 4, 9, "trim", parent=f"shin{n}"))
+        a(AP(f"toe{n}", s * 4.5, 0, 6.5, 3, 2, 3, "dark", parent=f"shin{n}"))
+        a(AP(f"bootWing{n}", s * 7.5, 2, -1, 1, 5, 4, "feather", parent=f"shin{n}"))
+    # ---- hips: belt, sun buckle, tabard
+    a(AP("pelvis", 0, 16, 0, 12, 3, 8, "trim", feat=("runes",)))
+    a(AP("buckle", 0, 16.5, 4.3, 4, 3, 1, "glow", parent="pelvis", feat=("glowface",)))
+    a(AP("tabard", 0, 16, 4.7, 6, 13, 1, "robe", parent="pelvis", feat=("stripes",)))
+    a(AP("tabardHem", 0, 3.5, 4.9, 6, 2, 1, "trim", parent="tabard"))
+    for s, n in ((-1, "L"), (1, "R")):
+        a(AP(f"tasset{n}", s * 5.2, 16, 3.6, 3, 8, 1, "trim", parent="pelvis"))
+    # ---- torso: sun-core breastplate
+    a(AP("torso", 0, 19, 0, 12, 13, 7, "body", feat=("core", "veins")))
+    a(AP("chestPlate", 0, 22, 3.5, 10, 8, 1, "trim", parent="torso", feat=("runes",)))
+    a(AP("sunRing", 0, 25, 4.1, 6, 6, 1, "dark", parent="torso"))
+    a(AP("sunCore", 0, 26, 4.8, 4, 4, 1, "glow", parent="torso", feat=("glowface",)))
+    for i, (x, hh) in enumerate(((-3.5, 4), (-1.2, 6), (1.2, 6), (3.5, 4))):     # little sunrays on the plate
+        a(AP(f"plateRay{i}", x, 29.5, 3.9, 1, hh, 1, "glow", parent="torso"))
+    a(AP("gorget", 0, 31, 0, 10, 2, 8, "trim", parent="torso"))
+    # ---- arms: spiked pauldrons, burning vambraces
     for s, n, role in ((-1, "L", "legB"), (1, "R", "legA")):
-        a(P(f"pauldron{n}", s * 9, 29, 0, 7, 4, 7, "trim", parent="torso"))
-        a(P(f"sunDisc{n}", s * 12.8, 27, 0, 1, 7, 7, "glow", parent=f"pauldron{n}", feat=("runes",)))
-        a(L(f"uarm{n}", s * 9, 29, 0, 4, 8, 4, "body", role=role))
-        a(L(f"farm{n}", s * 9, 21, 0, 4, 8, 4, "body", parent=f"uarm{n}", feat=("veins",)))
-        a(P(f"vambrace{n}", s * 9, 14, 0, 5, 4, 5, "trim", parent=f"farm{n}"))
-        a(P(f"hand{n}", s * 9, 8, 0, 4, 5, 4, "body", parent=f"farm{n}"))
-    a(P("neck", 0, 32, 0, 4, 2, 4, "body"))
-    a(P("head", 0, 34, 0, 8, 8, 8, "body", role="head", feat=("eyes", "mouth")))
-    a(P("visor", 0, 38, 4, 8, 2, 1, "trim", parent="head"))
-    for i, (x, h) in enumerate(((-4, 3), (-2, 5), (0, 8), (2, 5), (4, 3))):
-        a(P(f"prong{i}", x, 42, 0, 2, h, 2, "trim", parent="head"))
-    a(P("halo", 0, 38, -7, 2, 2, 1, "glow", role="roll", off=(-1, -1, -0.5)))
-    for k in range(16):
-        ln = 9 if k % 2 == 0 else 5
-        a(P(f"ray{k}", 0, 38, -7, 1, ln, 1, "glow", parent="halo", rot=(0, 0, k * 22.5), off=(-0.5, 3, -0.5)))
+        a(AP(f"pauldron{n}", s * 9.5, 29, 0, 8, 5, 8, "trim", parent="torso"))
+        a(AP(f"pauldronCap{n}", s * 9.5, 33.5, 0, 6, 1, 6, "dark", parent=f"pauldron{n}"))
+        for k, (dx, hh) in enumerate(((-2, 3), (0, 5), (2, 3))):
+            a(AP(f"pSpike{n}{k}", s * 9.5 + dx * s, 34, 0, 1, hh, 1, "glow", parent=f"pauldron{n}"))
+        a(AP(f"sunDisc{n}", s * 14, 27.5, 0, 1, 8, 8, "glow", parent=f"pauldron{n}", feat=("runes",)))
+        a(AL(f"uarm{n}", s * 9.5, 29, 0, 4, 8, 4, "body", role=role))
+        a(AL(f"farm{n}", s * 9.5, 21, 0, 4, 8, 4, "body", parent=f"uarm{n}", feat=("veins",)))
+        a(AP(f"vambrace{n}", s * 9.5, 14, 0, 6, 5, 6, "trim", parent=f"farm{n}", feat=("stripes",)))
+        a(AP(f"vFin{n}", s * 12.5, 15, -1, 1, 5, 4, "feather", parent=f"farm{n}"))
+        a(AP(f"hand{n}", s * 9.5, 8, 0, 4, 5, 4, "body", parent=f"farm{n}"))
+    # ---- head: sunburst crown, swept horns, jewel, flame mane
+    a(AP("neck", 0, 32, 0, 4, 2, 4, "body"))
+    a(AP("head", 0, 34, 0, 8, 8, 8, "body", role="head", feat=("eyes", "mouth")))
+    a(AP("visor", 0, 38, 4, 8, 2, 1, "trim", parent="head"))
+    a(AP("crownBand", 0, 41, 0, 10, 2, 10, "trim", parent="head", feat=("runes",)))
+    a(AP("crownGem", 0, 40.5, 5.2, 3, 3, 1, "gem", parent="head", feat=("glowface",)))
+    for i, (x, hh) in enumerate(((-4, 4), (-2, 7), (0, 11), (2, 7), (4, 4))):
+        a(AP(f"prong{i}", x, 43, 0, 2, hh, 2, "trim" if i % 2 == 0 else "glow", parent="head"))
+    for s, n in ((-1, "L"), (1, "R")):                                            # outer slanted spikes
+        a(AP(f"crownSpike{n}", s * 6.5, 43, 0, 2, 5, 2, "glow", parent="head", rot=(0, 0, -s * 28)))
+        # swept-back horns, stepped so they read the same whichever way rotation goes
+        a(AP(f"horn{n}0", s * 5.5, 36.5, -0.5, 3, 3, 3, "dark", parent="head"))
+        a(AP(f"horn{n}1", s * 6.5, 38.5, -3.5, 2, 3, 3, "trim", parent="head"))
+        a(AP(f"horn{n}2", s * 6.5, 41, -6.5, 2, 3, 3, "trim", parent="head"))
+        a(AP(f"horn{n}3", s * 6.5, 44, -8.5, 2, 4, 2, "glow", parent="head"))
+    for i, (x, ln, c, ph) in enumerate(((-4, 8, "robe", 0.0), (-2, 9, "glow", 0.7), (0, 9, "robe", 1.4), (2, 9, "glow", 2.1), (4, 8, "robe", 2.8))):
+        a(AL(f"mane{i}", x, 41, -5.2, 2, ln, 1, c, role="wave", phase=ph, feat=("veins",)))
+    # ---- twin halos: sun-wheel (spins like a wheel) + armillary hoop (spins like a coin)
+    a(AP("halo", 0, 38, -9, 2, 2, 1, "glow", role="roll", off=(-1, -1, -0.5)))
+    for k in range(20):
+        ln = 12 if k % 2 == 0 else 6
+        a(AP(f"ray{k}", 0, 38, -9, 1, ln, 1, "glow", parent="halo", rot=(0, 0, k * 18), off=(-0.5, 3, -0.5)))
     for k in range(12):
         ang = math.radians(k * 30)
-        a(P(f"beadk{k}", 11 * math.cos(ang), 38 + 11 * math.sin(ang), -7, 2, 2, 1, "trim", parent="halo", off=(-1, -1, -0.5)))
+        a(AP(f"beadk{k}", 11 * math.cos(ang), 38 + 11 * math.sin(ang), -9, 2, 2, 1, "trim", parent="halo", off=(-1, -1, -0.5)))
+    a(AP("hoop", 0, 38, -9, 1, 1, 1, "glow", role="orbit", off=(-0.5, -0.5, -0.5)))
+    for k in range(16):
+        ang = math.radians(k * 22.5)
+        a(AP(f"hoopBead{k}", 16 * math.cos(ang), 38 + 16 * math.sin(ang), -9, 2, 2, 2, "glow" if k % 2 == 0 else "gem", parent="hoop", off=(-1, -1, -1)))
+    # ---- wings: spar + two tiers of feathers + glowing coverts
     for s, n, role in ((-1, "L", "wingL"), (1, "R", "wingR")):
-        a(P(f"wingBase{n}", s * 4, 30, -5, 2, 2, 2, "trim", role=role, off=(-1, -1, -1)))
-        for k, (ang, ln) in enumerate(((-50, 9), (-25, 13), (0, 16), (25, 13), (50, 9))):
+        a(AP(f"wingBase{n}", s * 4, 30, -5, 3, 3, 3, "trim", role=role, off=(-1.5, -1.5, -1.5)))
+        sw = 14
+        a(AP(f"spar{n}", s * 4, 30, -5, sw, 2, 1, "dark", parent=f"wingBase{n}", off=(0, -1, -0.5) if s > 0 else (-sw, -1, -0.5)))
+        for k, (ang, ln) in enumerate(((-66, 9), (-46, 14), (-26, 19), (-6, 23), (14, 21), (34, 17), (54, 12))):
             off = (0, -1.5, -0.5, ln, 3, 1) if s > 0 else (-ln, -1.5, -0.5, ln, 3, 1)
-            a(P(f"feather{n}{k}", s * 4, 30, -5, ln, 3, 1, "feather", parent=f"wingBase{n}", rot=(0, 0, ang * s), off=off[:3], feat=("veins",)))
-    a(P("cape", 0, 10, -4, 10, 20, 1, "robe", role="tail", off=(-5, 0, -1), feat=("stripes",)))
-    for i, (x, ln, ph) in enumerate(((-3, 18, 0.0), (0, 22, 1.0), (3, 18, 2.0))):
-        a(L(f"ribbon{i}", x, 30, -5, 2, ln, 1, "robe", role="wave", phase=ph, feat=("veins",)))
-    a(P("orbitroot", 0, 26, 0, 1, 1, 1, "glow", role="orbit"))
-    for i, (x, y, z, r) in enumerate(((12, 28, 0, 20), (-12, 22, 2, -20), (2, 32, 12, 20), (-2, 18, -12, -20), (9, 20, 9, 10), (-9, 30, -9, -10))):
-        a(P(f"shard{i}", x, y, z, 3, 7, 3, "glow", parent="orbitroot", rot=(r, 0, r), off=(-1.5, -3.5, -1.5), feat=("veins",)))
-    species("auralith", 256, 190, dict(body="#f1e2b4", trim="#d99a2b", glow="#fff3a0", robe="#e8774a", eye="#ff9a1f", accent="#c9a66b", feather="#ffe9a8"), A,
-            shiny_override=dict(glow="#aef6ff", eye="#5fd0ff", feather="#cdeeff", robe="#6a7bff"))
+            a(AP(f"feather{n}{k}", s * 4, 30, -5.5, ln, 3, 1, "trim" if k in (0, 6) else "feather", parent=f"wingBase{n}", rot=(0, 0, ang * s), off=off[:3], feat=("veins",)))
+        for k, (ang, ln) in enumerate(((-40, 8), (-18, 11), (4, 13), (26, 11), (48, 8))):
+            off = (0, -1.5, -0.5, ln, 3, 1) if s > 0 else (-ln, -1.5, -0.5, ln, 3, 1)
+            a(AP(f"covert{n}{k}", s * 4, 30, -4.2, ln, 3, 1, "glow", parent=f"wingBase{n}", rot=(0, 0, ang * s), off=off[:3], feat=("glow",)))
+    # ---- cape, sun emblem, ribbons with glowing tips
+    a(AP("cape", 0, 10, -4, 12, 20, 1, "robe", role="tail", off=(-6, 0, -1), feat=("stripes",)))
+    a(AP("capeHem", 0, 10, -4.3, 12, 2, 1, "trim", parent="cape", role="tail", off=(-6, 0, -1)))
+    a(AP("capeSun", 0, 21, -5.2, 6, 6, 1, "glow", parent="cape", role="tail", off=(-3, 0, -0.5), feat=("runes",)))
+    for i, (x, ln, ph) in enumerate(((-5, 14, 0.0), (-2.5, 20, 0.8), (0, 25, 1.6), (2.5, 20, 2.4), (5, 14, 3.2))):
+        a(AL(f"ribbon{i}", x, 30, -5.6, 2, ln, 1, "robe", role="wave", phase=ph, feat=("veins",)))
+        a(AL(f"ribTip{i}", x, 30 - ln, -5.6, 2, 3, 1, "glow", parent=f"ribbon{i}", role="wave", phase=ph))
+    # ---- floating sun-orb beside the right hand
+    a(AP("orbRoot", 14.5, 12, 2, 1, 1, 1, "glow", role="bob", off=(-0.5, -0.5, -0.5)))
+    a(AP("sunOrb", 14.5, 12, 2, 5, 5, 5, "glow", parent="orbRoot", off=(-2.5, -2.5, -2.5), feat=("glowface",)))
+    a(AP("orbFlareV", 14.5, 12, 2, 1, 9, 1, "glow", parent="orbRoot", off=(-0.5, -4.5, -0.5)))
+    a(AP("orbFlareH", 14.5, 12, 2, 9, 1, 1, "glow", parent="orbRoot", off=(-4.5, -0.5, -0.5)))
+    a(AP("orbFlareD", 14.5, 12, 2, 1, 1, 9, "glow", parent="orbRoot", off=(-0.5, -0.5, -4.5)))
+    a(AP("orbitroot2", 14.5, 12, 2, 1, 1, 1, "glow", role="spin", off=(-0.5, -0.5, -0.5)))
+    for i, (x, z) in enumerate(((7, 0), (-7, 0), (0, 7), (0, -7))):
+        a(AP(f"orbMote{i}", 14.5 + x, 12, 2 + z, 2, 2, 2, "trim", parent="orbitroot2", off=(-1, -1, -1)))
+    # ---- orbiting sun-shards (big, high) + a low ring of motes
+    a(AP("orbitroot", 0, 28, 0, 1, 1, 1, "glow", role="orbit"))
+    for i, (x, y, z, r) in enumerate(((17, 32, 0, 20), (-17, 24, 3, -20), (3, 40, 17, 20), (-3, 20, -17, -20), (13, 22, 13, 10), (-13, 36, -13, -10), (14, 36, -12, 15), (-14, 22, 12, -15))):
+        a(AP(f"shard{i}", x, y, z, 3, 8, 3, "glow", parent="orbitroot", rot=(r, 0, r), off=(-1.5, -4, -1.5), feat=("veins",)))
+    a(AP("motes", 0, 12, 0, 1, 1, 1, "glow", role="spin"))
+    for i in range(8):
+        ang = math.radians(i * 45)
+        a(AP(f"mote{i}", 18 * math.cos(ang), 12 + (i % 2) * 3, 18 * math.sin(ang), 2, 2, 2, "glow" if i % 2 else "gem", parent="motes", off=(-1, -1, -1)))
+    # ---- ground sigil: slow-spinning sun-wheel of light under his feet
+    a(AP("sigil", 0, 0, 0, 1, 1, 1, "glow", role="orbit", off=(-0.5, 0, -0.5)))
+    for i in range(8):
+        ang = math.radians(i * 45)
+        a(AP(f"sigilA{i}", 20 * math.cos(ang), 0, 20 * math.sin(ang), 5, 1, 5, "glow", parent="sigil", off=(-2.5, 0, -2.5)))
+        ang2 = math.radians(i * 45 + 22.5)
+        a(AP(f"sigilB{i}", 24 * math.cos(ang2), 0, 24 * math.sin(ang2), 3, 1, 3, "trim", parent="sigil", off=(-1.5, 0, -1.5)))
+    species("auralith", 256, 190, dict(body="#f1e2b4", trim="#d99a2b", glow="#fff3a0", robe="#e8774a", eye="#ff9a1f", accent="#c9a66b", feather="#ffe9a8", dark="#8a5a1c", gem="#ff4d2e"), A,
+            shiny_override=dict(glow="#aef6ff", eye="#5fd0ff", feather="#cdeeff", robe="#6a7bff", dark="#2c3f8a", gem="#7dffea"))
 
     # ====================================================== HUSH  (silent moth-cloak)
     H = []; h = H.append

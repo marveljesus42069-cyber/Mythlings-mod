@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:spyglass",
+    "mythlings:mythlite_ingot",
+    "minecraft:redstone"
+  ],
+  "result": {
+    "id": "mythlings:mythling_scanner",
+    "count": 1
+  }
+}

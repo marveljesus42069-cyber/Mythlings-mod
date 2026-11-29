@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:rare_orb",
+    "mythlings:cosmic_core",
+    "mythlings:legendary_essence"
+  ],
+  "result": {
+    "id": "mythlings:legendary_orb",
+    "count": 1
+  }
+}

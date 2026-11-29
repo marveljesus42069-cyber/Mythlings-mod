@@ -13,7 +13,7 @@ public class WildRetaliateGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (m.isOwned()) return false;
+        if (m.isVehicle() || m.isOwned()) return false;
         LivingEntity a = m.getLastHurtByMob();
         if (a == null || !a.isAlive() || m.tickCount - m.getLastHurtByMobTimestamp() > 100) return false;
         m.setTarget(a);

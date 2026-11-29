@@ -1,0 +1,14 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:glass_bottle",
+    "mythlings:healing_berry",
+    "minecraft:gold_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:glowstone_dust"
+  ],
+  "result": {
+    "id": "mythlings:resistance_elixir",
+    "count": 1
+  }
+}

@@ -43,6 +43,7 @@ public class Mythlings implements ModInitializer {
                 .icon(() -> new ItemStack(ModItems.MYTHLITE_INGOT))
                 .displayItems((params, out) -> {
                     for (var t : dev.mythlings.core.OrbTier.values()) out.accept(ModItems.ORBS.get(t));
+                    ModItems.HEALING.values().forEach(out::accept); ModItems.CURES.values().forEach(out::accept); ModItems.BOOSTS.values().forEach(out::accept); ModItems.MATERIALS.values().forEach(out::accept); ModItems.UTILITY.values().forEach(out::accept);
                     out.accept(ModItems.MEGA_CORE); out.accept(ModItems.MAX_CRYSTAL);
                     ModItems.STONES.values().forEach(out::accept);
                     out.accept(ModBlocks.MYTHLITE_ORE); out.accept(ModBlocks.DEEPSLATE_MYTHLITE_ORE);
@@ -59,6 +60,7 @@ public class Mythlings implements ModInitializer {
     public void onInitialize() {
         ModBlocks.register();
         dev.mythlings.world.ModParticles.register();
+        dev.mythlings.world.FxParticles.register();
         ModItems.register();
         registerCreativeTab();
 
@@ -71,6 +73,7 @@ public class Mythlings implements ModInitializer {
 
         // Caught marker sync (visual only).
         PayloadTypeRegistry.clientboundPlay().register(CaughtPayload.TYPE, CaughtPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(dev.mythlings.net.FxPayload.TYPE, dev.mythlings.net.FxPayload.CODEC);   // custom attack visuals
         ServerPlayConnectionEvents.JOIN.register((handler, sender, server) -> CaughtData.sync(handler.getPlayer()));
         ServerPlayerEvents.COPY_FROM.register((oldP, newP, alive) -> { CaughtData.copy(oldP, newP); CaughtData.sync(newP); });
 
@@ -79,7 +82,8 @@ public class Mythlings implements ModInitializer {
             ResourceKey<EntityType<?>> key = ResourceKey.create(Registries.ENTITY_TYPE, id(s.id()));
             EntityType<MythlingEntity> type = Registry.register(BuiltInRegistries.ENTITY_TYPE, key,
                     EntityType.Builder.of(MythlingEntity::new, MobCategory.CREATURE)
-                            .sized(s.width(), s.height()).clientTrackingRange(10).build(key));
+                            .sized(s.width(), s.height()).clientTrackingRange(dev.mythlings.core.Mounts.rideable(s) ? 16 : 10)
+                            .updateInterval(dev.mythlings.core.Mounts.rideable(s) ? 2 : 3).build(key));
             SPECIES_TYPES.put(s.id(), type);
             FabricDefaultAttributeRegistry.register(type, MythlingEntity.attributes(s));
         }
@@ -87,7 +91,9 @@ public class Mythlings implements ModInitializer {
         // World integration: natural spawns by habitat tag, legendary shrines, orb loot in datapack chests. All work without the datapack.
         dev.mythlings.world.MythlingSpawns.register();
         dev.mythlings.world.LegendaryEncounters.register();
+        dev.mythlings.world.SummonCommand.register();
         dev.mythlings.world.ModLoot.register();
+        dev.mythlings.entity.RideController.register();   // rider left-click = the Mythling uses its move (Devoted bond or better)
         dev.mythlings.world.TitanSites.register();      // the one Titan per world: site search, saved location, mountain crown
 
         ResourceKey<EntityType<?>> orbKey = ResourceKey.create(Registries.ENTITY_TYPE, id("orb"));

@@ -7,6 +7,7 @@ import java.util.*;
 
 /** Run from the repo root. Dependency-free (tiny JSON reader below) so it runs without Gradle. */
 public class Stage4Test {
+    static final Set<String> SPACE_DRAGONS = Set.of("cosmic_dragon", "alien_dragon");
     static void check(boolean ok, String m) { if (!ok) throw new AssertionError(m); System.out.println("ok  " + m); }
     static final Path RES = Paths.get("src/main/resources/assets/mythlings");
 
@@ -25,7 +26,7 @@ public class Stage4Test {
 
         // ---- roster integrity ----
         Collection<Species> all = Species.all();
-        check(all.size() == 523, "523 creatures (27 handwritten + 496 generated), got " + all.size());
+        check(all.size() == 525, "525 creatures (29 handwritten + 496 generated), got " + all.size());
         Set<String> names = new HashSet<>();
         String[] banned = {"fang", "paw", "horn", "wing", "claw"};
         int maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;
@@ -92,7 +93,7 @@ public class Stage4Test {
                 int w = ((Number) box.get(3)).intValue(), h = ((Number) box.get(4)).intValue(), d = ((Number) box.get(5)).intValue();
                 check(((Number) uv.get(0)).intValue() + 2 * (w + d) <= tw && ((Number) uv.get(1)).intValue() + d + h <= th, s.id() + ": UV fits " + nm);
             }
-            if (s.legendary()) minLegParts = Math.min(minLegParts, parts.size()); else maxOrdParts = Math.max(maxOrdParts, parts.size());
+            if (s.legendary()) minLegParts = Math.min(minLegParts, parts.size()); else if (!SPACE_DRAGONS.contains(s.id())) maxOrdParts = Math.max(maxOrdParts, parts.size());   // space dragons are deliberately elaborate regular species
             BufferedImage n = ImageIO.read(RES.resolve("textures/entity/" + s.id() + ".png").toFile());
             BufferedImage sh = ImageIO.read(RES.resolve("textures/entity/" + s.id() + "_shiny.png").toFile());
             check(n.getWidth() == tw && n.getHeight() == th && sh.getWidth() == tw && sh.getHeight() == th, s.id() + ": texture size matches spec");

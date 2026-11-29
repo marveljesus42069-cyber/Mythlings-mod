@@ -157,4 +157,31 @@ public final class AnimCurves {
         double x3 = x * c - y * s, y3 = x * s + y * c; x = x3; y = y3;
         return new double[]{pivot[0] + d[0] - x, pivot[1] + d[1] - y, pivot[2] + d[2] - z};
     }
+
+    /**
+     * Extra pose while a Mythling is being ridden. {@code t} = progress through a timed phase (0..1), {@code climb} = vertical speed in
+     * blocks/tick, {@code speed} = 0..1 horizontal speed. Takeoff crouches then springs up with wings flung wide, flight leans into
+     * climbs and dives with legs tucked, glide holds the wings out, landing flares (nose up, wings back) and settles.
+     */
+    public static AnimPose ride(RidePhase phase, boolean sprint, double t, double climb, double speed, double age) {
+        AnimPose p = new AnimPose();
+        t = Math.max(0, Math.min(1, t));
+        switch (phase) {
+            case GROUND -> { if (sprint) { p.pitch = 0.12; p.tail = 0.25; p.dy = -0.4 * Math.abs(Math.sin(age * 0.9)) * speed; } }
+            case TAKEOFF -> {
+                double crouch = t < 0.35 ? Math.sin(t / 0.35 * Math.PI / 2) : Math.cos((t - 0.35) / 0.65 * Math.PI / 2);   // down, then back up
+                p.dy = 2.5 * (t < 0.35 ? crouch : 0) - 2.0 * (t >= 0.35 ? (1 - crouch) : 0);                           // sink, then lift off
+                p.pitch = t < 0.35 ? 0.2 * crouch : -0.3 * (1 - crouch);
+                p.flare = 0.3 + 0.7 * t; p.tuck = 0.2 * t; p.sy = t < 0.35 ? -0.06 * crouch : 0.05 * (1 - crouch);
+            }
+            case FLIGHT -> {
+                double c = Math.max(-1, Math.min(1, climb / 0.4));
+                p.pitch = -0.45 * c; p.roll = Math.sin(age * 0.07) * 0.05; p.flare = 0.35 + 0.12 * Math.sin(age * 0.5);
+                p.tuck = 0.7; p.tail = Math.sin(age * 0.12) * 0.15; p.dy = -Math.sin(age * 0.18) * 0.6;
+            }
+            case GLIDE -> { p.pitch = 0.12 + 0.2 * Math.max(0, -climb / 0.1); p.flare = 0.95; p.tuck = 0.55; p.roll = Math.sin(age * 0.05) * 0.08; }
+            case LANDING -> { p.pitch = -0.4 * (1 - t); p.flare = 0.9 * (1 - t) + 0.1; p.tuck = -0.25 * (1 - t); p.dy = 1.5 * Math.sin(t * Math.PI); p.sy = -0.04 * Math.sin(t * Math.PI); }
+        }
+        return p;
+    }
 }

@@ -1,6 +1,7 @@
 package dev.mythlings.client;
 
 import dev.mythlings.core.AnimCurves;
+import dev.mythlings.core.RidePhase;
 import dev.mythlings.core.AnimPose;
 import dev.mythlings.core.MoveStyle;
 import net.minecraft.client.model.EntityModel;
@@ -74,12 +75,17 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
             else if (style == MoveStyle.FLOAT) pose.add(AnimCurves.fly(age, spd));   // hovering species bob, bank and keep wings beating
             if (s.hurt > 0f) pose.add(AnimCurves.hurt(s.hurt));
             if (s.animStyle != null) pose.add(AnimCurves.attack(s.animStyle, s.animT));
+            if (s.ridden) pose.add(AnimCurves.ride(s.ridePhase, s.rideSprint, s.rideT, s.vy, spd, age));   // takeoff, flight, glide, landing, sprint lean
         }
         float attackBoost = s.animStyle != null ? 1f : 0f;
+        boolean flapping = s.ridden && (s.ridePhase == RidePhase.TAKEOFF || s.ridePhase == RidePhase.FLIGHT || s.ridePhase == RidePhase.LANDING);
+        boolean gliding = s.ridden && s.ridePhase == RidePhase.GLIDE;
+        float flapRate = gliding ? 0.04f : (flapping || moving || attackBoost > 0) ? (flapping ? 1.1f : 0.9f) : 0.15f;   // gliding holds the wings out; flight beats them hard
 
         // ---- Whole-body gait (as before) ----
         float rootY = 0, rootRoll = 0;
         float stride = switch (style) { case WALK -> 0.7f; case SCUTTLE -> 1.6f; case WADDLE -> 0.5f; case HOP -> 0.9f; case FLOAT -> 0f; };
+        if (s.ridden && s.rideSprint) stride *= 1.5f;   // a sprinting mount's legs really pump
         switch (style) {
             case HOP -> rootY = -Math.abs((float) Math.sin(pos * 0.9f)) * 3.5f * spd;
             case WADDLE -> rootRoll = (float) Math.sin(pos * 0.5f) * 0.12f * spd;
@@ -108,8 +114,8 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
                 }
                 case "legA" -> m.xRot = a.rx + (float) Math.cos(pos * stride) * 1.2f * spd + (float) pose.tuck;
                 case "legB" -> m.xRot = a.rx - (float) Math.cos(pos * stride) * 1.2f * spd + (float) pose.tuck;
-                case "wingL" -> m.zRot = a.rz + (float) Math.sin(age * (moving || attackBoost > 0 ? 0.9f : 0.15f) + ph) * (legendary ? 0.45f : 0.7f) + (float) pose.flare;
-                case "wingR" -> m.zRot = a.rz - (float) Math.sin(age * (moving || attackBoost > 0 ? 0.9f : 0.15f) + ph) * (legendary ? 0.45f : 0.7f) - (float) pose.flare;
+                case "wingL" -> m.zRot = a.rz + (float) Math.sin(age * flapRate + ph) * (gliding ? 0.05f : legendary ? 0.45f : 0.7f) + (float) pose.flare;
+                case "wingR" -> m.zRot = a.rz - (float) Math.sin(age * flapRate + ph) * (gliding ? 0.05f : legendary ? 0.45f : 0.7f) - (float) pose.flare;
                 case "tail" -> m.yRot = a.ry + (float) Math.sin(age * 0.15f + ph) * 0.3f + (float) pose.tail;
                 case "wave" -> m.yRot = a.ry + (float) Math.sin(age * (moving ? 0.55f : 0.12f) - ph) * (moving ? 0.5f : 0.2f) + (float) pose.tail * 0.5f;
                 case "spin" -> m.yRot = a.ry + age * 0.08f + ph + (float) pose.spin;
