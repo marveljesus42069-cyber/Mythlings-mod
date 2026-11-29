@@ -562,7 +562,7 @@ public class MythlingEntity extends PathfinderMob {
     }
 
     /** The server moves a ridden Mythling itself (RideController), so the rider's own client must not also simulate it. */
-    @Override public boolean isControlledByLocalInstance() { return getControllingPassenger() == null && super.isControlledByLocalInstance(); }
+    @Override protected boolean isLocalClientAuthoritative() { return getControllingPassenger() == null && super.isLocalClientAuthoritative(); }
 
     /** Vanilla travel would fight RideController while someone is steering. */
     @Override public void travel(Vec3 input) { if (getControllingPassenger() != null) return; super.travel(input); }
