@@ -30,6 +30,8 @@ public class MythlingsClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(dev.mythlings.net.FxPayload.TYPE, (payload, ctx) -> dev.mythlings.client.FxPlayer.play(payload.event()));
         net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents.END_CLIENT_TICK.register(client -> dev.mythlings.client.FxPlayer.tick());
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> dev.mythlings.client.FxPlayer.reset());
+        ClientPlayNetworking.registerGlobalReceiver(dev.mythlings.net.PartyStatePayload.TYPE, (payload, ctx) -> dev.mythlings.client.ClientParty.receive(payload));
+        ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> dev.mythlings.client.ClientParty.clear());
         EntityRendererRegistry.register(Mythlings.ORB_PROJECTILE, ThrownItemRenderer::new);
     }
 }

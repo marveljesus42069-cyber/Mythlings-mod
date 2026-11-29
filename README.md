@@ -1,3 +1,31 @@
+# Mega + MAX forms for Auralith, Solarith, Lunarith (NEW, NOT compiled; Form.java NOT yet wired)
+- 6 new form bodies, authored at final size, each with a normal AND shiny texture (shiny uses each base's own shiny palette): `mega_auralith`, `max_auralith`, `mega_solarith`, `max_solarith`, `mega_lunarith`, `max_lunarith`. Lang entries `form.mythlings.<id>` added.
+- Mega (103 parts, ~6.3 blocks, scale 1.4): crown of rays, spinning halo, 3 flapping light wings per side, sun nimbus, sun discs, ground sun-wheel. MAX (123 parts, ~8.1 blocks, scale 1.8): dark armour with a hot core (palette swap), 7-ray crown, gyroscope ring, orbiting flame shards, bigger sigil. Both fit the shared 256 texture (MAX is 254/256 rows: do not add parts).
+- `Evolution.canTransform` now also allows `LEGENDARY_SPLITS` (Auralith splits but still keeps its own forms); Solarith/Lunarith are final already.
+- **Still to do:** register them in `core/Form.java` (not in the zip I had). The six lines are in `tools/auralith_forms_form_java.txt` (id, base, kind, name, scale; the "..." is the rest of your existing Form args: stats multipliers + the 2 exclusive abilities). Send me Form.java (and where the form abilities live) and I will finish it. Until then the models exist but nothing triggers them.
+- Source: `tools/forms_auralith.py` (standalone, idempotent).
+
+# Bog roster - 24 swamp Mythlings + 16 medium bog MOUNTS (NEW, NOT compiled against Minecraft)
+- **16 medium rideable bog mounts** (seat 1.0-1.3 blocks, between the small ground mounts and the legendaries): Mirestag, Peatox, Fenstrider, Bogback, Muckhide, Gloomwolf, Reedbuck, Fenbison*, Bogsnapper*, Sporeboar, Wispmare*, Mossmoose*, Gasbull, Quagmule, Salamount, Dredgemare (* = Epic, the rest Rare; gates come from rarity as for other mounts). All GROUND mounts, rows added to `MountSeats.java` (same format/sort as `tools/mounts.py`, which will reproduce them). Species are in `roster14()`. Species count is now 1200.
+- 24 new species (all UNCOMMON/RARE, 0.6-1.4 blocks tall): Peatlump, Mirewick, Leechette, Newtle, Herondell, Snapweed, Cattailor, Murkfin, Lilypadre, Dartfly, Skipmud, Sporecap, Mistmoor, Quagmirk, Bulrusher, Gaspuff, Mirehound, Cranberrow, Muckmaw, Weepwillow, Boggle, Sallowander, Lanternfin, Marshmare. 
+- Each has its own hand-built model (6-12 parts), normal + shiny texture, 4 attacks + 1 support move (all moves already exist), lang entry. They use the normal habitat rules, so they spawn by type in the existing wet/forest/shade biomes (Glimmerfen, Mossbell Hollow etc.); no datapack change.
+- Source: `tools/roster_bog.py` (standalone, idempotent, reuses gen_assets.py's DSL/painter). `roster13()` sits AFTER the generated markers in Species.java so a regenerate will not wipe it (keep the `roster13();` call too).
+- No evolution links, no Mega/forms. Four-legged ones stay under 0.95 blocks so `tools/mounts.py` is unaffected.
+- Checked: ids/names unique, no banned suffixes, kit shape (4 attacks, <=2 support, >=3 kinds, unique kit), stat totals far below legendaries, model heights drive the hitbox. Stage4Test count updated to 1184. Java was not compiled here.
+
+# Step 6 - shinies without specks, Auralith's split evolution, 5 new structures (NEW)
+- Shinies: removed the random white/cream sparkle pixels from tools/gen_assets.py; all 1169 shiny textures repainted (normal textures byte-identical).
+- Auralith now evolves (the only legendary that does): Cinder Stone at level 80 -> red **Solarith** (Flame), Rime Stone at level 80 -> blue **Lunarith** (Frost). Same body as Auralith, own palettes + shinies, 5-move kits, own attack colours (FxTheme). Rule exception: `Evolution.LEGENDARY_SPLITS`. Species count is now 1160.
+- Structures 16 -> 21 (datapack + StructureGuarantee.TYPES, still >= 6 of each per world): wishing_well, trainer_camp, lookout_tower, crystal_grotto, scrap_workshop. They reuse existing biome tags and loot tables. Datapack needs a NEW world.
+- Tests: all 25 pass (counts updated for the 2 new species / 13 legendaries).
+
+# Step 5 - party screen, max 2 out, more mounts (NEW, NOT compiled against Minecraft)
+- `/party` opens a screen: the Mythlings that are out (max 2, `PartyRules.MAX_OUT`) with Recall + one button per move (and Auto), and every Sealed Orb in your bag with Send out.
+- The 2-out limit is enforced in `SealedOrbItem.release` (used by right-clicking an orb AND by the screen), counted by `PartyServer.countOut`.
+- New: core/PartyRules (tested by PartyRulesTest), net/PartyActionPayload + PartyStatePayload, party/PartyServer, client/PartyScreen + ClientParty; MythlingEntity.setPreferredMove + recallToOrb.
+- Mounts: tools/mounts.py rule relaxed (h >= 0.95, seat >= 0.5): 36 -> 45 rideable species. MountSeats.java regenerated, MountTest passes.
+- Everything under net/, party/, client/PartyScreen is UNCOMPILED: first `gradlew build` may need small API fixes for 26.2.
+
 # Step 3 (this session) - NOT compiled against Minecraft, NOT run in game
 - Loader pinned to 0.19.5 (gradle.properties). Fight leash + speed cap, nameplate health bar, personal names for the two space dragons.
 - **Roster is now 1005 species** (525 + 480 new, `tools/roster_names2.py`, appended after the old ones so nothing old changed). Regenerated: Species/Ability blocks, 2032 textures + models, lang, evolutions (214 links), mount seats (`MountTest` 28,151 checks). All 19 pure-Java suites pass.
@@ -5,7 +33,7 @@
 - **Up to 3-5 Titans per world**: `TitanPlanner.findAll` + multi-site `TitanSites` (old one-Titan worlds get their extra Titans on next start). The Titan creature itself still does not exist (only eyries are shaped).
 - Datapack = v4 with the duplicate Mythling spawners removed (spawning is driven only by `Habitat` through `MythlingSpawns`). Do NOT re-run `tools/datapack/gen_datapack.py`: it would overwrite v4.
 - Vanilla particles replaced by `world/MythFx`.
-- Structures: spacing is 7-10 chunks, so far more than 6 of each appear inside the Titan search radius if their biome exists; there is no hard per-world guarantee.
+- Structures: spacing is 14-30 chunks, so far more than 6 of each appear inside the Titan search radius if their biome exists; there is no hard per-world guarantee.
 
 # Overhaul step 2c - Alien Dragon (NEW)
 - **Alien Dragon** (`alien_dragon`, RARE, VENOM, regular species) is the second FLYING mount (Devoted bond + level 25). 97-part model (`tools/dragons2.py`): hammer-crescent head with four eyes, S-curved wiggling neck, two pairs of ribbed sail-wings, spore-pod crest, jaw tendrils, long tentacle tail with a glowing bulb, orbiting spores. Normal + shiny textures.

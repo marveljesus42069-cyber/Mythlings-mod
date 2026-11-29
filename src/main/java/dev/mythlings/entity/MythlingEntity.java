@@ -564,6 +564,18 @@ public class MythlingEntity extends PathfinderMob {
         return super.mobInteract(player, hand);
     }
     public String preferredMove() { return preferredMove; }
+    /** Party screen: set the preferred move directly (null = Auto). Caller has already validated it against this species' moves. */
+    public void setPreferredMove(String id) { this.preferredMove = id; }
+    /** Party screen: seal this Mythling back into a Sealed Orb (keeps its current health) and hand the orb to the owner. Server only. */
+    public void recallToOrb(ServerLevel level, Player owner) {
+        pendingAbility = null; pendingTarget = null;
+        endForm();
+        ItemStack sealed = SealedOrbItem.seal(this, dev.mythlings.core.OrbTier.BASIC);
+        if (!owner.getInventory().add(sealed)) owner.drop(sealed, false);
+        level.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + 0.5, getZ(), 12, 0.3, 0.3, 0.3, 0.02);
+        playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 1.0f);
+        discard();
+    }
     public UUID getOwnerUuid() { return owner; }
     public void setOwnerUuid(UUID u) { this.owner = u; }
     public boolean isShiny() { return entityData.get(DATA_SHINY); }

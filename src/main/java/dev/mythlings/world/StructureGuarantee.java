@@ -42,7 +42,8 @@ public final class StructureGuarantee {
     static final int NEAR = 140, PASS_EVERY = 40, SEA = 63;
     public static final List<String> TYPES = List.of("hushwood_temple", "lullabloom_sanctuary", "monolith", "mossbell_ruins", "shrine_cairn", "shrine_choir",
             "shrine_clockwork", "shrine_dawnspire", "shrine_forge", "shrine_greenheart", "shrine_henge", "shrine_moonless", "shrine_spiral", "shrine_stinger",
-            "tinker_lab", "wyrm_ribcage");
+            "tinker_lab", "wyrm_ribcage",
+            "wishing_well", "trainer_camp", "lookout_tower", "crystal_grotto", "scrap_workshop");
 
     private record Spot(String type, int x, int z, boolean placed) {}
     private static final List<Spot> spots = new ArrayList<>();     // server thread only

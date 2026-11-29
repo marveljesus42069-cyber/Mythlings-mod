@@ -352,13 +352,7 @@ def paint_species(sid, spec, shiny):
                             if dd <= r * 0.35: px[x0 + xx, y0 + yy] = scale(pal["cloak"] if "cloak" in pal else pal["eye"], 1.0) + (255,)
                             elif dd <= r * 0.7: px[x0 + xx, y0 + yy] = scale(pal["spot2"], 1.0) + (255,)
                             elif dd <= r: px[x0 + xx, y0 + yy] = scale(pal["glow"], 0.95) + (255,)
-        if shiny:
-            dens = 0.09 if legendary else 0.03
-            for fname, (x0, y0, w0, h0) in faces.items():
-                for yy in range(h0):
-                    for xx in range(w0):
-                        if rng.random() < dens:
-                            px[x0 + xx, y0 + yy] = (255, 250, 220, 255) if rng.random() < 0.6 else (255, 255, 255, 255)
+        # (shiny sparkle specks removed: shinies are now a clean recolour, no random white/cream pixels)
     return img
 
 def pack(parts, tex):

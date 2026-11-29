@@ -1,0 +1,6 @@
+add("mega_auralith", "auralith", FormKind.MEGA, "Mega Auralith", 1.4f ...)
+add("max_auralith", "auralith", FormKind.MAX, "MAX Auralith", 1.8f ...)
+add("mega_solarith", "solarith", FormKind.MEGA, "Mega Solarith", 1.4f ...)
+add("max_solarith", "solarith", FormKind.MAX, "MAX Solarith", 1.8f ...)
+add("mega_lunarith", "lunarith", FormKind.MEGA, "Mega Lunarith", 1.4f ...)
+add("max_lunarith", "lunarith", FormKind.MAX, "MAX Lunarith", 1.8f ...)

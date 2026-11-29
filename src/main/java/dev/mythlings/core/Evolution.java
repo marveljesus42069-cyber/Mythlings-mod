@@ -241,7 +241,13 @@ public final class Evolution {
         link("ribbert", "boing", Trigger.ITEM, "mythlings:tide_stone", 46, "Use a Tide Stone (level 46 or higher).");
         link("vroomfly", "whirrel", Trigger.LEVEL, "", 77, "Reach level 77.");
         // </generated:evolutions>
+        // The one legendary that evolves (hand-written, not part of the generated block): Auralith splits by stone.
+        link("auralith", "solarith", Trigger.ITEM, "mythlings:flame_stone", 80, "Use a Cinder Stone (level 80 or higher): the dawn burns red.");
+        link("auralith", "lunarith", Trigger.ITEM, "mythlings:frost_stone", 80, "Use a Rime Stone (level 80 or higher): the dawn cools to blue.");
     }
+
+    /** Legendaries allowed to evolve (their links are hand-written). Every other legendary is fixed forever. */
+    public static final Set<String> LEGENDARY_SPLITS = Set.of("auralith");
 
     /** Situations a CONDITION trigger may name. */
     public static final Set<String> CONDITIONS = Set.of("day", "night", "raining", "underground", "high_altitude");
@@ -284,7 +290,7 @@ public final class Evolution {
     public static int stage(String id) { return stage(LINKS, id); }
     public static List<String> line(String id) { return line(LINKS, id); }
     /** Whether a species may have a transformation form: final stage only. */
-    public static boolean canTransform(String id) { return isFinal(id); }
+    public static boolean canTransform(String id) { return isFinal(id) || LEGENDARY_SPLITS.contains(id); }   // Auralith splits into Solarith/Lunarith but still has its own Mega/MAX
 
     // ---- pure versions (take the link list) so tests can use synthetic data ----
     public static List<Link> next(List<Link> links, String id) { return links.stream().filter(l -> l.from.equals(id)).toList(); }
@@ -314,7 +320,7 @@ public final class Evolution {
             Species a = by.get(l.from), b = by.get(l.to);
             if (a == null || b == null) { bad.add("unknown species in link " + l.from + " -> " + l.to); continue; }
             if (l.from.equals(l.to)) bad.add("self link " + l.from);
-            if (a.legendary() || b.legendary()) bad.add("legendaries never evolve: " + l.from + " -> " + l.to);
+            if ((a.legendary() || b.legendary()) && !LEGENDARY_SPLITS.contains(l.from)) bad.add("legendaries never evolve: " + l.from + " -> " + l.to);
             if (parents.merge(l.to, 1, Integer::sum) > 1) bad.add(l.to + " has more than one parent");
             int ta = a.hp() + a.attack() + a.defense() + a.speed(), tb = b.hp() + b.attack() + b.defense() + b.speed();
             if (tb <= ta) bad.add("evolution must gain total stats: " + l.from + " -> " + l.to);

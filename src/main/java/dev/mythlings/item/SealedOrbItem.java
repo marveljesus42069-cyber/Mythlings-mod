@@ -42,23 +42,30 @@ public class SealedOrbItem extends Item {
     @Override
     public InteractionResult useOn(UseOnContext ctx) {
         if (!(ctx.getLevel() instanceof ServerLevel level) || ctx.getPlayer() == null) return InteractionResult.SUCCESS;
-        ItemStack stack = ctx.getItemInHand();
+        release(level, ctx.getPlayer(), ctx.getItemInHand(), ctx.getClickLocation());
+        return InteractionResult.SUCCESS;
+    }
+
+    /** Sends the Mythling in this orb out at {@code p}. Refuses (with a message) if the player already has PartyRules.MAX_OUT out. Server only. */
+    public static boolean release(ServerLevel level, net.minecraft.world.entity.player.Player player, ItemStack stack, Vec3 p) {
         CustomData data = stack.get(DataComponents.CUSTOM_DATA);
-        if (data == null) return InteractionResult.FAIL;
+        if (data == null) return false;
         CompoundTag tag = data.copyTag();
         var type = Mythlings.SPECIES_TYPES.get(tag.getStringOr("Species", ""));
-        if (type == null) return InteractionResult.FAIL;
-
+        if (type == null) return false;
+        if (!dev.mythlings.core.PartyRules.canSendOut(dev.mythlings.party.PartyServer.countOut(level.getServer(), player.getUUID()))) {
+            player.sendOverlayMessage(Component.literal(dev.mythlings.core.PartyRules.fullMessage()));
+            return false;
+        }
         MythlingEntity m = type.create(level, EntitySpawnReason.SPAWN_ITEM_USE);
-        if (m == null) return InteractionResult.FAIL;
-        Vec3 p = ctx.getClickLocation();
-        m.snapTo(p.x, p.y, p.z, ctx.getPlayer().getYRot(), 0f);
-        m.setOwnerUuid(ctx.getPlayer().getUUID());
+        if (m == null) return false;
+        m.snapTo(p.x, p.y, p.z, player.getYRot(), 0f);
+        m.setOwnerUuid(player.getUUID());
         m.setShiny(tag.getBooleanOr("Shiny", false));
         m.restoreProgress(tag.getIntOr("Level", Levels.LEGACY_LEVEL), tag.getIntOr("Xp", 0));
         m.setHealth(Math.min(m.getMaxHealth(), tag.getFloatOr("Health", m.getMaxHealth())));
         level.addFreshEntity(m);
         stack.shrink(1);
-        return InteractionResult.SUCCESS;
+        return true;
     }
 }

@@ -19,7 +19,10 @@ public class EvolutionTest {
         check(real.size() >= 150, real.size() + " evolution links");
         int inLine = 0, three = 0, branch = 0; Set<Evolution.Trigger> kinds = EnumSet.noneOf(Evolution.Trigger.class);
         for (Species sp : Species.all()) {
-            if (sp.legendary()) { check(Evolution.isFinal(sp.id()) && Evolution.previous(sp.id()).isEmpty(), sp.id() + " (legendary) never evolves"); continue; }
+            if (sp.legendary()) {
+                if (Evolution.LEGENDARY_SPLITS.contains(sp.id())) { check(Evolution.next(sp.id()).size() == 2 && Evolution.previous(sp.id()).isEmpty(), sp.id() + " splits in two"); continue; }
+                boolean child = Evolution.previous(sp.id()).map(l -> Evolution.LEGENDARY_SPLITS.contains(l.from())).orElse(false);
+                check(Evolution.isFinal(sp.id()) && (child || Evolution.previous(sp.id()).isEmpty()), sp.id() + " (legendary) never evolves"); continue; }
             if (!Evolution.isFinal(sp.id()) || Evolution.previous(sp.id()).isPresent()) inLine++;
             if (Evolution.stage(sp.id()) == 3) three++;
             if (Evolution.next(sp.id()).size() > 1) branch++;

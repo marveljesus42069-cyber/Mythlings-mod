@@ -55,7 +55,7 @@ for sid, rar, w, h, spd, hp in rows:
     quad = len(legs) >= 4 and spread >= 5 and bd >= bw * 0.9 and bd >= 12
     sy, sz, _, _ = seat(body, h)
     kind = SPECIAL.get(sid)
-    if kind is None and quad and h >= 1.2 and w <= 2.5 and sy >= 0.6: kind = 'GROUND'
+    if kind is None and quad and h >= 0.95 and w <= 2.5 and sy >= 0.5: kind = 'GROUND'
     if kind is None: continue
     if sid in MANUAL_SEAT: sy, sz = MANUAL_SEAT[sid]
     found.append((sid, kind, sy, sz))

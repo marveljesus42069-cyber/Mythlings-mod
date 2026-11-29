@@ -342,6 +342,91 @@ def wyrm_ribcage():
     g.erode((0, y0 + 4, 0, W - 1, H - 1, D - 1), 0.08)
     return g
 
+# ---------------------------------------------------------------- extra (non-legendary) structures: reuse the existing biome tags + loot tables
+def wishing_well():
+    g = Grid(11, 12, 11, 31); c = 5; y0 = FOUND
+    base(g, "minecraft:stone_bricks", 5)
+    g.disc(c, c, 5, y0, "minecraft:mossy_cobblestone"); g.disc(c, c, 4, y0, "minecraft:grass_block")
+    g.disc(c, c, 2, y0, "minecraft:stone_bricks")                                   # the well rim
+    g.disc(c, c, 1, y0, "minecraft:water"); g.set(c, y0 - 1, c, "minecraft:water")
+    g.ring(c, c, 2, y0 + 1, "minecraft:stone_brick_wall", 0.9)
+    for dx, dz in ((-2, -2), (2, -2), (-2, 2), (2, 2)): g.pillar(c + dx, c + dz, y0 + 1, y0 + 4, "minecraft:oak_log")
+    g.fill(c - 3, y0 + 5, c - 3, c + 3, y0 + 5, c + 3, "minecraft:spruce_planks")  # little roof
+    g.fill(c - 2, y0 + 6, c - 2, c + 2, y0 + 6, c + 2, "minecraft:spruce_planks"); g.fill(c - 1, y0 + 7, c - 1, c + 1, y0 + 7, c + 1, "minecraft:spruce_slab[type=bottom]")
+    g.set(c, y0 + 4, c, "minecraft:lantern[hanging=true]")
+    for x, z, b in ((1, 1, "minecraft:pink_tulip"), (9, 1, "minecraft:azure_bluet"), (1, 9, "minecraft:oxeye_daisy"), (9, 9, "minecraft:cornflower"), (5, 9, "minecraft:allium")):
+        g.set(x, y0 + 1, z, b)
+    g.chest(c + 3, y0 + 1, c, "mythlings:chests/sanctuary", "west")
+    return g
+
+def trainer_camp():
+    g = Grid(17, 9, 17, 32); c = 8; y0 = FOUND
+    base(g, "minecraft:coarse_dirt", 8)
+    g.disc(c, c, 8, y0, "minecraft:coarse_dirt"); g.scatter((0, y0, 0, 16, y0, 16), [("minecraft:grass_block", 3), ("minecraft:podzol", 2), ("minecraft:dirt_path", 2)], 0.6)
+    for cx, cz, wool in ((4, 4, "minecraft:red_wool"), (12, 5, "minecraft:blue_wool")):          # two A-frame tents
+        for h in range(3): g.fill(cx - 2 + h, y0 + 1 + h, cz - 2, cx + 2 - h, y0 + 1 + h, cz + 2, wool)
+        g.fill(cx - 1, y0 + 1, cz - 2, cx + 1, y0 + 1, cz + 2, None); g.fill(cx, y0 + 2, cz - 2, cx, y0 + 2, cz + 2, None)
+        g.fill(cx - 1, y0 + 1, cz + 1, cx + 1, y0 + 1, cz + 1, "minecraft:hay_block"); g.set(cx, y0 + 1, cz, "minecraft:white_carpet")
+        g.set(cx, y0 + 2, cz - 2, "minecraft:lantern[hanging=true]")
+    g.set(c, y0 + 1, 11, "minecraft:campfire[lit=true]")                                          # fire ring with log seats
+    for dx, dz in ((-2, 0), (2, 0), (0, 2), (0, -2)): g.set(c + dx, y0 + 1, 11 + dz, "minecraft:spruce_stairs[facing=%s]" % ("east" if dx < 0 else "west" if dx > 0 else "north" if dz > 0 else "south"))
+    for x in (2, 14): g.pillar(x, 14, y0 + 1, y0 + 3, "minecraft:oak_fence")
+    g.fill(2, y0 + 3, 14, 14, y0 + 3, 14, "minecraft:oak_fence")                                  # orb-practice rail with targets
+    for x in (4, 8, 12): g.set(x, y0 + 2, 14, "minecraft:target")
+    g.set(8, y0 + 1, 7, "minecraft:barrel[facing=up]"); g.chest(c + 3, y0 + 1, 8, "mythlings:chests/ruins", "west")
+    return g
+
+def lookout_tower():
+    g = Grid(9, 28, 9, 33); c = 4; y0 = FOUND
+    base(g, "minecraft:stone_bricks", 4)
+    g.disc(c, c, 4, y0, "minecraft:mossy_stone_bricks"); H = 17
+    g.shell(1, y0 + 1, 1, 7, y0 + H, 7, "minecraft:stone_bricks"); g.fill(2, y0 + 1, 2, 6, y0 + H, 6, None)
+    g.scatter((1, y0 + 1, 1, 7, y0 + H, 7), [("minecraft:mossy_stone_bricks", 4), ("minecraft:cracked_stone_bricks", 3)], 0.35)
+    g.fill(4, y0 + 1, 1, 4, y0 + 2, 1, None)                                                      # doorway (south wall at z=1 side is the entrance)
+    for y in range(y0 + 1, y0 + H + 1): g.set(4, y, 2, "minecraft:ladder[facing=south]")           # ladder up the inside of the north wall
+    g.fill(2, y0 + H, 2, 6, y0 + H, 6, "minecraft:spruce_planks"); g.set(4, y0 + H, 2, None)       # top floor with a ladder hole
+    g.shell(0, y0 + H + 1, 0, 8, y0 + H + 1, 8, "minecraft:stone_brick_slab[type=bottom]")
+    for x, z in ((0, 0), (8, 0), (0, 8), (8, 8)): g.pillar(x, z, y0 + H, y0 + H + 3, "minecraft:stone_brick_wall")
+    for x, z in ((4, 0), (4, 8), (0, 4), (8, 4)): g.set(x, y0 + H + 2, z, "minecraft:lantern[hanging=false]")
+    g.chest(6, y0 + H + 1, 6, "mythlings:chests/ruins", "north")
+    return g
+
+def crystal_grotto():
+    g = Grid(17, 11, 17, 34); c = 8; y0 = FOUND; R = 7.5
+    base(g, "minecraft:calcite", 8)
+    g.disc(c, c, 8, y0, "minecraft:smooth_basalt")
+    for x in range(17):
+        for z in range(17):
+            for y in range(1, 9):
+                d = math.sqrt((x - c) ** 2 + (z - c) ** 2 + (y * 1.0) ** 2)
+                if R - 1.4 <= d <= R: g.set(x, y0 + y, z, "minecraft:calcite" if (x + y + z) % 3 else "minecraft:smooth_basalt")
+    g.fill(7, y0 + 1, 12, 9, y0 + 3, 16, None)                                                    # south entrance
+    for k in range(8):                                                                           # amethyst veins in the walls and floor
+        a = k * math.pi / 4 + 0.3; x = c + round(5 * math.cos(a)); z = c + round(5 * math.sin(a))
+        g.set(x, y0 + 1, z, "minecraft:amethyst_block"); g.set(x, y0 + 2, z, "minecraft:amethyst_cluster[facing=up]")
+    g.set(c, y0, c, "minecraft:budding_amethyst"); g.set(c, y0 + 1, c, "minecraft:amethyst_cluster[facing=up]")
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)): g.set(c + dx, y0, c + dz, "minecraft:amethyst_block")
+    g.set(c, y0 + 7, c, "minecraft:sea_lantern")
+    g.chest(c, y0 + 1, c - 3, "mythlings:chests/temple", "south")
+    return g
+
+def scrap_workshop():
+    g = Grid(15, 11, 13, 35); y0 = FOUND
+    base(g, "minecraft:cut_copper")
+    g.fill(0, y0, 0, 14, y0, 12, "minecraft:cut_copper"); g.scatter((0, y0, 0, 14, y0, 12), [("minecraft:exposed_cut_copper", 3), ("minecraft:weathered_cut_copper", 2), ("minecraft:iron_block", 1)], 0.5)
+    g.shell(1, y0 + 1, 1, 13, y0 + 5, 11, "minecraft:iron_block"); g.fill(2, y0 + 1, 2, 12, y0 + 5, 10, None)
+    g.fill(6, y0 + 1, 1, 8, y0 + 3, 1, None)                                                      # wide door
+    g.scatter((1, y0 + 1, 1, 13, y0 + 5, 11), [("minecraft:exposed_copper", 4), ("minecraft:weathered_copper", 3), ("minecraft:copper_block", 2)], 0.45)
+    g.fill(1, y0 + 6, 1, 13, y0 + 6, 11, "minecraft:cut_copper_slab[type=bottom]")
+    for x in (3, 7, 11): g.set(x, y0 + 7, 6, "minecraft:lightning_rod[facing=up]")
+    for x in (2, 12): g.fill(x, y0 + 2, 5, x, y0 + 3, 7, "minecraft:iron_bars")                  # side windows
+    g.set(4, y0 + 1, 9, "minecraft:anvil[facing=east]"); g.set(6, y0 + 1, 9, "minecraft:grindstone[face=floor,facing=north]")
+    g.set(8, y0 + 1, 9, "minecraft:blast_furnace[facing=south]"); g.set(10, y0 + 1, 9, "minecraft:smithing_table")
+    g.set(3, y0 + 1, 3, "minecraft:cauldron"); g.set(11, y0 + 1, 3, "minecraft:cauldron")
+    g.set(7, y0 + 4, 6, "minecraft:chain[axis=y]"); g.set(7, y0 + 3, 6, "minecraft:lantern[hanging=true]")
+    g.chest(12, y0 + 1, 6, "mythlings:chests/lab", "west")
+    return g
+
 def _with_vault(sid, build):
     def f():
         g = build(); c = g.w // 2
@@ -354,6 +439,7 @@ BUILDERS = {  # id -> builder
     "shrine_greenheart": greenheart, "shrine_clockwork": clockwork, "shrine_stinger": stinger,
     "mossbell_ruins": mossbell_ruins, "tinker_lab": tinker_lab, "lullabloom_sanctuary": lullabloom_sanctuary,
     "hushwood_temple": hushwood_temple, "monolith": monolith, "wyrm_ribcage": wyrm_ribcage,
+    "wishing_well": wishing_well, "trainer_camp": trainer_camp, "lookout_tower": lookout_tower, "crystal_grotto": crystal_grotto, "scrap_workshop": scrap_workshop,
 }
 
 for _sid in list(VAULTS): BUILDERS[_sid] = _with_vault(_sid, BUILDERS[_sid])

@@ -59,7 +59,7 @@ def main():
     if os.path.isdir(PACK): shutil.rmtree(PACK)
     for d in [os.path.join(MOD_DATA, "tags", "worldgen", "biome", "habitat")]:
         if os.path.isdir(d): shutil.rmtree(d)
-    w(os.path.join(PACK, "pack.mcmeta"), {"pack": {"pack_format": PACK_FORMAT, "description": "Mythlings world generation: 17 biomes, 16 structures, legendary shrines, the Titan range. Needs a NEW world."}})
+    w(os.path.join(PACK, "pack.mcmeta"), {"pack": {"pack_format": PACK_FORMAT, "description": "Mythlings world generation: 17 biomes, 21 structures, legendary shrines, the Titan range. Needs a NEW world."}})
 
     # ---- features ----
     for fid, (step, conf, place) in F.FEATURES.items():
@@ -74,6 +74,8 @@ def main():
     SET_BIOMES = {  # structure id -> (biome ids tagged, spread, separation, salt)
         "mossbell_ruins": ("ruins", 22, 10, 1101), "tinker_lab": ("tinker", 26, 12, 1102), "lullabloom_sanctuary": ("sanctuary", 24, 11, 1103),
         "hushwood_temple": ("temple", 28, 12, 1104), "monolith": ("monolith", 18, 8, 1105), "wyrm_ribcage": ("ribcage", 14, 5, 1106),
+        "wishing_well": ("sanctuary", 20, 9, 1201), "trainer_camp": ("ruins", 24, 10, 1202), "lookout_tower": ("monolith", 22, 10, 1203),
+        "crystal_grotto": ("temple", 26, 11, 1204), "scrap_workshop": ("tinker", 26, 12, 1205),
         "shrine_dawnspire": ("shrine_dawnspire", 14, 6, 2101), "shrine_moonless": ("moonless", 30, 14, 2102), "shrine_cairn": ("cairn", 30, 14, 2103),
         "shrine_choir": ("choir", 30, 14, 2104), "shrine_spiral": ("spiral", 30, 14, 2105), "shrine_henge": ("henge", 30, 14, 2106), "shrine_forge": ("forge", 30, 14, 2107),
         "shrine_greenheart": ("greenheart", 30, 14, 2108), "shrine_clockwork": ("clockwork", 30, 14, 2109), "shrine_stinger": ("stinger", 30, 14, 2110),

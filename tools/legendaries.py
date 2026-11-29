@@ -134,6 +134,12 @@ def build(P, L, species):
         a(AP(f"sigilB{i}", 24 * math.cos(ang2), 0, 24 * math.sin(ang2), 3, 1, 3, "trim", parent="sigil", off=(-1.5, 0, -1.5)))
     species("auralith", 256, 190, dict(body="#f1e2b4", trim="#d99a2b", glow="#fff3a0", robe="#e8774a", eye="#ff9a1f", accent="#c9a66b", feather="#ffe9a8", dark="#8a5a1c", gem="#ff4d2e"), A,
             shiny_override=dict(glow="#aef6ff", eye="#5fd0ff", feather="#cdeeff", robe="#6a7bff", dark="#2c3f8a", gem="#7dffea"))
+    import copy
+    # Auralith's split evolution: same body, red (Solarith) and blue (Lunarith) palettes.
+    species("solarith", 256, 190, dict(body="#f3cdbc", trim="#c4252b", glow="#ff8a5c", robe="#d62828", eye="#ffd23f", accent="#8f2a1d", feather="#ffb199", dark="#5a0f0f", gem="#ffcf33"), copy.deepcopy(A),
+            shiny_override=dict(glow="#ffd0e8", eye="#ffe6f2", feather="#ffd6ec", robe="#ff5fa2", dark="#7a1b4d", gem="#fff27a"))
+    species("lunarith", 256, 190, dict(body="#d6e4f5", trim="#2a5db0", glow="#9fd8ff", robe="#2f6fe0", eye="#7be0ff", accent="#5e8fcf", feather="#cfe6ff", dark="#0f2a5c", gem="#9ffff0"), copy.deepcopy(A),
+            shiny_override=dict(glow="#c4fff4", eye="#9bfff0", feather="#d8fff8", robe="#2fd6c0", dark="#0c4a44", gem="#fff27a"))
 
     # ====================================================== HUSH  (silent moth-cloak)
     H = []; h = H.append

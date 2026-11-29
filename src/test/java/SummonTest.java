@@ -9,7 +9,7 @@ public class SummonTest {
 
     public static void main(String[] args) throws Exception {
         List<Species> legends = new ArrayList<>();
-        for (Species s : Species.all()) if (s.legendary() && !s.id().equals("blackhole")) legends.add(s);   // the Blackhole is outside the Choir
+        for (Species s : Species.all()) if (s.legendary() && !s.id().equals("blackhole") && Evolution.previous(s.id()).isEmpty()) legends.add(s);   // the Blackhole is outside the Choir
         check(legends.size() == 10, "10 legendaries");
 
         // every legendary has exactly one altar, one recipe, one ritual style

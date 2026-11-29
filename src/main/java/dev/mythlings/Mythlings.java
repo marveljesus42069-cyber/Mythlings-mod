@@ -95,6 +95,7 @@ public class Mythlings implements ModInitializer {
         dev.mythlings.world.ModLoot.register();
         dev.mythlings.entity.RideController.register();   // rider left-click = the Mythling uses its move (Devoted bond or better)
         dev.mythlings.world.TitanSites.register();      // the one Titan per world: site search, saved location, mountain crown
+        dev.mythlings.party.PartyServer.register();   // /party screen: max 2 out, send out / recall / pick moves
         dev.mythlings.world.StructureGuarantee.register();   // >= 6 of every structure type per world (seed-planned, pasted near players)
 
         ResourceKey<EntityType<?>> orbKey = ResourceKey.create(Registries.ENTITY_TYPE, id("orb"));

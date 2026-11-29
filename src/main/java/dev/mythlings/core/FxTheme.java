@@ -27,6 +27,8 @@ public final class FxTheme {
         BY_TYPE.put(MythType.GEAR,    new FxTheme(MythType.GEAR,    0xC8A455, 0x8A9099, 0xFFE9B0, "cog", "spark", "plate"));
         // legendary palettes (primary, secondary, glow): same colours as their summoning particles
         SPECIES.put("auralith",   new int[]{0xFFD24A, 0xA855F7, 0xFFF6C2});
+        SPECIES.put("solarith",   new int[]{0xFF4A2E, 0xFFB347, 0xFFE3C9});   // Auralith's red evolution
+        SPECIES.put("lunarith",   new int[]{0x3F7BFF, 0x7FE3FF, 0xDFF4FF});   // Auralith's blue evolution
         SPECIES.put("hush",       new int[]{0x6D4FB3, 0xFF5FA8, 0xE0D4FF});
         SPECIES.put("tumbledown", new int[]{0x8A8478, 0x6FAE4A, 0xFFE9A0});
         SPECIES.put("ostinato",   new int[]{0xD9B24A, 0x7FD8FF, 0xE6FBFF});

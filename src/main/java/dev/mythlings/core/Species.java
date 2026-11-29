@@ -27,6 +27,11 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Slimy, spiny and entirely too confident.", "toxic_spit", "tackle", "tail_prick", "slime_stomp");
         add("auralith", "Auralith", MythType.RADIANT, Rarity.LEGENDARY, 150, 125, 115, 95, 2.4f, 4.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "The dawn guardian. Its halo has never stopped turning.", "dawnbeam", "radiant_nova", "halo_cleave", "zenith_rush", "dawn_mend");
+        // ---- Auralith's split evolution (Cinder Stone -> red Solarith, Rime Stone -> blue Lunarith) ----
+        add("solarith", "Solarith", MythType.FLAME, Rarity.LEGENDARY, 165, 145, 120, 100, 2.4f, 4.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Auralith's red dusk-flame. The halo that once only rose now burns.", "dawnbeam", "halo_cleave", "eruption", "slag_lob", "dawn_mend");
+        add("lunarith", "Lunarith", MythType.FROST, Rarity.LEGENDARY, 170, 125, 140, 95, 2.4f, 4.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Auralith's blue moon-calm. The halo that once only rose now keeps the night.", "aurora_lance", "radiant_nova", "whiteout", "glacier_hurl", "dawn_mend");
 
         // ---- Stage 4 batch: ordinary species ----
         add("dozzle", "Dozzle", MythType.NORMAL, Rarity.COMMON, 20, 30, 40, 20, 0.7f, 0.5f, Temperament.PEACEFUL, MoveStyle.WADDLE,
@@ -105,6 +110,8 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         roster11();
         roster12();
     // </generated:species-calls>
+        roster13();
+        roster14();
     }
     // <generated:species-methods>
     private static void roster0() {
@@ -2390,6 +2397,92 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Hatched yesterday and has opinions already. Likes being counted, loudly.", "ruckus", "tackle", "pebble_flick", "wind_whistle");
     }
     // </generated:species-methods>
+    // <bog-roster:26.2>
+    private static void roster13() {
+        add("peatlump", "Peatlump", MythType.STONE, Rarity.UNCOMMON, 30, 56, 62, 28, 0.6f, 1.1f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A brick of old peat that woke up warm. Smells of rain and burnt toast, and bogs hold their breath around it.", "pebble_punch", "gravel_gob", "tremor_tap", "grit_grind", "moss_over");
+        add("mirewick", "Mirewick", MythType.SHADE, Rarity.UNCOMMON, 22, 58, 34, 66, 0.5f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "A will-o-wisp in a cracked marsh lantern. It lures travellers off the path and then politely gives directions back.", "whisper_beam", "dusk_spit", "creep_nibble", "lights_out", "wisp_away");
+        add("leechette", "Leechette", MythType.VENOM, Rarity.UNCOMMON, 24, 60, 36, 58, 0.5f, 1.2f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "A glossy leech with a round, hopeful mouth. It only wants a hug; the hug is the problem.", "nibble_nip", "drool_dart", "slime_stomp", "tail_prick", "sleep_it_off");
+        add("newtle", "Newtle", MythType.TIDE, Rarity.UNCOMMON, 24, 54, 44, 62, 1.2f, 0.8f, Temperament.CURIOUS, MoveStyle.WALK,
+            "A bright orange newt with a frill of gills. Claims every puddle as its own and every ripple as an insult.", "fin_flick", "squirt", "belly_wave", "dribble_dunk", "tide_nap");
+        add("herondell", "Herondell", MythType.TIDE, Rarity.RARE, 26, 66, 46, 78, 0.8f, 1.2f, Temperament.SHY, MoveStyle.WALK,
+            "A grey heron that stands so still the fog forgets it. Strikes only once, and never misses.", "dive_peck", "brine_bolt", "whirlpool_waltz", "talon_tap", "kelp_cloak");
+        add("snapweed", "Snapweed", MythType.GROVE, Rarity.RARE, 34, 70, 68, 30, 0.8f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A snapping turtle whose shell grew a whole pond. Ducklings of other species sometimes nest there, unharmed.", "creeper_trip", "thorn_toss", "tangle_stomp", "bramble_hug", "bark_up");
+        add("cattailor", "Cattailor", MythType.GROVE, Rarity.UNCOMMON, 26, 52, 52, 54, 0.5f, 1.4f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A cattail that stitches reeds into hats. Offers one to everyone; the sizes are all wrong.", "leaf_whap", "seed_spit", "petal_storm", "sprout_ram", "photosynth_nap");
+        add("murkfin", "Murkfin", MythType.TIDE, Rarity.UNCOMMON, 23, 56, 38, 70, 1.2f, 0.6f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "An eel the colour of pond bottom. Only its small, cheerful eyes ever show.", "wet_noodle", "ink_blot", "whirlpool_waltz", "bubble_barge", "tide_nap");
+        add("lilypadre", "Lilypadre", MythType.GROVE, Rarity.UNCOMMON, 27, 50, 56, 40, 0.5f, 0.8f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A lily pad wearing a frog's patience and a flower's good manners. Blesses puddles at dawn.", "sprout_ram", "pollen_puff", "tangle_stomp", "bramble_hug", "photosynth_nap");
+        add("dartfly", "Dartfly", MythType.GALE, Rarity.UNCOMMON, 21, 58, 34, 82, 1.0f, 0.6f, Temperament.SHY, MoveStyle.FLOAT,
+            "A dragonfly with a stitched-glass tail. Hovers where the reeds meet the light and darts at anything that blinks.", "flutter_bump", "wind_whistle", "dust_devil", "whirl_swipe", "tuck_and_drift");
+        add("skipmud", "Skipmud", MythType.TIDE, Rarity.UNCOMMON, 25, 55, 46, 64, 0.9f, 0.8f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A fish that left the water on a dare and never went back. Skips across mud faster than you can slip.", "fin_flick", "pearl_pop", "drizzle_burst", "dribble_dunk", "tide_nap");
+        add("sporecap", "Sporecap", MythType.VENOM, Rarity.UNCOMMON, 28, 54, 48, 38, 0.6f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "A mushroom with strong feelings about personal space. The cloud it makes when startled glitters.", "nibble_nip", "mist_mutter", "pustule_pop", "gooey_grab", "rubbery_hide");
+        add("mistmoor", "Mistmoor", MythType.SHADE, Rarity.RARE, 28, 64, 40, 70, 0.6f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Fog that decided to be someone. Wherever it drifts the moor goes quiet and the frogs stop mid-song.", "whisper_beam", "nightmare_nibble", "umbrage_spin", "gloom_grab", "dream_sip");
+        add("quagmirk", "Quagmirk", MythType.STONE, Rarity.UNCOMMON, 29, 58, 64, 36, 0.7f, 0.6f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "A crab that hides under a lid of dried mud. It is not stuck in the bog; the bog is stuck to it.", "pebble_punch", "geode_lob", "quarry_quake", "rockslide_rush", "stoneface");
+        add("bulrusher", "Bulrusher", MythType.GROVE, Rarity.UNCOMMON, 24, 52, 46, 60, 0.5f, 1.4f, Temperament.CURIOUS, MoveStyle.WALK,
+            "A bundle of reeds tied with its own grass. Whistles when the wind is right and sulks when it is not.", "leaf_whap", "seed_spit", "spore_sprinkle", "creeper_trip", "photosynth_nap");
+        add("gaspuff", "Gaspuff", MythType.VENOM, Rarity.UNCOMMON, 26, 53, 38, 52, 0.8f, 1.1f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "A bladder of marsh gas with a polite face. It burps to say hello, then apologises for hours.", "drool_dart", "mist_mutter", "gas_giggle", "gooey_grab", "sleep_it_off");
+        add("mirehound", "Mirehound", MythType.SHADE, Rarity.RARE, 30, 68, 44, 76, 0.8f, 0.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A moor dog the colour of wet slate. Its eyes glow like far-off lanterns, and it only ever leads you home.", "pounce_in_dark", "shadow_sneeze", "boo_stomp", "creep_nibble", "wisp_away");
+        add("cranberrow", "Cranberrow", MythType.GROVE, Rarity.UNCOMMON, 31, 60, 52, 44, 0.8f, 0.7f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A bog badger with a back of ripe cranberries. Digs burrows that flood politely and fills them with snacks.", "sprout_ram", "seed_spit", "tangle_stomp", "bramble_hug", "bark_up");
+        add("muckmaw", "Muckmaw", MythType.TIDE, Rarity.RARE, 36, 74, 60, 40, 1.2f, 0.6f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "A broad, patient gator that wears the bog like a coat. Its smile is an old family heirloom.", "bubble_barge", "brine_bolt", "belly_wave", "wet_noodle", "kelp_cloak");
+        add("weepwillow", "Weepwillow", MythType.GROVE, Rarity.RARE, 32, 62, 54, 42, 0.6f, 1.3f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A young willow that cries after every rain, from happiness. Whatever it shelters is calm by evening.", "bramble_hug", "pollen_puff", "petal_storm", "leaf_whap", "photosynth_nap");
+        add("boggle", "Boggle", MythType.SHADE, Rarity.UNCOMMON, 24, 59, 40, 64, 0.6f, 1.1f, Temperament.CURIOUS, MoveStyle.WALK,
+            "A hairy little bog goblin in a coat of duckweed. Swaps shiny pebbles for secrets and is bad at both.", "gloom_grab", "dusk_spit", "boo_stomp", "sulk_slam", "dream_sip");
+        add("sallowander", "Sallowander", MythType.VENOM, Rarity.RARE, 27, 66, 44, 72, 1.2f, 0.6f, Temperament.SHY, MoveStyle.WALK,
+            "A black salamander with glowing sallow spots. The brighter the spots, the less you should touch it.", "tail_prick", "fever_gaze", "slime_stomp", "gooey_grab", "rubbery_hide");
+        add("lanternfin", "Lanternfin", MythType.TIDE, Rarity.RARE, 29, 64, 42, 58, 0.8f, 1.2f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "A bog anglerfish with a lure like a tiny marsh light. Hunts at dusk and then holds the lantern for its prey.", "bubble_barge", "ink_blot", "whirlpool_waltz", "fin_flick", "tide_nap");
+        add("marshmare", "Marshmare", MythType.TIDE, Rarity.RARE, 33, 68, 50, 80, 1.1f, 0.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A pony of grey pond-weed with a mane of rushes. Never sinks, and neither does anyone it lets ride along beside it.", "dribble_dunk", "squirt", "drizzle_burst", "bubble_barge", "kelp_cloak");
+    }
+    private static void roster14() {
+        add("mirestag", "Mirestag", MythType.GROVE, Rarity.RARE, 44, 70, 58, 76, 1.2f, 2.0f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A bog stag with antlers of living reed. Wades chest-deep without a ripple and carries its rider dry.", "sprout_ram", "thorn_toss", "tangle_stomp", "leaf_whap", "bark_up");
+        add("peatox", "Peatox", MythType.STONE, Rarity.RARE, 56, 78, 74, 40, 1.2f, 1.3f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A slow ox cut from black peat. Steams in the cold and is warm to lean on all winter.", "rockslide_rush", "geode_lob", "quarry_quake", "grit_grind", "stoneface");
+        add("fenstrider", "Fenstrider", MythType.TIDE, Rarity.RARE, 42, 66, 52, 92, 1.2f, 1.6f, Temperament.SHY, MoveStyle.WALK,
+            "A long-legged marsh strider that crosses water without a splash. Its stride is a rhythm, and riders pick up the beat.", "bubble_barge", "brine_bolt", "whirlpool_waltz", "fin_flick", "kelp_cloak");
+        add("bogback", "Bogback", MythType.GROVE, Rarity.RARE, 58, 64, 82, 28, 1.1f, 1.4f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A tortoise as wide as a cart with a shell full of ferns. Never hurried, never lost, and happy to give lifts.", "bramble_hug", "seed_spit", "tangle_stomp", "creeper_trip", "photosynth_nap");
+        add("muckhide", "Muckhide", MythType.TIDE, Rarity.RARE, 60, 72, 66, 34, 1.2f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A mud-coated hippo of the deep bog. Hides underwater and surfaces under riders who ask kindly.", "dribble_dunk", "ink_blot", "belly_wave", "wet_noodle", "tide_nap");
+        add("gloomwolf", "Gloomwolf", MythType.SHADE, Rarity.RARE, 44, 76, 52, 88, 1.2f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A big, quiet wolf of the moor. Its eyes light the way home and never the way in.", "pounce_in_dark", "whisper_beam", "umbrage_spin", "gloom_grab", "wisp_away");
+        add("reedbuck", "Reedbuck", MythType.GROVE, Rarity.RARE, 40, 64, 50, 94, 1.2f, 1.8f, Temperament.SHY, MoveStyle.WALK,
+            "A pale antelope striped like reeds in the wind. Fast enough that a rider only needs to hold on.", "sprout_ram", "pollen_puff", "petal_storm", "creeper_trip", "photosynth_nap");
+        add("fenbison", "Fenbison", MythType.GROVE, Rarity.EPIC, 62, 80, 70, 56, 1.2f, 1.8f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A shaggy bison with a cattail mane and a calm that settles whole herds. Rare, and loyal once won.", "sprout_ram", "sunbeam_sip", "tangle_stomp", "bramble_hug", "bark_up");
+        add("bogsnapper", "Bogsnapper", MythType.TIDE, Rarity.EPIC, 60, 80, 68, 54, 1.2f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "A great gator, seat-broad and mud-green. Rides low and fast, and terrifies everything but its rider.", "bubble_barge", "ink_blot", "belly_wave", "dribble_dunk", "tide_nap");
+        add("sporeboar", "Sporeboar", MythType.VENOM, Rarity.RARE, 46, 72, 56, 70, 1.2f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A boar with a mushroom garden down its spine. Charges first, apologises in spores.", "pounce_and_pout", "barb_barrage", "pustule_pop", "tail_prick", "rubbery_hide");
+        add("wispmare", "Wispmare", MythType.SHADE, Rarity.EPIC, 48, 74, 50, 92, 1.2f, 1.6f, Temperament.SHY, MoveStyle.WALK,
+            "A pony of pale marsh-light. It shows riders the safe path and leaves the unsafe ones glowing.", "sulk_slam", "whisper_beam", "lights_out", "pounce_in_dark", "dream_sip");
+        add("mossmoose", "Mossmoose", MythType.GROVE, Rarity.EPIC, 60, 76, 66, 60, 1.2f, 2.0f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A moose with a garden for antlers. Birds nest there and riders are told to duck.", "bramble_hug", "thorn_toss", "petal_storm", "sprout_ram", "photosynth_nap");
+        add("gasbull", "Gasbull", MythType.VENOM, Rarity.RARE, 54, 70, 60, 52, 1.1f, 1.2f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A bull swollen with marsh gas, drifting a hand above the mud. Burps are loud, polite, and mildly flammable.", "pounce_and_pout", "drool_dart", "gas_giggle", "gooey_grab", "sleep_it_off");
+        add("quagmule", "Quagmule", MythType.STONE, Rarity.RARE, 52, 66, 70, 58, 1.2f, 1.7f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A mule of packed bog-clay, patient and heavy-footed. Carries anything and complains about none of it.", "pebble_punch", "dust_cough", "tremor_tap", "rockslide_rush", "moss_over");
+        add("salamount", "Salamount", MythType.VENOM, Rarity.RARE, 46, 72, 54, 72, 1.2f, 1.0f, Temperament.SHY, MoveStyle.WALK,
+            "A black salamander big enough to ride, with glowing spots down its back. Warm to the touch, venom permitting.", "tail_prick", "fever_gaze", "slime_stomp", "nibble_nip", "rubbery_hide");
+        add("dredgemare", "Dredgemare", MythType.TIDE, Rarity.RARE, 50, 68, 60, 82, 1.2f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A draught-horse of grey pond-mud, strong as a lock gate. Never tires, and sheds pondweed wherever it stands.", "fin_flick", "squirt", "drizzle_burst", "bubble_barge", "tide_nap");
+    }
+    // </bog-roster:26.2>
 
     public static Species byId(String id) { return BY_ID.get(id); }
     public static Collection<Species> all() { return Collections.unmodifiableCollection(BY_ID.values()); }
