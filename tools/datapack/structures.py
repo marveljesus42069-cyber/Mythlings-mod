@@ -8,6 +8,11 @@ ALTARS = {  # must match core/LegendarySites.java (checked by validate.py)
     "shrine_dawnspire": "minecraft:gold_block", "shrine_moonless": "minecraft:crying_obsidian",
     "shrine_cairn": "minecraft:chiseled_stone_bricks", "shrine_choir": "minecraft:lightning_rod",
     "shrine_spiral": "minecraft:prismarine_bricks", "shrine_henge": "minecraft:blue_ice", "shrine_forge": "minecraft:blast_furnace",
+    "shrine_greenheart": "minecraft:shroomlight", "shrine_clockwork": "minecraft:crafter", "shrine_stinger": "minecraft:verdant_froglight",
+}
+VAULTS = {  # shrine -> legendary whose altar it is (the vault chest under the altar holds the NEXT legendary's sigil, added by the mod)
+    "shrine_dawnspire": "auralith", "shrine_moonless": "hush", "shrine_cairn": "tumbledown", "shrine_choir": "ostinato", "shrine_spiral": "oomphalo",
+    "shrine_henge": "nivalune", "shrine_forge": "kilnagog", "shrine_greenheart": "eldervine", "shrine_clockwork": "horologon", "shrine_stinger": "scorvane",
 }
 
 def base(g, mat, r=None, cx=None, cz=None):
@@ -137,6 +142,98 @@ def forge():
     for (x, z) in ((6, 8), (10, 8)): g.set(x, y0 + 2, z, "minecraft:lava_cauldron")
     return g
 
+
+def greenheart():
+    """Eldervine: a hollow of living wood. Six giant roots arch over a mossy dais; the altar is a shroomlight heart set in a stump."""
+    g = Grid(23, 24, 23, 27); c = 11; y0 = FOUND
+    base(g, "minecraft:dirt", 11)
+    g.disc(c, c, 11, y0, "minecraft:moss_block"); g.disc(c, c, 7, y0, "minecraft:mud")
+    g.ring(c, c, 6, y0, "minecraft:water", 1.6); g.disc(c, c, 4, y0, "minecraft:rooted_dirt")
+    g.scatter((0, y0, 0, 22, y0, 22), [("minecraft:grass_block", 3), ("minecraft:podzol", 2), ("minecraft:moss_block", 3)], 0.3)
+    for k in range(6):                                   # six arching roots meeting above the altar
+        a = k * math.pi / 3 + 0.2
+        for t in range(0, 41):
+            u = t / 40; rr = 10.5 * (1 - u) ** 0.8; yy = y0 + 1 + round(14 * math.sin(u * math.pi / 2) ** 0.9)
+            x = c + round(rr * math.cos(a)); z = c + round(rr * math.sin(a))
+            g.set(x, yy, z, "minecraft:mangrove_log[axis=y]" if t % 6 else "minecraft:mangrove_roots")
+            if t < 22: g.set(x, yy - 1, z, "minecraft:mangrove_roots")
+    for k in range(18):                                  # leaf canopy clumps along the arches
+        a = k * math.pi / 9; rr = 3 + (k % 3) * 2.2; yy = y0 + 13 + (k % 4)
+        for dx in (-1, 0, 1):
+            for dz in (-1, 0, 1):
+                g.set(c + round(rr * math.cos(a)) + dx, yy, c + round(rr * math.sin(a)) + dz, ["minecraft:azalea_leaves[persistent=true]", "minecraft:flowering_azalea_leaves[persistent=true]", "minecraft:cherry_leaves[persistent=true]"][(k + dx + dz) % 3])
+    for k in range(8):                                   # hanging roots + glow berries
+        a = k * math.pi / 4 + 0.4; x = c + round(3.2 * math.cos(a)); z = c + round(3.2 * math.sin(a))
+        for yy in range(y0 + 9, y0 + 13): g.set(x, yy, z, "minecraft:hanging_roots")
+        g.set(x, y0 + 8, z, "minecraft:shroomlight" if k % 2 else "minecraft:glow_lichen[down=true]")
+    g.pillar(c, c, y0 + 1, y0 + 2, "minecraft:mangrove_log[axis=y]")
+    g.set(c, y0 + 3, c, ALTARS["shrine_greenheart"])
+    for dx, dz in ((2, 0), (-2, 0), (0, 2), (0, -2)): g.set(c + dx, y0 + 1, c + dz, "minecraft:mangrove_propagule[stage=0]" if False else "minecraft:azalea_leaves[persistent=true]")
+    for k in range(10):
+        a = k * 0.628 + 0.1; r = 8.5
+        g.set(c + round(r * math.cos(a)), y0 + 1, c + round(r * math.sin(a)), ["minecraft:pink_tulip", "minecraft:azure_bluet", "minecraft:lily_of_the_valley"][k % 3])
+    return g
+
+def clockwork():
+    """Horologon: a plaza laid out as a clock face. Twelve gold hour-pillars, an hour and minute hand inlaid in the floor, giant standing cogs, a pendulum arch."""
+    g = Grid(21, 22, 21, 28); c = 10; y0 = FOUND
+    base(g, "minecraft:stone_bricks", 10)
+    g.disc(c, c, 10, y0, "minecraft:smooth_stone"); g.ring(c, c, 9, y0, "minecraft:waxed_cut_copper", 1.2); g.ring(c, c, 7, y0, "minecraft:polished_andesite", 0.9)
+    for k in range(12):                                  # hour markers: pillars, taller at 12/3/6/9
+        a = k * math.pi / 6 - math.pi / 2; x = c + round(8.2 * math.cos(a)); z = c + round(8.2 * math.sin(a)); h = 5 if k % 3 == 0 else 2
+        g.pillar(x, z, y0 + 1, y0 + h, "minecraft:waxed_chiseled_copper"); g.set(x, y0 + h + 1, z, "minecraft:glowstone" if k % 3 == 0 else "minecraft:gold_block")
+    for t in range(1, 8):                                # minute hand (long, gold) pointing at 12; hour hand (short, copper) pointing at 4
+        g.set(c, y0, c - t, "minecraft:gold_block")
+    for t in range(1, 5):
+        g.set(c + round(t * math.cos(math.radians(30))), y0, c + round(t * math.sin(math.radians(30))), "minecraft:waxed_copper_block")
+    g.disc(c, c, 2, y0 + 1, "minecraft:waxed_exposed_cut_copper"); g.disc(c, c, 1, y0 + 2, "minecraft:gold_block")
+    g.set(c, y0 + 3, c, ALTARS["shrine_clockwork"])
+    for (cx, cz) in ((3, 3), (17, 3), (3, 17), (17, 17)):  # four standing cogs: vertical discs with teeth, in alternating planes
+        vert_x = (cx + cz) % 2 == 0
+        for i in range(-4, 5):
+            for j in range(-4, 5):
+                d = math.hypot(i, j)
+                if 1.6 <= d <= 3.6 or (d <= 4.4 and (round(math.atan2(j, i) * 4 / math.pi)) % 2 == 0 and d > 3.6) or d < 0.9:
+                    x, z = (cx + i, cz) if vert_x else (cx, cz + i)
+                    g.set(x, y0 + 6 + j, z, "minecraft:iron_block" if d < 3.8 else "minecraft:waxed_oxidized_copper")
+        g.pillar(cx, cz, y0 + 1, y0 + 5, "minecraft:iron_bars")
+    for x in (c - 3, c + 3): g.pillar(x, c + 7, y0 + 1, y0 + 12, "minecraft:waxed_cut_copper")   # the pendulum arch behind the altar
+    g.fill(c - 3, y0 + 13, c + 7, c + 3, y0 + 13, c + 7, "minecraft:waxed_chiseled_copper")
+    g.pillar(c, c + 7, y0 + 6, y0 + 12, "minecraft:iron_bars"); g.fill(c - 1, y0 + 3, c + 7, c + 1, y0 + 5, c + 7, "minecraft:gold_block")
+    return g
+
+def stinger():
+    """Scorvane: a scorpion carapace shrine. Eight arched legs around a shell dome, two pincer arms, a tail of crystal arcing over the altar."""
+    g = Grid(25, 20, 25, 29); c = 12; y0 = FOUND
+    base(g, "minecraft:blackstone", 12)
+    g.disc(c, c, 12, y0, "minecraft:coarse_dirt"); g.disc(c, c, 9, y0, "minecraft:deepslate_tiles"); g.ring(c, c, 9, y0, "minecraft:polished_blackstone_bricks", 1.2)
+    g.scatter((0, y0, 0, 24, y0, 24), [("minecraft:moss_block", 3), ("minecraft:slime_block", 1), ("minecraft:cracked_deepslate_tiles", 3)], 0.25)
+    for k in range(8):                                   # eight legs: arches from the rim up and over, planted at the edge
+        a = k * math.pi / 4 + math.pi / 8
+        for t in range(0, 26):
+            u = t / 25; rr = 11.5 - 4.5 * math.sin(u * math.pi); yy = y0 + 1 + round(6 * math.sin(u * math.pi))
+            g.set(c + round(rr * math.cos(a)), yy, c + round(rr * math.sin(a)), "minecraft:polished_blackstone" if t % 4 else "minecraft:amethyst_block")
+    for t in range(0, 20):                               # the shell dome, half-buried ribs
+        for k in range(5):
+            a = k * math.pi / 5 + math.pi * 0.5 - math.pi / 2 + 0.1; u = t / 19; rr = 7.5 * math.cos(u * math.pi / 2); yy = y0 + 1 + round(5 * math.sin(u * math.pi / 2))
+            for sgn in (1, -1): g.set(c + round(rr * math.cos(a) * sgn), yy, c + round(rr * math.sin(a) * sgn), "minecraft:deepslate_tiles")
+    g.disc(c, c, 3, y0 + 1, "minecraft:polished_deepslate"); g.disc(c, c, 1, y0 + 2, "minecraft:polished_blackstone_bricks")
+    g.set(c, y0 + 3, c, ALTARS["shrine_stinger"])
+    for sgn in (-1, 1):                                  # pincer arms reaching north (negative z)
+        for t in range(0, 16):
+            u = t / 15; x = c + sgn * round(4 + 5 * math.sin(u * math.pi * 0.7)); z = c - 4 - round(8 * u); yy = y0 + 1 + round(2 * u)
+            g.fill(x, yy, z, x, yy + 1, z, "minecraft:purple_terracotta" if t % 3 else "minecraft:amethyst_block")
+        g.set(c + sgn * 8, y0 + 2, c - 13, "minecraft:lime_stained_glass"); g.set(c + sgn * 9, y0 + 2, c - 12, "minecraft:lime_stained_glass")
+    for t in range(0, 36):                               # the tail: climbs from the south, arcs over the altar, ends in a crystal stinger
+        u = t / 35; z = c + 11 - round(17 * u); yy = y0 + 2 + round(11 * math.sin(u * math.pi * 0.95))
+        g.fill(c, yy, z, c, yy + 1, z, "minecraft:purple_terracotta" if t % 2 else "minecraft:deepslate_tiles")
+        if t % 7 == 0: g.set(c, yy + 2, z, "minecraft:amethyst_cluster[facing=up]")
+    g.pillar(c, c - 6, y0 + 8, y0 + 9, "minecraft:lime_stained_glass"); g.set(c, y0 + 7, c - 6, "minecraft:verdant_froglight")
+    for k in range(7):                                   # toxic crystal spires
+        a = k * 0.9 + 0.3; r = 5 + (k % 3); x = c + round(r * math.cos(a)); z = c + round(r * math.sin(a))
+        g.pillar(x, z, y0 + 1, y0 + 3 + (k % 3), "minecraft:lime_stained_glass"); g.set(x, y0 + 4 + (k % 3), z, "minecraft:amethyst_cluster[facing=up]")
+    return g
+
 # ---------------- ordinary structures ----------------
 def mossbell_ruins():
     g = Grid(23, 12, 23, 21); c = 11; y0 = FOUND
@@ -211,9 +308,52 @@ def monolith():
     for k in range(5): g.set(c + [3, -3, 0, 0, 2][k], y0 + 2, c + [0, 0, 3, -3, 2][k], "minecraft:amethyst_cluster[facing=up]")
     return g
 
+def wyrm_ribcage():
+    """The fossilised ribcage of a long-dead wyrm: a vertebral spine with 8 pairs of curving ribs and a skull at the head end.
+    Long axis = z. Two loot chests lie between the ribs (chests/wyrm). Bone blocks only, so it reads as a landmark from far away."""
+    W, H, D = 25, 19, 47
+    g = Grid(W, H, D, 26); c = W // 2; y0 = FOUND
+    base(g, "minecraft:smooth_basalt")
+    g.fill(c - 3, y0, 4, c + 3, y0, D - 5, "minecraft:smooth_basalt")
+    for z in range(6, D - 6):                                 # the spine: a ridge of vertebrae that sags slightly in the middle
+        sag = round(1.5 * math.sin(math.pi * (z - 6) / (D - 12)))
+        g.set(c, y0 + 1 + sag, z, "minecraft:bone_block[axis=z]")
+        if z % 3 == 0: g.set(c, y0 + 2 + sag, z, "minecraft:bone_block[axis=y]")
+    for k, z in enumerate(range(9, D - 9, 4)):                # ribs: arches that start thin, swell mid-chest and taper to the tail
+        span = 9 - abs(k - 4) * 0.6
+        height = 13 - abs(k - 4) * 1.0
+        for side in (-1, 1):
+            for t in range(0, 61):                            # an arch: out and up, then curling back in over the spine
+                u = t / 60; a = u * math.pi * 0.86
+                x = c + side * round(span * math.sin(a)); y = y0 + 1 + round(height * (1 - math.cos(a)) / 2)
+                g.set(x, min(y, H - 2), z, "minecraft:bone_block[axis=y]" if t % 5 else "minecraft:bone_block[axis=x]")
+                if 12 < t < 40: g.set(x + side, min(y, H - 2), z, "minecraft:bone_block[axis=y]")   # thicker mid-chest
+    # skull (north end): a boxy wedge with eye sockets and a row of teeth
+    g.fill(c - 3, y0 + 1, 0, c + 3, y0 + 5, 5, "minecraft:bone_block")
+    g.fill(c - 2, y0 + 2, 1, c + 2, y0 + 4, 4, None)
+    g.set(c - 2, y0 + 4, 5, None); g.set(c + 2, y0 + 4, 5, None)
+    g.set(c - 3, y0 + 5, 4, "minecraft:magma_block"); g.set(c + 3, y0 + 5, 4, "minecraft:magma_block")      # embers still glow in the sockets
+    for x in range(c - 2, c + 3, 1): g.set(x, y0 + 1, 0, "minecraft:white_concrete" if x % 2 else "minecraft:bone_block")
+    for z in range(D - 5, D):                                 # tail tapering away
+        g.set(c, y0 + 1, z, "minecraft:bone_block[axis=z]")
+        if z % 2 == 0: g.set(c, y0 + 2, z, "minecraft:bone_block[axis=y]")
+    g.chest(c - 2, y0 + 1, 20, "mythlings:chests/wyrm", "east"); g.chest(c + 2, y0 + 1, 28, "mythlings:chests/wyrm", "west")
+    g.scatter((0, y0, 0, W - 1, y0 + 3, D - 1), [("minecraft:tuff", 2), ("minecraft:blackstone", 2), ("minecraft:cobbled_deepslate", 1)], 0.12)
+    g.erode((0, y0 + 4, 0, W - 1, H - 1, D - 1), 0.08)
+    return g
+
+def _with_vault(sid, build):
+    def f():
+        g = build(); c = g.w // 2
+        g.chest(c, 1, c, "mythlings:chests/vault_" + VAULTS[sid]); return g
+    return f
+
 BUILDERS = {  # id -> builder
     "shrine_dawnspire": dawnspire, "shrine_moonless": moonless, "shrine_cairn": cairn, "shrine_choir": choir,
     "shrine_spiral": spiral, "shrine_henge": henge, "shrine_forge": forge,
+    "shrine_greenheart": greenheart, "shrine_clockwork": clockwork, "shrine_stinger": stinger,
     "mossbell_ruins": mossbell_ruins, "tinker_lab": tinker_lab, "lullabloom_sanctuary": lullabloom_sanctuary,
-    "hushwood_temple": hushwood_temple, "monolith": monolith,
+    "hushwood_temple": hushwood_temple, "monolith": monolith, "wyrm_ribcage": wyrm_ribcage,
 }
+
+for _sid in list(VAULTS): BUILDERS[_sid] = _with_vault(_sid, BUILDERS[_sid])

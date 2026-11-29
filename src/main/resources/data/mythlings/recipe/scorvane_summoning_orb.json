@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MGM",
+    "ESE",
+    "MGM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "G": "minecraft:ominous_bottle",
+    "E": "mythlings:venom_essence",
+    "S": "mythlings:scorvane_sigil"
+  },
+  "result": {
+    "id": "mythlings:scorvane_summoning_orb",
+    "count": 1
+  }
+}

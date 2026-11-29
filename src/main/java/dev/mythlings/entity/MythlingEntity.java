@@ -4,6 +4,8 @@ import dev.mythlings.core.*;
 import dev.mythlings.entity.ai.*;
 import dev.mythlings.net.CaughtData;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.server.level.ServerBossEvent;
+import net.minecraft.world.BossEvent;
 import net.minecraft.core.UUIDUtil;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -25,6 +27,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.PathfinderMob;
@@ -78,6 +81,8 @@ public class MythlingEntity extends PathfinderMob {
     private Ability pendingAbility; private LivingEntity pendingTarget; private int pendingTicks;
     private final FormTimer formTimer = new FormTimer();   // server-side truth; DATA_FORM mirrors it for clients
     private final Map<String, Integer> cooldowns = new HashMap<>();
+    /** Boss health bar: only for wild legendaries (a captured one has no bar). */
+    private ServerBossEvent bossBar;
 
     public MythlingEntity(EntityType<? extends PathfinderMob> type, Level level) { super(type, level); }
 
@@ -139,6 +144,7 @@ public class MythlingEntity extends PathfinderMob {
         if (!cooldowns.isEmpty()) cooldowns.replaceAll((k, v) -> Math.max(0, v - 1));
         if (pendingAbility != null && --pendingTicks <= 0) resolvePending();
         if (formTimer.tick()) endFormEffects();   // timer ran out
+        updateBossBar();
         // Owned Mythlings recover out of combat so a fainted one is not stuck at 1 HP forever.
         if (isOwned() && getTarget() == null && tickCount % 100 == 0 && getHealth() < getMaxHealth()) {
             heal(1.0f + getMaxHealth() * 0.02f);
@@ -161,12 +167,61 @@ public class MythlingEntity extends PathfinderMob {
             }
         }
         telegraphFx(s);
+        if (s.legendary() && random.nextInt(2) == 0 && dev.mythlings.world.ModParticles.MOTES.containsKey(s.id())) {
+            double ang = tickCount * 0.12 + random.nextDouble();
+            level().addParticle(dev.mythlings.world.ModParticles.MOTES.get(s.id()), getX() + Math.cos(ang) * getBbWidth() * 0.7, getY() + random.nextDouble() * getBbHeight(), getZ() + Math.sin(ang) * getBbWidth() * 0.7, 0, 0.02, 0);
+        }
         if (s.legendary() && random.nextInt(3) == 0) {
             level().addParticle(FX.get(s.type()), getRandomX(0.8), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.8), 0, 0.02, 0);
         }
         if (isShiny() && random.nextInt(s.legendary() || form != null ? 4 : 10) == 0) {
             level().addParticle(ParticleTypes.GLOW, getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.01, 0);
             if (s.legendary()) level().addParticle(ParticleTypes.END_ROD, getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.03, 0);
+        }
+    }
+
+    // ---------- Legendary boss bar + defeat rewards ----------
+    private void updateBossBar() {
+        boolean boss = species().legendary() && !isOwned() && isAlive();
+        if (!boss) { if (bossBar != null) { bossBar.removeAllPlayers(); bossBar = null; } return; }
+        if (bossBar == null) {
+            bossBar = new ServerBossEvent(getDisplayName(), bossColor(species().type()), BossEvent.BossBarOverlay.NOTCHED_10);
+            bossBar.setDarkenScreen(false);
+        }
+        if (tickCount % 10 == 0) {
+            bossBar.setName(Component.translatable("boss.mythlings.legendary", species().displayName(), mythLevel()));
+            for (ServerPlayer p : ((ServerLevel) level()).players()) {
+                boolean near = p.distanceToSqr(this) < 64 * 64 && !p.isSpectator();
+                if (near) bossBar.addPlayer(p); else bossBar.removePlayer(p);
+            }
+        }
+        bossBar.setProgress(Math.max(0f, getHealth() / getMaxHealth()));
+    }
+    private static BossEvent.BossBarColor bossColor(MythType t) {
+        return switch (t) {
+            case RADIANT, GEAR -> BossEvent.BossBarColor.YELLOW; case SHADE -> BossEvent.BossBarColor.PURPLE; case STONE -> BossEvent.BossBarColor.WHITE;
+            case SPARK, TIDE, FROST -> BossEvent.BossBarColor.BLUE; case FLAME -> BossEvent.BossBarColor.RED; case GROVE, VENOM -> BossEvent.BossBarColor.GREEN;
+            default -> BossEvent.BossBarColor.PINK;
+        };
+    }
+    @Override public void remove(Entity.RemovalReason reason) { if (bossBar != null) { bossBar.removeAllPlayers(); bossBar = null; } super.remove(reason); }
+    @Override public void startSeenByPlayer(ServerPlayer p) { super.startSeenByPlayer(p); if (bossBar != null) bossBar.addPlayer(p); }
+    @Override public void stopSeenByPlayer(ServerPlayer p) { super.stopSeenByPlayer(p); if (bossBar != null) bossBar.removePlayer(p); }
+
+    /** Wild legendaries pay out rare materials; powerful wild Mythlings sometimes drop an Essence of their type. Owned Mythlings never drop. */
+    @Override
+    protected void dropCustomDeathLoot(ServerLevel level, DamageSource source, boolean recentlyHit) {
+        super.dropCustomDeathLoot(level, source, recentlyHit);
+        if (isOwned()) return;
+        Species s = species();
+        var essence = dev.mythlings.item.ModItems.ESSENCES.get(s.type().name().toLowerCase());
+        if (s.legendary()) {
+            if (essence != null) spawnAtLocation(level, new ItemStack(essence, LegendarySummons.REWARD_ESSENCE_MIN + random.nextInt(LegendarySummons.REWARD_ESSENCE_MAX - LegendarySummons.REWARD_ESSENCE_MIN + 1)));
+            spawnAtLocation(level, new ItemStack(dev.mythlings.item.ModItems.MYTHLITE_INGOT, LegendarySummons.REWARD_MYTHLITE_MIN + random.nextInt(LegendarySummons.REWARD_MYTHLITE_MAX - LegendarySummons.REWARD_MYTHLITE_MIN + 1)));
+            if (random.nextDouble() < LegendarySummons.REWARD_SIGIL_CHANCE)
+                spawnAtLocation(level, new ItemStack(dev.mythlings.item.ModItems.SIGILS.get(LegendarySummons.nextInChain(s.id()))));
+        } else if (essence != null && recentlyHit && random.nextDouble() < LegendarySummons.essenceChance(s.rarity())) {
+            spawnAtLocation(level, new ItemStack(essence));
         }
     }
 
@@ -506,19 +561,48 @@ public class MythlingEntity extends PathfinderMob {
         if (!(level() instanceof ServerLevel server) || gain <= 0 || mythLevel() >= Levels.MAX) return;
         Levels.Progress p = Levels.addXp(mythLevel(), xp, gain);
         xp = p.xp();
-        if (p.levelsGained() == 0) return;
-        float oldMax = getMaxHealth();
-        entityData.set(DATA_LEVEL, p.level());
-        applyFormAttributes(activeForm());
-        setHealth(Math.min(getMaxHealth(), getHealth() + (getMaxHealth() - oldMax)));   // level-ups never cost health
-        server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.5, 0.4, 0.05);
-        playSound(SoundEvents.PLAYER_LEVELUP, 0.8f, 1.0f);
-        Player o = owner != null ? server.getPlayerByUUID(owner) : null;
-        if (o != null) o.sendOverlayMessage(Component.literal(species().displayName() + " reached level " + p.level() + "!"));
-        for (Evolution.Link l : Evolution.next(species().id())) {
-            if (l.trigger() == Evolution.Trigger.LEVEL && p.level() >= l.amount()) { evolve(l); return; }
+        if (p.levelsGained() > 0) {
+            float oldMax = getMaxHealth();
+            entityData.set(DATA_LEVEL, p.level());
+            applyFormAttributes(activeForm());
+            setHealth(Math.min(getMaxHealth(), getHealth() + (getMaxHealth() - oldMax)));   // level-ups never cost health
+            server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.5, 0.4, 0.05);
+            playSound(SoundEvents.PLAYER_LEVELUP, 0.8f, 1.0f);
+            Player o = owner != null ? server.getPlayerByUUID(owner) : null;
+            if (o != null) o.sendOverlayMessage(Component.literal(species().displayName() + " reached level " + p.level() + "!"));
         }
+        checkEvolution("");   // levels, wins, situations and places are all checked here (stones come through useStone)
     }
+
+    // ---------- Evolution triggers ----------
+    private int wins;   // battles won against wild Mythlings (WINS trigger); reset by evolving
+    public int wins() { return wins; }
+
+    /** Builds the world snapshot the pure Evolution rules read. Tags are only resolved for this species' own LOCATION links. */
+    private Evolution.Context evolutionContext(String usedItem) {
+        var pos = blockPosition();
+        var biome = level().getBiome(pos);
+        java.util.Set<String> tags = new java.util.HashSet<>();
+        for (Evolution.Link l : Evolution.next(species().id())) {
+            if (l.trigger() == Evolution.Trigger.LOCATION && l.key().startsWith("#")) {
+                var tag = net.minecraft.tags.TagKey.create(net.minecraft.core.registries.Registries.BIOME, Identifier.parse(l.key().substring(1)));
+                if (biome.is(tag)) tags.add(l.key().substring(1));
+            }
+        }
+        String biomeId = biome.unwrapKey().map(k -> k.identifier().toString()).orElse("");
+        boolean day = level().getDayTime() % 24000L < 12500L;
+        return new Evolution.Context(mythLevel(), wins, day, level().isRaining(), level().canSeeSky(pos), pos.getY(), biomeId, tags, usedItem);
+    }
+
+    /** Server only. Evolves if one of this species' links is satisfied. Returns true if it evolved. */
+    public boolean checkEvolution(String usedItem) {
+        if (owner == null || !(level() instanceof ServerLevel)) return false;
+        Evolution.Link l = Evolution.firstEligible(species().id(), evolutionContext(usedItem));
+        return l != null && evolve(l) != null;
+    }
+
+    /** Server only. An Evolution Stone was used on this Mythling: evolves only if one of its links wants exactly that stone. */
+    public boolean useStone(String itemId) { return checkEvolution(itemId); }
 
     private void awardKillXp(LivingEntity target) {
         if (owner == null) return;
@@ -526,6 +610,7 @@ public class MythlingEntity extends PathfinderMob {
         if (target instanceof MythlingEntity m) {
             if (m.owner != null) return;   // knocking out someone's owned Mythling gives nothing (no farming)
             gain = Levels.xpForDefeat(m.mythLevel(), m.species().rarity(), mythLevel(), m.isShiny());
+            wins++;
         } else gain = Levels.xpForVanillaKill(target.getMaxHealth());
         grantXp(gain);
     }
@@ -610,6 +695,7 @@ public class MythlingEntity extends PathfinderMob {
         out.putBoolean("Shiny", isShiny());
         out.putInt("Level", mythLevel());
         out.putInt("Xp", xp);
+        out.putInt("Wins", wins);
         if (formTimer.active()) out.putString("Form", formTimer.formId());
         out.putInt("FormTicks", formTimer.remaining());
         out.putInt("FormCooldown", formTimer.cooldown());
@@ -623,6 +709,7 @@ public class MythlingEntity extends PathfinderMob {
         formTimer.load(in.getStringOr("Form", ""), in.getIntOr("FormTicks", 0), in.getIntOr("FormCooldown", 0));
         entityData.set(DATA_LEVEL, Levels.clamp(in.getIntOr("Level", Levels.LEGACY_LEVEL)));   // older saves have no level: they load as 50 (unchanged stats)
         xp = Math.max(0, in.getIntOr("Xp", 0));
+        wins = Math.max(0, in.getIntOr("Wins", 0));
         if (formTimer.active()) entityData.set(DATA_FORM, formTimer.formId());
         applyFormAttributes(formTimer.active() ? Form.byId(formTimer.formId()) : null);
         owner = in.read("Owner", UUIDUtil.CODEC).orElse(null);

@@ -97,6 +97,12 @@ FEATURES = {
  # Dawnspire Isles
  "dawn_tree":       (9, tree("birch_log", "oak_leaves", "blob", (5, 3, 1), 3), p_tree(2, "birch_sapling")),
  "dawn_blooms":     (9, patch([("dandelion", 4), ("oxeye_daisy", 2), ("allium", 1)], 48), p_patch(count=2)),
+ # Wyrmspine Range / Foothills (the Titan's mountains)
+ "wyrm_boulder":    (2, rock("smooth_basalt"), p_rock(3)),
+ "wyrm_bone_spur":  (2, rock("bone_block"), p_rock(14)),
+ "wyrm_basalt_vein": (6, ore("smooth_basalt", 40), p_ore(12, 40, 256)),
+ "wyrm_ember_vein": (6, ore("magma_block", 18, discard=0.5), p_ore(3, 40, 200)),
+ "foothill_heather": (9, patch([("fern", 4), ("short_grass", 5), ("allium", 1), ("sweet_berry_bush[age=2]", 1)], 36), p_patch(count=2)),
  # Sunken Choir
  "calcite_choir":   (6, ore("calcite", 40), p_ore(14, -48, 40)),
 }
@@ -108,9 +114,10 @@ def M(i): return "mythlings:" + i
 # Global order per step. Anything not listed here is rejected by validate.py.
 ORDER = {
  2: ["mythlings:mossy_boulder", "mythlings:froglight_boulder", "mythlings:toadstool_boulder", "mythlings:scrap_rock", "mythlings:slag_rock",
-     "mythlings:rime_boulder", "mythlings:storm_rock", "mythlings:crag_boulder", "mythlings:driftwood_pile"],
+     "mythlings:rime_boulder", "mythlings:storm_rock", "mythlings:crag_boulder", "mythlings:driftwood_pile",
+     "mythlings:wyrm_boulder", "mythlings:wyrm_bone_spur"],
  4: ["minecraft:ice_spike"],
- 6: ORE_STEP + [M("magma_pocket"), M("rime_ice_vein"), M("calcite_choir")],
+ 6: ORE_STEP + [M("magma_pocket"), M("rime_ice_vein"), M("calcite_choir"), M("wyrm_basalt_vein"), M("wyrm_ember_vein")],
  7: ["minecraft:amethyst_geode", "minecraft:large_dripstone", "minecraft:pointed_dripstone", "minecraft:glow_lichen", "minecraft:lush_caves_vegetation",
      "minecraft:cave_vines", "minecraft:spore_blossom"],
  8: ["minecraft:spring_water", "minecraft:spring_lava"],
@@ -119,7 +126,7 @@ ORDER = {
      "minecraft:trees_plains", "minecraft:trees_jungle",
      "mythlings:lullabloom_flowers", "mythlings:dandy_clover", "mythlings:clover_puff_patch", "mythlings:moss_carpet_patch", "mythlings:mossbell_mushrooms",
      "mythlings:night_blooms", "mythlings:glimmer_lilies", "mythlings:nettle_bloom", "mythlings:rust_weeds", "mythlings:storm_allium", "mythlings:sea_oats",
-     "mythlings:dawn_blooms", "minecraft:flower_plain", "minecraft:forest_flowers", "minecraft:patch_grass_plain", "minecraft:patch_grass_forest",
+     "mythlings:dawn_blooms", "mythlings:foothill_heather", "minecraft:flower_plain", "minecraft:forest_flowers", "minecraft:patch_grass_plain", "minecraft:patch_grass_forest",
      "minecraft:patch_grass_jungle", "minecraft:brown_mushroom_normal", "minecraft:red_mushroom_normal", "minecraft:brown_mushroom_swamp",
      "minecraft:red_mushroom_swamp", "minecraft:patch_waterlily", "minecraft:patch_dead_bush", "minecraft:patch_sugar_cane"],
  10: ["minecraft:freeze_top_layer"],

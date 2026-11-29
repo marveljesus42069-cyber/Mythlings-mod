@@ -1,3 +1,21 @@
+# Part 7 - Legendary summoning altars + 3 new legendaries (NEW)
+
+**Legendaries no longer wake by walking up to a shrine.** You craft a Summoning Orb and use it on that legendary's own altar.
+- **10 legendaries, 10 altars** (each its own structure, blocks and altar block). New: **Eldervine** (GROVE, vine-wyrm with a living flower crown, `shrine_greenheart` in Mossbell Hollow / Glimmerfen),
+  **Horologon** (GEAR, clockwork sentinel with a working clock face, giant cogs and pendulum, `shrine_clockwork` in Tinkerwaste), **Scorvane** (VENOM, crystal scorpion with an arcing tail, `shrine_stinger` in Nettlewild Basin).
+  Each has 6 moves (4 attacks + guard + heal), hand-built 72-102 part models, normal + shiny textures, and a shrine in the datapack.
+- **Orb recipe** (`M G M / E S E / M G M`): 4 Mythlite Ingots, 2 rare vanilla items (per legendary, e.g. echo shards, heart of the sea, netherite scrap), 2 **Essence** of its type, 1 **Sigil**.
+  - **Sigils** (10): a vault chest is buried under every altar holding the *next* legendary's sigil (the altars form a chain), plus a small chance in ordinary ruins/labs/sanctuaries/temples/wyrm ribcages.
+  - **Essence** (10 types): dropped by powerful wild Mythlings (Epic 35%, Rare 8%) and by defeated legendaries. Data lives in `core/LegendarySummons.java`.
+- **Ritual** (`core/SummonScript.java`, replayed by `world/SummonRitual.java`): 170 ticks, each legendary with its own geometry, own animated particles (a mote and an expanding ring, 20 new particle types, 80 frames), ramping light block, vanilla sound score, implosion, shockwaves, lightning, omen message.
+  Orb is returned if the altar is destroyed or nobody is near; if the server stops mid-ritual the legendary appears immediately.
+- **Boss fight:** wild legendaries get a boss health bar (colour by type, name + level). Defeating one drops 2-4 Essence, 5-12 Mythlite and a 25% chance of a sigil. Capture with the existing Legendary Orb still works (captured ones have no bar).
+- Regenerate: `python3 tools/gen_assets.py && python3 tools/materials.py && python3 tools/summoning.py && python3 tools/datapack/gen_datapack.py`.
+- **Verified:** all Java tests incl. new `SummonTest` (about 350 checks) and the datapack validator (1576 checks) pass. **NOT verified:** the Minecraft-facing code (`SummoningOrbItem`, `SummonRitual`, `LegendaryEncounters`, `ModParticles`, `MythParticle`, boss bar and loot in `MythlingEntity`/`ModLoot`) was never compiled or run; expect signature fixes on first build (likeliest: `SingleQuadParticle`/`getLayer`, `ParticleFactoryRegistry`, `ServerBossEvent`, `dropCustomDeathLoot`). Shrine layouts and sound choices have not been seen in-game. Custom `.ogg` sounds were not made (vanilla sounds are used).
+- **Still not done from the big request:** lock-on targeting, rideable Mythlings, the Titan Dragon creature, particle/attack effects for non-legendary Mythlings, Mega/Max/Shiny effect variants.
+
+---
+
 # Mythlings (Fabric, Minecraft 26.2) - steps 1 to 4, step 6 (world) added, step 5 in progress
 
 ## Part 5 - world generation, spawning, legendary shrines (NEW)
@@ -182,3 +200,18 @@ and species-specific sounds.
 - Per-species hurt/attack/idle sounds (they currently use vanilla sound events).
 - Models are cube-based and hand-authored in code; they are distinct but have not been looked at in-engine.
 - Worldgen datapack (step 6), GUI screens beyond the planned ones.
+
+## Part 6: Titan range terrain + evolution lines
+
+**Terrain (datapack + `world/TitanSites`)**
+- New biomes `wyrmspine_range` (the apex of the world's mountain terrain: lowest erosion, far inland, both ridge signs) and `wyrmspine_foothills`. Their climate boxes overlap no other biome (checked by `tools/datapack/validate.py`), so the range is never chopped up. 17 custom biomes, 13 structures now.
+- New structure `wyrm_ribcage` (fossil dragon ribcage with `chests/wyrm` loot) in both Wyrmspine biomes. New features: wyrm boulders, bone spurs, basalt/ember veins, foothill heather.
+- Tag `mythlings:titan_range`: datapack lists the apex biome, the mod lists vanilla peaks so the mod also works without the datapack.
+- **One Titan site per world**: `TitanPlanner` (pure Java, `TitanTest`) picks a seed-hashed target 12,000-60,000 blocks out and scans (background thread) for the nearest real massif (summit >= y185, high ground on rings at 192/384 blocks), never beyond 95,000 blocks of the origin. Saved in `<world>/mythlings_titan.properties` (never rescanned; `status` PLANNED/ACTIVE/DEFEATED/NONE). Delete the file to rescan.
+- The summit is shaped into a crown (radius 56 plateau, 44-block blend, 100 blocks of cleared sky) with an eyrie: nest, bone wall, six curved claw pillars, tusks, gold hoard. Applied once per chunk when it loads near a player.
+- Creative-mode locator: `/mythlings titan`.
+- NOT done yet: the Titan Dragon creature itself (entity, model, boss bar, riding). `TitanSites.markActive/markDefeated` are the hooks.
+
+**Evolution (`tools/evolutions.py` -> `core/Evolution.java`)**: 214 links, 134 lines (91 two-stage, 43 three-stage), 348 of 513 non-legendary species evolve or are evolved into. Families are body plans; Mega/MAX bases stay final. Triggers all work: LEVEL, WINS (wild Mythlings beaten), CONDITION (day/night/rain/underground/high altitude), LOCATION (a type's habitat or the Wyrmspine range), ITEM (12 craftable Evolution Stones, right-click your Mythling). See `tools/evolutions_report.txt`.
+
+**Verification status**: all pure-Java tests pass (`javac` + the 12 test classes) and the datapack validator passes (1475 checks). The Minecraft-facing Java (`TitanSites`, the `MythlingEntity` trigger code, `EvolutionStoneItem`) could NOT be compiled here (no Gradle/Minecraft access) and nothing has been run in game. Expect a few API-name fixes on first build; biome climate boxes and the Titan site thresholds (`TitanPlanner` constants) need an in-game look.

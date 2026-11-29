@@ -74,6 +74,26 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("kiln_heart", "Kiln Heart", MythType.FLAME, AbilityKind.SELF_GUARD, 0, 300, 0, 0, "minecraft:resistance", 160));
         add(new Ability("ember_mend", "Ember Mend", MythType.FLAME, AbilityKind.HEAL, 25, 400, 0, 0, null, 0));
 
+        // Legendary batch 2 kits
+        ranged("thorn_lance", "Thorn Lance", MythType.GROVE, 90, 75, 16, "minecraft:slowness", 60);
+        add(new Ability("bloom_nova", "Bloom Nova", MythType.GROVE, AbilityKind.AREA, 100, 190, 0, 7.5, "minecraft:slowness", 100));
+        melee("strangle_coil", "Strangle Coil", MythType.GROVE, 85, 36, 4.0, "minecraft:slowness", 80);
+        add(new Ability("pollen_tempest", "Pollen Tempest", MythType.GROVE, AbilityKind.AREA, 80, 150, 0, 6.0, "minecraft:nausea", 80));
+        add(new Ability("heartwood_guard", "Heartwood Guard", MythType.GROVE, AbilityKind.SELF_GUARD, 0, 300, 0, 0, "minecraft:resistance", 160));
+        add(new Ability("canopy_mend", "Canopy Mend", MythType.GROVE, AbilityKind.HEAL, 28, 400, 0, 0, null, 0));
+        melee("minute_hand", "Minute Hand", MythType.GEAR, 95, 40, 4.2, null, 0);
+        add(new Ability("chime_blast", "Midnight Chime", MythType.GEAR, AbilityKind.AREA, 105, 190, 0, 8.0, "minecraft:slowness", 100));
+        ranged("pendulum_beam", "Pendulum Beam", MythType.GEAR, 95, 85, 18, "minecraft:slowness", 60);
+        add(new Ability("time_stutter", "Time Stutter", MythType.GEAR, AbilityKind.AREA, 70, 140, 0, 5.0, "minecraft:weakness", 100));
+        add(new Ability("stopped_clock", "Stopped Clock", MythType.GEAR, AbilityKind.SELF_GUARD, 0, 300, 0, 0, "minecraft:resistance", 160));
+        add(new Ability("rewind_mend", "Rewind", MythType.GEAR, AbilityKind.HEAL, 25, 400, 0, 0, null, 0));
+        melee("stinger_strike", "Stinger Strike", MythType.VENOM, 100, 38, 3.8, "minecraft:poison", 120);
+        ranged("venom_lance", "Venom Lance", MythType.VENOM, 95, 80, 17, "minecraft:poison", 100);
+        add(new Ability("miasma_bloom", "Miasma Bloom", MythType.VENOM, AbilityKind.AREA, 100, 190, 0, 8.0, "minecraft:poison", 140));
+        melee("claw_crush", "Claw Crush", MythType.VENOM, 80, 30, 3.0, null, 0);
+        add(new Ability("chitin_ward", "Chitin Ward", MythType.VENOM, AbilityKind.SELF_GUARD, 0, 300, 0, 0, "minecraft:resistance", 160));
+        add(new Ability("antivenin_mend", "Antivenin", MythType.VENOM, AbilityKind.HEAL, 25, 400, 0, 0, null, 0));
+
         // ---- Stage 5 form abilities ----
         ranged("steam_cannon", "Steam Cannon", MythType.GEAR, 85, 60, 12, "minecraft:slowness", 60);
         add(new Ability("boiler_burst", "Boiler Burst", MythType.GEAR, AbilityKind.AREA, 80, 150, 0, 4.5, "minecraft:weakness", 80));

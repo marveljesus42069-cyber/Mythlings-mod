@@ -24,10 +24,17 @@ public final class AbilityAnims {
         m(AnimStyle.CURL, "clank_guard", "shell_up", "bastion");
         m(AnimStyle.MEND, "bubble_mend", "fern_mend");
         // Legendary exclusives
-        m(AnimStyle.DECREE, "dawnbeam", "umbral_lance", "crescendo", "aurora_lance");
-        m(AnimStyle.CATACLYSM, "radiant_nova", "landslide", "whiteout", "eruption");
-        m(AnimStyle.BASTION, "mountain_guard", "static_veil", "shell_ward", "rime_veil", "kiln_heart");
-        m(AnimStyle.REVERIE, "dawn_mend", "veil_mend", "overture_mend", "deep_mend", "frost_mend", "ember_mend");
+        m(AnimStyle.DECREE, "dawnbeam", "umbral_lance", "crescendo", "aurora_lance", "thorn_lance", "pendulum_beam", "venom_lance");
+        m(AnimStyle.CATACLYSM, "radiant_nova", "landslide", "whiteout", "eruption", "bloom_nova", "chime_blast", "miasma_bloom");
+        m(AnimStyle.BASTION, "mountain_guard", "static_veil", "shell_ward", "rime_veil", "kiln_heart", "heartwood_guard", "stopped_clock", "chitin_ward");
+        m(AnimStyle.REVERIE, "dawn_mend", "veil_mend", "overture_mend", "deep_mend", "frost_mend", "ember_mend", "canopy_mend", "rewind_mend", "antivenin_mend");
+
+        // Legendary batch 2 (non-exclusive styles)
+        m(AnimStyle.WHIP, "strangle_coil", "stinger_strike");
+        m(AnimStyle.SPIN, "minute_hand");
+        m(AnimStyle.BONK, "claw_crush");
+        m(AnimStyle.FLARE, "pollen_tempest");
+        m(AnimStyle.BURST, "time_stutter");
 
         // <generated:anim-calls>
         gen0();

@@ -19,6 +19,11 @@ public class MythlingsClient implements ClientModInitializer {
         }
         ClientPlayNetworking.registerGlobalReceiver(CaughtPayload.TYPE, (payload, ctx) -> ClientCaught.set(payload.species()));
         ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> ClientCaught.clear());
+        // the legendaries' own particles (mote + expanding ring); textures are animated 4-frame sprites
+        for (var e : dev.mythlings.world.ModParticles.MOTES.entrySet())
+            net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance().register(e.getValue(), sprites -> new dev.mythlings.client.MythParticle.Provider(sprites, false));
+        for (var e : dev.mythlings.world.ModParticles.RINGS.entrySet())
+            net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry.getInstance().register(e.getValue(), sprites -> new dev.mythlings.client.MythParticle.Provider(sprites, true));
         EntityRendererRegistry.register(Mythlings.ORB_PROJECTILE, ThrownItemRenderer::new);
     }
 }

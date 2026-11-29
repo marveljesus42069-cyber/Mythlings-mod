@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mythlings:mythlite_ingot",
+    "minecraft:packed_ice",
+    "minecraft:packed_ice"
+  ],
+  "result": {
+    "id": "mythlings:frost_stone",
+    "count": 1
+  }
+}

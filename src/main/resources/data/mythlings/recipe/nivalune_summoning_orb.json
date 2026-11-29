@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MGM",
+    "ESE",
+    "MGM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "G": "minecraft:dragon_breath",
+    "E": "mythlings:frost_essence",
+    "S": "mythlings:nivalune_sigil"
+  },
+  "result": {
+    "id": "mythlings:nivalune_summoning_orb",
+    "count": 1
+  }
+}

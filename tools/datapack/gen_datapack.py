@@ -59,7 +59,7 @@ def main():
     if os.path.isdir(PACK): shutil.rmtree(PACK)
     for d in [os.path.join(MOD_DATA, "tags", "worldgen", "biome", "habitat")]:
         if os.path.isdir(d): shutil.rmtree(d)
-    w(os.path.join(PACK, "pack.mcmeta"), {"pack": {"pack_format": PACK_FORMAT, "description": "Mythlings world generation: 15 biomes, 12 structures, legendary shrines. Needs a NEW world."}})
+    w(os.path.join(PACK, "pack.mcmeta"), {"pack": {"pack_format": PACK_FORMAT, "description": "Mythlings world generation: 17 biomes, 16 structures, legendary shrines, the Titan range. Needs a NEW world."}})
 
     # ---- features ----
     for fid, (step, conf, place) in F.FEATURES.items():
@@ -73,13 +73,15 @@ def main():
     # biome tag per structure (datapack-only tags, never read by the mod)
     SET_BIOMES = {  # structure id -> (biome ids tagged, spread, separation, salt)
         "mossbell_ruins": ("ruins", 22, 10, 1101), "tinker_lab": ("tinker", 26, 12, 1102), "lullabloom_sanctuary": ("sanctuary", 24, 11, 1103),
-        "hushwood_temple": ("temple", 28, 12, 1104), "monolith": ("monolith", 18, 8, 1105),
+        "hushwood_temple": ("temple", 28, 12, 1104), "monolith": ("monolith", 18, 8, 1105), "wyrm_ribcage": ("ribcage", 14, 5, 1106),
         "shrine_dawnspire": ("shrine_dawnspire", 14, 6, 2101), "shrine_moonless": ("moonless", 30, 14, 2102), "shrine_cairn": ("cairn", 30, 14, 2103),
         "shrine_choir": ("choir", 30, 14, 2104), "shrine_spiral": ("spiral", 30, 14, 2105), "shrine_henge": ("henge", 30, 14, 2106), "shrine_forge": ("forge", 30, 14, 2107),
+        "shrine_greenheart": ("greenheart", 30, 14, 2108), "shrine_clockwork": ("clockwork", 30, 14, 2109), "shrine_stinger": ("stinger", 30, 14, 2110),
     }
     extra_tag_members = {   # legendary shrines: which custom biomes (+ a few vanilla) may host them
         "moonless": ["hushwood"], "cairn": ["cragwhistle_peaks", "plushfold_downs"], "choir": ["stormcrown_plateau"], "forge": ["emberlee_barrens"],
         "henge": ["rimeglass_reach"], "shrine_dawnspire": ["dawnspire_isles"],
+        "greenheart": ["mossbell_hollow", "glimmerfen"], "clockwork": ["tinkerwaste"], "stinger": ["nettlewild_basin"],
         "spiral": [],   # underwater: vanilla deep oceans
     }
     tags = {}
@@ -111,8 +113,11 @@ def main():
      "ruins": [pool((3, 6), [("minecraft:gold_nugget", 10, 2, 8), ("minecraft:iron_nugget", 10, 3, 9), ("minecraft:amethyst_shard", 6, 1, 4), ("minecraft:book", 5, 1, 2), ("minecraft:glow_berries", 8, 2, 6), ("minecraft:ender_pearl", 2, 1, 1), ("minecraft:diamond", 1, 1, 1)])],
      "lab": [pool((3, 7), [("minecraft:redstone", 10, 3, 9), ("minecraft:copper_ingot", 9, 2, 8), ("minecraft:iron_ingot", 8, 1, 4), ("minecraft:glass_bottle", 6, 1, 3), ("minecraft:experience_bottle", 3, 1, 2), ("minecraft:echo_shard", 1, 1, 1), ("minecraft:name_tag", 3, 1, 1), ("minecraft:diamond", 2, 1, 1)])],
      "sanctuary": [pool((3, 6), [("minecraft:sweet_berries", 10, 3, 8), ("minecraft:honey_bottle", 6, 1, 2), ("minecraft:cookie", 8, 2, 8), ("minecraft:golden_carrot", 4, 1, 3), ("minecraft:pink_petals", 6, 2, 6), ("minecraft:golden_apple", 1, 1, 1)])],
+     "wyrm": [pool((4, 8), [("minecraft:bone_block", 10, 2, 8), ("minecraft:blaze_powder", 8, 2, 6), ("minecraft:obsidian", 7, 2, 6), ("minecraft:gold_ingot", 8, 2, 6), ("minecraft:diamond", 4, 1, 3), ("minecraft:echo_shard", 3, 1, 2), ("minecraft:netherite_scrap", 2, 1, 2), ("minecraft:dragon_breath", 2, 1, 1), ("minecraft:enchanted_golden_apple", 1, 1, 1)])],
      "temple": [pool((4, 8), [("minecraft:gold_ingot", 9, 1, 4), ("minecraft:amethyst_shard", 7, 2, 6), ("minecraft:echo_shard", 3, 1, 2), ("minecraft:emerald", 5, 1, 4), ("minecraft:ender_pearl", 4, 1, 2), ("minecraft:experience_bottle", 4, 1, 3), ("minecraft:diamond", 3, 1, 2), ("minecraft:enchanted_golden_apple", 1, 1, 1)])],
     }
+    for sid, sp in S.VAULTS.items():   # one vault table per shrine: vanilla loot here, the mod adds the next legendary's sigil
+        loot["vault_" + sp] = [pool((2, 4), [("minecraft:diamond", 6, 1, 3), ("minecraft:echo_shard", 4, 1, 2), ("minecraft:gold_ingot", 8, 3, 8), ("minecraft:experience_bottle", 6, 2, 5), ("minecraft:amethyst_shard", 8, 4, 10), ("minecraft:enchanted_golden_apple", 1, 1, 1)])]
     for k, pools in loot.items(): w(rd("loot_table", "chests", k + ".json"), {"type": "minecraft:chest", "pools": pools})
 
     # ---- tags: overworld + Mythling habitats ----
@@ -126,10 +131,16 @@ def main():
         w(rd("tags", "worldgen", "biome", "habitat", h + ".json"), {"replace": False, "values": mem})
         w(os.path.join(MOD_DATA, "tags", "worldgen", "biome", "habitat", h + ".json"), {"replace": False, "values": ["minecraft:" + v for v in B.VANILLA_HABITATS[h]]})
     w(rd("tags", "worldgen", "biome", "habitat", "mythlings_biomes.json"), {"replace": False, "values": cust})
+    # titan_range: where the mod may put the Titan's eyrie. Datapack adds the Wyrmspine apex, the mod adds vanilla peaks (so the mod works alone).
+    w(rd("tags", "worldgen", "biome", "titan_range.json"), {"replace": False, "values": ["mythlings:" + b for b, d in B.CUSTOM.items() if d.get("titan")]})
+    w(os.path.join(MOD_DATA, "tags", "worldgen", "biome", "titan_range.json"), {"replace": False, "values": ["minecraft:jagged_peaks", "minecraft:stony_peaks", "minecraft:frozen_peaks"]})
     w(os.path.join(MOD_DATA, "tags", "worldgen", "biome", "habitat", "mythlings_biomes.json"), {"replace": False, "values": []})
 
     # ---- world preset: vanilla terrain noise, Mythlings biome layout ----
-    entries = [{"biome": "mythlings:" + bid, "parameters": climate_json(b["climate"])} for bid, b in B.CUSTOM.items()]
+    entries = []
+    for bid, b in B.CUSTOM.items():                       # a biome may own several climate boxes (the Wyrmspine apex has one per weirdness sign)
+        for box in (b["climate"] if isinstance(b["climate"], list) else [b["climate"]]):
+            entries.append({"biome": "mythlings:" + bid, "parameters": climate_json(box)})
     entries += [{"biome": bid, "parameters": climate_json(c)} for bid, c in B.VANILLA]
     w(rd("worldgen", "world_preset", "mythlings.json"), {"dimensions": {
         "minecraft:overworld": {"type": "minecraft:overworld", "generator": {"type": "minecraft:noise", "settings": "minecraft:overworld",

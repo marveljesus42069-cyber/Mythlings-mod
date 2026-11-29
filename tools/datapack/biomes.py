@@ -48,7 +48,7 @@ CUSTOM = {
     sky="#6f87b8", fog="#a9b3d0", water="#4a7fd0", water_fog="#1f3a78", grass="#8fb04a", foliage="#7aa03a", particle=("minecraft:electric_spark",0.002),
     veg=["minecraft:patch_grass_plain"], custom=["conductor_tree","storm_rock","storm_allium"], boulder=None,
     mobs=[("creature","minecraft:goat",6,1,2)], habitat=["spark","gale"], sets=["monolith"]),
- "cragwhistle_peaks": dict(name="Cragwhistle Peaks", t=-0.2, rain=0.4, climate=dict(t=[-0.5,0.3],h=[-0.5,0.5],c=[0.45,1.0],e=[-1.0,-0.5],w=[0.4,1.0],d=0),
+ "cragwhistle_peaks": dict(name="Cragwhistle Peaks", t=-0.2, rain=0.4, climate=dict(t=[-0.4,0.4],h=[-0.5,0.5],c=[0.45,1.0],e=[-0.78,-0.5],w=[0.4,1.0],d=0),
     sky="#a3b8d9", fog="#cfd9e8", water="#5a8fd0", water_fog="#2a4a80", grass="#8aa06a", foliage="#7a9060", particle=None,
     veg=["minecraft:ore_emerald"], custom=["crag_pine","crag_boulder"], boulder=None,
     mobs=[("creature","minecraft:goat",8,1,3)], habitat=["stone","gale","frost"], sets=["monolith"], peaks=True),
@@ -68,6 +68,20 @@ CUSTOM = {
     sky="#8fd9a8", fog="#2f6a4a", water="#4fd9a0", water_fog="#1f6a50", grass="#6fe08a", foliage="#5fd07a", particle=("minecraft:spore_blossom_air",0.006), precip=False, cave=True,
     veg=["minecraft:lush_caves_vegetation","minecraft:cave_vines","minecraft:spore_blossom","minecraft:glow_lichen"], custom=[], boulder=None, underground=[],
     mobs=[("ambient","minecraft:bat",4,1,2),("water_ambient","minecraft:tropical_fish",5,2,4)], habitat=["grove","radiant","venom"], sets=[]),
+
+ # ---- The Titan range. Two biomes that together make ONE enormous mountain range. The apex biome takes the very top of the world's
+ # mountain terrain (lowest erosion, far inland, peak ridges, either weirdness sign); the foothills wrap it as the lower flanks.
+ # Their climate boxes overlap NO other biome (tools/datapack/validate.py enforces that), so the range is never chopped up.
+ "wyrmspine_range": dict(name="Wyrmspine Range", t=-0.3, rain=0.3, climate=[
+      dict(t=[-1,1],h=[-1,1],c=[0.55,1.0],e=[-1.0,-0.78],w=[0.55,1.0],d=0),
+      dict(t=[-1,1],h=[-1,1],c=[0.55,1.0],e=[-1.0,-0.78],w=[-1.0,-0.55],d=0)],
+    sky="#8d7fae", fog="#cdbfd6", water="#4a6fa8", water_fog="#22345f", grass="#74835e", foliage="#5f7550", particle=("minecraft:ash",0.004), snow=True,
+    veg=[], custom=["wyrm_boulder","wyrm_bone_spur","wyrm_basalt_vein","wyrm_ember_vein"], boulder=None,
+    mobs=[("creature","minecraft:goat",8,1,3)], habitat=["flame","spark","gale"], sets=["ribcage","monolith"], titan=True),
+ "wyrmspine_foothills": dict(name="Wyrmspine Foothills", t=0.1, rain=0.5, climate=dict(t=[-1,1],h=[-1,1],c=[0.5,1.0],e=[-0.5,-0.3],w=[-1,1],d=0),
+    sky="#9aa6c8", fog="#d4d6e0", water="#4f86c8", water_fog="#27406f", grass="#7f9a58", foliage="#6c8a48", particle=None,
+    veg=["minecraft:patch_grass_plain"], custom=["foothill_heather","wyrm_boulder","crag_pine"], boulder=None,
+    mobs=[("creature","minecraft:goat",6,1,2),("creature","minecraft:sheep",4,2,3),("creature","minecraft:rabbit",4,2,3)], habitat=["normal","gear","stone"], sets=["ribcage"]),
 }
 
 # Vanilla biomes kept so the world still has familiar ground: (id, climate dict). Same axes as above.
@@ -94,10 +108,10 @@ VANILLA = [
  ("minecraft:jungle", dict(t=[0.55,1],h=[0.1,1],c=[0.0,0.7],e=[0.0,0.6],w=[-1,1],d=0)),
  ("minecraft:swamp", dict(t=[0.0,0.55],h=[0.4,1],c=[-0.2,0.1],e=[0.55,1],w=[-1,1],d=0)),
  ("minecraft:mangrove_swamp", dict(t=[0.55,1],h=[0.5,1],c=[-0.2,0.0],e=[0.55,1],w=[-1,1],d=0)),
- ("minecraft:windswept_hills", dict(t=[-0.4,0.3],h=[-0.5,0.6],c=[0.2,0.8],e=[-0.78,-0.3],w=[-1,1],d=0)),
- ("minecraft:jagged_peaks", dict(t=[-1,-0.4],h=[-1,1],c=[0.5,1],e=[-1,-0.6],w=[0.4,1],d=0)),
- ("minecraft:stony_peaks", dict(t=[0.4,1],h=[-1,1],c=[0.5,1],e=[-1,-0.6],w=[0.4,1],d=0)),
- ("minecraft:cherry_grove", dict(t=[-0.2,0.2],h=[0.2,0.8],c=[0.3,0.7],e=[-0.4,0.1],w=[-1,0.2],d=0)),
+ ("minecraft:windswept_hills", dict(t=[-0.4,0.3],h=[-0.5,0.6],c=[0.2,0.5],e=[-0.78,-0.3],w=[-1,1],d=0)),
+ ("minecraft:jagged_peaks", dict(t=[-1,-0.4],h=[-1,1],c=[0.5,1],e=[-0.78,-0.5],w=[0.4,1],d=0)),
+ ("minecraft:stony_peaks", dict(t=[0.4,1],h=[-1,1],c=[0.5,1],e=[-0.78,-0.5],w=[0.4,1],d=0)),
+ ("minecraft:cherry_grove", dict(t=[-0.2,0.2],h=[0.2,0.8],c=[0.3,0.5],e=[-0.4,0.1],w=[-1,0.2],d=0)),
  ("minecraft:dripstone_caves", dict(t=[-1,1],h=[-1,1],c=[0.8,1],e=[-1,1],w=[-1,1],d=[0.2,0.9])),
  ("minecraft:lush_caves", dict(t=[-1,1],h=[0.7,1],c=[-1,1],e=[-1,1],w=[-1,1],d=[0.2,0.9])),
  ("minecraft:deep_dark", dict(t=[-1,1],h=[-1,1],c=[-1,1],e=[-1,-0.375],w=[-1,1],d=1.1)),

@@ -52,13 +52,13 @@ public class HabitatTest {
         check(Habitat.fits(surface, 24000 + 6000, true, false, 70, 63), "day time wraps around 24000");
 
         // legendary sites
-        check(LegendarySites.all().size() == 7, "7 legendary sites");
+        check(LegendarySites.all().size() == 10, "10 legendary sites");
         Set<String> structures = new HashSet<>(), altars = new HashSet<>();
         for (LegendarySites.Site s : LegendarySites.all()) {
             Species sp = Species.byId(s.species());
             check(sp != null && sp.legendary(), s.species() + " is a legendary species");
             check(structures.add(s.structure()) && altars.add(s.altar()), s.species() + ": own structure and altar block");
-            check(!s.altar().equals(s.spent()) && s.wakeRadius() >= 8, s.species() + ": altar differs from spent block");
+            check(s.useRadius() >= 8, s.species() + ": orb use radius is sensible");
         }
         for (Species s : Species.all()) if (s.legendary()) check(LegendarySites.forSpecies(s.id()).isPresent(), s.id() + " has a shrine");
 

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MGM",
+    "ESE",
+    "MGM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "G": "minecraft:shulker_shell",
+    "E": "mythlings:gear_essence",
+    "S": "mythlings:horologon_sigil"
+  },
+  "result": {
+    "id": "mythlings:horologon_summoning_orb",
+    "count": 1
+  }
+}

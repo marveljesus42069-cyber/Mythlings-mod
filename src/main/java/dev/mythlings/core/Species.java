@@ -68,6 +68,14 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("kilnagog", "Kilnagog", MythType.FLAME, Rarity.LEGENDARY, 150, 125, 110, 40, 2.2f, 3.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "A furnace that learned to walk. Still thinks it is baking something.", "slag_lob", "eruption", "tong_swing", "cinder_blast", "kiln_heart", "ember_mend");
 
+        // ---- Legendary batch 2 (summoned at their altars with a Summoning Orb; never spawn naturally) ----
+        add("eldervine", "Eldervine", MythType.GROVE, Rarity.LEGENDARY, 145, 115, 100, 80, 2.0f, 3.6f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "A wyrm of living wood coiled around its own heart. Its crown is a flower that never closes.", "thorn_lance", "bloom_nova", "strangle_coil", "pollen_tempest", "heartwood_guard", "canopy_mend");
+        add("horologon", "Horologon", MythType.GEAR, Rarity.LEGENDARY, 135, 120, 120, 60, 1.8f, 3.4f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A tower clock that learned to walk. Every hour it has ever kept is still ticking somewhere inside.", "minute_hand", "chime_blast", "pendulum_beam", "time_stutter", "stopped_clock", "rewind_mend");
+        add("scorvane", "Scorvane", MythType.VENOM, Rarity.LEGENDARY, 120, 130, 95, 95, 2.4f, 2.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Armour and venom grown into one animal. The crystals on its back are older than the cave.", "stinger_strike", "venom_lance", "miasma_bloom", "claw_crush", "chitin_ward", "antivenin_mend");
+
         // <generated:species-calls>
         roster0();
         roster1();

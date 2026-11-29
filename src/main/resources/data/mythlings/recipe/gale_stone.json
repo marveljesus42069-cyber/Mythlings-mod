@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mythlings:mythlite_ingot",
+    "minecraft:feather",
+    "minecraft:feather"
+  ],
+  "result": {
+    "id": "mythlings:gale_stone",
+    "count": 1
+  }
+}

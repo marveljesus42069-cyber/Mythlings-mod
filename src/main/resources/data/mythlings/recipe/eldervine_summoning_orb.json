@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MGM",
+    "ESE",
+    "MGM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "G": "minecraft:wither_rose",
+    "E": "mythlings:grove_essence",
+    "S": "mythlings:eldervine_sigil"
+  },
+  "result": {
+    "id": "mythlings:eldervine_summoning_orb",
+    "count": 1
+  }
+}

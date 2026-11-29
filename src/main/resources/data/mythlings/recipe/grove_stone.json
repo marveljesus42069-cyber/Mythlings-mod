@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mythlings:mythlite_ingot",
+    "minecraft:moss_block",
+    "minecraft:moss_block"
+  ],
+  "result": {
+    "id": "mythlings:grove_stone",
+    "count": 1
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "mythlings:mythlite_ingot",
+    "minecraft:fermented_spider_eye",
+    "minecraft:fermented_spider_eye"
+  ],
+  "result": {
+    "id": "mythlings:venom_stone",
+    "count": 1
+  }
+}

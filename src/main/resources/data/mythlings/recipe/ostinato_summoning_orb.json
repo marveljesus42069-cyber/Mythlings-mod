@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MGM",
+    "ESE",
+    "MGM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "G": "minecraft:breeze_rod",
+    "E": "mythlings:spark_essence",
+    "S": "mythlings:ostinato_sigil"
+  },
+  "result": {
+    "id": "mythlings:ostinato_summoning_orb",
+    "count": 1
+  }
+}

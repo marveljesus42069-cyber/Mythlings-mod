@@ -196,6 +196,8 @@ species("lumbershrug", 128, 60, dict(bark="#7a5a3a", moss="#5fae4f", belly="#9a7
 # ---------------------------------------------------------------- LEGENDARIES (see legendaries.py)
 import legendaries
 legendaries.build(part, limb, species)
+import legendaries2
+legendaries2.build(part, limb, species)
 import forms
 forms.build(part, limb, species)
 import roster

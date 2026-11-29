@@ -84,11 +84,37 @@ for p in files(os.path.join(DP, "mythlings", "worldgen", "placed_feature"), ".js
     j = jl(p); ok(any(m["type"] == "minecraft:biome" for m in j["placement"]), f"{os.path.basename(p)}: biome filter")
 
 # 3. climate boxes sane
+def boxes(c): return c if isinstance(c, list) else [c]
+def rng(v): return (v, v) if isinstance(v, (int, float)) else tuple(v)
 for bid, b in B.CUSTOM.items():
-    for k, v in b["climate"].items():
-        lo, hi = (v, v) if isinstance(v, (int, float)) else v
-        ok(lo <= hi and -2.0 <= lo and hi <= 2.0, f"{bid}: climate {k} range")
-ok(len(B.CUSTOM) >= 15, "15+ custom biomes")
+    for box in boxes(b["climate"]):
+        for k, v in box.items():
+            lo, hi = rng(v)
+            ok(lo <= hi and -2.0 <= lo and hi <= 2.0, f"{bid}: climate {k} range")
+ok(len(B.CUSTOM) >= 17, "17+ custom biomes")
+# 3b. the Titan range must own its climate space outright: no other biome (custom or vanilla) may overlap a Wyrmspine box,
+# otherwise multi_noise picks between them unpredictably and the range gets chopped up.
+def overlap(a, b):
+    for k in a:
+        (alo, ahi), (blo, bhi) = rng(a[k]), rng(b[k]); inter = min(ahi, bhi) - max(alo, blo)
+        if not (inter > 1e-9 or ((alo == ahi or blo == bhi) and inter >= -1e-9)): return False
+    return True
+everyone = [("mythlings:" + k, bx) for k, v in B.CUSTOM.items() for bx in boxes(v["climate"])] + [(k, c) for k, c in B.VANILLA]
+titan = [k for k, v in B.CUSTOM.items() if v.get("titan")]
+ok(len(titan) >= 1, "at least one titan biome")
+for tb in titan + ["wyrmspine_foothills"]:
+    for (nm, bx) in everyone:
+        if nm == "mythlings:" + tb: continue
+        for mine in boxes(B.CUSTOM[tb]["climate"]):
+            if overlap(mine, bx) and not nm.startswith("mythlings:wyrmspine"):
+                ok(False, f"{tb} climate overlaps {nm}")
+ok(True, "titan biomes carved")
+# the apex must be the extreme end of mountain terrain: lowest erosion bucket and far-inland continentalness
+for tb in titan:
+    for box in boxes(B.CUSTOM[tb]["climate"]):
+        ok(rng(box["e"])[1] <= -0.78 and rng(box["c"])[0] >= 0.5, f"{tb}: apex box is lowest erosion + far inland")
+w_signs = {(rng(bx["w"])[0] >= 0) for tb in titan for bx in boxes(B.CUSTOM[tb]["climate"])}
+ok(w_signs == {True, False}, "apex covers both weirdness signs (positive and negative ridges)")
 names = {b["name"] for b in B.CUSTOM.values()}; ok(len(names) == len(B.CUSTOM), "unique biome names")
 
 # 4. structures: templates decode, sizes odd for shrines, altar present exactly once at the exact centre column, chests use datapack loot tables
@@ -115,7 +141,7 @@ for p in files(os.path.join(DP, "mythlings", "worldgen", "structure"), ".json"):
 # 5. mod coupling: legendary sites in Java must match the datapack (structure ids + altar blocks)
 java = open(os.path.join(ROOT, "src/main/java/dev/mythlings/core/LegendarySites.java")).read()
 sites = re.findall(r'add\("(\w+)",\s*"(\w+)",\s*"([\w:]+)"', java)
-ok(len(sites) == 7, "7 legendary sites in Java")
+ok(len(sites) == 10, "10 legendary sites in Java")
 for sp, st, altar in sites:
     ok(st in S.BUILDERS and S.ALTARS.get(st) == altar, f"site {sp}: structure {st} + altar {altar} match datapack")
     ok(f'add("{sp}"' in open(os.path.join(ROOT, "src/main/java/dev/mythlings/core/Species.java")).read(), f"site {sp}: species exists")
