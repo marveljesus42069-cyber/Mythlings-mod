@@ -8,7 +8,7 @@ import java.util.function.BooleanSupplier;
  * ({@code world.TitanSites}) only supplies the terrain through {@link Terrain} and applies the result to chunks.
  *
  * <p><b>One Titan per world, within 100,000 blocks of spawn.</b> The site is a pure function of the world seed (so it can never be
- * generated twice and survives a lost save file): a seed-hashed target point 12,000 to 60,000 blocks from the origin, then the NEAREST
+ * generated twice and survives a lost save file): a seed-hashed target point 1,500 to 5,000 blocks from the origin, then the NEAREST
  * genuine mountain massif to that target found by scanning outward in a square spiral. Whatever is found is saved by the server
  * ({@link Saved}); the scan never runs again. The scan is capped at {@link #SEARCH_LIMIT} blocks from the origin. World spawn is always
  * within a few hundred blocks of the origin, so that keeps the Titan inside the required 100,000 blocks of world spawn.
@@ -23,7 +23,7 @@ public final class TitanPlanner {
 
     public static final int MAX_RADIUS = 100_000;          // the requirement
     public static final int SEARCH_LIMIT = 95_000;         // scan limit from the origin (margin for the spawn offset)
-    public static final int MIN_TARGET = 12_000, MAX_TARGET = 60_000;
+    public static final int MIN_TARGET = 1_500, MAX_TARGET = 5_000;
     public static final int STEP = 256;                     // scan grid
     public static final int MIN_PEAK_Y = 185, MIN_FLANK_Y = 125;
     public static final int MAX_SAMPLES = 700_000;          // hard stop for the background scan
@@ -51,7 +51,7 @@ public final class TitanPlanner {
     }
     private static double unit(long v) { return (v >>> 11) * (1.0 / (1L << 53)); }
 
-    /** Seed-hashed point 12,000 to 60,000 blocks from the origin (uniform in distance, uniform in angle). */
+    /** Seed-hashed point 1,500 to 5,000 blocks from the origin (uniform in distance, uniform in angle). */
     public static int[] target(long seed) {
         double d = MIN_TARGET + unit(mix(seed ^ 0x717A4E5EEDL)) * (MAX_TARGET - MIN_TARGET);
         double a = unit(mix(seed ^ 0x0D2A60DL)) * Math.PI * 2;
@@ -110,12 +110,12 @@ public final class TitanPlanner {
     }
 
     // ---------------------------------------------------------------- several Titans per world (3 to 5)
-    public static final int MIN_TITANS = 3, MAX_TITANS = 5, MIN_TITAN_GAP = 4_000;
+    public static final int MIN_TITANS = 3, MAX_TITANS = 5, MIN_TITAN_GAP = 1_000;
 
     /** How many Titans this seed gets: 3, 4 or 5, a pure function of the seed. */
     public static int titanCount(long seed) { return MIN_TITANS + (int) Math.floorMod(mix(seed ^ 0x7174A9L), (long) (MAX_TITANS - MIN_TITANS + 1)); }
 
-    /** Target point for Titan number i of n: evenly spread angles (so they never clump), seed-hashed distance 12,000 to 60,000. */
+    /** Target point for Titan number i of n: evenly spread angles (so they never clump), seed-hashed distance 1,500 to 5,000. */
     public static int[] target(long seed, int i, int n) {
         if (i == 0) return target(seed);                      // Titan 0 keeps the original single-Titan site: old worlds stay valid
         double base = unit(mix(seed ^ 0x0D2A60DL)) * Math.PI * 2;

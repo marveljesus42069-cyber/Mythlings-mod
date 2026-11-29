@@ -30,12 +30,12 @@ public class TitanTest {
     }
 
     public static void main(String[] a) {
-        // 1. the target point is always 12k-60k from the origin and deterministic
+        // 1. the target point is always 1.5k-5k from the origin and deterministic
         for (long s = 0; s < 2000; s++) {
             int[] t = TitanPlanner.target(s * 7919 + 13); double d = Math.hypot(t[0], t[1]);
-            if (d < 11_990 || d > 60_010) { check(false, "target distance " + d); break; }
+            if (d < 1_490 || d > 5_010) { check(false, "target distance " + d); break; }
         }
-        check(true, "2000 seeds: target 12,000-60,000 blocks from origin");
+        check(true, "2000 seeds: target 1,500-5,000 blocks from origin");
         check(Arrays.equals(TitanPlanner.target(42), TitanPlanner.target(42)) && !Arrays.equals(TitanPlanner.target(42), TitanPlanner.target(43)), "target is deterministic, varies by seed");
 
         // 2. a site is found for most seeds, always within 100,000, always a real massif, always the same for a seed

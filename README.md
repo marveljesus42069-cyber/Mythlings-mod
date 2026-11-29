@@ -5,7 +5,7 @@
 - **Up to 3-5 Titans per world**: `TitanPlanner.findAll` + multi-site `TitanSites` (old one-Titan worlds get their extra Titans on next start). The Titan creature itself still does not exist (only eyries are shaped).
 - Datapack = v4 with the duplicate Mythling spawners removed (spawning is driven only by `Habitat` through `MythlingSpawns`). Do NOT re-run `tools/datapack/gen_datapack.py`: it would overwrite v4.
 - Vanilla particles replaced by `world/MythFx`.
-- Structures: spacing is 14-30 chunks, so far more than 6 of each appear inside the Titan search radius if their biome exists; there is no hard per-world guarantee.
+- Structures: spacing is 7-10 chunks, so far more than 6 of each appear inside the Titan search radius if their biome exists; there is no hard per-world guarantee.
 
 # Overhaul step 2c - Alien Dragon (NEW)
 - **Alien Dragon** (`alien_dragon`, RARE, VENOM, regular species) is the second FLYING mount (Devoted bond + level 25). 97-part model (`tools/dragons2.py`): hammer-crescent head with four eyes, S-curved wiggling neck, two pairs of ribbed sail-wings, spore-pod crest, jaw tendrils, long tentacle tail with a glowing bulb, orbiting spores. Normal + shiny textures.
