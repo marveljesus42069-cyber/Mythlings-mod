@@ -1,14 +1,14 @@
 {
- "structures": [
-  {
-   "structure": "mythlings:hushwood_temple",
-   "weight": 1
+  "structures": [
+    {
+      "structure": "mythlings:hushwood_temple",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 22,
+    "separation": 10,
+    "salt": 1104
   }
- ],
- "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 28,
-  "separation": 12,
-  "salt": 1104
- }
 }

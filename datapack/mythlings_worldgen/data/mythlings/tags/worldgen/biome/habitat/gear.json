@@ -1,8 +1,8 @@
 {
- "replace": false,
- "values": [
-  "mythlings:plushfold_downs",
-  "mythlings:tinkerwaste",
-  "mythlings:wyrmspine_foothills"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:plushfold_downs",
+    "mythlings:tinkerwaste",
+    "mythlings:wyrmspine_foothills"
+  ]
 }

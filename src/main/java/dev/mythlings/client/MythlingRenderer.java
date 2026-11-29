@@ -79,6 +79,8 @@ public class MythlingRenderer extends MobRenderer<MythlingEntity, MythlingRender
         if (e.isShiny()) c.append(Component.literal(" \u2726").withStyle(Style.EMPTY.withColor(0xFFE066)));
         c.append(Component.literal("  " + LevelBadge.label(e.mythLevel())).withStyle(tierStyle));
         c.append(Component.literal(" " + LevelBadge.pips(e.mythLevel())).withStyle(tierStyle));
+        c.append(Component.literal("  " + dev.mythlings.core.HealthBar.bar(e.getHealth(), e.getMaxHealth()))
+                .withStyle(Style.EMPTY.withColor(dev.mythlings.core.HealthBar.rgb(e.getHealth(), e.getMaxHealth()))));
         return c;
     }
 

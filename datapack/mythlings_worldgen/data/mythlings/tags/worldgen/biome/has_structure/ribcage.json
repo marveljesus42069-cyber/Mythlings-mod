@@ -1,7 +1,7 @@
 {
- "replace": false,
- "values": [
-  "mythlings:wyrmspine_foothills",
-  "mythlings:wyrmspine_range"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:wyrmspine_foothills",
+    "mythlings:wyrmspine_range"
+  ]
 }

@@ -314,6 +314,10 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("snowfall_volley", "Snowfall Volley", MythType.FROST, AbilityKind.RANGED, 80, 65, 15, 0.0, "minecraft:slowness", 60));
         add(new Ability("tong_swing", "Tong Swing", MythType.FLAME, AbilityKind.MELEE, 95, 60, 3.8, 0.0, null, 0));
         add(new Ability("cinder_blast", "Cinder Blast", MythType.FLAME, AbilityKind.RANGED, 85, 70, 14, 0.0, null, 0));
+        add(new Ability("gravity_well", "Gravity Well", MythType.SHADE, AbilityKind.AREA, 90, 150, 0, 8.0, "minecraft:slowness", 100));
+        add(new Ability("singularity", "Singularity", MythType.SHADE, AbilityKind.RANGED, 105, 90, 16, 0.0, "minecraft:darkness", 80));
+        add(new Ability("spaghettify", "Spaghettify", MythType.SHADE, AbilityKind.MELEE, 100, 65, 4.0, 0.0, "minecraft:weakness", 100));
+        add(new Ability("event_horizon", "Event Horizon", MythType.SHADE, AbilityKind.AREA, 95, 190, 0, 9.0, "minecraft:blindness", 100));
     }
     // </generated:ability-methods>
 

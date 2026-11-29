@@ -109,6 +109,54 @@ public final class TitanPlanner {
         return Math.hypot(s.x(), s.z()) <= SEARCH_LIMIT ? Optional.of(s) : Optional.of(new Site(bestX, bestZ, s.y0()));
     }
 
+    // ---------------------------------------------------------------- several Titans per world (3 to 5)
+    public static final int MIN_TITANS = 3, MAX_TITANS = 5, MIN_TITAN_GAP = 4_000;
+
+    /** How many Titans this seed gets: 3, 4 or 5, a pure function of the seed. */
+    public static int titanCount(long seed) { return MIN_TITANS + (int) Math.floorMod(mix(seed ^ 0x7174A9L), (long) (MAX_TITANS - MIN_TITANS + 1)); }
+
+    /** Target point for Titan number i of n: evenly spread angles (so they never clump), seed-hashed distance 12,000 to 60,000. */
+    public static int[] target(long seed, int i, int n) {
+        if (i == 0) return target(seed);                      // Titan 0 keeps the original single-Titan site: old worlds stay valid
+        double base = unit(mix(seed ^ 0x0D2A60DL)) * Math.PI * 2;
+        double a = base + i * Math.PI * 2 / n + (unit(mix(seed ^ (0xA11CEL + i))) - 0.5) * 0.5;
+        double d = MIN_TARGET + unit(mix(seed ^ (0x717A4E5EEDL + 31L * i))) * (MAX_TARGET - MIN_TARGET);
+        return new int[]{(int) Math.round(d * Math.cos(a)), (int) Math.round(d * Math.sin(a))};
+    }
+
+    /** Finds up to titanCount(seed) sites, each at least MIN_TITAN_GAP from the others. A target that finds no massif is skipped. */
+    public static List<Site> findAll(long seed, Terrain t, BooleanSupplier cancelled) { return findAll(seed, t, cancelled, List.of()); }
+
+    /** Same, but keeps sites that already exist (an old one-Titan world) and only plans the missing ones. */
+    public static List<Site> findAll(long seed, Terrain t, BooleanSupplier cancelled, List<Site> existing) {
+        int n = titanCount(seed); List<Site> out = new ArrayList<>(existing);
+        for (int i = existing.size(); i < n && !cancelled.getAsBoolean(); i++) {
+            int[] tg = target(seed, i, n);
+            for (Site s : find(tg, t, cancelled, out)) { out.add(s); break; }
+        }
+        return out;
+    }
+
+    private static List<Site> find(int[] tg, Terrain t, BooleanSupplier cancelled, List<Site> taken) {
+        int bestX = 0, bestZ = 0; double best = Double.MAX_VALUE; boolean have = false;
+        int samples = 0, maxRing = 2 * SEARCH_LIMIT / STEP + 2;
+        for (int r = 0; r <= maxRing; r++) {
+            if (have && r * (double) STEP >= best) break;
+            for (int[] p : ring(r)) {
+                int x = tg[0] + p[0] * STEP, z = tg[1] + p[1] * STEP;
+                if (Math.hypot(x, z) > SEARCH_LIMIT) continue;
+                if ((samples++ & 63) == 0 && (cancelled.getAsBoolean() || samples > MAX_SAMPLES)) return List.of();
+                boolean far = true; for (Site o : taken) if (Math.hypot(o.x() - x, o.z() - z) < MIN_TITAN_GAP) { far = false; break; }
+                if (!far || !isMassif(t, x, z)) continue;
+                double d = Math.hypot(x - tg[0], z - tg[1]);
+                if (d < best) { best = d; bestX = x; bestZ = z; have = true; }
+            }
+        }
+        if (!have) return List.of();
+        Site s = summit(t, bestX, bestZ);
+        return List.of(Math.hypot(s.x(), s.z()) <= SEARCH_LIMIT ? s : new Site(bestX, bestZ, s.y0()));
+    }
+
     /** Grid offsets on the square ring of Chebyshev radius r (r = 0 is the single centre point). */
     static List<int[]> ring(int r) {
         List<int[]> l = new ArrayList<>();

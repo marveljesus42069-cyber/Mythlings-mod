@@ -1,54 +1,68 @@
 {
- "type": "minecraft:tree",
- "config": {
-  "dirt_provider": {
-   "type": "minecraft:simple_state_provider",
-   "state": {
-    "Name": "minecraft:dirt"
-   }
-  },
-  "trunk_provider": {
-   "type": "minecraft:simple_state_provider",
-   "state": {
-    "Name": "minecraft:exposed_cut_copper"
-   }
-  },
-  "foliage_provider": {
-   "type": "minecraft:weighted_state_provider",
-   "entries": [
-    {
-     "data": {
-      "Name": "minecraft:copper_grate"
-     },
-     "weight": 3
+  "type": "minecraft:tree",
+  "config": {
+    "trunk_provider": {
+      "type": "minecraft:simple_state_provider",
+      "state": {
+        "Name": "minecraft:exposed_cut_copper"
+      }
     },
-    {
-     "data": {
-      "Name": "minecraft:iron_bars"
-     },
-     "weight": 1
+    "foliage_provider": {
+      "type": "minecraft:weighted_state_provider",
+      "entries": [
+        {
+          "data": {
+            "Name": "minecraft:copper_grate"
+          },
+          "weight": 3
+        },
+        {
+          "data": {
+            "Name": "minecraft:iron_bars"
+          },
+          "weight": 1
+        }
+      ]
+    },
+    "trunk_placer": {
+      "type": "minecraft:straight_trunk_placer",
+      "base_height": 6,
+      "height_rand_a": 3,
+      "height_rand_b": 2
+    },
+    "foliage_placer": {
+      "type": "minecraft:blob_foliage_placer",
+      "radius": 1,
+      "offset": 0,
+      "height": 3
+    },
+    "minimum_size": {
+      "type": "minecraft:two_layers_feature_size",
+      "limit": 1,
+      "lower_size": 0,
+      "upper_size": 1
+    },
+    "ignore_vines": true,
+    "decorators": [],
+    "below_trunk_provider": {
+      "type": "minecraft:rule_based_state_provider",
+      "rules": [
+        {
+          "if_true": {
+            "type": "minecraft:not",
+            "predicate": {
+              "type": "minecraft:matching_block_tag",
+              "tag": "minecraft:cannot_replace_below_tree_trunk"
+            }
+          },
+          "then": {
+            "type": "minecraft:simple_state_provider",
+            "state": {
+              "Name": "minecraft:dirt"
+            }
+          }
+        }
+      ]
     }
-   ]
-  },
-  "trunk_placer": {
-   "type": "minecraft:straight_trunk_placer",
-   "base_height": 6,
-   "height_rand_a": 3,
-   "height_rand_b": 2
-  },
-  "foliage_placer": {
-   "type": "minecraft:blob_foliage_placer",
-   "radius": 1,
-   "offset": 0,
-   "height": 3
-  },
-  "minimum_size": {
-   "type": "minecraft:two_layers_feature_size",
-   "limit": 1,
-   "lower_size": 0,
-   "upper_size": 1
-  },
-  "ignore_vines": true,
-  "decorators": []
- }
+  }
 }

@@ -82,6 +82,8 @@ public final class ModItems {
         utility("gourmet_bond_treat", new BondTreatItem(80, props("gourmet_bond_treat", 16, Rarity.RARE, "Raises bond by 80.", "Once per 2 minutes per Mythling. Use on your own Mythling.")));
         utility("experience_crystal", new ExperienceCrystalItem(0.35, 60, props("experience_crystal", 16, Rarity.UNCOMMON, "Gives your Mythling 35% of the XP its current level needs.", "Use on your own Mythling.")));
         utility("mythling_scanner", new ScannerItem(props("mythling_scanner", 1, Rarity.UNCOMMON, "Right-click any Mythling to read its level, type, rarity, stats and bond.", "Reusable.")));
+        utility("revive_feather", new ReviveItem(props("revive_feather", 8, Rarity.RARE, "Hold it with a Sealed Orb in your other hand and use it.", "Fully restores the orb's Mythling.")));
+        utility("listeners_journal", new JournalItem(props("listeners_journal", 1, Rarity.UNCOMMON, "Right-click to read your collection progress.", "Fills as you catch species.")));
         RAW_MYTHLITE = simple("raw_mythlite");
         MYTHLITE_INGOT = simple("mythlite_ingot");
     }

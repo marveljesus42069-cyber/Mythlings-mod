@@ -1,14 +1,14 @@
 {
- "structures": [
-  {
-   "structure": "mythlings:tinker_lab",
-   "weight": 1
+  "structures": [
+    {
+      "structure": "mythlings:tinker_lab",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 21,
+    "separation": 9,
+    "salt": 1102
   }
- ],
- "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 26,
-  "separation": 12,
-  "salt": 1102
- }
 }

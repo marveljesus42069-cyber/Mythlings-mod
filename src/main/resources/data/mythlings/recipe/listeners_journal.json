@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:book",
+    "mythlings:mythlite_ingot",
+    "minecraft:ink_sac"
+  ],
+  "result": {
+    "id": "mythlings:listeners_journal",
+    "count": 1
+  }
+}

@@ -1,7 +1,7 @@
 {
- "replace": false,
- "values": [
-  "mythlings:glimmerfen",
-  "mythlings:mossbell_hollow"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:glimmerfen",
+    "mythlings:mossbell_hollow"
+  ]
 }

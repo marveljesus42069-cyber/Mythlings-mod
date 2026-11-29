@@ -48,15 +48,9 @@ import java.util.Map;
 import java.util.UUID;
 
 public class MythlingEntity extends PathfinderMob {
-    private static final Map<MythType, ParticleOptions> FX = new EnumMap<>(MythType.class);
-    static {
-        FX.put(MythType.NORMAL, ParticleTypes.POOF);   FX.put(MythType.FLAME, ParticleTypes.FLAME);
-        FX.put(MythType.TIDE, ParticleTypes.BUBBLE);   FX.put(MythType.GROVE, ParticleTypes.HAPPY_VILLAGER);
-        FX.put(MythType.SPARK, ParticleTypes.ELECTRIC_SPARK); FX.put(MythType.FROST, ParticleTypes.SNOWFLAKE);
-        FX.put(MythType.GALE, ParticleTypes.CLOUD);    FX.put(MythType.STONE, ParticleTypes.ASH);
-        FX.put(MythType.VENOM, ParticleTypes.WITCH);   FX.put(MythType.SHADE, ParticleTypes.SMOKE);
-        FX.put(MythType.RADIANT, ParticleTypes.END_ROD); FX.put(MythType.GEAR, ParticleTypes.CRIT);
-    }
+    /** Per-type ambient particle: the mod's own sprites (world/MythFx), no vanilla particles. */
+    private static ParticleOptions fx(MythType t) { return dev.mythlings.world.MythFx.ofType(t); }
+    private static final class FX { static ParticleOptions get(MythType t) { return fx(t); } }
 
     // Synced to clients so the renderer can pick the right (shiny / form) model and texture.
     private static final EntityDataAccessor<Boolean> DATA_SHINY = SynchedEntityData.defineId(MythlingEntity.class, EntityDataSerializers.BOOLEAN);
@@ -181,11 +175,11 @@ public class MythlingEntity extends PathfinderMob {
             double w = getBbWidth() * 0.6, h = getBbHeight();
             if (form.kind() == FormKind.MEGA) {   // a tight swirl of light around the body
                 double ang = tickCount * 0.35;
-                level().addParticle(ParticleTypes.END_ROD, getX() + Math.cos(ang) * w, getY() + (tickCount % 20) / 20.0 * h, getZ() + Math.sin(ang) * w, 0, 0.01, 0);
+                level().addParticle(dev.mythlings.world.MythFx.star(), getX() + Math.cos(ang) * w, getY() + (tickCount % 20) / 20.0 * h, getZ() + Math.sin(ang) * w, 0, 0.01, 0);
                 if (random.nextInt(4) == 0) level().addParticle(FX.get(s.type()), getRandomX(0.7), getY() + random.nextDouble() * h, getRandomZ(0.7), 0, 0.02, 0);
             } else {                              // MAX: heavy type-coloured aura and dust at the feet
                 for (int i = 0; i < 2; i++) level().addParticle(FX.get(s.type()), getRandomX(0.9), getY() + random.nextDouble() * h, getRandomZ(0.9), 0, 0.03, 0);
-                if (random.nextInt(3) == 0) level().addParticle(ParticleTypes.CLOUD, getRandomX(1.0), getY() + 0.1, getRandomZ(1.0), 0, 0.01, 0);
+                if (random.nextInt(3) == 0) level().addParticle(dev.mythlings.world.MythFx.gust(), getRandomX(1.0), getY() + 0.1, getRandomZ(1.0), 0, 0.01, 0);
             }
         }
         if (s.legendary() && random.nextInt(2) == 0 && dev.mythlings.world.ModParticles.MOTES.containsKey(s.id())) {
@@ -196,8 +190,8 @@ public class MythlingEntity extends PathfinderMob {
             level().addParticle(FX.get(s.type()), getRandomX(0.8), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.8), 0, 0.02, 0);
         }
         if (isShiny() && random.nextInt(s.legendary() || form != null ? 4 : 10) == 0) {
-            level().addParticle(ParticleTypes.GLOW, getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.01, 0);
-            if (s.legendary()) level().addParticle(ParticleTypes.END_ROD, getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.03, 0);
+            level().addParticle(dev.mythlings.world.MythFx.glow(), getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.01, 0);
+            if (s.legendary()) level().addParticle(dev.mythlings.world.MythFx.star(), getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.03, 0);
         }
     }
 
@@ -276,7 +270,7 @@ public class MythlingEntity extends PathfinderMob {
         Player p = level.getPlayerByUUID(owner);
         if (p != null) { if (!p.getInventory().add(sealed)) p.drop(sealed, false); }
         else spawnAtLocation(level, sealed);
-        level.sendParticles(ParticleTypes.POOF, getX(), getY() + 0.5, getZ(), 12, 0.3, 0.3, 0.3, 0.02);
+        level.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + 0.5, getZ(), 12, 0.3, 0.3, 0.3, 0.02);
         playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 0.7f);
         discard();
     }
@@ -287,8 +281,17 @@ public class MythlingEntity extends PathfinderMob {
         // Released orbs keep their stored shiny flag; every other spawn gets a roll.
         if (reason != EntitySpawnReason.SPAWN_ITEM_USE) {
             if (Shiny.roll(random.nextDouble())) setShiny(true);
-            restoreProgress(Levels.wildLevel(species().rarity(), random.nextDouble()), 0);
+            int wild = Levels.wildLevel(species().rarity(), random.nextDouble());
+            if (species().rarity() != dev.mythlings.core.Rarity.LEGENDARY) {   // progression: gentle near spawn / in young worlds (distance from the origin ~ world spawn)
+                int centre = dev.mythlings.core.SpawnScaling.centre(Math.hypot(getX(), getZ()), 0, level.getLevel().getOverworldClockTime() / 24000L, species().rarity());
+                wild = Math.min(wild, dev.mythlings.core.SpawnScaling.roll(centre, random.nextDouble()));
+            }
+            restoreProgress(wild, 0);
             setHealth(getMaxHealth());
+            if (!hasCustomName()) {   // the space dragons get a personal name
+                String full = dev.mythlings.core.DragonNames.full(species().id(), species().displayName(), random.nextLong());
+                if (!full.equals(species().displayName())) setCustomName(Component.literal(full));
+            }
         }
         return super.finalizeSpawn(level, difficulty, reason, data);
     }
@@ -307,8 +310,11 @@ public class MythlingEntity extends PathfinderMob {
             if (tickCount % 20 == 0) addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, false, false));
         }
         if (tickCount % 20 == 0 && level() instanceof ServerLevel sl)
-            sl.sendParticles(ParticleTypes.GLOW, getX(), getY() + getBbHeight() * 0.6, getZ(), 3, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.01);
+            sl.sendParticles(dev.mythlings.world.MythFx.glow(), getX(), getY() + getBbHeight() * 0.6, getZ(), 3, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.01);
     }
+
+    /** True while a charge/dash move is winding up, so the AI speed cap does not cut the dash short. */
+    public boolean isPendingDash() { return pendingAbility != null && AbilityAnims.of(pendingAbility) == AnimStyle.CHARGE; }
 
     public int cooldownLeft(String abilityId) { return cooldowns.getOrDefault(abilityId, 0); }
 
@@ -329,7 +335,18 @@ public class MythlingEntity extends PathfinderMob {
     public boolean tryAbility(LivingEntity target) {
         if (pendingAbility != null) return false;   // already mid-animation
         double hpFrac = getHealth() / getMaxHealth();
-        var pick = dev.mythlings.core.MoveChoice.choose(abilities(), preferredMove, this::cooldownLeft, distanceTo(target), hpFrac, typesOf(target));
+        java.util.Optional<Ability> pick = dev.mythlings.core.MoveChoice.choose(abilities(), preferredMove, this::cooldownLeft, distanceTo(target), hpFrac, typesOf(target));
+        if (pick.isPresent() && isOwned() && !isVehicle() && pick.get().kind() != dev.mythlings.core.AbilityKind.MELEE
+                && pick.get().kind() != dev.mythlings.core.AbilityKind.SELF_GUARD && pick.get().kind() != dev.mythlings.core.AbilityKind.HEAL) {
+            // friendly fire: hold an area/ranged move if the owner or a sibling Mythling stands in the blast or line of fire
+            java.util.List<double[]> allies = new java.util.ArrayList<>();
+            for (var near : level().getEntitiesOfClass(LivingEntity.class, target.getBoundingBox().inflate(Math.max(8.0, pick.get().range())),
+                    e -> e != this && e != target && (e instanceof net.minecraft.world.entity.player.Player pl && pl.getUUID().equals(getOwnerUuid())
+                            || e instanceof MythlingEntity o && getOwnerUuid().equals(o.getOwnerUuid()))))
+                allies.add(new double[]{near.getX(), near.getZ()});
+            if (dev.mythlings.core.FightTactics.friendlyFireRisk(getX(), getZ(), target.getX(), target.getZ(),
+                    pick.get().kind() == dev.mythlings.core.AbilityKind.AREA ? pick.get().radius() : 0, allies)) pick = java.util.Optional.empty();
+        }
         pick.ifPresent(a -> useAbility(a, target));
         return pick.isPresent();
     }
@@ -449,7 +466,7 @@ public class MythlingEntity extends PathfinderMob {
         pendingAbility = null; pendingTarget = null; setTarget(null); getNavigation().stop();
         entityData.set(DATA_CAPTURE, captureSeq.encode());
         entityData.set(DATA_CAPTURE_START, (int) server.getGameTime());
-        server.sendParticles(ParticleTypes.ENCHANT, getX(), getY() + getBbHeight() * 0.5, getZ(), 30, 0.4, 0.5, 0.4, 0.4);
+        server.sendParticles(dev.mythlings.world.MythFx.rune(), getX(), getY() + getBbHeight() * 0.5, getZ(), 30, 0.4, 0.5, 0.4, 0.4);
         playSound(SoundEvents.ENDER_EYE_LAUNCH, 0.8f, 1.3f);
         if (orb != null) orb.holdForCapture(captureSeq.total() + 5);
     }
@@ -464,7 +481,7 @@ public class MythlingEntity extends PathfinderMob {
         for (int i = 0; i < seq.shakes(); i++) {
             if (captureTick == seq.clickTick(i)) {   // each shake ends in a click that climbs in pitch
                 playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.9f, 0.8f + 0.25f * i);
-                server.sendParticles(ParticleTypes.CRIT, getX(), getY() + 0.3, getZ(), 6, 0.15, 0.05, 0.15, 0.05);
+                server.sendParticles(dev.mythlings.world.MythFx.snap(), getX(), getY() + 0.3, getZ(), 6, 0.15, 0.05, 0.15, 0.05);
             }
         }
         if (captureTick >= seq.outcomeTick()) finishCapture(server, seq);
@@ -484,12 +501,12 @@ public class MythlingEntity extends PathfinderMob {
                 CaughtData.markCaught(sp, species().id());
                 sp.sendOverlayMessage(Component.literal("Gotcha! " + species().displayName() + " was caught!"));
             }
-            server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + 0.5, getZ(), 30, 0.3, 0.4, 0.3, 0.06);
-            server.sendParticles(ParticleTypes.FIREWORK, getX(), getY() + 0.5, getZ(), 20, 0.3, 0.4, 0.3, 0.1);
+            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + 0.5, getZ(), 30, 0.3, 0.4, 0.3, 0.06);
+            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + 0.5, getZ(), 20, 0.3, 0.4, 0.3, 0.1);
             playSound(SoundEvents.PLAYER_LEVELUP, 0.9f, 1.4f);
             discard();
         } else {
-            server.sendParticles(ParticleTypes.POOF, getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.4, 0.4, 0.05);
+            server.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.4, 0.4, 0.05);
             playSound(SoundEvents.ITEM_BREAK.value(), 0.9f, 0.7f);
             Player p = by != null ? server.getPlayerByUUID(by) : null;
             if (p != null) p.sendOverlayMessage(Component.literal(seq.shakes() >= 3 ? "So close! It broke free!" : "Oh no! It broke free!"));
@@ -638,7 +655,7 @@ public class MythlingEntity extends PathfinderMob {
         next.setHealth(Math.max(1f, ratio * next.getMaxHealth()));
         server.addFreshEntity(next);
         next.playAnim(AnimStyle.EVOLVE);
-        server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + getBbHeight() * 0.5, getZ(), 40, 0.4, 0.5, 0.4, 0.08);
+        server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + getBbHeight() * 0.5, getZ(), 40, 0.4, 0.5, 0.4, 0.08);
         playSound(SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.3f);
         discard();
         return next;
@@ -674,7 +691,7 @@ public class MythlingEntity extends PathfinderMob {
             entityData.set(DATA_LEVEL, p.level());
             applyFormAttributes(activeForm());
             setHealth(Math.min(getMaxHealth(), getHealth() + (getMaxHealth() - oldMax)));   // level-ups never cost health
-            server.sendParticles(ParticleTypes.END_ROD, getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.5, 0.4, 0.05);
+            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.5, 0.4, 0.05);
             playSound(SoundEvents.PLAYER_LEVELUP, 0.8f, 1.0f);
             Player o = owner != null ? server.getPlayerByUUID(owner) : null;
             if (o != null) o.sendOverlayMessage(Component.literal(species().displayName() + " reached level " + p.level() + "!"));
@@ -769,24 +786,24 @@ public class MythlingEntity extends PathfinderMob {
         ParticleOptions fx = FX.get(species().type());
         double h = getBbHeight(), w = getBbWidth();
         if (!start) {
-            server.sendParticles(ParticleTypes.POOF, getX(), getY() + h * 0.5, getZ(), 20, w * 0.4, h * 0.3, w * 0.4, 0.03);
+            server.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + h * 0.5, getZ(), 20, w * 0.4, h * 0.3, w * 0.4, 0.03);
             playSound(SoundEvents.BEACON_DEACTIVATE, 1.0f, 1.2f);
             return;
         }
         if (f.kind() == FormKind.MEGA) {   // spiralling burst of light
             for (int i = 0; i < 60; i++) {
                 double a = i * 0.45, y = i / 60.0 * h;
-                server.sendParticles(ParticleTypes.END_ROD, getX() + Math.cos(a) * w, getY() + y, getZ() + Math.sin(a) * w, 1, 0, 0.02, 0, 0.0);
+                server.sendParticles(dev.mythlings.world.MythFx.star(), getX() + Math.cos(a) * w, getY() + y, getZ() + Math.sin(a) * w, 1, 0, 0.02, 0, 0.0);
             }
-            server.sendParticles(ParticleTypes.FIREWORK, getX(), getY() + h * 0.5, getZ(), 40, w * 0.5, h * 0.4, w * 0.5, 0.1);
+            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + h * 0.5, getZ(), 40, w * 0.5, h * 0.4, w * 0.5, 0.1);
             playSound(SoundEvents.BEACON_ACTIVATE, 1.2f, 1.0f);
         } else {                           // MAX: shockwave ring + roar
             for (int i = 0; i < 90; i++) {
                 double a = i / 90.0 * Math.PI * 2;
-                server.sendParticles(ParticleTypes.CLOUD, getX() + Math.cos(a) * w * 1.3, getY() + 0.2, getZ() + Math.sin(a) * w * 1.3, 1, 0, 0.05, 0, 0.02);
+                server.sendParticles(dev.mythlings.world.MythFx.gust(), getX() + Math.cos(a) * w * 1.3, getY() + 0.2, getZ() + Math.sin(a) * w * 1.3, 1, 0, 0.05, 0, 0.02);
             }
             server.sendParticles(fx, getX(), getY() + h * 0.5, getZ(), 80, w * 0.6, h * 0.5, w * 0.6, 0.15);
-            server.sendParticles(ParticleTypes.EXPLOSION_EMITTER, getX(), getY() + h * 0.5, getZ(), 1, 0, 0, 0, 0.0);
+            server.sendParticles(dev.mythlings.world.MythFx.burst(), getX(), getY() + h * 0.5, getZ(), 1, 0, 0, 0, 0.0);
             playSound(SoundEvents.ENDER_DRAGON_GROWL, 1.0f, 0.8f);
         }
     }

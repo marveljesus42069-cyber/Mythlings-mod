@@ -1,4 +1,4 @@
-214 evolution links, 134 lines; 348 of 513 non-legendary species are in a line, 165 never evolve
+214 evolution links, 134 lines; 348 of 1147 non-legendary species are in a line, 799 never evolve
 line length: {2: 91, 3: 43} stages; triggers: {'LEVEL': 109, 'LOCATION': 26, 'ITEM': 38, 'CONDITION': 20, 'WINS': 21}
 branching species: 35; Mega/MAX bases kept final: ['cragnash', 'dozzle', 'flickerwick', 'frostnoggin', 'hexapuff', 'kettlebum', 'lumbershrug', 'mossbucket', 'murgle', 'pudgeon', 'snorbo']
 type-changing steps: 40 (all gated by a stone of the new type or that type's habitat)

@@ -1,8 +1,8 @@
 {
- "replace": false,
- "values": [
-  "mythlings:tinkerwaste",
-  "mythlings:emberlee_barrens",
-  "mythlings:wyrmspine_range"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:tinkerwaste",
+    "mythlings:emberlee_barrens",
+    "mythlings:wyrmspine_range"
+  ]
 }

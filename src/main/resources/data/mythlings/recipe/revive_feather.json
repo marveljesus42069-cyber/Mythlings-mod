@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:feather",
+    "mythlings:healing_berry",
+    "minecraft:glowstone_dust",
+    "mythlings:mythlite_ingot"
+  ],
+  "result": {
+    "id": "mythlings:revive_feather",
+    "count": 1
+  }
+}

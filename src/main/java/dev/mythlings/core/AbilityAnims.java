@@ -53,6 +53,7 @@ public final class AbilityAnims {
         // <generated:anim-calls>
         gen0();
         gen1();
+        gen2();
     // </generated:anim-calls>
     }
 
@@ -61,17 +62,21 @@ public final class AbilityAnims {
         m(AnimStyle.LUNGE, "scuffle", "singe", "static_nip", "chill_nudge", "flutter_bump", "pebble_punch", "nibble_nip", "creep_nibble", "glint_nudge", "sprocket_snap");
         m(AnimStyle.BONK, "belly_flop", "hot_potato", "dribble_dunk", "bramble_hug", "jolt_jab", "icicle_poke", "talon_tap", "rubble_rumble", "sulk_slam", "halo_bonk", "piston_punch", "halo_cleave", "summit_slam");
         m(AnimStyle.WHIP, "noodle_slap", "smoulder_nuzzle", "fin_flick", "wet_noodle", "leaf_whap", "creeper_trip", "tangle_zap", "slush_slap", "grit_grind", "gooey_grab", "tail_prick", "gloom_grab", "ribbon_lash", "chain_flail", "shroud_rend", "tuning_strike", "tong_swing");
-        m(AnimStyle.CHARGE, "steamroll", "kindle_rush", "bubble_barge", "sprout_ram", "zip_dash", "glide_tackle", "dive_peck", "rockslide_rush", "pounce_and_pout", "pounce_in_dark", "dazzle_dash", "rev_and_ram", "zenith_rush", "scree_roll", "shell_ram", "stag_charge");
+        m(AnimStyle.CHARGE, "steamroll", "kindle_rush", "bubble_barge", "sprout_ram", "zip_dash", "glide_tackle", "dive_peck", "rockslide_rush", "pounce_and_pout", "pounce_in_dark", "dazzle_dash", "rev_and_ram", "zenith_rush", "scree_roll", "shell_ram", "stag_charge", "spaghettify");
         m(AnimStyle.SPIT, "spit_wad", "pebble_flick", "ember_spit", "fireball_burp", "squirt", "ink_blot", "seed_spit", "thorn_toss", "ball_lightning", "arc_flick", "sleet_spit", "hail_hurl", "cotton_gust", "twister_toss", "gravel_gob", "geode_lob", "drool_dart", "barb_barrage", "dusk_spit", "nightmare_nibble", "twinkle_spit", "lantern_lob", "bolt_bark", "cog_catapult");
         m(AnimStyle.BURST, "confetti_pop", "mega_sneeze", "ash_fling", "backdraft", "pearl_pop", "drizzle_burst", "pollen_puff", "spore_sprinkle", "fizzle_bolt", "pop_rocks", "flurry_pop", "cold_snap", "pinfeather_pop", "dust_cough", "mist_mutter", "gas_giggle", "pustule_pop", "shadow_sneeze", "lights_out", "sparkle_pop", "sunburst", "steam_squeak", "pressure_release", "nightfall_dust", "staccato_storm", "snowfall_volley");
     }
     private static void gen1() {
         m(AnimStyle.BEAM, "stink_eye", "flare_gun", "brine_bolt", "sunbeam_sip", "thunder_hiccup", "frost_breath", "wind_whistle", "crumble_cannon", "fever_gaze", "whisper_beam", "prism_pew", "rivet_rattle", "brine_geyser", "cinder_blast");
         m(AnimStyle.SLAM, "ruckus", "bonfire_stomp", "belly_wave", "tangle_stomp", "snowdrift_slam", "updraft_slam", "tremor_tap", "quarry_quake", "slime_stomp", "boo_stomp", "clatter_clap");
-        m(AnimStyle.SPIN, "tantrum", "whirlpool_waltz", "shock_waltz", "whirl_swipe", "dust_devil", "grindstone_spin", "umbrage_spin", "glitter_spin", "gearbox_grind");
+        m(AnimStyle.SPIN, "tantrum", "whirlpool_waltz", "shock_waltz", "whirl_swipe", "dust_devil", "grindstone_spin", "umbrage_spin", "glitter_spin", "gearbox_grind", "gravity_well");
         m(AnimStyle.CURL, "brace_up", "stoke", "kelp_cloak", "bark_up", "static_cling", "frost_coat", "tuck_and_drift", "stoneface", "rubbery_hide", "wisp_away", "shine_shield", "plating_up");
         m(AnimStyle.MEND, "snack_break", "hearth_hug", "tide_nap", "photosynth_nap", "capacitor_nap", "hibernate_hum", "cloud_cuddle", "moss_over", "sleep_it_off", "dream_sip", "glow_nap", "oil_and_polish");
         m(AnimStyle.FLARE, "heat_shimmer", "petal_storm", "storm_sneeze", "shiver_wave", "breeze_burst", "gleam_gavotte");
+    }
+    private static void gen2() {
+        m(AnimStyle.DECREE, "singularity");
+        m(AnimStyle.CATACLYSM, "event_horizon");
     }
     // </generated:anim-methods>
 

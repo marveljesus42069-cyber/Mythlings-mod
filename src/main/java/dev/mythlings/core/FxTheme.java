@@ -39,6 +39,7 @@ public final class FxTheme {
         // planned species for the next steps (palettes ready so their attacks look right the moment they exist)
         SPECIES.put("ancient_cosmic_dragon", new int[]{0x7B5CFF, 0xFF4FD8, 0xCFF3FF});
         SPECIES.put("cosmic_dragon",         new int[]{0x4F8BFF, 0xB06BFF, 0xFFFFFF});
+        SPECIES.put("blackhole",             new int[]{0xFFB347, 0xC23BFF, 0x07040F});
         SPECIES.put("alien_dragon",          new int[]{0x3CFFB0, 0xFF3CC8, 0xE8FFD8});
         SPECIES.put("mace_colossus",         new int[]{0x9AA3AD, 0xC9822B, 0xFFF1C9});
     }

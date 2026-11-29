@@ -1,13 +1,13 @@
 {
- "replace": false,
- "values": [
-  "mythlings:emberlee_barrens",
-  "mythlings:glimmerfen",
-  "mythlings:mossbell_hollow",
-  "mythlings:nettlewild_basin",
-  "mythlings:plushfold_downs",
-  "mythlings:rimeglass_reach",
-  "mythlings:saltmurmur_shoals",
-  "mythlings:tinkerwaste"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:emberlee_barrens",
+    "mythlings:glimmerfen",
+    "mythlings:mossbell_hollow",
+    "mythlings:nettlewild_basin",
+    "mythlings:plushfold_downs",
+    "mythlings:rimeglass_reach",
+    "mythlings:saltmurmur_shoals",
+    "mythlings:tinkerwaste"
+  ]
 }

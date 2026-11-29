@@ -1,47 +1,28 @@
 {
- "type": "minecraft:random_patch",
- "config": {
-  "tries": 48,
-  "xz_spread": 6,
-  "y_spread": 3,
-  "feature": {
-   "feature": {
-    "type": "minecraft:simple_block",
-    "config": {
-     "to_place": {
+  "type": "minecraft:simple_block",
+  "config": {
+    "to_place": {
       "type": "minecraft:weighted_state_provider",
       "entries": [
-       {
-        "data": {
-         "Name": "minecraft:dandelion"
+        {
+          "data": {
+            "Name": "minecraft:dandelion"
+          },
+          "weight": 4
         },
-        "weight": 4
-       },
-       {
-        "data": {
-         "Name": "minecraft:oxeye_daisy"
+        {
+          "data": {
+            "Name": "minecraft:oxeye_daisy"
+          },
+          "weight": 2
         },
-        "weight": 2
-       },
-       {
-        "data": {
-         "Name": "minecraft:allium"
-        },
-        "weight": 1
-       }
+        {
+          "data": {
+            "Name": "minecraft:allium"
+          },
+          "weight": 1
+        }
       ]
-     }
     }
-   },
-   "placement": [
-    {
-     "type": "minecraft:block_predicate_filter",
-     "predicate": {
-      "type": "minecraft:matching_blocks",
-      "blocks": "minecraft:air"
-     }
-    }
-   ]
   }
- }
 }

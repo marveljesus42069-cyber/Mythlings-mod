@@ -9,22 +9,40 @@ final class MountSeats {
     static final Map<String, Seat> TABLE = new LinkedHashMap<>();
     static {
         TABLE.put("alien_dragon", new Seat(Mounts.Kind.FLYING, 2.062, -0.08));
+        TABLE.put("bramwick", new Seat(Mounts.Kind.GROUND, 0.625, -0.033));
+        TABLE.put("brineina", new Seat(Mounts.Kind.GROUND, 0.938, -0.03));
+        TABLE.put("brineley", new Seat(Mounts.Kind.GROUND, 0.938, -0.03));
+        TABLE.put("brunton", new Seat(Mounts.Kind.GROUND, 0.625, -0.033));
         TABLE.put("clodhop", new Seat(Mounts.Kind.GROUND, 0.688, -0.033));
         TABLE.put("cosmic_dragon", new Seat(Mounts.Kind.FLYING, 2.125, -0.07));
+        TABLE.put("dartelle", new Seat(Mounts.Kind.GROUND, 0.688, -0.035));
+        TABLE.put("dashette", new Seat(Mounts.Kind.GROUND, 0.625, -0.035));
         TABLE.put("dashmo", new Seat(Mounts.Kind.GROUND, 0.688, -0.03));
         TABLE.put("eldervine", new Seat(Mounts.Kind.HOVER, 1.5, 0.0));
+        TABLE.put("fleetelle", new Seat(Mounts.Kind.GROUND, 0.625, -0.03));
+        TABLE.put("galeador", new Seat(Mounts.Kind.GROUND, 0.625, -0.04));
+        TABLE.put("galeette", new Seat(Mounts.Kind.GROUND, 0.688, -0.035));
         TABLE.put("gallivant", new Seat(Mounts.Kind.GROUND, 0.625, -0.035));
+        TABLE.put("gruffback", new Seat(Mounts.Kind.GROUND, 0.688, -0.037));
         TABLE.put("grumbleton", new Seat(Mounts.Kind.GROUND, 0.688, -0.033));
         TABLE.put("haulgrim", new Seat(Mounts.Kind.GROUND, 0.688, -0.033));
         TABLE.put("horologon", new Seat(Mounts.Kind.GROUND, 2.438, -0.025));
+        TABLE.put("hulkwick", new Seat(Mounts.Kind.GROUND, 0.688, -0.037));
         TABLE.put("kilnagog", new Seat(Mounts.Kind.GROUND, 2.125, -0.04));
         TABLE.put("lopelot", new Seat(Mounts.Kind.GROUND, 0.625, -0.035));
+        TABLE.put("lungeador", new Seat(Mounts.Kind.GROUND, 0.688, -0.035));
+        TABLE.put("lungestep", new Seat(Mounts.Kind.GROUND, 0.688, -0.035));
+        TABLE.put("muckhoof", new Seat(Mounts.Kind.GROUND, 0.688, -0.033));
         TABLE.put("nivalune", new Seat(Mounts.Kind.GROUND, 1.875, -0.04));
         TABLE.put("oomphalo", new Seat(Mounts.Kind.WATER, 2.375, -0.19));
         TABLE.put("oxwell", new Seat(Mounts.Kind.GROUND, 0.688, -0.033));
         TABLE.put("scorvane", new Seat(Mounts.Kind.GROUND, 1.0, -0.055));
         TABLE.put("skaddle", new Seat(Mounts.Kind.GROUND, 0.688, -0.03));
+        TABLE.put("sprintstep", new Seat(Mounts.Kind.GROUND, 0.625, -0.04));
+        TABLE.put("swiftling", new Seat(Mounts.Kind.GROUND, 0.625, -0.03));
         TABLE.put("tumbledown", new Seat(Mounts.Kind.GROUND, 1.5, -0.04));
+        TABLE.put("vaultstep", new Seat(Mounts.Kind.GROUND, 0.688, -0.04));
         TABLE.put("whiplashwren", new Seat(Mounts.Kind.GROUND, 0.625, -0.03));
+        TABLE.put("ziphare", new Seat(Mounts.Kind.GROUND, 0.625, -0.035));
     }
 }

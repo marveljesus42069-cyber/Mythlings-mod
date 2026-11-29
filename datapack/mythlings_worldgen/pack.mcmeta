@@ -1,6 +1,13 @@
 {
- "pack": {
-  "pack_format": 94,
-  "description": "Mythlings world generation: 17 biomes, 16 structures, legendary shrines, the Titan range. Needs a NEW world."
- }
+  "pack": {
+    "description": "Mythlings world generation: 17 biomes, 16 structures, legendary shrines, the Titan range. Needs a NEW world.",
+    "min_format": [
+      107,
+      1
+    ],
+    "max_format": [
+      107,
+      1
+    ]
+  }
 }

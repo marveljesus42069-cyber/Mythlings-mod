@@ -33,6 +33,10 @@ LEGEND_ROWS = [  # type, kind, id, name, power, cd, range/radius, effect, fxTick
     ("FROST",   "R", "snowfall_volley", "Snowfall Volley",   80, 65, 15,  "minecraft:slowness", 60, "BURST"),
     ("FLAME",   "M", "tong_swing",      "Tong Swing",        95, 60, 3.8, None, 0, "WHIP"),
     ("FLAME",   "R", "cinder_blast",    "Cinder Blast",      85, 70, 14,  None, 0, "BEAM"),
+    ("SHADE",   "A", "gravity_well",    "Gravity Well",      90, 150, 8.0, "minecraft:slowness", 100, "SPIN"),
+    ("SHADE",   "R", "singularity",     "Singularity",      105, 90, 16,  "minecraft:darkness", 80, "DECREE"),
+    ("SHADE",   "M", "spaghettify",     "Spaghettify",      100, 65, 4.0, "minecraft:weakness", 100, "CHARGE"),
+    ("SHADE",   "A", "event_horizon",   "Event Horizon",     95, 190, 9.0, "minecraft:blindness", 100, "CATACLYSM"),
 ]
 EXISTING_KITS = {   # id -> full ability list (attacks first, then support)
     "pipkin": ["tackle", "vine_lash", "seed_spit", "petal_storm"],
@@ -77,6 +81,8 @@ HABIT = {
  "GEAR": ["Ticks softly while it thinks.", "Oils itself with berry juice.", "Rattles with joy and with worry.", "Never loses a screw, just misplaces it."],
 }
 TEMS = ["PEACEFUL", "SHY", "CURIOUS", "NEUTRAL", "TERRITORIAL", "AGGRESSIVE"]
+RARITY_PLAN2 = ["COMMON"] * 180 + ["UNCOMMON"] * 150 + ["RARE"] * 100 + ["EPIC"] * 50
+RARITY_PLAN3 = ["COMMON"] * 60 + ["UNCOMMON"] * 48 + ["RARE"] * 30 + ["EPIC"] * 14
 RARITY_PLAN = (["COMMON"] * 190) + (["UNCOMMON"] * 150) + (["RARE"] * 100) + (["EPIC"] * 56)
 BUDGET = dict(COMMON=(150, 178), UNCOMMON=(176, 206), RARE=(204, 238), EPIC=(236, 272))
 
@@ -148,6 +154,23 @@ def compute(P, L):
     assert len(names) == 496 and len(set(n.lower() for n in names)) == 496
     order = sorted(names, key=lambda n: random.Random("rar/" + n).random())
     rarity = dict(zip(order, RARITY_PLAN))
+    # second roster (480 more): appended AFTER the first 496 so nothing already generated changes
+    import roster_names2 as N2
+    names2 = []
+    for pid, lst in N2.build().items():
+        for n in lst: names2.append(n); plan_of[n] = pid
+    assert len(names2) == 480 and len(set(n.lower() for n in names + names2)) == 976
+    order2 = sorted(names2, key=lambda n: random.Random("rar2/" + n).random())
+    rarity.update(zip(order2, RARITY_PLAN2))
+    # third roster (152 more), appended after the first two
+    import roster_names3 as N3
+    names3 = []
+    for pid, lst in N3.build().items():
+        for n in lst: names3.append(n); plan_of[n] = pid
+    assert len(names3) == 152 and len(set(n.lower() for n in names + names2 + names3)) == 1128
+    order3 = sorted(names3, key=lambda n: random.Random("rar3/" + n).random())
+    rarity.update(zip(order3, RARITY_PLAN3))
+    names = names + names2 + names3
     taken = set(); out = []; blurbs = set(); styles = style_map(); sigs = {tuple(styles[a] for a in k) for k in EXISTING_KITS.values()}
     for name in names:
         pid = plan_of[name]; pl = RP.PLANS[pid]; R = _rng(name); sid = name.lower()

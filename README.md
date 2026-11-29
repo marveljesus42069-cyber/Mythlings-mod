@@ -1,3 +1,12 @@
+# Step 3 (this session) - NOT compiled against Minecraft, NOT run in game
+- Loader pinned to 0.19.5 (gradle.properties). Fight leash + speed cap, nameplate health bar, personal names for the two space dragons.
+- **Roster is now 1005 species** (525 + 480 new, `tools/roster_names2.py`, appended after the old ones so nothing old changed). Regenerated: Species/Ability blocks, 2032 textures + models, lang, evolutions (214 links), mount seats (`MountTest` 28,151 checks). All 19 pure-Java suites pass.
+- **Nether and End species** (85 + 90) via `Habitat.Realm`; tags `habitat/nether`, `habitat/end`.
+- **Up to 3-5 Titans per world**: `TitanPlanner.findAll` + multi-site `TitanSites` (old one-Titan worlds get their extra Titans on next start). The Titan creature itself still does not exist (only eyries are shaped).
+- Datapack = v4 with the duplicate Mythling spawners removed (spawning is driven only by `Habitat` through `MythlingSpawns`). Do NOT re-run `tools/datapack/gen_datapack.py`: it would overwrite v4.
+- Vanilla particles replaced by `world/MythFx`.
+- Structures: spacing is 14-30 chunks, so far more than 6 of each appear inside the Titan search radius if their biome exists; there is no hard per-world guarantee.
+
 # Overhaul step 2c - Alien Dragon (NEW)
 - **Alien Dragon** (`alien_dragon`, RARE, VENOM, regular species) is the second FLYING mount (Devoted bond + level 25). 97-part model (`tools/dragons2.py`): hammer-crescent head with four eyes, S-curved wiggling neck, two pairs of ribbed sail-wings, spore-pod crest, jaw tendrils, long tentacle tail with a glowing bulb, orbiting spores. Normal + shiny textures.
 - Moves: `plasma_orb` (projectile), `xeno_pulse` (area), `phase_lunge` (long unusual-movement lunge), `tendril_lash`, `bio_shell`, `spore_mend`.
@@ -280,3 +289,25 @@ accent) to players within 72 blocks; every client expands it into particles loca
 - Checks: `FxTest` (every style x ability kind x element x phase stays bounded and finite, determinism, distance thinning, form scaling, wire
   format, asset completeness, and that the attack code contains no vanilla particles).
 - Not changed yet: ambient idle auras, evolution/capture bursts and the summoning ritual still use their existing particles (they are not attacks).
+
+## Session 4 (offline: no network, so NOT built)
+- Gradle could not run (no network; `gradle wrapper` also failed offline), so tasks 1 (build/smoke test) and all in-game QA remain open. Minecraft-facing code is still never compiled.
+- All 22 pure-Java suites pass; `tools/datapack/validate.py` passes (1580 checks).
+- New pure-Java core, tested, NOT yet wired into Minecraft code:
+  - `core/StructurePlanner` (+StructurePlannerTest): seed-planned guarantee of >= 6 per structure type; `plan(seed,type,found,6,placeable)` returns the positions to add. Wiring: a server-side scan of existing structures, then place the missing ones (like TitanSites).
+  - `core/SpawnScaling` (+SpawnScalingTest): wild level from distance, nearby players' average level, world age and rarity. Wiring: call from MythlingSpawns/finalizeSpawn.
+  - `core/FightTactics` (+FightTacticsTest): target priority, retreat/heal/guard stance, friendly-fire check, group commit. Wiring: use in the fight goal.
+- Wired (uncompiled): `MythlingEntity.finalizeSpawn` caps non-legendary wild levels with `SpawnScaling` (distance from origin + world day). Player-average term not wired yet (passes 0).
+- `core/LoreText` (+LoreTextTest, passes for all 1005 species): scanner field note = species blurb + type/temperament/rarity lore lines. Wired into `ScannerItem` (uncompiled). Legendary vault books and Titan lectern text are still not written.
+- `core/LoreBooks` (+LoreBooksTest): 10 legendary vault fragments + 2 Titan lectern books, page-length validated. Text only; loot-table / lectern wiring still to do (needs the 26.2 written-book component format, check in game).
+- Datapack structure spacing tightened by hand in all 16 structure_set JSONs (shrines 30/14 -> 20/9, others about 20% denser), also in the standalone pack. gen_datapack.py still must not be re-run. This only raises counts; the >= 6 guarantee still needs StructurePlanner wired in. Needs a NEW world.
+- Wired (uncompiled): `AbilityAttackGoal` uses `FightTactics.stance` so owned Mythlings at <=20% HP fall back toward the owner (still fire usable moves). Target priority, friendly-fire check and group commit are not wired yet.
+- Wired (uncompiled): `world/StructureGuarantee` (registered in Mythlings.java). New world: plans 6 land spots per structure type (16 types) with `StructurePlanner`, saves them to `mythlings_structures.properties`, and pastes the type's template (`data/mythlings/structure/<type>.nbt`, from the datapack) when a player comes within 140 blocks. These are IN ADDITION to the natural random_spread ones. Needs the worldgen datapack enabled. Placement uses the 1.21-era `StructureTemplate.placeInWorld` signature (check on first build); no biome check (land only), so a shrine may land in a biome that does not suit it.
+- Wired (uncompiled): `OwnerAssistGoal` now also considers mobs near the owner that target the owner or the Mythling and picks with `FightTactics.pickTarget` (owner's attackers first). Friendly-fire check and group `commit` still not wired.
+- Wired (uncompiled): `MythlingEntity.tryAbility` skips AREA/RANGED moves for owned, unridden Mythlings when the owner or a sibling Mythling would be hit (`FightTactics.friendlyFireRisk`); it then tries again next tick (a melee/auto pick may follow). Group `commit` is still not wired. Note: `pick` is now an explicit `Optional<Ability>`.
+- New items (uncompiled): `revive_feather` (ReviveItem: use with a Sealed Orb in the other hand, sets its stored health to full; recipe feather+healing berry+glowstone dust+mythlite ingot) and `listeners_journal` (JournalItem: right-click shows caught species by rarity and the Choir count from the CaughtLog player tags; recipe book+mythlite ingot+ink sac). Models, item defs, lang, recipes and 16x16 textures added. Saddle NOT added: riding is empty-hand by design and changing that touches the ride code; decide first whether a saddle should be required.
+
+## Session 4b: roster 1158 + the Blackhole
+- **Roster grew to 1158 species** (+152 generated, `tools/roster_names3.py`, 4 per body plan, appended after the first two rosters; old species verified unchanged, old textures pixel-identical). Regenerated with `roster.py`, `gen_assets.py`, `mounts.py`, `materials.py`, `summoning.py` (`evolutions.py` was run too; it reported 214+ links and no errors). The new 152 have no hand-tuned review.
+- **Blackhole** (`blackhole`, LEGENDARY, SHADE, floating, 140/135/110/70, 4.1 blocks tall): hand-built model (`tools/blackhole.py`: lightless core in nested shells, 3 orbiting accretion rings of 42 slabs, polar jets, lit forward rim), normal + shiny textures, FX theme, 4 new moves (Gravity Well, Singularity, Spaghettify, Event Horizon, using the legendary-only DECREE/CATACLYSM animations) + Veil Mend. It is NOT part of the Choir: no shrine, sigil or summoning orb. For now it is obtained only with `/mythlings summon blackhole` (or an orb/egg you add later); a proper ritual is open. Tests adjusted: 11 legendaries, Habitat/Summon tests exempt it from the shrine/chain rules.
+- All 22+ Java suites pass and the datapack validator passes (1580). Still NOT compiled against Minecraft or seen in game; the Blackhole's ring orbit and shell sway are untested visually in game.

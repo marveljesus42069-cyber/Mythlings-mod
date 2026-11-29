@@ -11,7 +11,7 @@ import java.util.regex.*;
 public class SpawnCoverageTest {
     static void check(boolean ok, String m) { if (!ok) throw new AssertionError(m); System.out.println("ok  " + m); }
     static List<String> values(Path p) throws Exception {
-        List<String> out = new ArrayList<>(); Matcher m = Pattern.compile("\"([a-z_]+:[a-z_/]+)\"").matcher(Files.readString(p));
+        List<String> out = new ArrayList<>(); Matcher m = Pattern.compile("\"(#?[a-z_]+:[a-z_/]+)\"").matcher(Files.readString(p));
         while (m.find()) out.add(m.group(1)); return out;
     }
     public static void main(String[] a) throws Exception {
@@ -32,7 +32,7 @@ public class SpawnCoverageTest {
         for (Habitat.Rule r : Habitat.allRules()) {
             n++; boolean home = false;
             for (String tag : r.tags()) for (String b : custom.get(tag)) { perBiome.get(b).add(r.species().id()); home = true; }
-            if (!r.customOnly()) { vanillaSpecies++; for (String tag : r.tags()) for (String b : vanilla.get(tag)) { vanillaPer.merge(b, 1, Integer::sum); home = true; } }
+            if (!r.customOnly()) { if (r.band() != Habitat.Band.REALM) vanillaSpecies++; for (String tag : r.tags()) for (String b : vanilla.get(tag)) { vanillaPer.merge(b, 1, Integer::sum); home = true; } }
             if (!home) { homeless++; System.out.println("   homeless: " + r.species().id()); }
         }
         check(homeless == 0, "every one of " + n + " naturally spawning species has at least one biome to live in");

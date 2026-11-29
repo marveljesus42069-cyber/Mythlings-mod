@@ -1,14 +1,14 @@
 {
- "structures": [
-  {
-   "structure": "mythlings:shrine_dawnspire",
-   "weight": 1
+  "structures": [
+    {
+      "structure": "mythlings:shrine_dawnspire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 11,
+    "separation": 5,
+    "salt": 2101
   }
- ],
- "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 14,
-  "separation": 6,
-  "salt": 2101
- }
 }

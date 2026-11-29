@@ -168,7 +168,7 @@ public final class RideController {
         if (to == RidePhase.TAKEOFF) m.playSound(SoundEvents.ENDER_DRAGON_FLAP, 1.2f, 0.9f);
         if (to == RidePhase.LANDING) {
             m.playSound(SoundEvents.GENERIC_BIG_FALL, 0.9f, 0.8f);
-            if (m.level() instanceof ServerLevel sl) sl.sendParticles(net.minecraft.core.particles.ParticleTypes.CLOUD, m.getX(), m.getY() + 0.1, m.getZ(), 10, m.getBbWidth() * 0.4, 0.05, m.getBbWidth() * 0.4, 0.02);
+            if (m.level() instanceof ServerLevel sl) sl.sendParticles(dev.mythlings.world.MythFx.gust(), m.getX(), m.getY() + 0.1, m.getZ(), 10, m.getBbWidth() * 0.4, 0.05, m.getBbWidth() * 0.4, 0.02);
         }
     }
 

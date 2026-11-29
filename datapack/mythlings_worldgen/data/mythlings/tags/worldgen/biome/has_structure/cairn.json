@@ -1,7 +1,7 @@
 {
- "replace": false,
- "values": [
-  "mythlings:cragwhistle_peaks",
-  "mythlings:plushfold_downs"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:cragwhistle_peaks",
+    "mythlings:plushfold_downs"
+  ]
 }

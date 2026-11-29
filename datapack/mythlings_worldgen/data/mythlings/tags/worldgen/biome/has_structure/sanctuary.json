@@ -1,7 +1,7 @@
 {
- "replace": false,
- "values": [
-  "mythlings:dawnspire_isles",
-  "mythlings:lullabloom_meadow"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:dawnspire_isles",
+    "mythlings:lullabloom_meadow"
+  ]
 }

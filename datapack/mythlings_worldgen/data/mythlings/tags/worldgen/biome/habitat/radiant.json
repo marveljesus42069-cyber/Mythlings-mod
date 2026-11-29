@@ -1,10 +1,10 @@
 {
- "replace": false,
- "values": [
-  "mythlings:lullabloom_meadow",
-  "mythlings:glimmerfen",
-  "mythlings:dawnspire_isles",
-  "mythlings:sunken_choir",
-  "mythlings:lanternroot_caverns"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:lullabloom_meadow",
+    "mythlings:glimmerfen",
+    "mythlings:dawnspire_isles",
+    "mythlings:sunken_choir",
+    "mythlings:lanternroot_caverns"
+  ]
 }

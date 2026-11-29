@@ -85,6 +85,11 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Four eyes, no known origin. It phases through the air in short jumps, and poison simply does not take.",
             "plasma_orb", "xeno_pulse", "phase_lunge", "tendril_lash", "bio_shell", "spore_mend");
 
+        // ---- The Blackhole: a hole in the Hum (legendary, not part of the Choir). No natural spawn; see README for how it is obtained. ----
+        add("blackhole", "Blackhole", MythType.SHADE, Rarity.LEGENDARY, 140, 135, 110, 70, 2.8f, 4.1f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Not a note and not a rest: the place where the song falls out of the world. It does not hate you. It only pulls.",
+            "gravity_well", "singularity", "spaghettify", "event_horizon", "veil_mend");
+
         // <generated:species-calls>
         roster0();
         roster1();
@@ -92,6 +97,13 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         roster3();
         roster4();
         roster5();
+        roster6();
+        roster7();
+        roster8();
+        roster9();
+        roster10();
+        roster11();
+        roster12();
     // </generated:species-calls>
     }
     // <generated:species-methods>
@@ -1098,6 +1110,1284 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Peeks out of its jagged crown and chirps. Turns evenings into small parades.", "gleam_gavotte", "halo_bonk", "lantern_lob", "wick_flare");
         add("ovalo", "Ovalo", MythType.NORMAL, Rarity.UNCOMMON, 17, 45, 56, 68, 0.7f, 1.1f, Temperament.CURIOUS, MoveStyle.HOP,
             "Hatched yesterday and has opinions already. Collects shiny pebbles and forgets where.", "tackle", "stink_eye", "ruckus", "scuffle");
+        add("squishwick", "Squishwick", MythType.TIDE, Rarity.UNCOMMON, 27, 56, 52, 61, 0.8f, 0.8f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Mostly goo, partly opinion. Burbles when it is thinking.", "pearl_pop", "belly_wave", "sunbeam_sip", "bubble_barge");
+        add("dribbzy", "Dribbzy", MythType.TIDE, Rarity.EPIC, 32, 72, 61, 74, 1.2f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A lump that thinks it is a hero. Follows puddles like they are friends.", "bubble_barge", "whirlpool_waltz", "ink_blot", "drizzle_burst");
+        add("blupula", "Blupula", MythType.TIDE, Rarity.UNCOMMON, 29, 61, 52, 60, 0.7f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A lump that thinks it is a hero. Burbles when it is thinking.", "splash", "whirlpool_waltz", "sting_tendril", "bubble_barge", "tide_nap");
+        add("squishzy", "Squishzy", MythType.VENOM, Rarity.RARE, 31, 62, 57, 68, 0.8f, 0.9f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Mostly goo, partly opinion. Sulks when its tricks do not work.", "nibble_nip", "gas_giggle", "slime_stomp", "fever_gaze", "sleep_it_off");
+        add("plopwick", "Plopwick", MythType.SHADE, Rarity.COMMON, 21, 53, 54, 45, 0.8f, 0.8f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Mostly goo, partly opinion. Is always three steps behind its own shadow.", "pounce_in_dark", "nightmare_nibble", "zip_dash", "shock_waltz");
+        add("dribboodle", "Dribboodle", MythType.NORMAL, Rarity.RARE, 31, 73, 71, 60, 0.8f, 0.8f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Wobbles first and asks questions never. Smells faintly of warm bread.", "mega_sneeze", "noodle_slap", "pustule_pop", "stink_eye", "brace_up");
+        add("sloshwick", "Sloshwick", MythType.TIDE, Rarity.UNCOMMON, 26, 53, 54, 56, 0.8f, 0.9f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Mostly goo, partly opinion. Follows puddles like they are friends.", "whirlpool_waltz", "ink_blot", "boo_stomp", "wet_noodle", "kelp_cloak");
+        add("bloopbert", "Bloopbert", MythType.TIDE, Rarity.UNCOMMON, 28, 51, 51, 57, 0.9f, 0.8f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Wobbles first and asks questions never. Burbles when it is thinking.", "arc_flick", "bubble_barge", "pearl_pop", "whirlpool_waltz", "bubble_mend");
+        add("mushkin", "Mushkin", MythType.VENOM, Rarity.EPIC, 36, 81, 65, 68, 0.9f, 0.9f, Temperament.SHY, MoveStyle.WADDLE,
+            "Wobbles first and asks questions never. Leaves a faint green shimmer on the ground.", "pounce_and_pout", "gas_giggle", "drool_dart", "gooey_grab");
+        add("splodkin", "Splodkin", MythType.SHADE, Rarity.COMMON, 21, 51, 49, 46, 0.5f, 0.8f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A lump that thinks it is a hero. Is always three steps behind its own shadow.", "tangle_stomp", "creep_nibble", "umbrage_spin", "shadow_sneeze", "dream_sip");
+        add("blupkin", "Blupkin", MythType.SHADE, Rarity.UNCOMMON, 30, 57, 58, 53, 0.7f, 0.8f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "A lump that thinks it is a hero. Prefers the second row of anything.", "pounce_in_dark", "umbrage_spin", "whisper_beam", "pillow_bonk");
+        add("gloopzy", "Gloopzy", MythType.NORMAL, Rarity.UNCOMMON, 27, 55, 60, 59, 0.9f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Wobbles first and asks questions never. Collects shiny pebbles and forgets where.", "pebble_flick", "belly_flop", "whisper_beam", "tantrum");
+        add("dribbington", "Dribbington", MythType.TIDE, Rarity.UNCOMMON, 26, 54, 54, 51, 0.8f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Mostly goo, partly opinion. Spits water at arguments.", "squirt", "fin_flick", "splash", "whirlpool_waltz");
+        add("chubworth", "Chubworth", MythType.GROVE, Rarity.UNCOMMON, 22, 47, 63, 45, 1.3f, 1.4f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Stands up straight for photos and nothing else. Sprouts something new every morning.", "branch_swat", "crumble_cannon", "moss_slosh", "spore_sprinkle");
+        add("rotunario", "Rotunario", MythType.NORMAL, Rarity.UNCOMMON, 31, 52, 71, 47, 0.8f, 1.2f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Stands up straight for photos and nothing else. Collects shiny pebbles and forgets where.", "confetti_pop", "ruckus", "steamroll", "spore_sprinkle");
+        add("stubario", "Stubario", MythType.NORMAL, Rarity.UNCOMMON, 24, 54, 55, 48, 0.8f, 1.4f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Too round to fall over, too proud to admit it. Smells faintly of warm bread.", "belly_flop", "mega_sneeze", "ruckus", "stink_eye", "snack_break");
+        add("pudworth", "Pudworth", MythType.NORMAL, Rarity.COMMON, 25, 45, 54, 37, 1.0f, 1.4f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Stands up straight for photos and nothing else. Likes being counted, loudly.", "steamroll", "ruckus", "vine_lash", "stink_eye");
+        add("stublump", "Stublump", MythType.GROVE, Rarity.COMMON, 25, 52, 57, 40, 0.9f, 1.5f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Too round to fall over, too proud to admit it. Naps through spring and wakes for autumn.", "seed_spit", "petal_storm", "creeper_trip", "vine_lash");
+        add("podgelump", "Podgelump", MythType.NORMAL, Rarity.UNCOMMON, 27, 55, 58, 48, 0.8f, 1.2f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "A round little walker with big feelings. Likes being counted, loudly.", "stink_eye", "scuffle", "bonfire_stomp", "hot_potato");
+        add("chubby", "Chubby", MythType.NORMAL, Rarity.UNCOMMON, 30, 54, 70, 46, 1.1f, 1.3f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "A round little walker with big feelings. Collects shiny pebbles and forgets where.", "spit_wad", "hot_potato", "tantrum", "belly_flop", "snack_break");
+        add("barrellump", "Barrellump", MythType.TIDE, Rarity.RARE, 34, 58, 78, 59, 1.0f, 0.9f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Stands up straight for photos and nothing else. Always slightly damp, always cheerful.", "ink_blot", "sting_tendril", "ember_spit", "belly_wave");
+        add("rotunkins", "Rotunkins", MythType.FLAME, Rarity.EPIC, 37, 84, 84, 63, 0.8f, 1.4f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Too round to fall over, too proud to admit it. Sneezes sparks when it gets excited.", "backdraft", "flare_gun", "hot_potato", "wick_flare");
+        add("rotunworth", "Rotunworth", MythType.NORMAL, Rarity.COMMON, 24, 49, 51, 39, 1.1f, 1.3f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Too round to fall over, too proud to admit it. Naps in sunbeams and calls it training.", "tantrum", "belly_flop", "tackle", "confetti_pop");
+        add("bunington", "Bunington", MythType.NORMAL, Rarity.RARE, 31, 57, 70, 60, 0.7f, 1.0f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A round little walker with big feelings. Smells faintly of warm bread.", "tantrum", "ruckus", "steamroll", "spit_wad", "snack_break");
+        add("chublump", "Chublump", MythType.FLAME, Rarity.COMMON, 21, 47, 59, 43, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "A round little walker with big feelings. Sneezes sparks when it gets excited.", "singe", "flare_gun", "fireball_burp", "bonfire_stomp");
+        add("tubkins", "Tubkins", MythType.FLAME, Rarity.COMMON, 23, 45, 61, 44, 1.0f, 1.3f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Too round to fall over, too proud to admit it. Hums softly while it glows.", "hot_potato", "backdraft", "ash_fling", "flare_gun", "hearth_hug");
+        add("bulkwick", "Bulkwick", MythType.STONE, Rarity.COMMON, 21, 45, 58, 34, 1.2f, 0.9f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A sturdy four-legged trundler. Grows moss in a very particular place.", "tremor_tap", "geode_lob", "grit_grind", "cold_snap", "moss_over");
+        add("hulkstomp", "Hulkstomp", MythType.GROVE, Rarity.UNCOMMON, 24, 56, 64, 38, 1.4f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A sturdy four-legged trundler. Naps through spring and wakes for autumn.", "vine_lash", "tremor_tap", "crumble_cannon", "thorn_toss", "bark_up");
+        add("stompford", "Stompford", MythType.STONE, Rarity.UNCOMMON, 25, 62, 69, 45, 1.5f, 0.8f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A sturdy four-legged trundler. Hums low when it is content.", "gravel_gob", "tangle_stomp", "rubble_rumble", "quarry_quake", "moss_over");
+        add("burlstomp", "Burlstomp", MythType.STONE, Rarity.COMMON, 22, 48, 53, 33, 1.5f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stubborn, loyal and heavier than it looks. Grows moss in a very particular place.", "pebble_punch", "rockslide_rush", "crumble_cannon", "grindstone_spin", "stoneface");
+        add("hulkwick", "Hulkwick", MythType.FLAME, Rarity.RARE, 32, 68, 72, 48, 1.5f, 1.3f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stubborn, loyal and heavier than it looks. Hums softly while it glows.", "singe", "ash_fling", "wick_flare", "backdraft");
+        add("bramhoof", "Bramhoof", MythType.GROVE, Rarity.EPIC, 35, 74, 82, 51, 1.2f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Moves like a wheelbarrow with a plan. Naps through spring and wakes for autumn.", "tangle_stomp", "spore_sprinkle", "sprout_ram", "seed_spit");
+        add("brunford", "Brunford", MythType.NORMAL, Rarity.UNCOMMON, 24, 56, 58, 39, 1.5f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "A sturdy four-legged trundler. Naps in sunbeams and calls it training.", "tackle", "spit_wad", "ruckus", "bubble_barge");
+        add("trudback", "Trudback", MythType.FLAME, Rarity.COMMON, 24, 55, 55, 40, 1.5f, 0.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Moves like a wheelbarrow with a plan. Hums softly while it glows.", "flare_gun", "stink_eye", "smoulder_nuzzle", "tantrum");
+        add("plodhoof", "Plodhoof", MythType.GROVE, Rarity.UNCOMMON, 24, 63, 66, 39, 1.2f, 0.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A sturdy four-legged trundler. Sprouts something new every morning.", "belly_wave", "whirlpool_waltz", "vine_lash", "moss_slosh", "bark_up");
+        add("cragford", "Cragford", MythType.FLAME, Rarity.UNCOMMON, 25, 63, 64, 44, 1.6f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Moves like a wheelbarrow with a plan. Warms cold hands without being asked.", "wax_drip", "kindle_rush", "fireball_burp", "heat_shimmer", "stoke");
+        add("gruffback", "Gruffback", MythType.GROVE, Rarity.RARE, 31, 69, 76, 40, 1.5f, 1.2f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A sturdy four-legged trundler. Tends moss on its own back.", "bonfire_stomp", "root_slam", "thorn_toss", "bramble_hug");
+        add("bramwick", "Bramwick", MythType.NORMAL, Rarity.COMMON, 24, 52, 47, 35, 1.5f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Moves like a wheelbarrow with a plan. Naps in sunbeams and calls it training.", "pollen_puff", "steamroll", "confetti_pop", "petal_storm", "brace_up");
+        add("thudford", "Thudford", MythType.NORMAL, Rarity.UNCOMMON, 25, 63, 72, 38, 1.2f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Moves like a wheelbarrow with a plan. Smells faintly of warm bread.", "stink_eye", "tantrum", "mega_sneeze", "steamroll");
+        add("galestep", "Galestep", MythType.SHADE, Rarity.UNCOMMON, 16, 53, 34, 75, 2.0f, 0.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Circles you twice before deciding. Is always three steps behind its own shadow.", "gloom_slick", "creep_nibble", "boo_stomp", "lights_out");
+        add("galeador", "Galeador", MythType.FROST, Rarity.UNCOMMON, 16, 51, 45, 84, 1.9f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Lean, quick and permanently late. Frosts the grass where it sleeps.", "icicle_poke", "hail_hurl", "glide_tackle", "cold_snap");
+        add("skimette", "Skimette", MythType.SPARK, Rarity.UNCOMMON, 18, 58, 39, 78, 2.0f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "All legs and long tail, and it knows it. Makes your hair stand on end, fondly.", "whisper_beam", "jolt_jab", "umbrage_spin", "ball_lightning");
+        add("zipador", "Zipador", MythType.FROST, Rarity.RARE, 24, 66, 48, 95, 1.8f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Circles you twice before deciding. Frosts the grass where it sleeps.", "shiver_wave", "cold_snap", "snowball_toss", "slush_slap", "frost_coat");
+        add("vaultstep", "Vaultstep", MythType.SPARK, Rarity.RARE, 18, 60, 46, 95, 1.9f, 1.3f, Temperament.SHY, MoveStyle.WALK,
+            "Lean, quick and permanently late. Zips off at the first loud noise.", "thunder_hiccup", "storm_sneeze", "gust_flap", "jolt_jab", "capacitor_nap");
+    }
+    private static void roster6() {
+        add("dartelle", "Dartelle", MythType.FROST, Rarity.RARE, 20, 58, 40, 94, 1.8f, 1.3f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Lean, quick and permanently late. Breathes tiny clouds when it laughs.", "hail_hurl", "snowball_toss", "noggin_bonk", "cold_snap");
+        add("dashette", "Dashette", MythType.FLAME, Rarity.RARE, 18, 65, 42, 86, 1.8f, 1.2f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Lean, quick and permanently late. Leaves tiny scorch marks on its favourite things.", "flare_gun", "smoulder_nuzzle", "heat_shimmer", "ember_spit");
+        add("lungestep", "Lungestep", MythType.SHADE, Rarity.RARE, 22, 62, 46, 95, 1.8f, 1.4f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "All legs and long tail, and it knows it. Dims nearby torches by accident.", "whisper_beam", "nightmare_nibble", "puddle_lunge", "umbrage_spin");
+        add("galeling", "Galeling", MythType.SHADE, Rarity.COMMON, 13, 42, 30, 72, 2.0f, 0.9f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "All legs and long tail, and it knows it. Is always three steps behind its own shadow.", "sulk_slam", "lights_out", "gloom_grab", "shadow_sneeze", "dream_sip");
+        add("sprintstep", "Sprintstep", MythType.GALE, Rarity.RARE, 21, 72, 44, 95, 1.9f, 1.2f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Lean, quick and permanently late. Hates standing still in the wind.", "whirl_swipe", "twister_toss", "gust_flap", "cotton_gust");
+        add("boundador", "Boundador", MythType.SPARK, Rarity.COMMON, 13, 47, 30, 62, 1.7f, 1.1f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Lean, quick and permanently late. Crackles when it is nervous.", "cold_snap", "storm_sneeze", "slither_shock", "thunder_hiccup");
+        add("galeette", "Galeette", MythType.GALE, Rarity.RARE, 19, 62, 46, 81, 1.8f, 1.3f, Temperament.SHY, MoveStyle.WALK,
+            "Circles you twice before deciding. Rides every breeze it finds.", "cotton_gust", "whirl_swipe", "flutter_bump", "dust_devil", "cloud_cuddle");
+        add("ziphare", "Ziphare", MythType.GALE, Rarity.COMMON, 14, 46, 37, 69, 2.0f, 1.3f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Circles you twice before deciding. Hates standing still in the wind.", "breeze_burst", "dive_peck", "singe", "feather_dart");
+        add("tweetling", "Tweetling", MythType.NORMAL, Rarity.RARE, 24, 61, 57, 89, 1.0f, 1.1f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Hops everywhere out of principle. Collects shiny pebbles and forgets where.", "jolt_jab", "confetti_pop", "tackle", "tantrum");
+        add("peeplet", "Peeplet", MythType.FROST, Rarity.COMMON, 16, 45, 41, 67, 0.8f, 0.6f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Collects snowflakes in its fur.", "noodle_slap", "glide_tackle", "hail_hurl", "ruckus");
+        add("plucklet", "Plucklet", MythType.FROST, Rarity.RARE, 24, 56, 51, 79, 0.9f, 1.1f, Temperament.SHY, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Shivers even in summer.", "noggin_bonk", "snowdrift_slam", "flurry_pop", "sleet_spit");
+        add("chirrkin", "Chirrkin", MythType.GALE, Rarity.RARE, 24, 65, 52, 93, 0.9f, 1.1f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Flaps for emphasis, not lift. Rides every breeze it finds.", "singe", "heat_shimmer", "talon_tap", "wind_whistle", "tuck_and_drift");
+        add("pipette", "Pipette", MythType.RADIANT, Rarity.COMMON, 16, 45, 38, 71, 1.0f, 0.9f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Turns evenings into small parades.", "twinkle_spit", "dazzle_dash", "wick_flare", "kindle_rush", "glow_nap");
+        add("downwick", "Downwick", MythType.GALE, Rarity.RARE, 24, 55, 54, 83, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Hates standing still in the wind.", "cold_snap", "wind_whistle", "whirl_swipe", "shiver_wave", "tuck_and_drift");
+        add("squeaksy", "Squeaksy", MythType.RADIANT, Rarity.COMMON, 18, 44, 40, 70, 0.9f, 1.0f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Glints whenever someone looks its way.", "ribbon_lash", "prism_pew", "sunburst", "halo_bonk");
+        add("trillard", "Trillard", MythType.FLAME, Rarity.UNCOMMON, 20, 57, 51, 75, 0.8f, 0.8f, Temperament.SHY, MoveStyle.HOP,
+            "Hops everywhere out of principle. Leaves tiny scorch marks on its favourite things.", "kindle_rush", "wind_whistle", "backdraft", "ember_spit", "hearth_hug");
+        add("pluckard", "Pluckard", MythType.FLAME, Rarity.UNCOMMON, 20, 49, 46, 90, 0.9f, 0.7f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Hops everywhere out of principle. Warms cold hands without being asked.", "smoulder_nuzzle", "bonfire_stomp", "confetti_pop", "wax_drip");
+        add("peepard", "Peepard", MythType.NORMAL, Rarity.RARE, 21, 55, 55, 86, 0.9f, 1.0f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Flaps for emphasis, not lift. Likes being counted, loudly.", "scuffle", "mega_sneeze", "hot_potato", "confetti_pop");
+        add("chirrette", "Chirrette", MythType.NORMAL, Rarity.EPIC, 27, 67, 54, 95, 0.8f, 0.6f, Temperament.SHY, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Smells faintly of warm bread.", "pebble_flick", "scuffle", "stink_eye", "ruckus");
+        add("clucklet", "Clucklet", MythType.GALE, Rarity.COMMON, 17, 39, 34, 62, 0.9f, 0.7f, Temperament.SHY, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Rides every breeze it finds.", "sunburst", "lantern_lob", "wind_whistle", "flutter_bump");
+        add("tweetwick", "Tweetwick", MythType.NORMAL, Rarity.COMMON, 19, 47, 43, 67, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "A round bird that has given up on flying gracefully. Naps in sunbeams and calls it training.", "scuffle", "pebble_flick", "pillow_bonk", "mega_sneeze", "brace_up");
+        add("marshley", "Marshley", MythType.SPARK, Rarity.COMMON, 17, 46, 36, 80, 0.8f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Stands on one leg and judges you. Zips off at the first loud noise.", "pop_rocks", "jolt_jab", "arc_flick", "zip_dash", "static_cling");
+        add("tallton", "Tallton", MythType.GALE, Rarity.COMMON, 17, 46, 34, 74, 0.8f, 1.7f, Temperament.SHY, MoveStyle.WALK,
+            "Stands on one leg and judges you. Rides every breeze it finds.", "feather_dart", "gust_flap", "flutter_bump", "pinfeather_pop", "cloud_cuddle");
+        add("tallwick", "Tallwick", MythType.TIDE, Rarity.EPIC, 21, 67, 50, 95, 0.8f, 1.4f, Temperament.SHY, MoveStyle.WALK,
+            "Elegant until it sneezes. Always slightly damp, always cheerful.", "pearl_pop", "whirlpool_waltz", "dribble_dunk", "updraft_slam", "tide_nap");
+        add("slenderard", "Slenderard", MythType.GROVE, Rarity.UNCOMMON, 18, 55, 38, 74, 0.8f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Elegant until it sneezes. Naps through spring and wakes for autumn.", "leaf_whap", "gust_flap", "moss_slosh", "updraft_slam");
+        add("longard", "Longard", MythType.RADIANT, Rarity.UNCOMMON, 19, 52, 37, 85, 0.8f, 1.8f, Temperament.SHY, MoveStyle.WALK,
+            "Elegant until it sneezes. Glints whenever someone looks its way.", "halo_bonk", "sunburst", "gleam_gavotte", "twinkle_spit", "glow_nap");
+        add("wadeella", "Wadeella", MythType.RADIANT, Rarity.UNCOMMON, 21, 62, 40, 83, 0.8f, 2.0f, Temperament.SHY, MoveStyle.WALK,
+            "Elegant until it sneezes. Turns evenings into small parades.", "halo_bonk", "twinkle_spit", "glitter_spin", "dazzle_dash");
+        add("spindlwick", "Spindlwick", MythType.GALE, Rarity.COMMON, 13, 45, 27, 66, 0.8f, 1.5f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Elegant until it sneezes. Hates standing still in the wind.", "breeze_burst", "dive_peck", "gust_flap", "feather_dart", "cloud_cuddle");
+        add("wadeard", "Wadeard", MythType.SPARK, Rarity.COMMON, 14, 48, 30, 74, 0.8f, 1.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stands on one leg and judges you. Makes your hair stand on end, fondly.", "sting_tendril", "jolt_jab", "belly_wave", "thunder_hiccup");
+        add("slenderton", "Slenderton", MythType.RADIANT, Rarity.RARE, 21, 65, 36, 95, 0.8f, 2.3f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Elegant until it sneezes. Throws sparkles when proud.", "ribbon_lash", "storm_sneeze", "lantern_lob", "glitter_spin", "glow_nap");
+        add("wadewick", "Wadewick", MythType.RADIANT, Rarity.RARE, 20, 60, 43, 95, 0.8f, 2.3f, Temperament.SHY, MoveStyle.WALK,
+            "Stands on one leg and judges you. Throws sparkles when proud.", "gleam_gavotte", "squirt", "ribbon_lash", "sparkle_pop");
+        add("stiltley", "Stiltley", MythType.TIDE, Rarity.COMMON, 16, 42, 29, 68, 0.8f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Elegant until it sneezes. Burbles when it is thinking.", "whirl_swipe", "wet_noodle", "splash", "drizzle_burst");
+        add("spindlton", "Spindlton", MythType.GALE, Rarity.COMMON, 13, 47, 29, 69, 0.8f, 1.5f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "Stalks about on legs that are mostly legs. Rides every breeze it finds.", "gust_flap", "wind_whistle", "feather_dart", "flutter_bump");
+        add("spindlora", "Spindlora", MythType.GROVE, Rarity.UNCOMMON, 19, 51, 37, 92, 0.8f, 1.3f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Stalks about on legs that are mostly legs. Naps through spring and wakes for autumn.", "leaf_whap", "spore_sprinkle", "talon_tap", "sunbeam_sip", "bark_up");
+        add("hissard", "Hissard", MythType.SHADE, Rarity.RARE, 22, 82, 42, 81, 1.9f, 0.4f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "A scarf with a bad attitude. Sulks in the dark and giggles when found.", "storm_sneeze", "gloom_grab", "nightmare_nibble", "shock_waltz", "wisp_away");
+        add("coilette", "Coilette", MythType.SHADE, Rarity.COMMON, 15, 59, 35, 57, 2.0f, 0.4f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Pours itself across the ground. Prefers the second row of anything.", "gas_giggle", "pounce_in_dark", "slime_stomp", "whisper_beam", "wisp_away");
+        add("hissling", "Hissling", MythType.SHADE, Rarity.COMMON, 17, 50, 32, 64, 1.9f, 0.6f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Moves in an S and thinks in a Z. Sulks in the dark and giggles when found.", "boo_stomp", "pounce_in_dark", "wick_flare", "shadow_sneeze", "dream_sip");
+        add("zigette", "Zigette", MythType.TIDE, Rarity.COMMON, 15, 56, 40, 60, 2.0f, 0.6f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Moves in an S and thinks in a Z. Follows puddles like they are friends.", "brine_bolt", "squirt", "drizzle_burst", "dribble_dunk", "bubble_mend");
+        add("slithora", "Slithora", MythType.SPARK, Rarity.RARE, 18, 75, 47, 79, 2.0f, 0.7f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "A scarf with a bad attitude. Zips off at the first loud noise.", "zap", "lights_out", "shock_waltz", "static_nip", "static_cling");
+        add("scarfwyrm", "Scarfwyrm", MythType.TIDE, Rarity.COMMON, 14, 53, 26, 59, 2.0f, 0.4f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Pours itself across the ground. Follows puddles like they are friends.", "wet_noodle", "gas_giggle", "whirlpool_waltz", "ink_blot", "kelp_cloak");
+        add("slinkous", "Slinkous", MythType.VENOM, Rarity.UNCOMMON, 16, 58, 34, 67, 1.9f, 0.4f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "A scarf with a bad attitude. Leaves a faint green shimmer on the ground.", "gas_giggle", "tail_prick", "fever_gaze", "thorn_toss");
+        add("vipora", "Vipora", MythType.SHADE, Rarity.RARE, 18, 72, 42, 75, 2.0f, 0.6f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Moves in an S and thinks in a Z. Dims nearby torches by accident.", "puddle_lunge", "sulk_slam", "umbrage_spin", "whisper_beam");
+        add("zigwyrm", "Zigwyrm", MythType.VENOM, Rarity.EPIC, 20, 85, 47, 86, 1.9f, 0.6f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Pours itself across the ground. Sulks when its tricks do not work.", "nibble_nip", "lights_out", "gloom_slick", "toxic_spit", "rubbery_hide");
+        add("coilling", "Coilling", MythType.FLAME, Rarity.UNCOMMON, 18, 68, 38, 82, 2.0f, 0.6f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Moves in an S and thinks in a Z. Warms cold hands without being asked.", "sunbeam_sip", "fireball_burp", "tangle_stomp", "kindle_rush");
+        add("coilora", "Coilora", MythType.VENOM, Rarity.EPIC, 22, 79, 49, 95, 2.0f, 0.6f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Moves in an S and thinks in a Z. Not as dangerous as it pretends.", "spore_burst", "fever_gaze", "gooey_grab", "mist_mutter", "rubbery_hide");
+        add("coilex", "Coilex", MythType.FLAME, Rarity.COMMON, 15, 52, 31, 60, 2.0f, 0.6f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Moves in an S and thinks in a Z. Hums softly while it glows.", "flare_gun", "wick_flare", "heat_shimmer", "kindle_rush", "stoke");
+        add("zigous", "Zigous", MythType.VENOM, Rarity.EPIC, 24, 81, 48, 91, 1.9f, 0.4f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Pours itself across the ground. Is proud of its own smell.", "lights_out", "umbrage_spin", "gooey_grab", "fever_gaze", "rubbery_hide");
+        add("fuzzling", "Fuzzling", MythType.VENOM, Rarity.UNCOMMON, 30, 48, 60, 57, 1.6f, 0.4f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "Dreams of being something with wings. Leaves a faint green shimmer on the ground.", "spore_burst", "nibble_nip", "gooey_grab", "toxic_spit", "sleep_it_off");
+        add("segmlet", "Segmlet", MythType.VENOM, Rarity.EPIC, 37, 69, 82, 71, 2.0f, 0.8f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "Dreams of being something with wings. Not as dangerous as it pretends.", "tail_prick", "slime_stomp", "nibble_nip", "mist_mutter");
+        add("silkington", "Silkington", MythType.GROVE, Rarity.COMMON, 23, 41, 53, 44, 1.6f, 0.4f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "A stack of fuzzy segments marching in step. Smells of rain on leaves.", "pounce_and_pout", "sprout_ram", "tangle_stomp", "moss_slosh", "bark_up");
+        add("munchkin", "Munchkin", MythType.GROVE, Rarity.EPIC, 39, 58, 77, 67, 2.0f, 0.4f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Eats, naps, eats again, repeats. Smells of rain on leaves.", "sprout_ram", "pollen_puff", "petal_storm", "root_slam");
+        add("crawlkin", "Crawlkin", MythType.GROVE, Rarity.COMMON, 25, 45, 57, 44, 1.6f, 0.6f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "Eats, naps, eats again, repeats. Sprouts something new every morning.", "tangle_stomp", "pustule_pop", "moss_slosh", "sprout_ram");
+        add("gorgola", "Gorgola", MythType.VENOM, Rarity.UNCOMMON, 25, 46, 64, 45, 2.0f, 0.8f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "A stack of fuzzy segments marching in step. Leaves a faint green shimmer on the ground.", "fever_gaze", "pustule_pop", "toxic_spit", "pounce_and_pout", "sleep_it_off");
+        add("segmworth", "Segmworth", MythType.GALE, Rarity.UNCOMMON, 28, 49, 58, 51, 2.0f, 0.8f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "A stack of fuzzy segments marching in step. Leaves a swirl of leaves behind.", "cotton_gust", "breeze_burst", "bramble_hug", "dive_peck", "cloud_cuddle");
+        add("crawllet", "Crawllet", MythType.VENOM, Rarity.COMMON, 25, 40, 48, 43, 2.0f, 0.7f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Eats, naps, eats again, repeats. Leaves a faint green shimmer on the ground.", "slime_stomp", "gooey_grab", "pustule_pop", "mist_mutter");
+        add("silkling", "Silkling", MythType.NORMAL, Rarity.UNCOMMON, 30, 51, 55, 49, 1.6f, 0.8f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "A stack of fuzzy segments marching in step. Likes being counted, loudly.", "tantrum", "spit_wad", "ruckus", "belly_flop");
+        add("wrigglby", "Wrigglby", MythType.RADIANT, Rarity.COMMON, 26, 41, 56, 44, 2.0f, 0.6f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "Eats, naps, eats again, repeats. Turns evenings into small parades.", "dazzle_dash", "glitter_spin", "lantern_lob", "sunburst", "glow_nap");
+        add("gorglet", "Gorglet", MythType.GROVE, Rarity.UNCOMMON, 29, 49, 61, 47, 2.0f, 0.8f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Eats, naps, eats again, repeats. Tends moss on its own back.", "pollen_puff", "pustule_pop", "gas_giggle", "creeper_trip", "bark_up");
+        add("silkkin", "Silkkin", MythType.RADIANT, Rarity.COMMON, 29, 47, 51, 50, 2.0f, 0.4f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Eats, naps, eats again, repeats. Throws sparkles when proud.", "glint_nudge", "glitter_spin", "dazzle_dash", "twinkle_spit");
+        add("chompby", "Chompby", MythType.NORMAL, Rarity.UNCOMMON, 26, 46, 59, 57, 2.0f, 0.4f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Eats, naps, eats again, repeats. Collects shiny pebbles and forgets where.", "noodle_slap", "tantrum", "ruckus", "pebble_flick");
+        add("brinekin", "Brinekin", MythType.FROST, Rarity.RARE, 28, 62, 54, 78, 0.9f, 1.5f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "A fish that left the water and kept the attitude. Frosts the grass where it sleeps.", "icicle_poke", "snowdrift_slam", "cold_snap", "hail_hurl", "hibernate_hum");
+        add("gilllet", "Gilllet", MythType.SPARK, Rarity.UNCOMMON, 21, 52, 43, 61, 1.0f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "A fish that left the water and kept the attitude. Zips off at the first loud noise.", "zap", "arc_flick", "storm_sneeze", "jolt_jab");
+        add("brineard", "Brineard", MythType.SPARK, Rarity.RARE, 29, 63, 61, 74, 1.0f, 1.4f, Temperament.SHY, MoveStyle.WADDLE,
+            "Gasps dramatically but never actually suffers. Zips off at the first loud noise.", "fizzle_bolt", "storm_sneeze", "squirt", "zip_dash");
+        add("scalelet", "Scalelet", MythType.VENOM, Rarity.EPIC, 27, 69, 73, 77, 1.1f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "A fish that left the water and kept the attitude. Is proud of its own smell.", "boo_stomp", "pounce_and_pout", "drool_dart", "umbrage_spin", "rubbery_hide");
+        add("koiette", "Koiette", MythType.VENOM, Rarity.UNCOMMON, 21, 65, 53, 66, 1.1f, 1.4f, Temperament.SHY, MoveStyle.WADDLE,
+            "Flops purposefully on two small legs. Leaves a faint green shimmer on the ground.", "gooey_grab", "whisper_beam", "mist_mutter", "gas_giggle", "sleep_it_off");
+        add("troutlet", "Troutlet", MythType.SPARK, Rarity.COMMON, 19, 49, 47, 60, 1.1f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Flops purposefully on two small legs. Can never stay quiet for long.", "zap", "pop_rocks", "zip_dash", "icicle_poke", "static_cling");
+        add("brineette", "Brineette", MythType.FROST, Rarity.RARE, 24, 57, 57, 72, 1.0f, 1.1f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "A fish that left the water and kept the attitude. Shivers even in summer.", "slush_slap", "toxic_spit", "snowball_toss", "cold_snap");
+        add("koiley", "Koiley", MythType.TIDE, Rarity.UNCOMMON, 21, 54, 53, 65, 1.1f, 1.4f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Gasps dramatically but never actually suffers. Always slightly damp, always cheerful.", "drizzle_burst", "slush_slap", "splash", "dribble_dunk");
+        add("koiard", "Koiard", MythType.VENOM, Rarity.EPIC, 28, 75, 65, 90, 1.1f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Flops purposefully on two small legs. Not as dangerous as it pretends.", "umbrage_spin", "gooey_grab", "drool_dart", "slime_stomp", "rubbery_hide");
+        add("bassington", "Bassington", MythType.VENOM, Rarity.EPIC, 26, 62, 69, 81, 0.8f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Flops purposefully on two small legs. Sulks when its tricks do not work.", "slime_stomp", "nibble_nip", "gooey_grab", "barb_barrage");
+        add("finington", "Finington", MythType.FROST, Rarity.RARE, 28, 71, 61, 78, 1.1f, 1.4f, Temperament.SHY, MoveStyle.WADDLE,
+            "A fish that left the water and kept the attitude. Breathes tiny clouds when it laughs.", "flurry_pop", "icicle_poke", "snowdrift_slam", "snowball_toss");
+        add("gillington", "Gillington", MythType.SHADE, Rarity.UNCOMMON, 26, 58, 58, 58, 1.0f, 1.3f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Flops purposefully on two small legs. Sulks in the dark and giggles when found.", "whisper_beam", "whirlpool_waltz", "pounce_in_dark", "sting_tendril");
+        add("perchlet", "Perchlet", MythType.VENOM, Rarity.UNCOMMON, 22, 56, 56, 58, 1.1f, 1.4f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Gasps dramatically but never actually suffers. Not as dangerous as it pretends.", "barb_barrage", "pounce_and_pout", "nibble_nip", "gas_giggle", "rubbery_hide");
+        add("tendrina", "Tendrina", MythType.FROST, Rarity.RARE, 23, 65, 46, 88, 0.7f, 1.3f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Glows when it is happy and when it is not. Frosts the grass where it sleeps.", "flurry_pop", "shiver_wave", "glide_tackle", "snowball_toss", "hibernate_hum");
+        add("gloamula", "Gloamula", MythType.FROST, Rarity.COMMON, 19, 48, 30, 66, 0.7f, 1.2f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Glows when it is happy and when it is not. Collects snowflakes in its fur.", "glide_tackle", "hail_hurl", "halo_bonk", "sunburst", "frost_coat");
+        add("swishcap", "Swishcap", MythType.TIDE, Rarity.COMMON, 19, 52, 31, 60, 0.7f, 1.4f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Drifts as if the air were slow water. Always slightly damp, always cheerful.", "shiver_wave", "bubble_barge", "noggin_bonk", "pearl_pop", "tide_nap");
+        add("gelabel", "Gelabel", MythType.TIDE, Rarity.EPIC, 26, 71, 53, 89, 0.6f, 1.2f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Glows when it is happy and when it is not. Always slightly damp, always cheerful.", "whirlpool_waltz", "wet_noodle", "splash", "prism_pew", "bubble_mend");
+        add("pulseette", "Pulseette", MythType.SPARK, Rarity.RARE, 23, 68, 42, 77, 0.8f, 1.4f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Drifts as if the air were slow water. Can never stay quiet for long.", "thunder_hiccup", "tail_prick", "spore_burst", "slither_shock", "capacitor_nap");
+        add("bellabel", "Bellabel", MythType.FROST, Rarity.RARE, 26, 61, 45, 85, 0.5f, 1.2f, Temperament.SHY, MoveStyle.FLOAT,
+            "Drifts as if the air were slow water. Shivers even in summer.", "wet_noodle", "flurry_pop", "cold_snap", "noggin_bonk", "hibernate_hum");
+        add("swishling", "Swishling", MythType.SPARK, Rarity.UNCOMMON, 21, 60, 37, 67, 0.6f, 1.2f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Glows when it is happy and when it is not. Zips off at the first loud noise.", "zip_dash", "shock_waltz", "jolt_jab", "thunder_hiccup");
+        add("wibbina", "Wibbina", MythType.SHADE, Rarity.UNCOMMON, 25, 63, 42, 73, 0.6f, 1.1f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "A bell of jelly trailing ribbons. Sulks in the dark and giggles when found.", "shadow_sneeze", "gloom_slick", "creep_nibble", "umbrage_spin");
+        add("pulseabel", "Pulseabel", MythType.RADIANT, Rarity.COMMON, 19, 46, 37, 59, 0.7f, 1.2f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Drifts as if the air were slow water. Throws sparkles when proud.", "lights_out", "dazzle_dash", "sulk_slam", "twinkle_spit", "glow_nap");
+        add("wibbling", "Wibbling", MythType.SPARK, Rarity.COMMON, 19, 57, 31, 70, 0.5f, 1.2f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Drifts as if the air were slow water. Zips off at the first loud noise.", "storm_sneeze", "zip_dash", "pearl_pop", "zap");
+        add("wibbabel", "Wibbabel", MythType.VENOM, Rarity.COMMON, 16, 40, 32, 62, 0.7f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Glows when it is happy and when it is not. Not as dangerous as it pretends.", "mist_mutter", "gooey_grab", "tail_prick", "spore_burst");
+        add("bellcap", "Bellcap", MythType.VENOM, Rarity.COMMON, 20, 48, 33, 71, 0.7f, 1.4f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Drifts as if the air were slow water. Sulks when its tricks do not work.", "cold_snap", "drool_dart", "gooey_grab", "shiver_wave");
+        add("floatabel", "Floatabel", MythType.SPARK, Rarity.UNCOMMON, 22, 55, 32, 74, 0.7f, 1.2f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "A bell of jelly trailing ribbons. Crackles when it is nervous.", "pop_rocks", "zip_dash", "static_nip", "arc_flick");
+        add("spookette", "Spookette", MythType.SHADE, Rarity.COMMON, 16, 54, 25, 69, 0.7f, 1.5f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Is always three steps behind its own shadow.", "hot_potato", "gloom_slick", "gloom_grab", "wick_flare");
+        add("hollowick", "Hollowick", MythType.FROST, Rarity.COMMON, 18, 55, 28, 76, 0.7f, 1.5f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Breathes tiny clouds when it laughs.", "snowball_toss", "slush_slap", "lights_out", "umbrage_spin", "frost_coat");
+        add("gloamling", "Gloamling", MythType.SHADE, Rarity.COMMON, 15, 55, 25, 66, 0.7f, 1.0f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Dims nearby torches by accident.", "gloom_grab", "dusk_spit", "pounce_in_dark", "boo_stomp");
+        add("shiversy", "Shiversy", MythType.NORMAL, Rarity.COMMON, 14, 52, 28, 69, 0.8f, 1.4f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Half a sheet and half a secret. Smells faintly of warm bread.", "ruckus", "tantrum", "pebble_flick", "scuffle", "brace_up");
+    }
+    private static void roster7() {
+        add("whisperra", "Whisperra", MythType.RADIANT, Rarity.COMMON, 18, 56, 31, 72, 0.7f, 1.4f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Passes through rooms and apologises to nobody. Throws sparkles when proud.", "ribbon_lash", "flurry_pop", "sunburst", "prism_pew");
+        add("paleulum", "Paleulum", MythType.FLAME, Rarity.COMMON, 15, 52, 31, 70, 0.7f, 1.3f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Warms cold hands without being asked.", "bonfire_stomp", "singe", "ash_fling", "dazzle_dash", "hearth_hug");
+        add("booington", "Booington", MythType.FROST, Rarity.RARE, 23, 82, 43, 91, 0.5f, 1.5f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Passes through rooms and apologises to nobody. Collects snowflakes in its fur.", "umbrage_spin", "frost_breath", "lights_out", "glide_tackle", "frost_coat");
+        add("hauntulum", "Hauntulum", MythType.SHADE, Rarity.RARE, 21, 70, 36, 94, 0.5f, 1.6f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Passes through rooms and apologises to nobody. Dims nearby torches by accident.", "boo_stomp", "gloom_slick", "umbrage_spin", "creep_nibble", "wisp_away");
+        add("shiverette", "Shiverette", MythType.RADIANT, Rarity.RARE, 19, 72, 41, 95, 0.5f, 1.3f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Makes a faint bell sound when it hops.", "ribbon_lash", "prism_pew", "sunburst", "glitter_spin");
+        add("palewick", "Palewick", MythType.SHADE, Rarity.COMMON, 14, 48, 28, 69, 0.7f, 1.4f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Half a sheet and half a secret. Prefers the second row of anything.", "boo_stomp", "whisper_beam", "puddle_lunge", "lights_out");
+        add("murmette", "Murmette", MythType.FLAME, Rarity.COMMON, 15, 49, 31, 73, 0.7f, 1.1f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Leaves tiny scorch marks on its favourite things.", "heat_shimmer", "ember_spit", "smoulder_nuzzle", "wax_drip");
+        add("vaporwick", "Vaporwick", MythType.SHADE, Rarity.UNCOMMON, 16, 56, 29, 84, 0.7f, 1.2f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Passes through rooms and apologises to nobody. Prefers the second row of anything.", "ribbon_lash", "puddle_lunge", "shadow_sneeze", "umbrage_spin");
+        add("whisperette", "Whisperette", MythType.NORMAL, Rarity.UNCOMMON, 19, 58, 31, 92, 0.7f, 1.4f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Smells faintly of warm bread.", "flurry_pop", "ruckus", "noodle_slap", "stink_eye", "snack_break");
+        add("glimer", "Glimer", MythType.GALE, Rarity.EPIC, 18, 61, 44, 95, 1.1f, 0.9f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Four wings, zero sense of direction. Leaves a swirl of leaves behind.", "cotton_gust", "talon_tap", "dive_peck", "breeze_burst", "cloud_cuddle");
+        add("buzzkin", "Buzzkin", MythType.FLAME, Rarity.RARE, 20, 58, 42, 95, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Hums a tune it forgot the end of. Hums softly while it glows.", "hot_potato", "heat_shimmer", "kindle_rush", "wax_drip", "stoke");
+        add("humle", "Humle", MythType.GALE, Rarity.RARE, 18, 51, 36, 95, 1.2f, 0.6f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Hums a tune it forgot the end of. Rides every breeze it finds.", "cotton_gust", "sprout_ram", "talon_tap", "breeze_burst", "cloud_cuddle");
+        add("whirrfly", "Whirrfly", MythType.SPARK, Rarity.COMMON, 15, 46, 31, 79, 1.2f, 0.6f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Hums a tune it forgot the end of. Can never stay quiet for long.", "static_nip", "storm_sneeze", "zap", "ball_lightning", "static_cling");
+        add("thrumbug", "Thrumbug", MythType.VENOM, Rarity.COMMON, 13, 43, 33, 84, 0.9f, 0.6f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Buzzes in lazy circles around nothing. Leaves a faint green shimmer on the ground.", "tail_prick", "mist_mutter", "spore_burst", "nibble_nip");
+        add("bumbler", "Bumbler", MythType.GALE, Rarity.UNCOMMON, 18, 53, 35, 95, 1.1f, 1.0f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Four wings, zero sense of direction. Whistles a tune it made up.", "talon_tap", "updraft_slam", "smoulder_nuzzle", "feather_dart");
+        add("bumblzy", "Bumblzy", MythType.RADIANT, Rarity.UNCOMMON, 14, 47, 36, 84, 1.3f, 0.7f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Buzzes in lazy circles around nothing. Turns evenings into small parades.", "gooey_grab", "sparkle_pop", "glitter_spin", "halo_bonk");
+        add("glimle", "Glimle", MythType.SPARK, Rarity.COMMON, 12, 44, 29, 78, 1.2f, 1.1f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Buzzes in lazy circles around nothing. Makes your hair stand on end, fondly.", "jolt_jab", "pop_rocks", "static_nip", "fizzle_bolt");
+        add("zingette", "Zingette", MythType.GALE, Rarity.UNCOMMON, 15, 47, 32, 84, 1.2f, 1.0f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Four wings, zero sense of direction. Rides every breeze it finds.", "twister_toss", "talon_tap", "pop_rocks", "gust_flap");
+        add("thrumette", "Thrumette", MythType.GROVE, Rarity.UNCOMMON, 13, 47, 37, 83, 1.1f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Four wings, zero sense of direction. Naps through spring and wakes for autumn.", "lantern_lob", "pollen_puff", "bramble_hug", "root_slam", "photosynth_nap");
+        add("bumblle", "Bumblle", MythType.GROVE, Rarity.UNCOMMON, 15, 47, 39, 89, 1.3f, 0.7f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Four wings, zero sense of direction. Smells of rain on leaves.", "leaf_whap", "slime_stomp", "thorn_toss", "gas_giggle");
+        add("humette", "Humette", MythType.SPARK, Rarity.EPIC, 22, 65, 49, 95, 0.9f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Four wings, zero sense of direction. Crackles when it is nervous.", "thunder_hiccup", "jolt_jab", "zap", "pop_rocks");
+        add("skeeter", "Skeeter", MythType.GROVE, Rarity.COMMON, 14, 51, 32, 76, 0.9f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Buzzes in lazy circles around nothing. Sprouts something new every morning.", "root_slam", "sunbeam_sip", "branch_swat", "nibble_nip");
+        add("eightwick", "Eightwick", MythType.VENOM, Rarity.EPIC, 22, 72, 54, 95, 0.5f, 1.0f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Not as dangerous as it pretends.", "sulk_slam", "fever_gaze", "pounce_and_pout", "boo_stomp");
+        add("tanglster", "Tanglster", MythType.VENOM, Rarity.RARE, 23, 79, 49, 85, 0.5f, 1.0f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Is proud of its own smell.", "nibble_nip", "mist_mutter", "gearbox_grind", "pressure_release", "rubbery_hide");
+        add("creepster", "Creepster", MythType.GEAR, Rarity.RARE, 21, 63, 44, 81, 0.5f, 1.0f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Oils itself with berry juice.", "rev_and_ram", "rivet_rattle", "sprocket_snap", "clatter_clap");
+        add("creepby", "Creepby", MythType.FROST, Rarity.UNCOMMON, 16, 57, 44, 64, 0.9f, 1.0f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Frosts the grass where it sleeps.", "snowball_toss", "snowdrift_slam", "gearbox_grind", "icicle_poke");
+        add("eightby", "Eightby", MythType.GROVE, Rarity.RARE, 19, 73, 49, 86, 0.4f, 1.1f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Watches from corners, mostly out of shyness. Naps through spring and wakes for autumn.", "sprout_ram", "thorn_toss", "petal_storm", "chain_flail");
+        add("tanglkin", "Tanglkin", MythType.GROVE, Rarity.UNCOMMON, 17, 66, 43, 63, 0.5f, 0.7f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Smells of rain on leaves.", "sunbeam_sip", "root_slam", "branch_swat", "tangle_stomp", "bark_up");
+        add("silkola", "Silkola", MythType.VENOM, Rarity.COMMON, 15, 51, 39, 71, 0.5f, 0.7f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Eight legs and a plan for each of them. Leaves a faint green shimmer on the ground.", "toxic_spit", "gas_giggle", "gooey_grab", "pounce_and_pout");
+        add("tanglola", "Tanglola", MythType.GEAR, Rarity.UNCOMMON, 18, 52, 41, 72, 0.5f, 0.7f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Watches from corners, mostly out of shyness. Ticks softly while it thinks.", "chain_flail", "pustule_pop", "pounce_and_pout", "rivet_rattle");
+        add("danglkin", "Danglkin", MythType.SHADE, Rarity.UNCOMMON, 20, 61, 41, 70, 0.5f, 1.0f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Prefers the second row of anything.", "lights_out", "gas_giggle", "pounce_in_dark", "shadow_sneeze", "wisp_away");
+        add("tanglling", "Tanglling", MythType.FROST, Rarity.RARE, 19, 68, 49, 80, 0.5f, 0.8f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Eight legs and a plan for each of them. Frosts the grass where it sleeps.", "snowball_toss", "cold_snap", "tail_prick", "glide_tackle", "frost_coat");
+        add("weavwick", "Weavwick", MythType.GROVE, Rarity.COMMON, 16, 58, 41, 63, 0.9f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Eight legs and a plan for each of them. Sprouts something new every morning.", "spore_sprinkle", "branch_swat", "root_slam", "seed_spit");
+        add("lurkby", "Lurkby", MythType.SHADE, Rarity.COMMON, 16, 52, 44, 66, 0.5f, 0.7f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Watches from corners, mostly out of shyness. Sulks in the dark and giggles when found.", "piston_punch", "creep_nibble", "pressure_release", "shadow_sneeze", "wisp_away");
+        add("eightster", "Eightster", MythType.GROVE, Rarity.COMMON, 17, 60, 41, 57, 0.5f, 0.7f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Naps through spring and wakes for autumn.", "petal_storm", "pressure_release", "pollen_puff", "vine_lash");
+        add("tidelet", "Tidelet", MythType.GEAR, Rarity.UNCOMMON, 22, 71, 76, 27, 1.4f, 0.9f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Sidesteps through trouble claws first. Ticks softly while it thinks.", "sprocket_snap", "clatter_clap", "rivet_rattle", "ink_blot");
+        add("barnlet", "Barnlet", MythType.GEAR, Rarity.COMMON, 21, 59, 69, 27, 1.4f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "A tiny fortress with opinions. Oils itself with berry juice.", "smoulder_nuzzle", "chain_flail", "pressure_release", "steam_squeak");
+        add("pincerington", "Pincerington", MythType.FLAME, Rarity.COMMON, 16, 57, 60, 23, 1.5f, 1.0f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Sidesteps through trouble claws first. Warms cold hands without being asked.", "backdraft", "ash_fling", "hot_potato", "heat_shimmer");
+        add("clackot", "Clackot", MythType.GEAR, Rarity.RARE, 27, 80, 90, 33, 1.4f, 0.9f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Never loses a screw, just misplaces it.", "gearbox_grind", "cog_catapult", "sprocket_snap", "pressure_release", "clank_guard");
+        add("pincerlet", "Pincerlet", MythType.GEAR, Rarity.UNCOMMON, 20, 71, 73, 25, 1.5f, 0.9f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Sidesteps through trouble claws first. Never loses a screw, just misplaces it.", "pressure_release", "dribble_dunk", "piston_punch", "steam_squeak");
+        add("scuttlard", "Scuttlard", MythType.GEAR, Rarity.EPIC, 28, 92, 95, 37, 1.4f, 0.9f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Oils itself with berry juice.", "chain_flail", "hot_potato", "pressure_release", "cog_catapult");
+        add("sidllet", "Sidllet", MythType.FLAME, Rarity.EPIC, 32, 95, 93, 33, 1.5f, 1.0f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Sidesteps through trouble claws first. Hums softly while it glows.", "hot_potato", "kindle_rush", "fireball_burp", "bonfire_stomp", "stoke");
+        add("pinchard", "Pinchard", MythType.FROST, Rarity.COMMON, 20, 56, 67, 28, 1.5f, 0.9f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Sidesteps through trouble claws first. Shivers even in summer.", "quarry_quake", "hail_hurl", "crumble_cannon", "slush_slap", "frost_coat");
+        add("brackot", "Brackot", MythType.TIDE, Rarity.UNCOMMON, 24, 68, 78, 30, 1.5f, 0.9f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "A tiny fortress with opinions. Follows puddles like they are friends.", "brine_bolt", "fin_flick", "noggin_bonk", "shiver_wave");
+        add("scuttllet", "Scuttllet", MythType.STONE, Rarity.COMMON, 21, 60, 69, 28, 1.5f, 0.9f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Grows moss in a very particular place.", "rubble_rumble", "shiver_wave", "dust_cough", "snowdrift_slam", "moss_over");
+        add("tideot", "Tideot", MythType.GEAR, Rarity.RARE, 27, 87, 81, 32, 1.5f, 0.9f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Rattles with joy and with worry.", "piston_punch", "snowdrift_slam", "bolt_bark", "cold_snap", "overwind");
+        add("sniplet", "Sniplet", MythType.STONE, Rarity.RARE, 21, 78, 78, 29, 1.5f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Counts its own pebbles twice.", "crumble_cannon", "rubble_rumble", "belly_wave", "tremor_tap");
+        add("sidlby", "Sidlby", MythType.STONE, Rarity.UNCOMMON, 25, 77, 72, 31, 1.5f, 1.1f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "A tiny fortress with opinions. Counts its own pebbles twice.", "fireball_burp", "heat_shimmer", "crumble_cannon", "grit_grind", "shell_up");
+        add("plodox", "Plodox", MythType.RADIANT, Rarity.RARE, 30, 54, 95, 23, 0.8f, 1.0f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Slow, shiny and in no hurry whatsoever. Glints whenever someone looks its way.", "lantern_lob", "halo_bonk", "sunburst", "gooey_grab");
+        add("whorlina", "Whorlina", MythType.TIDE, Rarity.RARE, 26, 47, 95, 24, 0.9f, 1.0f, Temperament.SHY, MoveStyle.WADDLE,
+            "Carries its house and all of its worries. Always slightly damp, always cheerful.", "barb_barrage", "pustule_pop", "pearl_pop", "wet_noodle");
+        add("glistbert", "Glistbert", MythType.RADIANT, Rarity.COMMON, 22, 37, 78, 15, 0.8f, 1.0f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Slow, shiny and in no hurry whatsoever. Makes a faint bell sound when it hops.", "slime_stomp", "sparkle_pop", "glint_nudge", "pounce_and_pout");
+        add("spiralwick", "Spiralwick", MythType.RADIANT, Rarity.UNCOMMON, 25, 51, 95, 19, 0.8f, 1.0f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Carries its house and all of its worries. Throws sparkles when proud.", "prism_pew", "lantern_lob", "sunburst", "glint_nudge");
+        add("shellox", "Shellox", MythType.STONE, Rarity.UNCOMMON, 26, 54, 95, 22, 0.9f, 1.1f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Slow, shiny and in no hurry whatsoever. Counts its own pebbles twice.", "root_slam", "spore_sprinkle", "gravel_gob", "pincer_pinch");
+        add("trailston", "Trailston", MythType.GROVE, Rarity.COMMON, 19, 40, 80, 18, 0.8f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Leaves a gentle sparkle behind. Naps through spring and wakes for autumn.", "petal_storm", "prism_pew", "bramble_hug", "seed_spit");
+        add("plodbert", "Plodbert", MythType.GROVE, Rarity.UNCOMMON, 27, 46, 95, 20, 0.8f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Slow, shiny and in no hurry whatsoever. Tends moss on its own back.", "sprout_ram", "brine_bolt", "whirlpool_waltz", "pollen_puff");
+        add("creepling", "Creepling", MythType.GROVE, Rarity.EPIC, 37, 66, 95, 27, 0.8f, 0.9f, Temperament.SHY, MoveStyle.WADDLE,
+            "Slow, shiny and in no hurry whatsoever. Sprouts something new every morning.", "branch_swat", "moss_slosh", "crumble_cannon", "tremor_tap");
+        add("mucilette", "Mucilette", MythType.STONE, Rarity.UNCOMMON, 27, 59, 95, 24, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Leaves a gentle sparkle behind. Grows moss in a very particular place.", "grit_grind", "halo_bonk", "gravel_gob", "sunburst", "shell_up");
+        add("coilwick", "Coilwick", MythType.VENOM, Rarity.UNCOMMON, 28, 53, 90, 22, 0.8f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Carries its house and all of its worries. Not as dangerous as it pretends.", "nibble_nip", "drool_dart", "pustule_pop", "rubble_rumble");
+        add("mucilox", "Mucilox", MythType.VENOM, Rarity.UNCOMMON, 23, 45, 95, 22, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Leaves a gentle sparkle behind. Sulks when its tricks do not work.", "mist_mutter", "pustule_pop", "pounce_and_pout", "fever_gaze");
+        add("trailette", "Trailette", MythType.STONE, Rarity.RARE, 27, 55, 95, 21, 0.8f, 0.9f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Carries its house and all of its worries. Grows moss in a very particular place.", "pebble_punch", "quarry_quake", "gravel_gob", "crumble_cannon");
+        add("creepbert", "Creepbert", MythType.TIDE, Rarity.UNCOMMON, 31, 53, 95, 22, 0.8f, 1.0f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Leaves a gentle sparkle behind. Always slightly damp, always cheerful.", "belly_wave", "wet_noodle", "pincer_pinch", "squirt", "bubble_mend");
+        add("mycelby", "Mycelby", MythType.RADIANT, Rarity.COMMON, 22, 43, 53, 46, 0.5f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Keeps tidy gills and untidy secrets. Makes a faint bell sound when it hops.", "pillow_bonk", "prism_pew", "gleam_gavotte", "glint_nudge");
+        add("truffby", "Truffby", MythType.VENOM, Rarity.EPIC, 34, 74, 83, 72, 0.8f, 1.2f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A cap on legs that gets lost in damp places. Leaves a faint green shimmer on the ground.", "mist_mutter", "pounce_and_pout", "moss_slosh", "slime_stomp", "sleep_it_off");
+        add("puffkin", "Puffkin", MythType.VENOM, Rarity.COMMON, 19, 43, 54, 55, 0.6f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Releases a puff when startled, then looks sorry. Sulks when its tricks do not work.", "confetti_pop", "slime_stomp", "gooey_grab", "mist_mutter");
+        add("toadette", "Toadette", MythType.NORMAL, Rarity.EPIC, 35, 65, 95, 66, 0.6f, 1.2f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Keeps tidy gills and untidy secrets. Naps in sunbeams and calls it training.", "noodle_slap", "confetti_pop", "pillow_bonk", "ruckus", "snack_break");
+        add("mossette", "Mossette", MythType.VENOM, Rarity.RARE, 26, 61, 79, 63, 0.5f, 1.2f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Releases a puff when startled, then looks sorry. Leaves a faint green shimmer on the ground.", "mist_mutter", "gooey_grab", "nibble_nip", "spore_burst");
+        add("gillby", "Gillby", MythType.VENOM, Rarity.UNCOMMON, 23, 50, 71, 56, 0.6f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Keeps tidy gills and untidy secrets. Leaves a faint green shimmer on the ground.", "pustule_pop", "gooey_grab", "mist_mutter", "scuffle", "sleep_it_off");
+        add("capling", "Capling", MythType.VENOM, Rarity.UNCOMMON, 24, 61, 65, 56, 0.6f, 0.9f, Temperament.SHY, MoveStyle.WADDLE,
+            "Releases a puff when startled, then looks sorry. Not as dangerous as it pretends.", "barb_barrage", "gooey_grab", "petal_storm", "spore_sprinkle");
+        add("sporeington", "Sporeington", MythType.VENOM, Rarity.COMMON, 25, 44, 61, 43, 0.8f, 1.2f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A cap on legs that gets lost in damp places. Sulks when its tricks do not work.", "pustule_pop", "prism_pew", "drool_dart", "gooey_grab", "sleep_it_off");
+        add("chantby", "Chantby", MythType.RADIANT, Rarity.COMMON, 20, 37, 53, 42, 0.7f, 1.1f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "A cap on legs that gets lost in damp places. Makes a faint bell sound when it hops.", "glint_nudge", "sunburst", "sparkle_pop", "dazzle_dash");
+        add("fungington", "Fungington", MythType.RADIANT, Rarity.UNCOMMON, 23, 53, 70, 50, 0.6f, 1.2f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Keeps tidy gills and untidy secrets. Turns evenings into small parades.", "ruckus", "ribbon_lash", "pebble_flick", "sparkle_pop");
+        add("puffling", "Puffling", MythType.SHADE, Rarity.COMMON, 23, 50, 54, 51, 0.6f, 1.4f, Temperament.SHY, MoveStyle.WADDLE,
+            "A cap on legs that gets lost in damp places. Sulks in the dark and giggles when found.", "umbrage_spin", "pillow_bonk", "nightmare_nibble", "sulk_slam");
+        add("fungoid", "Fungoid", MythType.GROVE, Rarity.COMMON, 21, 42, 51, 42, 0.5f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "Keeps tidy gills and untidy secrets. Tends moss on its own back.", "glitter_spin", "creeper_trip", "sunbeam_sip", "prism_pew", "photosynth_nap");
+        add("puffby", "Puffby", MythType.GROVE, Rarity.UNCOMMON, 26, 50, 67, 53, 0.6f, 0.9f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Keeps tidy gills and untidy secrets. Sprouts something new every morning.", "root_slam", "bramble_hug", "thorn_toss", "seed_spit");
+        add("boughton", "Boughton", MythType.FLAME, Rarity.EPIC, 43, 76, 95, 46, 1.1f, 1.4f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A stump that decided to go for a walk. Hums softly while it glows.", "singe", "ash_fling", "crumble_cannon", "tremor_tap");
+        add("heartby", "Heartby", MythType.GROVE, Rarity.RARE, 38, 62, 80, 35, 1.3f, 1.4f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "A stump that decided to go for a walk. Naps through spring and wakes for autumn.", "petal_storm", "kindle_rush", "creeper_trip", "seed_spit");
+        add("cedarwick", "Cedarwick", MythType.FLAME, Rarity.UNCOMMON, 30, 59, 71, 30, 1.2f, 1.2f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Roots tapping softly on the ground. Warms cold hands without being asked.", "tremor_tap", "ember_spit", "grit_grind", "singe");
+        add("burlard", "Burlard", MythType.GROVE, Rarity.UNCOMMON, 28, 57, 76, 28, 1.1f, 1.3f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Roots tapping softly on the ground. Naps through spring and wakes for autumn.", "thorn_toss", "spore_sprinkle", "sprout_ram", "wick_flare", "bark_up");
+        add("sapby", "Sapby", MythType.STONE, Rarity.COMMON, 31, 46, 69, 29, 1.1f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Speaks only in creaks, quite sincerely. Hums low when it is content.", "smoulder_nuzzle", "grit_grind", "dust_cough", "bonfire_stomp");
+        add("acornton", "Acornton", MythType.STONE, Rarity.EPIC, 43, 74, 94, 40, 1.1f, 1.7f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A stump that decided to go for a walk. Grows moss in a very particular place.", "pebble_punch", "pincer_pinch", "tremor_tap", "crumble_cannon");
+        add("boughby", "Boughby", MythType.GALE, Rarity.UNCOMMON, 34, 48, 79, 31, 1.1f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A stump that decided to go for a walk. Rides every breeze it finds.", "dive_peck", "gust_flap", "cotton_gust", "whirl_swipe");
+        add("burlton", "Burlton", MythType.STONE, Rarity.UNCOMMON, 31, 59, 83, 33, 1.1f, 1.5f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Speaks only in creaks, quite sincerely. Counts its own pebbles twice.", "pincer_pinch", "geode_lob", "rockslide_rush", "quarry_quake");
+        add("barkard", "Barkard", MythType.GROVE, Rarity.UNCOMMON, 29, 64, 79, 30, 1.1f, 1.4f, Temperament.SHY, MoveStyle.WALK,
+            "Speaks only in creaks, quite sincerely. Smells of rain on leaves.", "sprout_ram", "grindstone_spin", "gravel_gob", "moss_slosh", "photosynth_nap");
+        add("rootby", "Rootby", MythType.SHADE, Rarity.UNCOMMON, 28, 48, 77, 33, 1.1f, 1.5f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Speaks only in creaks, quite sincerely. Sulks in the dark and giggles when found.", "whisper_beam", "creep_nibble", "grindstone_spin", "quarry_quake");
+        add("gnarlley", "Gnarlley", MythType.SHADE, Rarity.RARE, 35, 64, 76, 33, 1.1f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Speaks only in creaks, quite sincerely. Prefers the second row of anything.", "puddle_lunge", "dusk_spit", "umbrage_spin", "gloom_slick");
+        add("sapley", "Sapley", MythType.FLAME, Rarity.UNCOMMON, 29, 49, 75, 28, 1.2f, 1.3f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A stump that decided to go for a walk. Leaves tiny scorch marks on its favourite things.", "wick_flare", "fireball_burp", "singe", "sulk_slam");
+        add("gnarlling", "Gnarlling", MythType.GROVE, Rarity.COMMON, 28, 48, 74, 28, 1.1f, 1.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Speaks only in creaks, quite sincerely. Tends moss on its own back.", "petal_storm", "moss_slosh", "pollen_puff", "leaf_whap", "bark_up");
+        add("crumbax", "Crumbax", MythType.FROST, Rarity.COMMON, 26, 54, 67, 15, 1.2f, 1.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stacked, stubborn and slow to move. Shivers even in summer.", "chill_nudge", "cold_snap", "icicle_poke", "frost_breath");
+        add("gravbert", "Gravbert", MythType.STONE, Rarity.UNCOMMON, 25, 61, 80, 15, 1.1f, 1.4f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "Stacked, stubborn and slow to move. Hums low when it is content.", "tremor_tap", "crumble_cannon", "rockslide_rush", "geode_lob", "moss_over");
+        add("rubbleola", "Rubbleola", MythType.FROST, Rarity.EPIC, 37, 95, 95, 21, 1.2f, 1.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stacked, stubborn and slow to move. Breathes tiny clouds when it laughs.", "noggin_bonk", "frost_breath", "cold_snap", "flurry_pop", "frost_coat");
+    }
+    private static void roster8() {
+        add("cairnbert", "Cairnbert", MythType.FROST, Rarity.COMMON, 25, 62, 64, 16, 1.1f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A heap of rubble with manners. Collects snowflakes in its fur.", "cold_snap", "icicle_poke", "noggin_bonk", "snowball_toss", "frost_coat");
+        add("gravling", "Gravling", MythType.FROST, Rarity.UNCOMMON, 28, 69, 84, 21, 0.9f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A heap of rubble with manners. Shivers even in summer.", "glide_tackle", "hail_hurl", "boo_stomp", "umbrage_spin");
+        add("bouldington", "Bouldington", MythType.STONE, Rarity.COMMON, 22, 56, 61, 15, 0.9f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Rumbles when pleased, rumbles louder when not. Sinks in mud and does not mind.", "hot_potato", "backdraft", "grit_grind", "dust_cough");
+        add("granitby", "Granitby", MythType.SHADE, Rarity.COMMON, 23, 59, 70, 16, 1.0f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Rumbles when pleased, rumbles louder when not. Dims nearby torches by accident.", "boo_stomp", "nightmare_nibble", "gloom_grab", "gloom_slick", "wisp_away");
+        add("bouldbert", "Bouldbert", MythType.FROST, Rarity.COMMON, 23, 64, 73, 15, 1.2f, 1.2f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A heap of rubble with manners. Frosts the grass where it sleeps.", "noggin_bonk", "snowball_toss", "boo_stomp", "whisper_beam");
+        add("crumbby", "Crumbby", MythType.FLAME, Rarity.COMMON, 23, 52, 64, 15, 1.2f, 1.5f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Rumbles when pleased, rumbles louder when not. Warms cold hands without being asked.", "whisper_beam", "smoulder_nuzzle", "ash_fling", "heat_shimmer", "stoke");
+        add("rubbleling", "Rubbleling", MythType.FROST, Rarity.COMMON, 25, 64, 74, 15, 1.1f, 1.3f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "Rumbles when pleased, rumbles louder when not. Frosts the grass where it sleeps.", "hail_hurl", "chill_nudge", "bolt_bark", "cold_snap", "hibernate_hum");
+        add("crumbola", "Crumbola", MythType.STONE, Rarity.COMMON, 22, 55, 65, 17, 1.1f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stacked, stubborn and slow to move. Counts its own pebbles twice.", "chain_flail", "clatter_clap", "grit_grind", "dust_cough");
+        add("cairnling", "Cairnling", MythType.STONE, Rarity.RARE, 39, 83, 95, 20, 1.2f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A heap of rubble with manners. Hums low when it is content.", "rubble_rumble", "grindstone_spin", "gloom_slick", "gravel_gob");
+        add("bedrockton", "Bedrockton", MythType.STONE, Rarity.COMMON, 29, 64, 71, 15, 1.2f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A heap of rubble with manners. Grows moss in a very particular place.", "quarry_quake", "tremor_tap", "pebble_punch", "gravel_gob");
+        add("cumulet", "Cumulet", MythType.TIDE, Rarity.EPIC, 27, 79, 51, 94, 0.9f, 1.0f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Drizzles when it feels left out. Spits water at arguments.", "wet_noodle", "splash", "belly_wave", "dribble_dunk", "tide_nap");
+        add("squallet", "Squallet", MythType.FROST, Rarity.RARE, 22, 60, 42, 80, 0.7f, 1.0f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Drizzles when it feels left out. Breathes tiny clouds when it laughs.", "sleet_spit", "updraft_slam", "breeze_burst", "slush_slap", "frost_coat");
+        add("hazeia", "Hazeia", MythType.GALE, Rarity.COMMON, 17, 43, 30, 65, 0.8f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Hates standing still in the wind.", "belly_wave", "cotton_gust", "whirl_swipe", "drizzle_burst");
+        add("mistling", "Mistling", MythType.TIDE, Rarity.EPIC, 23, 65, 46, 95, 0.8f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Follows puddles like they are friends.", "pearl_pop", "fin_flick", "dribble_dunk", "drizzle_burst");
+        add("gustette", "Gustette", MythType.SPARK, Rarity.UNCOMMON, 18, 55, 37, 79, 0.8f, 0.8f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "A small cloud with a smaller storm inside. Crackles when it is nervous.", "static_nip", "noggin_bonk", "pop_rocks", "fizzle_bolt", "capacitor_nap");
+        add("vaporling", "Vaporling", MythType.SPARK, Rarity.COMMON, 17, 46, 29, 58, 1.0f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Drizzles when it feels left out. Crackles when it is nervous.", "squirt", "belly_wave", "ball_lightning", "tangle_zap");
+        add("cirrly", "Cirrly", MythType.TIDE, Rarity.COMMON, 16, 45, 29, 68, 0.8f, 1.1f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Always slightly damp, always cheerful.", "splash", "wet_noodle", "zip_dash", "whirlpool_waltz");
+        add("drizzet", "Drizzet", MythType.GALE, Rarity.COMMON, 18, 46, 29, 74, 0.8f, 0.8f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Drizzles when it feels left out. Leaves a swirl of leaves behind.", "gust_flap", "noggin_bonk", "pinfeather_pop", "dive_peck", "tuck_and_drift");
+        add("mizzling", "Mizzling", MythType.SPARK, Rarity.COMMON, 17, 44, 35, 75, 0.8f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Can never stay quiet for long.", "zap", "twinkle_spit", "zip_dash", "shock_waltz");
+        add("billowet", "Billowet", MythType.FROST, Rarity.EPIC, 26, 84, 52, 95, 0.7f, 1.1f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Shivers even in summer.", "shiver_wave", "chill_nudge", "flurry_pop", "slush_slap", "hibernate_hum");
+        add("cirray", "Cirray", MythType.SPARK, Rarity.EPIC, 24, 71, 47, 95, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Drizzles when it feels left out. Zips off at the first loud noise.", "storm_sneeze", "thunder_hiccup", "slither_shock", "fizzle_bolt");
+        add("hazeet", "Hazeet", MythType.FROST, Rarity.RARE, 21, 65, 37, 92, 1.0f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "A small cloud with a smaller storm inside. Frosts the grass where it sleeps.", "sleet_spit", "chill_nudge", "cold_snap", "icicle_poke", "hibernate_hum");
+        add("squallwisp", "Squallwisp", MythType.SPARK, Rarity.RARE, 22, 68, 46, 94, 0.8f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Crackles when it is nervous.", "pop_rocks", "arc_flick", "zap", "jolt_jab");
+        add("wickette", "Wickette", MythType.GEAR, Rarity.COMMON, 15, 38, 35, 64, 0.5f, 1.3f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Clinks happily with every step. Ticks softly while it thinks.", "cog_catapult", "rivet_rattle", "gearbox_grind", "piston_punch");
+        add("gleamer", "Gleamer", MythType.FLAME, Rarity.COMMON, 16, 49, 38, 61, 0.4f, 1.2f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "A lantern that learned to hop. Leaves tiny scorch marks on its favourite things.", "prism_pew", "hot_potato", "bonfire_stomp", "fireball_burp", "hearth_hug");
+        add("beaconling", "Beaconling", MythType.RADIANT, Rarity.RARE, 20, 67, 53, 75, 0.4f, 1.5f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "A lantern that learned to hop. Makes a faint bell sound when it hops.", "storm_sneeze", "twinkle_spit", "tangle_zap", "glint_nudge");
+        add("candllet", "Candllet", MythType.RADIANT, Rarity.RARE, 20, 63, 55, 86, 0.5f, 1.5f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "Clinks happily with every step. Throws sparkles when proud.", "glint_nudge", "lantern_lob", "sunburst", "ash_fling", "shine_shield");
+        add("emberling", "Emberling", MythType.GEAR, Rarity.COMMON, 17, 43, 47, 60, 0.4f, 1.2f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Shines brightest when nobody is looking. Rattles with joy and with worry.", "sprocket_snap", "storm_sneeze", "bolt_bark", "fizzle_bolt", "plating_up");
+        add("torchbert", "Torchbert", MythType.SPARK, Rarity.UNCOMMON, 19, 53, 57, 77, 0.4f, 1.5f, Temperament.SHY, MoveStyle.HOP,
+            "A lantern that learned to hop. Crackles when it is nervous.", "thunder_hiccup", "wick_flare", "heat_shimmer", "static_nip", "capacitor_nap");
+        add("sconcby", "Sconcby", MythType.FLAME, Rarity.COMMON, 15, 41, 42, 64, 0.4f, 1.6f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Shines brightest when nobody is looking. Warms cold hands without being asked.", "heat_shimmer", "flare_gun", "singe", "smoulder_nuzzle");
+        add("candlina", "Candlina", MythType.RADIANT, Rarity.EPIC, 20, 69, 63, 90, 0.6f, 1.4f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "A lantern that learned to hop. Glints whenever someone looks its way.", "twinkle_spit", "glitter_spin", "lantern_lob", "glint_nudge", "shine_shield");
+        add("flickby", "Flickby", MythType.SPARK, Rarity.EPIC, 25, 79, 73, 90, 0.5f, 1.6f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "A lantern that learned to hop. Zips off at the first loud noise.", "zap", "shock_waltz", "rivet_rattle", "tangle_zap", "static_cling");
+        add("gleambert", "Gleambert", MythType.RADIANT, Rarity.EPIC, 22, 74, 66, 95, 0.5f, 1.4f, Temperament.SHY, MoveStyle.HOP,
+            "Clinks happily with every step. Turns evenings into small parades.", "lantern_lob", "sparkle_pop", "glitter_spin", "halo_bonk", "glow_nap");
+        add("beaconbert", "Beaconbert", MythType.SPARK, Rarity.COMMON, 14, 47, 46, 63, 0.4f, 1.6f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A lantern that learned to hop. Makes your hair stand on end, fondly.", "clatter_clap", "arc_flick", "tangle_zap", "shock_waltz");
+        add("flickina", "Flickina", MythType.RADIANT, Rarity.UNCOMMON, 18, 56, 50, 74, 0.4f, 1.5f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Shines brightest when nobody is looking. Glints whenever someone looks its way.", "thunder_hiccup", "glitter_spin", "dazzle_dash", "prism_pew");
+        add("torchette", "Torchette", MythType.FLAME, Rarity.RARE, 21, 59, 63, 80, 0.4f, 1.6f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "A lantern that learned to hop. Warms cold hands without being asked.", "backdraft", "kindle_rush", "ash_fling", "hot_potato", "stoke");
+        add("scrollling", "Scrollling", MythType.GALE, Rarity.UNCOMMON, 17, 49, 43, 73, 1.1f, 1.3f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Whistles a tune it made up.", "wind_whistle", "pinfeather_pop", "dust_devil", "whirl_swipe");
+        add("codexlet", "Codexlet", MythType.GALE, Rarity.EPIC, 23, 74, 52, 95, 1.2f, 1.3f, Temperament.SHY, MoveStyle.FLOAT,
+            "Flaps its covers like a very serious moth. Whistles a tune it made up.", "gloom_grab", "gust_flap", "feather_dart", "dive_peck");
+        add("chaptly", "Chaptly", MythType.GALE, Rarity.EPIC, 25, 82, 48, 92, 1.2f, 0.9f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "A book that reads you instead. Hates standing still in the wind.", "gust_flap", "dive_peck", "pinfeather_pop", "flutter_bump");
+        add("chaptby", "Chaptby", MythType.RADIANT, Rarity.UNCOMMON, 15, 57, 37, 73, 1.0f, 1.2f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "A book that reads you instead. Throws sparkles when proud.", "dazzle_dash", "twister_toss", "twinkle_spit", "gleam_gavotte");
+        add("indexia", "Indexia", MythType.SHADE, Rarity.COMMON, 15, 47, 32, 60, 1.0f, 0.8f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Sulks in the dark and giggles when found.", "shadow_sneeze", "belly_flop", "puddle_lunge", "lights_out", "wisp_away");
+        add("scrollby", "Scrollby", MythType.SHADE, Rarity.COMMON, 14, 53, 31, 62, 1.0f, 0.9f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Is always three steps behind its own shadow.", "umbrage_spin", "zap", "whisper_beam", "gloom_grab");
+        add("scrollette", "Scrollette", MythType.RADIANT, Rarity.UNCOMMON, 19, 59, 43, 76, 1.0f, 1.2f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Turns evenings into small parades.", "glint_nudge", "dazzle_dash", "glitter_spin", "sparkle_pop");
+        add("scrollington", "Scrollington", MythType.SHADE, Rarity.COMMON, 16, 51, 31, 71, 1.2f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "A book that reads you instead. Prefers the second row of anything.", "gloom_slick", "pounce_in_dark", "boo_stomp", "nightmare_nibble");
+        add("tomeling", "Tomeling", MythType.SHADE, Rarity.RARE, 20, 63, 50, 92, 1.1f, 1.2f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Dims nearby torches by accident.", "boo_stomp", "lights_out", "gloom_slick", "gloom_grab", "dream_sip");
+        add("indexette", "Indexette", MythType.SHADE, Rarity.COMMON, 14, 45, 31, 63, 1.1f, 1.2f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "A book that reads you instead. Dims nearby torches by accident.", "boo_stomp", "dazzle_dash", "dusk_spit", "creep_nibble");
+        add("chaptlet", "Chaptlet", MythType.NORMAL, Rarity.RARE, 22, 64, 47, 80, 1.1f, 1.3f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "A book that reads you instead. Naps in sunbeams and calls it training.", "twinkle_spit", "tantrum", "lullaby_puff", "pillow_bonk", "snack_break");
+        add("leafington", "Leafington", MythType.SHADE, Rarity.RARE, 18, 68, 51, 88, 1.0f, 1.2f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "A book that reads you instead. Is always three steps behind its own shadow.", "sulk_slam", "boo_stomp", "puddle_lunge", "whisper_beam");
+        add("quilllet", "Quilllet", MythType.GALE, Rarity.RARE, 19, 65, 48, 83, 1.0f, 0.8f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Rides every breeze it finds.", "glitter_spin", "whirl_swipe", "prism_pew", "pinfeather_pop");
+        add("pottola", "Pottola", MythType.TIDE, Rarity.UNCOMMON, 23, 45, 60, 49, 1.1f, 1.4f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Keeps something inside and refuses to say what. Always slightly damp, always cheerful.", "wet_noodle", "brine_bolt", "belly_wave", "ink_blot");
+        add("jarino", "Jarino", MythType.VENOM, Rarity.UNCOMMON, 20, 48, 59, 50, 0.8f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "A jar with feet and unfinished business. Leaves a faint green shimmer on the ground.", "nibble_nip", "pustule_pop", "heat_shimmer", "fever_gaze");
+        add("decantby", "Decantby", MythType.TIDE, Rarity.COMMON, 23, 45, 51, 45, 0.8f, 1.2f, Temperament.SHY, MoveStyle.WADDLE,
+            "Keeps something inside and refuses to say what. Follows puddles like they are friends.", "ink_blot", "sting_tendril", "belly_wave", "barb_barrage");
+        add("pottling", "Pottling", MythType.TIDE, Rarity.COMMON, 20, 40, 49, 42, 0.7f, 1.3f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "A jar with feet and unfinished business. Follows puddles like they are friends.", "drizzle_burst", "ruckus", "splash", "bubble_barge");
+        add("pottby", "Pottby", MythType.GROVE, Rarity.COMMON, 18, 42, 53, 40, 1.1f, 1.4f, Temperament.SHY, MoveStyle.WADDLE,
+            "Keeps something inside and refuses to say what. Sprouts something new every morning.", "moss_slosh", "sprout_ram", "seed_spit", "root_slam");
+        add("vialette", "Vialette", MythType.VENOM, Rarity.RARE, 25, 59, 71, 55, 0.6f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "A jar with feet and unfinished business. Sulks when its tricks do not work.", "toxic_spit", "pustule_pop", "tail_prick", "barb_barrage");
+        add("urnola", "Urnola", MythType.GEAR, Rarity.UNCOMMON, 28, 45, 77, 53, 0.5f, 1.4f, Temperament.SHY, MoveStyle.WADDLE,
+            "Rattles whenever it gets excited. Never loses a screw, just misplaces it.", "pressure_release", "ash_fling", "steam_squeak", "sprocket_snap", "oil_and_polish");
+        add("beakby", "Beakby", MythType.TIDE, Rarity.COMMON, 20, 43, 52, 46, 0.9f, 1.3f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Rattles whenever it gets excited. Spits water at arguments.", "backdraft", "wet_noodle", "pearl_pop", "kindle_rush", "kelp_cloak");
+        add("corkino", "Corkino", MythType.TIDE, Rarity.UNCOMMON, 28, 51, 73, 47, 0.9f, 1.2f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "A jar with feet and unfinished business. Always slightly damp, always cheerful.", "squirt", "smoulder_nuzzle", "wick_flare", "dribble_dunk");
+        add("cruetby", "Cruetby", MythType.FLAME, Rarity.COMMON, 20, 49, 56, 40, 0.9f, 1.2f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "A jar with feet and unfinished business. Leaves tiny scorch marks on its favourite things.", "pebble_flick", "smoulder_nuzzle", "ember_spit", "heat_shimmer");
+        add("pottette", "Pottette", MythType.TIDE, Rarity.COMMON, 19, 41, 50, 43, 0.9f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "A jar with feet and unfinished business. Burbles when it is thinking.", "fin_flick", "ink_blot", "belly_wave", "bubble_barge", "kelp_cloak");
+        add("amphorling", "Amphorling", MythType.GROVE, Rarity.UNCOMMON, 26, 48, 64, 53, 0.5f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Rattles whenever it gets excited. Naps through spring and wakes for autumn.", "nibble_nip", "sunbeam_sip", "vine_lash", "spore_burst");
+        add("jarington", "Jarington", MythType.GROVE, Rarity.COMMON, 18, 42, 57, 38, 0.9f, 1.3f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Rattles whenever it gets excited. Sprouts something new every morning.", "bolt_bark", "moss_slosh", "leaf_whap", "clatter_clap");
+        add("rimy", "Rimy", MythType.GEAR, Rarity.COMMON, 16, 50, 51, 60, 0.6f, 1.0f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Goes round and round and quite likes it. Rattles with joy and with worry.", "spring_snap", "steam_squeak", "gearbox_grind", "sprocket_snap");
+        add("rolling", "Rolling", MythType.GEAR, Rarity.RARE, 22, 58, 60, 83, 1.2f, 1.2f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Rolls first and thinks about it afterwards. Rattles with joy and with worry.", "steam_squeak", "bolt_bark", "pressure_release", "spring_snap");
+        add("cartette", "Cartette", MythType.FLAME, Rarity.COMMON, 16, 45, 46, 60, 1.2f, 1.2f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Goes round and round and quite likes it. Warms cold hands without being asked.", "kindle_rush", "singe", "wax_drip", "backdraft");
+        add("rolly", "Rolly", MythType.SPARK, Rarity.RARE, 18, 59, 53, 75, 0.5f, 0.9f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "A wheel that took the scenic route. Can never stay quiet for long.", "zip_dash", "twister_toss", "ball_lightning", "breeze_burst", "static_cling");
+        add("rotundy", "Rotundy", MythType.STONE, Rarity.EPIC, 26, 72, 75, 95, 1.2f, 1.2f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "A wheel that took the scenic route. Grows moss in a very particular place.", "wick_flare", "rockslide_rush", "fireball_burp", "crumble_cannon");
+        add("spokeola", "Spokeola", MythType.SPARK, Rarity.COMMON, 13, 42, 44, 63, 0.7f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Rolls first and thinks about it afterwards. Makes your hair stand on end, fondly.", "quarry_quake", "slither_shock", "shock_waltz", "ball_lightning", "static_cling");
+        add("whirlette", "Whirlette", MythType.SPARK, Rarity.COMMON, 18, 48, 51, 62, 0.7f, 0.9f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Goes round and round and quite likes it. Can never stay quiet for long.", "slither_shock", "pop_rocks", "thunder_hiccup", "static_nip", "static_cling");
+        add("cartola", "Cartola", MythType.GALE, Rarity.UNCOMMON, 19, 48, 66, 71, 0.7f, 1.2f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Goes round and round and quite likes it. Hates standing still in the wind.", "flutter_bump", "dive_peck", "twister_toss", "updraft_slam");
+        add("huber", "Huber", MythType.SPARK, Rarity.RARE, 19, 61, 67, 67, 0.4f, 1.1f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Rolls first and thinks about it afterwards. Zips off at the first loud noise.", "arc_flick", "breeze_burst", "static_nip", "shock_waltz");
+        add("axeling", "Axeling", MythType.STONE, Rarity.UNCOMMON, 20, 57, 60, 69, 0.8f, 0.9f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Goes round and round and quite likes it. Sinks in mud and does not mind.", "crumble_cannon", "grindstone_spin", "pincer_pinch", "quarry_quake");
+        add("axelette", "Axelette", MythType.STONE, Rarity.UNCOMMON, 19, 47, 55, 66, 1.3f, 1.3f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Rolls first and thinks about it afterwards. Grows moss in a very particular place.", "rockslide_rush", "quarry_quake", "geode_lob", "crumble_cannon", "moss_over");
+        add("carter", "Carter", MythType.FLAME, Rarity.COMMON, 13, 41, 42, 55, 0.5f, 0.9f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Rolls first and thinks about it afterwards. Warms cold hands without being asked.", "flare_gun", "hot_potato", "singe", "wick_flare", "hearth_hug");
+        add("hoopington", "Hoopington", MythType.GEAR, Rarity.COMMON, 17, 40, 48, 65, 0.6f, 1.2f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "A wheel that took the scenic route. Never loses a screw, just misplaces it.", "piston_punch", "gearbox_grind", "rev_and_ram", "steam_squeak");
+        add("bulwarkwick", "Bulwarkwick", MythType.STONE, Rarity.UNCOMMON, 27, 49, 93, 19, 1.0f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Peeks out slowly and withdraws politely. Sinks in mud and does not mind.", "pebble_punch", "crumble_cannon", "branch_swat", "tangle_stomp", "stoneface");
+        add("plastette", "Plastette", MythType.STONE, Rarity.RARE, 34, 62, 95, 22, 1.1f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "Has never rushed and never been late. Sinks in mud and does not mind.", "geode_lob", "quarry_quake", "grit_grind", "crumble_cannon");
+        add("tuckino", "Tuckino", MythType.FROST, Rarity.RARE, 29, 61, 95, 23, 1.1f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "Has never rushed and never been late. Shivers even in summer.", "slush_slap", "noggin_bonk", "cold_snap", "snowball_toss", "hibernate_hum");
+        add("carapby", "Carapby", MythType.FROST, Rarity.COMMON, 20, 48, 79, 15, 1.1f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Peeks out slowly and withdraws politely. Shivers even in summer.", "glide_tackle", "cold_snap", "snowball_toss", "pearl_pop", "frost_coat");
+        add("tortby", "Tortby", MythType.GROVE, Rarity.RARE, 29, 62, 95, 21, 1.2f, 1.1f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Has never rushed and never been late. Sprouts something new every morning.", "branch_swat", "petal_storm", "sunbeam_sip", "gravel_gob", "fern_mend");
+        add("carapley", "Carapley", MythType.STONE, Rarity.COMMON, 23, 42, 76, 15, 1.3f, 0.9f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Has never rushed and never been late. Hums low when it is content.", "cold_snap", "pebble_punch", "icicle_poke", "crumble_cannon");
+        add("plastino", "Plastino", MythType.GROVE, Rarity.COMMON, 22, 38, 81, 15, 1.1f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "Patient under a shell shaped like a wall. Naps through spring and wakes for autumn.", "sunbeam_sip", "splash", "creeper_trip", "spore_sprinkle", "photosynth_nap");
+        add("testette", "Testette", MythType.GROVE, Rarity.COMMON, 26, 43, 88, 18, 1.4f, 0.8f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Peeks out slowly and withdraws politely. Tends moss on its own back.", "pollen_puff", "rivet_rattle", "gearbox_grind", "creeper_trip", "bark_up");
+        add("carapwick", "Carapwick", MythType.FROST, Rarity.RARE, 32, 57, 95, 20, 1.1f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Patient under a shell shaped like a wall. Shivers even in summer.", "hail_hurl", "snowdrift_slam", "slush_slap", "cold_snap", "frost_coat");
+        add("tuckling", "Tuckling", MythType.TIDE, Rarity.UNCOMMON, 26, 52, 90, 17, 1.2f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "Has never rushed and never been late. Spits water at arguments.", "splash", "wet_noodle", "drizzle_burst", "brine_bolt", "tide_nap");
+        add("ambleby", "Ambleby", MythType.GROVE, Rarity.COMMON, 22, 44, 82, 18, 1.2f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "Peeks out slowly and withdraws politely. Sprouts something new every morning.", "root_slam", "thorn_toss", "branch_swat", "sunbeam_sip");
+        add("tortette", "Tortette", MythType.STONE, Rarity.RARE, 36, 62, 95, 21, 1.3f, 1.0f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Has never rushed and never been late. Counts its own pebbles twice.", "gravel_gob", "icicle_poke", "quarry_quake", "pincer_pinch", "moss_over");
+        add("dawdlwick", "Dawdlwick", MythType.GEAR, Rarity.UNCOMMON, 26, 50, 91, 21, 1.2f, 1.1f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Peeks out slowly and withdraws politely. Rattles with joy and with worry.", "chain_flail", "grindstone_spin", "bolt_bark", "quarry_quake");
+        add("moonsy", "Moonsy", MythType.SHADE, Rarity.COMMON, 14, 42, 30, 81, 2.0f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Sleeps upside down and dreams sideways. Is always three steps behind its own shadow.", "pounce_in_dark", "dive_peck", "lights_out", "whisper_beam");
+        add("flitette", "Flitette", MythType.VENOM, Rarity.COMMON, 14, 40, 23, 81, 2.0f, 1.0f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Wings far too large for its worries. Is proud of its own smell.", "wind_whistle", "fever_gaze", "slime_stomp", "pounce_and_pout");
+    }
+    private static void roster9() {
+        add("flutterelle", "Flutterelle", MythType.RADIANT, Rarity.UNCOMMON, 17, 58, 28, 95, 1.8f, 1.1f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Flutters in lamplight and apologises to the bulb. Throws sparkles when proud.", "pounce_in_dark", "twinkle_spit", "dazzle_dash", "boo_stomp");
+        add("pipistelle", "Pipistelle", MythType.SHADE, Rarity.RARE, 20, 55, 35, 95, 2.0f, 1.2f, Temperament.SHY, MoveStyle.FLOAT,
+            "Flutters in lamplight and apologises to the bulb. Is always three steps behind its own shadow.", "boo_stomp", "shadow_sneeze", "lights_out", "puddle_lunge", "dream_sip");
+        add("mothling", "Mothling", MythType.GALE, Rarity.RARE, 16, 60, 37, 95, 2.0f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Wings far too large for its worries. Whistles a tune it made up.", "breeze_burst", "nightmare_nibble", "twister_toss", "dive_peck");
+        add("velvetette", "Velvetette", MythType.RADIANT, Rarity.EPIC, 19, 72, 37, 95, 1.8f, 1.0f, Temperament.SHY, MoveStyle.FLOAT,
+            "Sleeps upside down and dreams sideways. Turns evenings into small parades.", "twinkle_spit", "glint_nudge", "pustule_pop", "glitter_spin", "glow_nap");
+        add("gloamette", "Gloamette", MythType.SHADE, Rarity.COMMON, 14, 52, 29, 79, 2.0f, 1.2f, Temperament.SHY, MoveStyle.FLOAT,
+            "Wings far too large for its worries. Prefers the second row of anything.", "creep_nibble", "lights_out", "glitter_spin", "nightmare_nibble");
+        add("flitby", "Flitby", MythType.GALE, Rarity.COMMON, 15, 44, 25, 81, 1.8f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Wings far too large for its worries. Rides every breeze it finds.", "feather_dart", "dust_devil", "talon_tap", "dive_peck");
+        add("mothelle", "Mothelle", MythType.VENOM, Rarity.COMMON, 13, 49, 31, 82, 2.0f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Sleeps upside down and dreams sideways. Leaves a faint green shimmer on the ground.", "tail_prick", "toxic_spit", "gas_giggle", "chill_nudge");
+        add("pipistby", "Pipistby", MythType.FROST, Rarity.COMMON, 16, 46, 28, 88, 1.8f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Wings far too large for its worries. Frosts the grass where it sleeps.", "flurry_pop", "talon_tap", "snowdrift_slam", "noggin_bonk");
+        add("noctsy", "Noctsy", MythType.VENOM, Rarity.EPIC, 19, 69, 38, 95, 1.7f, 1.2f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Wings far too large for its worries. Sulks when its tricks do not work.", "nibble_nip", "lights_out", "puddle_lunge", "barb_barrage");
+        add("mothola", "Mothola", MythType.GALE, Rarity.UNCOMMON, 15, 50, 30, 95, 2.0f, 0.8f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Sleeps upside down and dreams sideways. Rides every breeze it finds.", "dust_devil", "wind_whistle", "dive_peck", "whirl_swipe");
+        add("wartette", "Wartette", MythType.TIDE, Rarity.UNCOMMON, 19, 54, 47, 57, 0.9f, 0.8f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Big leaps, bigger opinions. Always slightly damp, always cheerful.", "pearl_pop", "sting_tendril", "fin_flick", "whirlpool_waltz");
+        add("boingole", "Boingole", MythType.TIDE, Rarity.UNCOMMON, 25, 52, 44, 78, 0.9f, 1.1f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Springs about with a perpetual wide grin. Follows puddles like they are friends.", "wet_noodle", "pustule_pop", "splash", "belly_wave", "kelp_cloak");
+        add("boingley", "Boingley", MythType.TIDE, Rarity.RARE, 23, 62, 47, 88, 0.9f, 0.8f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "Throat balloons whenever it is thinking. Burbles when it is thinking.", "pustule_pop", "wet_noodle", "ink_blot", "spore_burst");
+        add("tadpley", "Tadpley", MythType.GROVE, Rarity.COMMON, 17, 42, 39, 54, 0.9f, 0.9f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Throat balloons whenever it is thinking. Smells of rain on leaves.", "bramble_hug", "tail_prick", "spore_sprinkle", "sunbeam_sip");
+        add("hoppley", "Hoppley", MythType.TIDE, Rarity.COMMON, 18, 50, 36, 64, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Springs about with a perpetual wide grin. Always slightly damp, always cheerful.", "squirt", "dribble_dunk", "belly_wave", "drizzle_burst");
+        add("tadpington", "Tadpington", MythType.TIDE, Rarity.COMMON, 19, 47, 42, 64, 0.9f, 1.2f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Big leaps, bigger opinions. Burbles when it is thinking.", "brine_bolt", "sting_tendril", "splash", "whirlpool_waltz", "kelp_cloak");
+        add("spawnling", "Spawnling", MythType.SHADE, Rarity.UNCOMMON, 20, 56, 45, 57, 0.9f, 0.9f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Springs about with a perpetual wide grin. Dims nearby torches by accident.", "creep_nibble", "umbrage_spin", "gloom_slick", "pounce_in_dark");
+        add("sprongole", "Sprongole", MythType.SPARK, Rarity.COMMON, 16, 45, 43, 52, 0.9f, 1.2f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Springs about with a perpetual wide grin. Can never stay quiet for long.", "thunder_hiccup", "tangle_stomp", "spore_sprinkle", "zip_dash");
+        add("ribley", "Ribley", MythType.SHADE, Rarity.COMMON, 21, 53, 35, 64, 0.9f, 1.2f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Big leaps, bigger opinions. Sulks in the dark and giggles when found.", "dusk_spit", "nightmare_nibble", "puddle_lunge", "umbrage_spin");
+        add("toadert", "Toadert", MythType.GROVE, Rarity.COMMON, 19, 48, 45, 56, 0.9f, 1.0f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Springs about with a perpetual wide grin. Naps through spring and wakes for autumn.", "vine_lash", "moss_slosh", "fin_flick", "whirlpool_waltz");
+        add("sprongert", "Sprongert", MythType.VENOM, Rarity.UNCOMMON, 21, 55, 47, 74, 0.9f, 1.1f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "Big leaps, bigger opinions. Not as dangerous as it pretends.", "spore_burst", "nibble_nip", "tail_prick", "drool_dart");
+        add("plunkington", "Plunkington", MythType.VENOM, Rarity.UNCOMMON, 23, 56, 52, 71, 1.0f, 1.2f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Big leaps, bigger opinions. Leaves a faint green shimmer on the ground.", "pollen_puff", "mist_mutter", "pounce_and_pout", "petal_storm");
+        add("brineley", "Brineley", MythType.GROVE, Rarity.COMMON, 17, 52, 42, 48, 0.7f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Eight legs, none of them in step. Naps through spring and wakes for autumn.", "drizzle_burst", "leaf_whap", "pollen_puff", "belly_wave", "bark_up");
+        add("suckerpus", "Suckerpus", MythType.TIDE, Rarity.COMMON, 19, 46, 38, 46, 0.5f, 1.3f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Eight legs, none of them in step. Spits water at arguments.", "bubble_barge", "mist_mutter", "slime_stomp", "squirt", "bubble_mend");
+        add("inkvia", "Inkvia", MythType.TIDE, Rarity.COMMON, 18, 58, 39, 52, 0.5f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Walks like a dropped bowl of spaghetti. Burbles when it is thinking.", "sting_tendril", "belly_wave", "pearl_pop", "wet_noodle");
+        add("brineling", "Brineling", MythType.GROVE, Rarity.COMMON, 21, 57, 36, 52, 0.6f, 1.4f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Eight legs, none of them in step. Tends moss on its own back.", "jolt_jab", "bramble_hug", "moss_slosh", "tangle_stomp");
+        add("tentacpus", "Tentacpus", MythType.TIDE, Rarity.RARE, 27, 70, 62, 70, 0.6f, 1.4f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Eight legs, none of them in step. Follows puddles like they are friends.", "ink_blot", "sting_tendril", "whirlpool_waltz", "squirt", "bubble_mend");
+        add("noodby", "Noodby", MythType.SPARK, Rarity.COMMON, 15, 56, 37, 43, 0.5f, 1.1f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Thinks with its whole head and often loudly. Makes your hair stand on end, fondly.", "drizzle_burst", "bubble_barge", "zap", "slither_shock", "static_cling");
+        add("noodette", "Noodette", MythType.SHADE, Rarity.UNCOMMON, 23, 63, 53, 58, 0.6f, 1.0f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Walks like a dropped bowl of spaghetti. Prefers the second row of anything.", "dusk_spit", "boo_stomp", "branch_swat", "gloom_grab", "dream_sip");
+        add("noodvia", "Noodvia", MythType.TIDE, Rarity.COMMON, 17, 52, 40, 50, 0.5f, 1.3f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Walks like a dropped bowl of spaghetti. Follows puddles like they are friends.", "brine_bolt", "storm_sneeze", "belly_wave", "sting_tendril");
+        add("wigglina", "Wigglina", MythType.VENOM, Rarity.UNCOMMON, 21, 65, 45, 63, 0.6f, 1.3f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Walks like a dropped bowl of spaghetti. Not as dangerous as it pretends.", "pounce_and_pout", "drool_dart", "spore_burst", "slime_stomp", "rubbery_hide");
+        add("cephby", "Cephby", MythType.TIDE, Rarity.COMMON, 21, 51, 37, 51, 0.5f, 1.1f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Eight legs, none of them in step. Always slightly damp, always cheerful.", "creeper_trip", "tangle_stomp", "bubble_barge", "squirt");
+        add("inkpus", "Inkpus", MythType.SHADE, Rarity.UNCOMMON, 22, 71, 50, 54, 0.6f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Thinks with its whole head and often loudly. Is always three steps behind its own shadow.", "gloom_slick", "drool_dart", "creep_nibble", "boo_stomp", "wisp_away");
+        add("eightvia", "Eightvia", MythType.VENOM, Rarity.RARE, 23, 70, 46, 65, 0.5f, 1.3f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Walks like a dropped bowl of spaghetti. Is proud of its own smell.", "barb_barrage", "wet_noodle", "gooey_grab", "pustule_pop");
+        add("raptby", "Raptby", MythType.FLAME, Rarity.COMMON, 15, 59, 33, 51, 1.7f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Warms cold hands without being asked.", "pounce_in_dark", "ash_fling", "backdraft", "kindle_rush", "stoke");
+        add("raptelli", "Raptelli", MythType.FLAME, Rarity.COMMON, 20, 61, 36, 59, 1.8f, 1.3f, Temperament.SHY, MoveStyle.WALK,
+            "Struts about on two legs with an air of ownership. Leaves tiny scorch marks on its favourite things.", "smoulder_nuzzle", "ember_spit", "kindle_rush", "wick_flare");
+        add("strutby", "Strutby", MythType.FLAME, Rarity.UNCOMMON, 19, 63, 39, 58, 1.8f, 1.5f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Struts about on two legs with an air of ownership. Sneezes sparks when it gets excited.", "shiver_wave", "flare_gun", "kindle_rush", "heat_shimmer", "hearth_hug");
+        add("skreeling", "Skreeling", MythType.GROVE, Rarity.COMMON, 18, 57, 38, 55, 1.7f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Struts about on two legs with an air of ownership. Smells of rain on leaves.", "bramble_hug", "spore_sprinkle", "moss_slosh", "petal_storm");
+        add("raptette", "Raptette", MythType.FLAME, Rarity.UNCOMMON, 20, 65, 42, 64, 1.1f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Sneezes sparks when it gets excited.", "hot_potato", "ember_spit", "heat_shimmer", "wick_flare", "stoke");
+        add("dashino", "Dashino", MythType.FLAME, Rarity.UNCOMMON, 21, 70, 43, 68, 1.8f, 1.2f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Carries its tail like a flag. Hums softly while it glows.", "smoulder_nuzzle", "backdraft", "ash_fling", "wick_flare", "hearth_hug");
+        add("dashot", "Dashot", MythType.STONE, Rarity.UNCOMMON, 19, 64, 40, 55, 1.7f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Carries its tail like a flag. Grows moss in a very particular place.", "tremor_tap", "boo_stomp", "geode_lob", "grit_grind", "stoneface");
+        add("raptino", "Raptino", MythType.FROST, Rarity.COMMON, 16, 53, 31, 55, 1.7f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Carries its tail like a flag. Frosts the grass where it sleeps.", "noggin_bonk", "storm_sneeze", "flurry_pop", "pop_rocks");
+        add("cretino", "Cretino", MythType.FLAME, Rarity.RARE, 21, 84, 50, 65, 1.1f, 1.4f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Carries its tail like a flag. Leaves tiny scorch marks on its favourite things.", "singe", "smoulder_nuzzle", "bonfire_stomp", "wax_drip");
+        add("cretette", "Cretette", MythType.SHADE, Rarity.EPIC, 24, 86, 64, 79, 1.1f, 1.4f, Temperament.SHY, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Prefers the second row of anything.", "dusk_spit", "sulk_slam", "umbrage_spin", "creep_nibble");
+        add("tyrannex", "Tyrannex", MythType.SHADE, Rarity.UNCOMMON, 19, 66, 41, 54, 1.8f, 1.2f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Is always three steps behind its own shadow.", "sulk_slam", "whisper_beam", "boo_stomp", "thunder_hiccup", "dream_sip");
+        add("compsling", "Compsling", MythType.FLAME, Rarity.COMMON, 17, 54, 40, 51, 1.2f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Hums softly while it glows.", "fireball_burp", "ash_fling", "kindle_rush", "heat_shimmer");
+        add("orbitling", "Orbitling", MythType.RADIANT, Rarity.COMMON, 16, 52, 33, 70, 1.2f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Hovers in place, deep in square thought. Glints whenever someone looks its way.", "halo_bonk", "piston_punch", "sunburst", "twinkle_spit", "glow_nap");
+        add("fidgetix", "Fidgetix", MythType.SHADE, Rarity.COMMON, 13, 42, 29, 68, 1.3f, 1.2f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Hovers in place, deep in square thought. Prefers the second row of anything.", "gloom_slick", "dusk_spit", "pounce_in_dark", "boo_stomp", "dream_sip");
+        add("voxelron", "Voxelron", MythType.SHADE, Rarity.RARE, 21, 61, 49, 91, 1.3f, 1.2f, Temperament.SHY, MoveStyle.FLOAT,
+            "Hovers in place, deep in square thought. Dims nearby torches by accident.", "sparkle_pop", "sulk_slam", "nightmare_nibble", "boo_stomp", "dream_sip");
+        add("hexoid", "Hexoid", MythType.SPARK, Rarity.UNCOMMON, 18, 59, 35, 87, 1.2f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Hovers in place, deep in square thought. Makes your hair stand on end, fondly.", "arc_flick", "pop_rocks", "static_nip", "pressure_release", "capacitor_nap");
+        add("blockette", "Blockette", MythType.SPARK, Rarity.UNCOMMON, 18, 58, 40, 86, 1.4f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Spins its friends around like a clock. Zips off at the first loud noise.", "arc_flick", "static_nip", "storm_sneeze", "shock_waltz", "capacitor_nap");
+        add("cubette", "Cubette", MythType.SPARK, Rarity.UNCOMMON, 19, 57, 44, 87, 1.3f, 0.9f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "A cube with a circle of tiny companions. Crackles when it is nervous.", "storm_sneeze", "thunder_hiccup", "pop_rocks", "zip_dash", "static_cling");
+        add("squarly", "Squarly", MythType.SHADE, Rarity.EPIC, 23, 72, 47, 95, 1.3f, 1.2f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Spins its friends around like a clock. Prefers the second row of anything.", "sprocket_snap", "creep_nibble", "pressure_release", "gloom_slick", "dream_sip");
+        add("voxelling", "Voxelling", MythType.SPARK, Rarity.RARE, 20, 60, 40, 90, 1.2f, 1.1f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "A cube with a circle of tiny companions. Can never stay quiet for long.", "thunder_hiccup", "pop_rocks", "slither_shock", "zap");
+        add("hexling", "Hexling", MythType.GALE, Rarity.COMMON, 15, 49, 38, 76, 1.3f, 1.0f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "A cube with a circle of tiny companions. Leaves a swirl of leaves behind.", "breeze_burst", "talon_tap", "wind_whistle", "dive_peck", "cloud_cuddle");
+        add("dicix", "Dicix", MythType.SHADE, Rarity.RARE, 21, 68, 45, 95, 1.3f, 1.2f, Temperament.SHY, MoveStyle.FLOAT,
+            "A cube with a circle of tiny companions. Is always three steps behind its own shadow.", "pounce_in_dark", "zap", "storm_sneeze", "nightmare_nibble");
+        add("tessly", "Tessly", MythType.SPARK, Rarity.COMMON, 17, 53, 34, 66, 1.2f, 1.1f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Hovers in place, deep in square thought. Zips off at the first loud noise.", "gleam_gavotte", "arc_flick", "static_nip", "lantern_lob");
+        add("voxelette", "Voxelette", MythType.SPARK, Rarity.RARE, 18, 60, 43, 84, 1.3f, 1.0f, Temperament.SHY, MoveStyle.FLOAT,
+            "A cube with a circle of tiny companions. Makes your hair stand on end, fondly.", "gearbox_grind", "cog_catapult", "static_nip", "zap");
+        add("pennantling", "Pennantling", MythType.GALE, Rarity.UNCOMMON, 17, 52, 33, 78, 1.7f, 0.9f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Glides on broad flaps like a lost kite. Leaves a swirl of leaves behind.", "dust_devil", "gust_flap", "wind_whistle", "flutter_bump", "cloud_cuddle");
+        add("pennantette", "Pennantette", MythType.TIDE, Rarity.COMMON, 18, 50, 35, 69, 1.7f, 0.7f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Trails a long ribbon of whatever it likes. Spits water at arguments.", "drizzle_burst", "pearl_pop", "whirlpool_waltz", "sting_tendril", "tide_nap");
+        add("ribbonina", "Ribbonina", MythType.SHADE, Rarity.UNCOMMON, 23, 53, 37, 84, 1.7f, 0.8f, Temperament.SHY, MoveStyle.FLOAT,
+            "Trails a long ribbon of whatever it likes. Dims nearby torches by accident.", "nightmare_nibble", "creep_nibble", "umbrage_spin", "boo_stomp", "dream_sip");
+        add("loftette", "Loftette", MythType.TIDE, Rarity.RARE, 25, 63, 43, 92, 1.8f, 0.7f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Soars in lazy figure-eights. Spits water at arguments.", "belly_wave", "wet_noodle", "pearl_pop", "squirt");
+        add("skatsy", "Skatsy", MythType.GALE, Rarity.COMMON, 15, 47, 32, 65, 1.8f, 0.5f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Soars in lazy figure-eights. Hates standing still in the wind.", "gust_flap", "boo_stomp", "whirl_swipe", "cotton_gust");
+        add("aerier", "Aerier", MythType.TIDE, Rarity.UNCOMMON, 20, 51, 39, 76, 1.8f, 0.9f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Trails a long ribbon of whatever it likes. Burbles when it is thinking.", "brine_bolt", "drizzle_burst", "nightmare_nibble", "dribble_dunk", "kelp_cloak");
+        add("driftette", "Driftette", MythType.GALE, Rarity.COMMON, 15, 49, 34, 69, 1.8f, 0.7f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Trails a long ribbon of whatever it likes. Whistles a tune it made up.", "wind_whistle", "breeze_burst", "drizzle_burst", "flutter_bump");
+        add("aerisy", "Aerisy", MythType.SHADE, Rarity.COMMON, 17, 48, 35, 72, 1.8f, 0.5f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Soars in lazy figure-eights. Sulks in the dark and giggles when found.", "shadow_sneeze", "pinfeather_pop", "umbrage_spin", "sulk_slam");
+        add("pennanter", "Pennanter", MythType.SHADE, Rarity.UNCOMMON, 23, 61, 40, 77, 1.5f, 0.8f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Glides on broad flaps like a lost kite. Dims nearby torches by accident.", "umbrage_spin", "dusk_spit", "whisper_beam", "sulk_slam", "dream_sip");
+        add("pennantby", "Pennantby", MythType.FROST, Rarity.RARE, 22, 67, 50, 82, 1.5f, 0.5f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Glides on broad flaps like a lost kite. Shivers even in summer.", "icicle_poke", "snowball_toss", "gloom_slick", "lights_out", "hibernate_hum");
+        add("skimsy", "Skimsy", MythType.FROST, Rarity.UNCOMMON, 18, 58, 41, 78, 1.8f, 0.5f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Glides on broad flaps like a lost kite. Collects snowflakes in its fur.", "cold_snap", "noggin_bonk", "sleet_spit", "snowball_toss");
+        add("ribbonette", "Ribbonette", MythType.GALE, Rarity.COMMON, 19, 53, 36, 70, 1.5f, 0.8f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Glides on broad flaps like a lost kite. Hates standing still in the wind.", "feather_dart", "whirl_swipe", "cotton_gust", "gust_flap");
+        add("dirtard", "Dirtard", MythType.GROVE, Rarity.UNCOMMON, 23, 76, 54, 34, 0.9f, 0.8f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Digs first and apologises after. Tends moss on its own back.", "spore_sprinkle", "sprout_ram", "spring_snap", "moss_slosh", "bark_up");
+        add("spadesby", "Spadesby", MythType.GEAR, Rarity.UNCOMMON, 27, 75, 55, 37, 0.9f, 0.6f, Temperament.SHY, MoveStyle.WALK,
+            "Big shovels, tiny eyes, huge ambitions. Ticks softly while it thinks.", "clatter_clap", "rev_and_ram", "bolt_bark", "rivet_rattle", "oil_and_polish");
+        add("excavwick", "Excavwick", MythType.STONE, Rarity.UNCOMMON, 21, 68, 58, 37, 0.9f, 0.8f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Hums low when it is content.", "rockslide_rush", "quarry_quake", "crumble_cannon", "rubble_rumble");
+        add("excavsby", "Excavsby", MythType.SHADE, Rarity.RARE, 29, 88, 62, 39, 0.9f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Prefers the second row of anything.", "creep_nibble", "sprocket_snap", "boo_stomp", "dusk_spit", "wisp_away");
+        add("grubsby", "Grubsby", MythType.GEAR, Rarity.RARE, 30, 85, 65, 35, 0.9f, 0.9f, Temperament.SHY, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Ticks softly while it thinks.", "rev_and_ram", "cog_catapult", "spore_sprinkle", "moss_slosh", "oil_and_polish");
+        add("dirtby", "Dirtby", MythType.FLAME, Rarity.COMMON, 20, 67, 53, 27, 0.9f, 0.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Sneezes sparks when it gets excited.", "fireball_burp", "ember_spit", "heat_shimmer", "singe", "stoke");
+        add("excavling", "Excavling", MythType.GROVE, Rarity.RARE, 29, 78, 60, 39, 0.9f, 0.8f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Big shovels, tiny eyes, huge ambitions. Smells of rain on leaves.", "sprout_ram", "petal_storm", "thorn_toss", "root_slam", "bark_up");
+        add("trowelard", "Trowelard", MythType.GROVE, Rarity.COMMON, 23, 73, 52, 27, 0.9f, 0.7f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Smells of rain on leaves.", "grindstone_spin", "crumble_cannon", "moss_slosh", "branch_swat", "bark_up");
+        add("trowelwick", "Trowelwick", MythType.STONE, Rarity.EPIC, 32, 95, 75, 46, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Big shovels, tiny eyes, huge ambitions. Sinks in mud and does not mind.", "pebble_punch", "quarry_quake", "grit_grind", "geode_lob");
+        add("excavette", "Excavette", MythType.STONE, Rarity.COMMON, 22, 58, 50, 30, 1.5f, 0.6f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Digs first and apologises after. Counts its own pebbles twice.", "pincer_pinch", "spring_snap", "pressure_release", "geode_lob");
+        add("moundwick", "Moundwick", MythType.SHADE, Rarity.UNCOMMON, 27, 78, 67, 34, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Digs first and apologises after. Is always three steps behind its own shadow.", "root_slam", "sprout_ram", "dusk_spit", "pounce_in_dark");
+        add("spadewick", "Spadewick", MythType.SHADE, Rarity.COMMON, 21, 58, 43, 29, 0.9f, 0.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Digs first and apologises after. Dims nearby torches by accident.", "lights_out", "pounce_in_dark", "nightmare_nibble", "umbrage_spin");
+        add("gambette", "Gambette", MythType.GALE, Rarity.RARE, 18, 63, 40, 95, 0.5f, 1.9f, Temperament.SHY, MoveStyle.WALK,
+            "Tip-toes through puddles like they are gossip. Whistles a tune it made up.", "feather_dart", "whirl_swipe", "dive_peck", "gust_flap", "cloud_cuddle");
+        add("pogostep", "Pogostep", MythType.SPARK, Rarity.RARE, 18, 61, 40, 95, 0.5f, 1.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Walks on legs twice as long as its patience. Zips off at the first loud noise.", "thunder_hiccup", "pop_rocks", "halo_bonk", "slither_shock");
+        add("tallette", "Tallette", MythType.RADIANT, Rarity.UNCOMMON, 13, 48, 27, 93, 0.5f, 1.8f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Walks on legs twice as long as its patience. Makes a faint bell sound when it hops.", "glint_nudge", "dust_devil", "sparkle_pop", "whirl_swipe");
+        add("teeterskin", "Teeterskin", MythType.RADIANT, Rarity.UNCOMMON, 15, 50, 32, 88, 0.5f, 1.5f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Peers over every hedge and judges the view. Makes a faint bell sound when it hops.", "dazzle_dash", "prism_pew", "sunburst", "creep_nibble");
+        add("heightstep", "Heightstep", MythType.FLAME, Rarity.EPIC, 22, 67, 47, 95, 0.5f, 1.7f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Walks on legs twice as long as its patience. Sneezes sparks when it gets excited.", "smoulder_nuzzle", "umbrage_spin", "ember_spit", "creep_nibble");
+        add("highard", "Highard", MythType.RADIANT, Rarity.UNCOMMON, 14, 50, 29, 89, 0.5f, 1.7f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Peers over every hedge and judges the view. Turns evenings into small parades.", "ribbon_lash", "gleam_gavotte", "sparkle_pop", "twinkle_spit", "glow_nap");
+        add("reachette", "Reachette", MythType.GALE, Rarity.UNCOMMON, 15, 41, 30, 93, 0.5f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Tip-toes through puddles like they are gossip. Leaves a swirl of leaves behind.", "whirl_swipe", "twister_toss", "updraft_slam", "gust_flap");
+        add("stretching", "Stretching", MythType.GALE, Rarity.COMMON, 14, 41, 27, 91, 0.5f, 1.7f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Walks on legs twice as long as its patience. Rides every breeze it finds.", "dive_peck", "updraft_slam", "cotton_gust", "gloom_slick", "cloud_cuddle");
+    }
+    private static void roster10() {
+        add("stiltula", "Stiltula", MythType.RADIANT, Rarity.EPIC, 22, 68, 40, 95, 0.5f, 1.5f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Tip-toes through puddles like they are gossip. Makes a faint bell sound when it hops.", "sparkle_pop", "umbrage_spin", "glint_nudge", "creep_nibble", "shine_shield");
+        add("tipard", "Tipard", MythType.SPARK, Rarity.RARE, 20, 55, 41, 95, 0.7f, 1.9f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "Peers over every hedge and judges the view. Crackles when it is nervous.", "storm_sneeze", "slither_shock", "shock_waltz", "thunder_hiccup", "capacitor_nap");
+        add("pogoette", "Pogoette", MythType.GALE, Rarity.COMMON, 12, 44, 29, 82, 0.5f, 1.9f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Walks on legs twice as long as its patience. Whistles a tune it made up.", "dust_devil", "cotton_gust", "talon_tap", "gust_flap");
+        add("tipskin", "Tipskin", MythType.RADIANT, Rarity.COMMON, 15, 37, 26, 93, 0.5f, 1.9f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Peers over every hedge and judges the view. Glints whenever someone looks its way.", "ribbon_lash", "halo_bonk", "prism_pew", "glitter_spin");
+        add("armadino", "Armadino", MythType.GEAR, Rarity.RARE, 29, 67, 95, 35, 0.9f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Ticks softly while it thinks.", "pressure_release", "bolt_bark", "steam_squeak", "chain_flail", "oil_and_polish");
+        add("pillula", "Pillula", MythType.FLAME, Rarity.COMMON, 18, 50, 74, 22, 1.0f, 0.6f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Sneezes sparks when it gets excited.", "smoulder_nuzzle", "fireball_burp", "wick_flare", "bonfire_stomp");
+        add("segmard", "Segmard", MythType.GROVE, Rarity.RARE, 27, 75, 95, 35, 0.9f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Plates clack when it walks. Sprouts something new every morning.", "petal_storm", "pollen_puff", "tremor_tap", "leaf_whap");
+        add("clackard", "Clackard", MythType.FROST, Rarity.COMMON, 21, 49, 83, 24, 1.0f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Hard outside, softest inside, and annoyed about both. Shivers even in summer.", "cold_snap", "noggin_bonk", "crumble_cannon", "sleet_spit");
+        add("cuirent", "Cuirent", MythType.GROVE, Rarity.COMMON, 20, 47, 70, 29, 0.8f, 0.9f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Plates clack when it walks. Naps through spring and wakes for autumn.", "root_slam", "sprocket_snap", "pollen_puff", "vine_lash", "bark_up");
+        add("tuckard", "Tuckard", MythType.FLAME, Rarity.COMMON, 16, 50, 70, 24, 0.8f, 0.7f, Temperament.SHY, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Hums softly while it glows.", "wax_drip", "bolt_bark", "wick_flare", "hot_potato");
+        add("clackby", "Clackby", MythType.GROVE, Rarity.UNCOMMON, 20, 56, 75, 29, 0.9f, 0.8f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Hard outside, softest inside, and annoyed about both. Naps through spring and wakes for autumn.", "wick_flare", "vine_lash", "backdraft", "thorn_toss", "photosynth_nap");
+        add("armadby", "Armadby", MythType.GEAR, Rarity.RARE, 24, 62, 93, 30, 0.9f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Never loses a screw, just misplaces it.", "spring_snap", "chain_flail", "pressure_release", "cog_catapult", "oil_and_polish");
+        add("bundlling", "Bundlling", MythType.GEAR, Rarity.UNCOMMON, 19, 56, 85, 25, 0.9f, 0.8f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Hard outside, softest inside, and annoyed about both. Rattles with joy and with worry.", "clatter_clap", "cog_catapult", "bolt_bark", "chain_flail");
+        add("curlard", "Curlard", MythType.STONE, Rarity.UNCOMMON, 20, 52, 82, 26, 0.9f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Counts its own pebbles twice.", "crumble_cannon", "tremor_tap", "rubble_rumble", "grit_grind");
+        add("armadula", "Armadula", MythType.FLAME, Rarity.UNCOMMON, 22, 61, 91, 31, 0.8f, 0.7f, Temperament.SHY, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Leaves tiny scorch marks on its favourite things.", "singe", "flare_gun", "bonfire_stomp", "heat_shimmer");
+        add("bundlby", "Bundlby", MythType.STONE, Rarity.UNCOMMON, 19, 57, 90, 24, 0.7f, 0.9f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Plates clack when it walks. Counts its own pebbles twice.", "geode_lob", "clatter_clap", "grindstone_spin", "pebble_punch");
+        add("monumex", "Monumex", MythType.FLAME, Rarity.UNCOMMON, 20, 62, 61, 52, 0.9f, 1.2f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Hops carefully so nothing topples. Sneezes sparks when it gets excited.", "flare_gun", "wick_flare", "rockslide_rush", "hot_potato");
+        add("trifacus", "Trifacus", MythType.STONE, Rarity.UNCOMMON, 23, 66, 58, 47, 0.9f, 0.9f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Hops carefully so nothing topples. Hums low when it is content.", "rubble_rumble", "grindstone_spin", "geode_lob", "quarry_quake");
+        add("pagodby", "Pagodby", MythType.GROVE, Rarity.COMMON, 21, 54, 52, 44, 0.9f, 1.1f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A stack of faces that all disagree. Smells of rain on leaves.", "glint_nudge", "bramble_hug", "thorn_toss", "spore_sprinkle");
+        add("monumby", "Monumby", MythType.RADIANT, Rarity.EPIC, 30, 80, 72, 57, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Hops carefully so nothing topples. Turns evenings into small parades.", "sunburst", "dazzle_dash", "ribbon_lash", "twinkle_spit");
+        add("stackling", "Stackling", MythType.STONE, Rarity.RARE, 23, 70, 64, 56, 0.5f, 1.3f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Three heads, one opinion, short legs. Counts its own pebbles twice.", "pincer_pinch", "quarry_quake", "crumble_cannon", "pounce_in_dark", "stoneface");
+        add("trifacby", "Trifacby", MythType.GROVE, Rarity.UNCOMMON, 22, 59, 56, 48, 0.9f, 0.9f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A stack of faces that all disagree. Sprouts something new every morning.", "sunbeam_sip", "fizzle_bolt", "root_slam", "vine_lash");
+        add("carvex", "Carvex", MythType.STONE, Rarity.COMMON, 18, 54, 48, 44, 0.9f, 1.2f, Temperament.SHY, MoveStyle.HOP,
+            "Three heads, one opinion, short legs. Sinks in mud and does not mind.", "quarry_quake", "rubble_rumble", "gravel_gob", "slither_shock", "moss_over");
+        add("stackola", "Stackola", MythType.FLAME, Rarity.UNCOMMON, 20, 54, 54, 50, 0.9f, 1.1f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Three heads, one opinion, short legs. Hums softly while it glows.", "heat_shimmer", "fireball_burp", "ash_fling", "smoulder_nuzzle", "hearth_hug");
+        add("trifacino", "Trifacino", MythType.SHADE, Rarity.UNCOMMON, 23, 62, 62, 57, 0.9f, 0.9f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Three heads, one opinion, short legs. Sulks in the dark and giggles when found.", "sulk_slam", "lights_out", "shadow_sneeze", "crumble_cannon", "wisp_away");
+        add("whittus", "Whittus", MythType.STONE, Rarity.COMMON, 18, 56, 47, 50, 0.9f, 1.3f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "A stack of faces that all disagree. Counts its own pebbles twice.", "tremor_tap", "pincer_pinch", "bramble_hug", "geode_lob");
+        add("ziggex", "Ziggex", MythType.STONE, Rarity.COMMON, 17, 55, 45, 46, 0.9f, 1.1f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Three heads, one opinion, short legs. Grows moss in a very particular place.", "rockslide_rush", "grit_grind", "grindstone_spin", "gravel_gob");
+        add("totemby", "Totemby", MythType.RADIANT, Rarity.RARE, 30, 73, 66, 68, 0.9f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "A stack of faces that all disagree. Throws sparkles when proud.", "glint_nudge", "glitter_spin", "ribbon_lash", "prism_pew");
+        add("tinklette", "Tinklette", MythType.STONE, Rarity.COMMON, 17, 55, 52, 46, 0.5f, 0.8f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Clicks along on little feet, humming softly. Counts its own pebbles twice.", "tremor_tap", "grindstone_spin", "pebble_punch", "gravel_gob");
+        add("prismling", "Prismling", MythType.STONE, Rarity.COMMON, 19, 53, 46, 46, 0.4f, 1.2f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Counts its own pebbles twice.", "pincer_pinch", "clatter_clap", "gearbox_grind", "dust_cough");
+        add("shardite", "Shardite", MythType.FROST, Rarity.COMMON, 17, 50, 60, 50, 0.5f, 1.1f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Clicks along on little feet, humming softly. Breathes tiny clouds when it laughs.", "snowball_toss", "cold_snap", "slush_slap", "frost_breath");
+        add("quartzoid", "Quartzoid", MythType.STONE, Rarity.RARE, 24, 70, 65, 64, 0.4f, 1.3f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Sinks in mud and does not mind.", "twinkle_spit", "pincer_pinch", "dust_cough", "quarry_quake", "moss_over");
+        add("prismoid", "Prismoid", MythType.RADIANT, Rarity.UNCOMMON, 17, 58, 59, 44, 0.4f, 1.0f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Turns evenings into small parades.", "prism_pew", "gleam_gavotte", "rockslide_rush", "dazzle_dash");
+        add("clinkia", "Clinkia", MythType.FROST, Rarity.COMMON, 17, 47, 51, 42, 0.5f, 0.9f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Frosts the grass where it sleeps.", "slush_slap", "frost_breath", "shiver_wave", "snowdrift_slam", "hibernate_hum");
+        add("selenby", "Selenby", MythType.STONE, Rarity.COMMON, 16, 51, 48, 45, 0.5f, 1.0f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Grows a new spike whenever it has a big idea. Hums low when it is content.", "rockslide_rush", "gravel_gob", "tremor_tap", "zap", "moss_over");
+        add("drusite", "Drusite", MythType.STONE, Rarity.RARE, 21, 66, 68, 49, 0.4f, 0.9f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Grows moss in a very particular place.", "crumble_cannon", "cold_snap", "shiver_wave", "grit_grind");
+        add("shardby", "Shardby", MythType.FROST, Rarity.COMMON, 18, 52, 50, 40, 0.4f, 1.3f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Collects snowflakes in its fur.", "glide_tackle", "cold_snap", "snowball_toss", "thunder_hiccup", "hibernate_hum");
+        add("prismine", "Prismine", MythType.FROST, Rarity.UNCOMMON, 22, 56, 57, 57, 0.4f, 1.3f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Grows a new spike whenever it has a big idea. Breathes tiny clouds when it laughs.", "bolt_bark", "clatter_clap", "icicle_poke", "snowball_toss", "hibernate_hum");
+        add("drusia", "Drusia", MythType.FROST, Rarity.RARE, 22, 63, 64, 55, 0.4f, 1.4f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "Grows a new spike whenever it has a big idea. Frosts the grass where it sleeps.", "cold_snap", "lantern_lob", "sleet_spit", "chill_nudge", "hibernate_hum");
+        add("gemling", "Gemling", MythType.STONE, Rarity.UNCOMMON, 18, 56, 61, 47, 0.4f, 1.2f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Hums low when it is content.", "rockslide_rush", "grindstone_spin", "geode_lob", "tremor_tap");
+        add("rivetex", "Rivetex", MythType.FLAME, Rarity.COMMON, 18, 47, 50, 40, 0.8f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Chugs forward on treads and good intentions. Sneezes sparks when it gets excited.", "fireball_burp", "piston_punch", "bonfire_stomp", "kindle_rush", "stoke");
+        add("tinkerling", "Tinkerling", MythType.SPARK, Rarity.COMMON, 19, 46, 55, 32, 0.8f, 1.1f, Temperament.CURIOUS, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Can never stay quiet for long.", "tremor_tap", "fizzle_bolt", "pop_rocks", "tangle_zap");
+        add("mechanex", "Mechanex", MythType.STONE, Rarity.UNCOMMON, 22, 48, 71, 39, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Chugs forward on treads and good intentions. Grows moss in a very particular place.", "rubble_rumble", "gravel_gob", "backdraft", "smoulder_nuzzle", "shell_up");
+        add("crankron", "Crankron", MythType.GEAR, Rarity.COMMON, 21, 50, 62, 39, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Whirs happily and ticks when worried. Oils itself with berry juice.", "rivet_rattle", "cog_catapult", "pressure_release", "spring_snap");
+        add("boltin", "Boltin", MythType.SPARK, Rarity.UNCOMMON, 19, 55, 70, 44, 0.8f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Whirs happily and ticks when worried. Crackles when it is nervous.", "slush_slap", "zap", "jolt_jab", "shiver_wave", "static_cling");
+        add("boltby", "Boltby", MythType.GEAR, Rarity.RARE, 26, 63, 77, 50, 0.8f, 1.1f, Temperament.CURIOUS, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Rattles with joy and with worry.", "snowdrift_slam", "rev_and_ram", "flurry_pop", "steam_squeak", "oil_and_polish");
+        add("widgling", "Widgling", MythType.GEAR, Rarity.EPIC, 26, 78, 94, 57, 0.8f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Never loses a screw, just misplaces it.", "rivet_rattle", "cog_catapult", "rev_and_ram", "pressure_release", "clank_guard");
+        add("widgby", "Widgby", MythType.STONE, Rarity.UNCOMMON, 22, 56, 64, 44, 0.8f, 1.1f, Temperament.SHY, MoveStyle.WALK,
+            "Chugs forward on treads and good intentions. Sinks in mud and does not mind.", "rubble_rumble", "shock_waltz", "storm_sneeze", "dust_cough", "moss_over");
+        add("clankby", "Clankby", MythType.FLAME, Rarity.COMMON, 17, 51, 54, 38, 0.9f, 1.2f, Temperament.SHY, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Warms cold hands without being asked.", "ember_spit", "wick_flare", "hot_potato", "fireball_burp", "hearth_hug");
+        add("chuggby", "Chuggby", MythType.FLAME, Rarity.RARE, 22, 61, 75, 49, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Whirs happily and ticks when worried. Warms cold hands without being asked.", "ember_spit", "zip_dash", "hot_potato", "wick_flare");
+        add("servex", "Servex", MythType.SPARK, Rarity.COMMON, 18, 49, 54, 39, 0.8f, 1.1f, Temperament.PEACEFUL, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Makes your hair stand on end, fondly.", "zip_dash", "storm_sneeze", "slither_shock", "thunder_hiccup", "capacitor_nap");
+        add("clankling", "Clankling", MythType.FLAME, Rarity.EPIC, 29, 71, 82, 59, 0.6f, 1.1f, Temperament.CURIOUS, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Hums softly while it glows.", "ash_fling", "singe", "jolt_jab", "backdraft");
+        add("zinnina", "Zinnina", MythType.RADIANT, Rarity.UNCOMMON, 20, 50, 45, 60, 0.7f, 1.2f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Nods along to every conversation. Turns evenings into small parades.", "halo_bonk", "glitter_spin", "talon_tap", "sparkle_pop");
+        add("pollenette", "Pollenette", MythType.GROVE, Rarity.COMMON, 15, 47, 39, 64, 0.7f, 1.1f, Temperament.SHY, MoveStyle.HOP,
+            "Follows the sun in laps around the meadow. Sprouts something new every morning.", "sprout_ram", "petal_storm", "moss_slosh", "barb_barrage");
+        add("butterette", "Butterette", MythType.RADIANT, Rarity.RARE, 24, 62, 50, 78, 0.7f, 1.2f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Follows the sun in laps around the meadow. Makes a faint bell sound when it hops.", "gleam_gavotte", "twinkle_spit", "ribbon_lash", "sunburst", "shine_shield");
+        add("bloomette", "Bloomette", MythType.VENOM, Rarity.RARE, 22, 54, 52, 88, 0.7f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "Nods along to every conversation. Is proud of its own smell.", "sunburst", "fever_gaze", "gooey_grab", "glitter_spin", "rubbery_hide");
+        add("marigling", "Marigling", MythType.RADIANT, Rarity.COMMON, 18, 44, 40, 64, 0.8f, 1.2f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Follows the sun in laps around the meadow. Throws sparkles when proud.", "twinkle_spit", "lantern_lob", "dazzle_dash", "glitter_spin", "glow_nap");
+        add("tulipola", "Tulipola", MythType.FLAME, Rarity.UNCOMMON, 19, 52, 45, 62, 0.8f, 1.2f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "A flower with feet and a very sunny outlook. Leaves tiny scorch marks on its favourite things.", "gust_flap", "kindle_rush", "wax_drip", "updraft_slam");
+        add("butterina", "Butterina", MythType.RADIANT, Rarity.COMMON, 18, 49, 37, 67, 0.7f, 1.2f, Temperament.SHY, MoveStyle.HOP,
+            "A flower with feet and a very sunny outlook. Turns evenings into small parades.", "gas_giggle", "twinkle_spit", "tail_prick", "halo_bonk");
+        add("marigola", "Marigola", MythType.RADIANT, Rarity.COMMON, 14, 39, 39, 59, 0.7f, 1.2f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A flower with feet and a very sunny outlook. Glints whenever someone looks its way.", "dazzle_dash", "prism_pew", "glitter_spin", "gleam_gavotte", "glow_nap");
+        add("blossling", "Blossling", MythType.RADIANT, Rarity.COMMON, 16, 47, 36, 62, 0.7f, 1.3f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "A flower with feet and a very sunny outlook. Throws sparkles when proud.", "nibble_nip", "prism_pew", "sunburst", "glint_nudge");
+        add("bloomby", "Bloomby", MythType.RADIANT, Rarity.UNCOMMON, 21, 52, 38, 72, 0.8f, 1.4f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "Nods along to every conversation. Throws sparkles when proud.", "glint_nudge", "root_slam", "thorn_toss", "sparkle_pop");
+        add("marigette", "Marigette", MythType.FLAME, Rarity.COMMON, 17, 42, 38, 69, 0.7f, 1.3f, Temperament.SHY, MoveStyle.HOP,
+            "A flower with feet and a very sunny outlook. Warms cold hands without being asked.", "backdraft", "ember_spit", "wax_drip", "singe");
+        add("blossette", "Blossette", MythType.GALE, Rarity.UNCOMMON, 20, 51, 42, 70, 0.7f, 1.3f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Nods along to every conversation. Hates standing still in the wind.", "dust_devil", "dive_peck", "talon_tap", "cotton_gust");
+        add("scrambling", "Scrambling", MythType.GALE, Rarity.EPIC, 25, 73, 71, 79, 0.5f, 1.0f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Still wearing half of its shell. Leaves a swirl of leaves behind.", "dive_peck", "breeze_burst", "halo_bonk", "cotton_gust");
+        add("poachbert", "Poachbert", MythType.FLAME, Rarity.RARE, 23, 57, 67, 70, 0.8f, 0.8f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Peeks out of its jagged crown and chirps. Sneezes sparks when it gets excited.", "ash_fling", "ruckus", "pebble_flick", "kindle_rush", "stoke");
+        add("yolkling", "Yolkling", MythType.GALE, Rarity.UNCOMMON, 18, 44, 54, 66, 0.6f, 0.9f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Hatched yesterday and has opinions already. Leaves a swirl of leaves behind.", "dive_peck", "wet_noodle", "drizzle_burst", "pinfeather_pop", "cloud_cuddle");
+        add("poachie", "Poachie", MythType.RADIANT, Rarity.EPIC, 27, 69, 73, 95, 0.5f, 1.1f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Hatched yesterday and has opinions already. Makes a faint bell sound when it hops.", "lantern_lob", "halo_bonk", "gleam_gavotte", "fin_flick");
+        add("crackby", "Crackby", MythType.TIDE, Rarity.RARE, 23, 59, 67, 78, 0.8f, 1.1f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Still wearing half of its shell. Burbles when it is thinking.", "squirt", "dribble_dunk", "belly_wave", "whirlpool_waltz", "bubble_mend");
+        add("egglet", "Egglet", MythType.TIDE, Rarity.UNCOMMON, 18, 53, 60, 53, 0.7f, 0.8f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Hatched yesterday and has opinions already. Always slightly damp, always cheerful.", "sunburst", "brine_bolt", "halo_bonk", "bubble_barge");
+        add("yolkino", "Yolkino", MythType.NORMAL, Rarity.UNCOMMON, 18, 52, 50, 58, 0.5f, 0.8f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Peeks out of its jagged crown and chirps. Smells faintly of warm bread.", "tantrum", "spit_wad", "pillow_bonk", "ruckus", "snack_break");
+        add("benedbert", "Benedbert", MythType.TIDE, Rarity.COMMON, 19, 48, 57, 52, 0.5f, 0.9f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Hatched yesterday and has opinions already. Burbles when it is thinking.", "updraft_slam", "feather_dart", "squirt", "sting_tendril", "kelp_cloak");
+        add("poachlet", "Poachlet", MythType.GALE, Rarity.EPIC, 26, 75, 73, 76, 0.8f, 1.1f, Temperament.SHY, MoveStyle.HOP,
+            "Peeks out of its jagged crown and chirps. Hates standing still in the wind.", "whirl_swipe", "breeze_burst", "heat_shimmer", "wind_whistle");
+        add("yolkbert", "Yolkbert", MythType.GALE, Rarity.COMMON, 16, 47, 48, 62, 0.7f, 0.8f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Still wearing half of its shell. Hates standing still in the wind.", "cotton_gust", "whirl_swipe", "dust_devil", "twister_toss", "cloud_cuddle");
+        add("scrambbert", "Scrambbert", MythType.NORMAL, Rarity.UNCOMMON, 20, 45, 49, 62, 0.5f, 0.8f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Still wearing half of its shell. Likes being counted, loudly.", "noodle_slap", "hot_potato", "pebble_flick", "mega_sneeze", "snack_break");
+        add("ovaby", "Ovaby", MythType.FLAME, Rarity.EPIC, 26, 75, 73, 86, 0.8f, 0.8f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Peeks out of its jagged crown and chirps. Leaves tiny scorch marks on its favourite things.", "bonfire_stomp", "singe", "ember_spit", "smoulder_nuzzle", "hearth_hug");
+        add("squishoodle", "Squishoodle", MythType.SHADE, Rarity.UNCOMMON, 26, 48, 54, 57, 0.8f, 0.8f, Temperament.SHY, MoveStyle.WADDLE,
+            "Mostly goo, partly opinion. Prefers the second row of anything.", "lights_out", "creep_nibble", "arc_flick", "gloom_slick", "dream_sip");
+        add("globula", "Globula", MythType.NORMAL, Rarity.COMMON, 22, 49, 49, 44, 0.5f, 0.8f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "A lump that thinks it is a hero. Collects shiny pebbles and forgets where.", "pillow_bonk", "tackle", "mega_sneeze", "confetti_pop");
+        add("mushula", "Mushula", MythType.NORMAL, Rarity.COMMON, 24, 46, 44, 44, 1.1f, 0.8f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Mostly goo, partly opinion. Naps in sunbeams and calls it training.", "tangle_zap", "tackle", "lullaby_puff", "storm_sneeze", "brace_up");
+        add("gunkwick", "Gunkwick", MythType.NORMAL, Rarity.COMMON, 25, 48, 48, 47, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "A lump that thinks it is a hero. Naps in sunbeams and calls it training.", "scuffle", "noodle_slap", "mega_sneeze", "stink_eye", "brace_up");
+        add("stubworth", "Stubworth", MythType.TIDE, Rarity.EPIC, 39, 64, 93, 60, 0.6f, 1.4f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Too round to fall over, too proud to admit it. Burbles when it is thinking.", "whirlpool_waltz", "brine_bolt", "ink_blot", "fin_flick");
+        add("snugby", "Snugby", MythType.FROST, Rarity.UNCOMMON, 26, 53, 74, 52, 0.8f, 1.0f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Stands up straight for photos and nothing else. Shivers even in summer.", "snowdrift_slam", "pebble_flick", "glide_tackle", "flurry_pop", "hibernate_hum");
+        add("dumpington", "Dumpington", MythType.NORMAL, Rarity.RARE, 31, 55, 63, 55, 0.7f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Stands up straight for photos and nothing else. Smells faintly of warm bread.", "mega_sneeze", "steamroll", "snowball_toss", "lullaby_puff");
+        add("tubling", "Tubling", MythType.NORMAL, Rarity.UNCOMMON, 24, 56, 58, 44, 0.9f, 1.3f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Too round to fall over, too proud to admit it. Likes being counted, loudly.", "tantrum", "scuffle", "snowdrift_slam", "pebble_flick", "brace_up");
+        add("hulkback", "Hulkback", MythType.NORMAL, Rarity.UNCOMMON, 27, 58, 67, 37, 1.5f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Moves like a wheelbarrow with a plan. Collects shiny pebbles and forgets where.", "tantrum", "scuffle", "belly_flop", "pebble_flick", "brace_up");
+        add("muckhoof", "Muckhoof", MythType.FLAME, Rarity.COMMON, 20, 44, 56, 32, 1.4f, 1.2f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Stubborn, loyal and heavier than it looks. Warms cold hands without being asked.", "drizzle_burst", "smoulder_nuzzle", "whirlpool_waltz", "fireball_burp", "stoke");
+        add("trudador", "Trudador", MythType.GROVE, Rarity.UNCOMMON, 25, 66, 60, 45, 1.5f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stubborn, loyal and heavier than it looks. Sprouts something new every morning.", "seed_spit", "spore_sprinkle", "root_slam", "vine_lash", "bark_up");
+        add("brunton", "Brunton", MythType.GROVE, Rarity.EPIC, 30, 74, 81, 53, 1.4f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stubborn, loyal and heavier than it looks. Smells of rain on leaves.", "shiver_wave", "tangle_stomp", "sprout_ram", "moss_slosh");
+        add("lungeador", "Lungeador", MythType.SPARK, Rarity.UNCOMMON, 19, 55, 38, 84, 1.8f, 1.3f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Lean, quick and permanently late. Makes your hair stand on end, fondly.", "shock_waltz", "slither_shock", "static_nip", "zap", "capacitor_nap");
+        add("fleetelle", "Fleetelle", MythType.VENOM, Rarity.COMMON, 16, 48, 30, 70, 1.7f, 1.2f, Temperament.CURIOUS, MoveStyle.WALK,
+            "All legs and long tail, and it knows it. Is proud of its own smell.", "talon_tap", "mist_mutter", "gooey_grab", "breeze_burst");
+    }
+    private static void roster11() {
+        add("swiftling", "Swiftling", MythType.SHADE, Rarity.EPIC, 27, 83, 51, 95, 1.7f, 1.2f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "All legs and long tail, and it knows it. Prefers the second row of anything.", "shadow_sneeze", "spore_burst", "nibble_nip", "puddle_lunge");
+        add("vaultling", "Vaultling", MythType.GALE, Rarity.UNCOMMON, 17, 61, 38, 82, 2.0f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "All legs and long tail, and it knows it. Hates standing still in the wind.", "talon_tap", "pinfeather_pop", "updraft_slam", "flutter_bump");
+        add("pluckette", "Pluckette", MythType.NORMAL, Rarity.RARE, 23, 61, 51, 91, 0.9f, 0.7f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Hops everywhere out of principle. Smells faintly of warm bread.", "scuffle", "storm_sneeze", "shock_waltz", "confetti_pop");
+        add("squeakkin", "Squeakkin", MythType.GALE, Rarity.RARE, 23, 50, 48, 85, 0.9f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.HOP,
+            "Flaps for emphasis, not lift. Hates standing still in the wind.", "flutter_bump", "breeze_burst", "talon_tap", "twister_toss", "tuck_and_drift");
+        add("pluckling", "Pluckling", MythType.FLAME, Rarity.COMMON, 17, 43, 32, 63, 0.9f, 1.1f, Temperament.SHY, MoveStyle.HOP,
+            "Flaps for emphasis, not lift. Sneezes sparks when it gets excited.", "heat_shimmer", "singe", "ash_fling", "backdraft");
+        add("trillling", "Trillling", MythType.FLAME, Rarity.UNCOMMON, 17, 49, 45, 77, 0.9f, 1.0f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Hops everywhere out of principle. Hums softly while it glows.", "wax_drip", "glitter_spin", "wick_flare", "smoulder_nuzzle");
+        add("slenderley", "Slenderley", MythType.TIDE, Rarity.COMMON, 13, 43, 29, 69, 0.8f, 2.4f, Temperament.SHY, MoveStyle.WALK,
+            "Stands on one leg and judges you. Spits water at arguments.", "splash", "brine_bolt", "bubble_barge", "drizzle_burst");
+        add("pondella", "Pondella", MythType.GROVE, Rarity.COMMON, 13, 43, 31, 71, 0.8f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stands on one leg and judges you. Naps through spring and wakes for autumn.", "pollen_puff", "sprout_ram", "bramble_hug", "root_slam");
+        add("longella", "Longella", MythType.GALE, Rarity.UNCOMMON, 18, 56, 40, 91, 0.8f, 1.8f, Temperament.SHY, MoveStyle.WALK,
+            "Stands on one leg and judges you. Whistles a tune it made up.", "pinfeather_pop", "dive_peck", "ink_blot", "gust_flap");
+        add("lankwick", "Lankwick", MythType.GALE, Rarity.COMMON, 15, 37, 33, 66, 0.8f, 1.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Elegant until it sneezes. Whistles a tune it made up.", "dust_devil", "gust_flap", "whirl_swipe", "feather_dart", "tuck_and_drift");
+        add("scarfora", "Scarfora", MythType.VENOM, Rarity.UNCOMMON, 18, 74, 35, 64, 1.9f, 0.4f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "Pours itself across the ground. Not as dangerous as it pretends.", "thorn_toss", "spore_burst", "barb_barrage", "tail_prick");
+        add("hissex", "Hissex", MythType.VENOM, Rarity.RARE, 18, 69, 42, 85, 2.0f, 0.6f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Pours itself across the ground. Leaves a faint green shimmer on the ground.", "tail_prick", "fin_flick", "barb_barrage", "belly_wave");
+        add("loopard", "Loopard", MythType.VENOM, Rarity.COMMON, 15, 62, 33, 66, 2.0f, 0.4f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Moves in an S and thinks in a Z. Is proud of its own smell.", "barb_barrage", "gas_giggle", "belly_wave", "nibble_nip");
+        add("wrigora", "Wrigora", MythType.FLAME, Rarity.UNCOMMON, 17, 67, 46, 73, 2.0f, 0.4f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "Pours itself across the ground. Leaves tiny scorch marks on its favourite things.", "drizzle_burst", "flare_gun", "kindle_rush", "ink_blot");
+        add("crawlola", "Crawlola", MythType.VENOM, Rarity.COMMON, 24, 39, 53, 42, 1.6f, 0.4f, Temperament.SHY, MoveStyle.SCUTTLE,
+            "A stack of fuzzy segments marching in step. Is proud of its own smell.", "lullaby_puff", "nibble_nip", "tantrum", "fever_gaze");
+        add("fuzzola", "Fuzzola", MythType.GALE, Rarity.RARE, 33, 53, 70, 62, 1.6f, 0.9f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "A stack of fuzzy segments marching in step. Hates standing still in the wind.", "dust_devil", "updraft_slam", "flutter_bump", "cotton_gust");
+        add("segmington", "Segmington", MythType.GROVE, Rarity.UNCOMMON, 31, 48, 65, 56, 2.0f, 0.8f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "A stack of fuzzy segments marching in step. Sprouts something new every morning.", "creeper_trip", "tangle_stomp", "pollen_puff", "spore_sprinkle", "fern_mend");
+        add("snacklet", "Snacklet", MythType.GROVE, Rarity.RARE, 36, 59, 73, 60, 2.0f, 0.8f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Dreams of being something with wings. Naps through spring and wakes for autumn.", "sprout_ram", "bramble_hug", "petal_storm", "pollen_puff");
+        add("reefkin", "Reefkin", MythType.VENOM, Rarity.RARE, 25, 63, 54, 76, 1.1f, 1.4f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "A fish that left the water and kept the attitude. Sulks when its tricks do not work.", "drool_dart", "drizzle_burst", "whirlpool_waltz", "nibble_nip", "sleep_it_off");
+        add("perchard", "Perchard", MythType.FROST, Rarity.RARE, 23, 57, 58, 69, 0.8f, 1.4f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Flops purposefully on two small legs. Collects snowflakes in its fur.", "flurry_pop", "snowdrift_slam", "hail_hurl", "icicle_poke", "hibernate_hum");
+        add("brinelet", "Brinelet", MythType.FROST, Rarity.RARE, 24, 62, 51, 70, 0.8f, 1.2f, Temperament.SHY, MoveStyle.WADDLE,
+            "Gasps dramatically but never actually suffers. Breathes tiny clouds when it laughs.", "noggin_bonk", "cold_snap", "flurry_pop", "icicle_poke");
+        add("finette", "Finette", MythType.VENOM, Rarity.COMMON, 20, 50, 41, 52, 1.0f, 1.3f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Gasps dramatically but never actually suffers. Leaves a faint green shimmer on the ground.", "tail_prick", "gooey_grab", "barb_barrage", "gas_giggle");
+        add("wibbula", "Wibbula", MythType.RADIANT, Rarity.COMMON, 21, 50, 36, 66, 0.7f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Drifts as if the air were slow water. Turns evenings into small parades.", "dazzle_dash", "gleam_gavotte", "prism_pew", "glint_nudge");
+        add("squelchcap", "Squelchcap", MythType.VENOM, Rarity.COMMON, 17, 50, 32, 68, 0.5f, 1.2f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "A bell of jelly trailing ribbons. Is proud of its own smell.", "spore_burst", "lantern_lob", "gooey_grab", "drool_dart", "sleep_it_off");
+        add("floatette", "Floatette", MythType.VENOM, Rarity.COMMON, 20, 48, 32, 61, 0.6f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Glows when it is happy and when it is not. Is proud of its own smell.", "halo_bonk", "barb_barrage", "tail_prick", "slime_stomp", "rubbery_hide");
+        add("gloamina", "Gloamina", MythType.TIDE, Rarity.UNCOMMON, 19, 58, 38, 65, 0.7f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "A bell of jelly trailing ribbons. Always slightly damp, always cheerful.", "shock_waltz", "storm_sneeze", "wet_noodle", "brine_bolt");
+        add("whispersy", "Whispersy", MythType.RADIANT, Rarity.UNCOMMON, 15, 58, 27, 79, 0.7f, 1.5f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Passes through rooms and apologises to nobody. Glints whenever someone looks its way.", "ruckus", "ribbon_lash", "prism_pew", "tantrum");
+        add("eerieette", "Eerieette", MythType.RADIANT, Rarity.COMMON, 15, 55, 30, 74, 0.7f, 1.0f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Half a sheet and half a secret. Turns evenings into small parades.", "lantern_lob", "sunburst", "halo_bonk", "whisper_beam");
+        add("gloamra", "Gloamra", MythType.NORMAL, Rarity.COMMON, 13, 55, 28, 64, 0.7f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Passes through rooms and apologises to nobody. Smells faintly of warm bread.", "scuffle", "shiver_wave", "snowdrift_slam", "spit_wad");
+        add("booulum", "Booulum", MythType.SHADE, Rarity.COMMON, 14, 46, 27, 68, 0.7f, 1.6f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Hovers just out of reach, giggling. Prefers the second row of anything.", "tackle", "dusk_spit", "lights_out", "sulk_slam", "wisp_away");
+        add("dronezy", "Dronezy", MythType.SPARK, Rarity.UNCOMMON, 14, 48, 30, 86, 0.9f, 0.8f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Hums a tune it forgot the end of. Crackles when it is nervous.", "feather_dart", "ball_lightning", "shock_waltz", "slither_shock", "static_cling");
+        add("flitfly", "Flitfly", MythType.SPARK, Rarity.COMMON, 15, 43, 31, 84, 1.1f, 0.8f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Buzzes in lazy circles around nothing. Can never stay quiet for long.", "jolt_jab", "backdraft", "kindle_rush", "arc_flick", "static_cling");
+        add("buzzer", "Buzzer", MythType.GALE, Rarity.UNCOMMON, 16, 43, 34, 85, 1.2f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Four wings, zero sense of direction. Hates standing still in the wind.", "updraft_slam", "dive_peck", "cotton_gust", "flare_gun", "tuck_and_drift");
+        add("skeetzy", "Skeetzy", MythType.VENOM, Rarity.UNCOMMON, 16, 44, 33, 88, 1.1f, 1.0f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Hums a tune it forgot the end of. Sulks when its tricks do not work.", "singe", "barb_barrage", "pustule_pop", "gooey_grab", "rubbery_hide");
+        add("lurkkin", "Lurkkin", MythType.SHADE, Rarity.RARE, 22, 71, 45, 86, 0.5f, 0.8f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Watches from corners, mostly out of shyness. Dims nearby torches by accident.", "bramble_hug", "gloom_slick", "root_slam", "puddle_lunge");
+        add("skitterette", "Skitterette", MythType.VENOM, Rarity.EPIC, 23, 78, 53, 95, 0.5f, 0.8f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Leaves a faint green shimmer on the ground.", "nibble_nip", "mist_mutter", "spore_sprinkle", "root_slam", "rubbery_hide");
+        add("creepette", "Creepette", MythType.FROST, Rarity.UNCOMMON, 18, 59, 40, 63, 0.5f, 0.8f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Ticks along on tiptoe, thinking hard. Shivers even in summer.", "noggin_bonk", "snowdrift_slam", "shiver_wave", "hail_hurl", "frost_coat");
+        add("lurkwick", "Lurkwick", MythType.VENOM, Rarity.EPIC, 23, 81, 69, 95, 0.5f, 0.7f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Eight legs and a plan for each of them. Sulks when its tricks do not work.", "spore_burst", "gooey_grab", "gas_giggle", "drool_dart");
+        add("pinchling", "Pinchling", MythType.GEAR, Rarity.COMMON, 16, 56, 62, 23, 1.4f, 0.9f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Oils itself with berry juice.", "piston_punch", "gearbox_grind", "spring_snap", "bolt_bark");
+        add("pinchette", "Pinchette", MythType.FROST, Rarity.COMMON, 20, 61, 60, 26, 1.5f, 1.1f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Frosts the grass where it sleeps.", "tremor_tap", "cold_snap", "frost_breath", "slush_slap");
+        add("shellard", "Shellard", MythType.TIDE, Rarity.UNCOMMON, 21, 73, 74, 27, 1.5f, 0.9f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Waves both pincers at everything. Burbles when it is thinking.", "geode_lob", "ink_blot", "grindstone_spin", "fin_flick");
+        add("bracklet", "Bracklet", MythType.TIDE, Rarity.EPIC, 31, 89, 95, 39, 1.4f, 1.0f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Sidesteps through trouble claws first. Burbles when it is thinking.", "drizzle_burst", "splash", "ink_blot", "dribble_dunk");
+        add("whorlox", "Whorlox", MythType.VENOM, Rarity.RARE, 34, 51, 95, 23, 0.9f, 1.1f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Leaves a gentle sparkle behind. Is proud of its own smell.", "slime_stomp", "gooey_grab", "drool_dart", "tail_prick");
+        add("trailina", "Trailina", MythType.GROVE, Rarity.UNCOMMON, 28, 46, 89, 18, 0.9f, 1.0f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Leaves a gentle sparkle behind. Smells of rain on leaves.", "gooey_grab", "creeper_trip", "root_slam", "seed_spit", "bark_up");
+        add("dawdlston", "Dawdlston", MythType.GROVE, Rarity.RARE, 30, 52, 95, 24, 1.0f, 1.1f, Temperament.PEACEFUL, MoveStyle.WADDLE,
+            "Leaves a gentle sparkle behind. Tends moss on its own back.", "sprout_ram", "petal_storm", "spore_sprinkle", "pollen_puff", "photosynth_nap");
+        add("slugina", "Slugina", MythType.GROVE, Rarity.EPIC, 39, 57, 95, 27, 0.9f, 1.1f, Temperament.SHY, MoveStyle.WADDLE,
+            "Carries its house and all of its worries. Tends moss on its own back.", "bramble_hug", "rubble_rumble", "petal_storm", "thorn_toss", "photosynth_nap");
+        add("truffola", "Truffola", MythType.RADIANT, Rarity.UNCOMMON, 24, 56, 60, 55, 0.7f, 1.2f, Temperament.SHY, MoveStyle.WADDLE,
+            "A cap on legs that gets lost in damp places. Glints whenever someone looks its way.", "halo_bonk", "lantern_lob", "pollen_puff", "gleam_gavotte");
+        add("toadling", "Toadling", MythType.RADIANT, Rarity.COMMON, 20, 46, 55, 40, 0.6f, 0.9f, Temperament.SHY, MoveStyle.WADDLE,
+            "Releases a puff when startled, then looks sorry. Turns evenings into small parades.", "glitter_spin", "glint_nudge", "prism_pew", "gleam_gavotte", "glow_nap");
+        add("capola", "Capola", MythType.VENOM, Rarity.COMMON, 21, 44, 50, 41, 0.6f, 1.4f, Temperament.SHY, MoveStyle.WADDLE,
+            "Releases a puff when startled, then looks sorry. Is proud of its own smell.", "steamroll", "tail_prick", "mist_mutter", "tantrum", "sleep_it_off");
+        add("toadola", "Toadola", MythType.SHADE, Rarity.EPIC, 33, 79, 91, 65, 0.9f, 1.3f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Releases a puff when startled, then looks sorry. Sulks in the dark and giggles when found.", "gloom_slick", "mist_mutter", "puddle_lunge", "boo_stomp", "wisp_away");
+        add("gnarlard", "Gnarlard", MythType.GALE, Rarity.COMMON, 23, 44, 58, 25, 1.1f, 1.5f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Roots tapping softly on the ground. Rides every breeze it finds.", "flutter_bump", "wind_whistle", "pincer_pinch", "gust_flap");
+        add("heartley", "Heartley", MythType.STONE, Rarity.UNCOMMON, 33, 52, 79, 31, 1.1f, 1.4f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Speaks only in creaks, quite sincerely. Sinks in mud and does not mind.", "dust_cough", "talon_tap", "pebble_punch", "grindstone_spin", "stoneface");
+        add("boughling", "Boughling", MythType.SHADE, Rarity.COMMON, 25, 49, 66, 27, 1.1f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Roots tapping softly on the ground. Sulks in the dark and giggles when found.", "pounce_in_dark", "lights_out", "whisper_beam", "puddle_lunge", "wisp_away");
+        add("acornwick", "Acornwick", MythType.STONE, Rarity.UNCOMMON, 32, 50, 74, 29, 1.2f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Roots tapping softly on the ground. Hums low when it is content.", "grindstone_spin", "geode_lob", "rubble_rumble", "talon_tap");
+        add("shaleola", "Shaleola", MythType.STONE, Rarity.COMMON, 27, 64, 74, 15, 1.1f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "A heap of rubble with manners. Counts its own pebbles twice.", "rubble_rumble", "wax_drip", "backdraft", "geode_lob");
+        add("crumbington", "Crumbington", MythType.SHADE, Rarity.COMMON, 27, 59, 59, 15, 0.9f, 0.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Stacked, stubborn and slow to move. Dims nearby torches by accident.", "dusk_spit", "pounce_in_dark", "lights_out", "creep_nibble");
+        add("cairnton", "Cairnton", MythType.FROST, Rarity.RARE, 33, 69, 83, 19, 0.9f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Rumbles when pleased, rumbles louder when not. Shivers even in summer.", "flurry_pop", "chill_nudge", "pounce_in_dark", "lights_out");
+        add("slabax", "Slabax", MythType.FLAME, Rarity.RARE, 32, 80, 92, 20, 1.2f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Stacked, stubborn and slow to move. Warms cold hands without being asked.", "flare_gun", "kindle_rush", "noggin_bonk", "wick_flare", "stoke");
+        add("gustling", "Gustling", MythType.SPARK, Rarity.UNCOMMON, 20, 56, 40, 74, 0.8f, 0.8f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Drizzles when it feels left out. Can never stay quiet for long.", "ribbon_lash", "gleam_gavotte", "zap", "static_nip", "static_cling");
+        add("billowia", "Billowia", MythType.GALE, Rarity.COMMON, 20, 44, 33, 73, 0.9f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Rides every breeze it finds.", "gust_flap", "pinfeather_pop", "dive_peck", "updraft_slam");
+        add("cumulling", "Cumulling", MythType.GALE, Rarity.COMMON, 17, 39, 31, 65, 0.8f, 0.7f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Puffs up large, deflates cheerfully. Leaves a swirl of leaves behind.", "pinfeather_pop", "flutter_bump", "wind_whistle", "gust_flap", "cloud_cuddle");
+        add("mistia", "Mistia", MythType.GALE, Rarity.RARE, 20, 62, 47, 89, 0.8f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Drizzles when it feels left out. Rides every breeze it finds.", "flutter_bump", "breeze_burst", "squirt", "pinfeather_pop");
+        add("glowette", "Glowette", MythType.RADIANT, Rarity.COMMON, 17, 44, 39, 67, 0.4f, 1.5f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Shines brightest when nobody is looking. Makes a faint bell sound when it hops.", "prism_pew", "ball_lightning", "glint_nudge", "glitter_spin");
+        add("flickbert", "Flickbert", MythType.FLAME, Rarity.UNCOMMON, 19, 53, 50, 76, 0.8f, 1.5f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Clinks happily with every step. Warms cold hands without being asked.", "thunder_hiccup", "kindle_rush", "bonfire_stomp", "wax_drip");
+        add("candlby", "Candlby", MythType.RADIANT, Rarity.UNCOMMON, 17, 52, 44, 67, 0.4f, 1.1f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Shines brightest when nobody is looking. Turns evenings into small parades.", "halo_bonk", "fireball_burp", "gleam_gavotte", "prism_pew");
+        add("candlbert", "Candlbert", MythType.SPARK, Rarity.COMMON, 14, 44, 35, 59, 0.4f, 1.1f, Temperament.SHY, MoveStyle.HOP,
+            "Clinks happily with every step. Crackles when it is nervous.", "storm_sneeze", "jolt_jab", "fizzle_bolt", "gloom_slick");
+        add("folioby", "Folioby", MythType.GALE, Rarity.RARE, 19, 62, 41, 89, 1.0f, 1.2f, Temperament.AGGRESSIVE, MoveStyle.FLOAT,
+            "Flaps its covers like a very serious moth. Rides every breeze it finds.", "feather_dart", "flutter_bump", "whirl_swipe", "dust_devil");
+        add("almania", "Almania", MythType.RADIANT, Rarity.COMMON, 13, 43, 35, 69, 1.1f, 1.2f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Makes a faint bell sound when it hops.", "twinkle_spit", "glitter_spin", "prism_pew", "ribbon_lash");
+        add("almanly", "Almanly", MythType.SHADE, Rarity.COMMON, 15, 45, 35, 71, 1.2f, 1.2f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Flaps its covers like a very serious moth. Sulks in the dark and giggles when found.", "boo_stomp", "lullaby_puff", "pounce_in_dark", "gloom_slick", "wisp_away");
+        add("indexling", "Indexling", MythType.NORMAL, Rarity.COMMON, 15, 46, 33, 61, 1.1f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Full of blank pages and strong feelings. Likes being counted, loudly.", "lullaby_puff", "tantrum", "lantern_lob", "belly_flop");
+        add("cruetola", "Cruetola", MythType.NORMAL, Rarity.COMMON, 24, 45, 60, 44, 0.9f, 1.4f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Rattles whenever it gets excited. Naps in sunbeams and calls it training.", "spit_wad", "dribble_dunk", "tackle", "drizzle_burst");
+        add("flaskby", "Flaskby", MythType.GROVE, Rarity.COMMON, 20, 42, 57, 47, 0.5f, 1.2f, Temperament.SHY, MoveStyle.WADDLE,
+            "Keeps something inside and refuses to say what. Naps through spring and wakes for autumn.", "mega_sneeze", "leaf_whap", "seed_spit", "petal_storm");
+        add("canistola", "Canistola", MythType.VENOM, Rarity.EPIC, 38, 64, 95, 63, 0.9f, 1.4f, Temperament.CURIOUS, MoveStyle.WADDLE,
+            "Keeps something inside and refuses to say what. Not as dangerous as it pretends.", "fever_gaze", "slime_stomp", "nibble_nip", "drool_dart", "sleep_it_off");
+        add("pithby", "Pithby", MythType.TIDE, Rarity.UNCOMMON, 23, 53, 60, 50, 1.1f, 1.4f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Keeps something inside and refuses to say what. Burbles when it is thinking.", "gooey_grab", "belly_wave", "pearl_pop", "fin_flick", "kelp_cloak");
+        add("treadby", "Treadby", MythType.STONE, Rarity.RARE, 20, 63, 71, 83, 0.6f, 1.1f, Temperament.NEUTRAL, MoveStyle.SCUTTLE,
+            "Goes round and round and quite likes it. Hums low when it is content.", "quarry_quake", "smoulder_nuzzle", "rockslide_rush", "dust_cough", "stoneface");
+        add("gyroola", "Gyroola", MythType.FLAME, Rarity.COMMON, 16, 45, 47, 51, 0.6f, 1.2f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Goes round and round and quite likes it. Hums softly while it glows.", "kindle_rush", "dust_devil", "wax_drip", "wick_flare", "stoke");
+        add("axelby", "Axelby", MythType.STONE, Rarity.COMMON, 15, 55, 48, 58, 0.6f, 1.1f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Rolls first and thinks about it afterwards. Hums low when it is content.", "pincer_pinch", "pebble_punch", "grindstone_spin", "crumble_cannon");
+        add("spokeing", "Spokeing", MythType.GEAR, Rarity.UNCOMMON, 15, 48, 54, 64, 0.8f, 0.9f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "A wheel that took the scenic route. Rattles with joy and with worry.", "pressure_release", "steam_squeak", "sprocket_snap", "rev_and_ram", "plating_up");
+        add("hardwick", "Hardwick", MythType.RADIANT, Rarity.UNCOMMON, 28, 47, 89, 20, 1.2f, 1.1f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Peeks out slowly and withdraws politely. Throws sparkles when proud.", "glint_nudge", "gleam_gavotte", "prism_pew", "twinkle_spit", "shine_shield");
+        add("shellington", "Shellington", MythType.GROVE, Rarity.COMMON, 20, 40, 83, 15, 1.1f, 0.8f, Temperament.SHY, MoveStyle.WADDLE,
+            "Patient under a shell shaped like a wall. Tends moss on its own back.", "root_slam", "seed_spit", "grindstone_spin", "leaf_whap");
+        add("plodby", "Plodby", MythType.FROST, Rarity.UNCOMMON, 28, 54, 92, 22, 1.2f, 0.8f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Has never rushed and never been late. Breathes tiny clouds when it laughs.", "cold_snap", "snowball_toss", "chill_nudge", "hail_hurl");
+        add("dawdlling", "Dawdlling", MythType.TIDE, Rarity.COMMON, 23, 53, 85, 17, 1.4f, 1.0f, Temperament.SHY, MoveStyle.WADDLE,
+            "Peeks out slowly and withdraws politely. Spits water at arguments.", "squirt", "pearl_pop", "sting_tendril", "whirlpool_waltz");
+        add("moonwisp", "Moonwisp", MythType.GALE, Rarity.UNCOMMON, 15, 50, 32, 84, 2.0f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Wings far too large for its worries. Hates standing still in the wind.", "feather_dart", "breeze_burst", "dust_devil", "dive_peck");
+        add("lunling", "Lunling", MythType.GALE, Rarity.COMMON, 15, 46, 27, 90, 1.8f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
+            "Flutters in lamplight and apologises to the bulb. Whistles a tune it made up.", "dive_peck", "gleam_gavotte", "gust_flap", "wind_whistle");
+        add("batswisp", "Batswisp", MythType.VENOM, Rarity.COMMON, 13, 51, 31, 83, 1.8f, 1.1f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "Sleeps upside down and dreams sideways. Sulks when its tricks do not work.", "twinkle_spit", "drool_dart", "spore_burst", "pounce_and_pout");
+        add("flutterette", "Flutterette", MythType.VENOM, Rarity.COMMON, 13, 40, 24, 87, 1.8f, 1.2f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Flutters in lamplight and apologises to the bulb. Is proud of its own smell.", "pounce_and_pout", "gooey_grab", "gas_giggle", "fever_gaze", "sleep_it_off");
+        add("boingby", "Boingby", MythType.SPARK, Rarity.UNCOMMON, 20, 63, 46, 65, 0.9f, 0.8f, Temperament.SHY, MoveStyle.HOP,
+            "Big leaps, bigger opinions. Makes your hair stand on end, fondly.", "slither_shock", "zap", "ball_lightning", "storm_sneeze");
+        add("hoppette", "Hoppette", MythType.GROVE, Rarity.RARE, 22, 62, 50, 73, 0.9f, 1.2f, Temperament.TERRITORIAL, MoveStyle.HOP,
+            "Big leaps, bigger opinions. Sprouts something new every morning.", "slither_shock", "petal_storm", "thorn_toss", "leaf_whap");
+        add("gribley", "Gribley", MythType.SHADE, Rarity.EPIC, 30, 86, 55, 84, 0.8f, 1.2f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Throat balloons whenever it is thinking. Sulks in the dark and giggles when found.", "boo_stomp", "nightmare_nibble", "shadow_sneeze", "puddle_lunge");
+        add("tadpling", "Tadpling", MythType.TIDE, Rarity.RARE, 26, 73, 55, 75, 0.8f, 1.1f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Springs about with a perpetual wide grin. Spits water at arguments.", "drizzle_burst", "slime_stomp", "fin_flick", "pearl_pop", "bubble_mend");
+    }
+    private static void roster12() {
+        add("brineina", "Brineina", MythType.VENOM, Rarity.UNCOMMON, 22, 63, 45, 68, 0.8f, 1.2f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Eight legs, none of them in step. Not as dangerous as it pretends.", "drool_dart", "spore_burst", "pounce_and_pout", "pounce_in_dark", "rubbery_hide");
+        add("squidvia", "Squidvia", MythType.GROVE, Rarity.COMMON, 22, 63, 44, 47, 0.8f, 1.3f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Thinks with its whole head and often loudly. Tends moss on its own back.", "root_slam", "petal_storm", "sprout_ram", "seed_spit", "bark_up");
+        add("cephvia", "Cephvia", MythType.SHADE, Rarity.UNCOMMON, 23, 70, 42, 56, 0.5f, 1.4f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Walks like a dropped bowl of spaghetti. Is always three steps behind its own shadow.", "dusk_spit", "gloom_slick", "puddle_lunge", "lights_out", "wisp_away");
+        add("suckerling", "Suckerling", MythType.GROVE, Rarity.COMMON, 19, 56, 46, 57, 0.6f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.WADDLE,
+            "Walks like a dropped bowl of spaghetti. Naps through spring and wakes for autumn.", "branch_swat", "spore_sprinkle", "moss_slosh", "pollen_puff", "bark_up");
+        add("dinoex", "Dinoex", MythType.SPARK, Rarity.EPIC, 25, 93, 49, 87, 1.8f, 1.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Can never stay quiet for long.", "arc_flick", "zip_dash", "nightmare_nibble", "umbrage_spin", "static_cling");
+        add("strutling", "Strutling", MythType.STONE, Rarity.COMMON, 16, 62, 35, 49, 1.7f, 1.0f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Sinks in mud and does not mind.", "pebble_punch", "heat_shimmer", "dust_cough", "hot_potato");
+        add("dinoino", "Dinoino", MythType.STONE, Rarity.UNCOMMON, 18, 66, 36, 60, 1.7f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Counts its own pebbles twice.", "gravel_gob", "grit_grind", "grindstone_spin", "static_nip", "stoneface");
+        add("cretot", "Cretot", MythType.SHADE, Rarity.RARE, 24, 83, 54, 75, 1.2f, 1.4f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "Quick, curious and a little too toothy. Sulks in the dark and giggles when found.", "sulk_slam", "dusk_spit", "puddle_lunge", "umbrage_spin");
+        add("hexly", "Hexly", MythType.GEAR, Rarity.EPIC, 25, 71, 47, 95, 1.1f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Spins its friends around like a clock. Ticks softly while it thinks.", "spring_snap", "cog_catapult", "sunburst", "sparkle_pop", "oil_and_polish");
+        add("blockix", "Blockix", MythType.SHADE, Rarity.UNCOMMON, 17, 57, 33, 85, 1.1f, 1.1f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Spins its friends around like a clock. Is always three steps behind its own shadow.", "dusk_spit", "boo_stomp", "sulk_slam", "pounce_in_dark");
+        add("voxeloid", "Voxeloid", MythType.SPARK, Rarity.UNCOMMON, 18, 48, 33, 78, 1.1f, 1.1f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Spins its friends around like a clock. Crackles when it is nervous.", "fizzle_bolt", "tangle_zap", "storm_sneeze", "slither_shock");
+        add("blockoid", "Blockoid", MythType.GALE, Rarity.COMMON, 14, 43, 29, 70, 1.2f, 0.8f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Spins its friends around like a clock. Whistles a tune it made up.", "wind_whistle", "shock_waltz", "flutter_bump", "zip_dash", "cloud_cuddle");
+        add("soarer", "Soarer", MythType.FROST, Rarity.RARE, 24, 68, 49, 95, 1.8f, 0.8f, Temperament.PEACEFUL, MoveStyle.FLOAT,
+            "Trails a long ribbon of whatever it likes. Shivers even in summer.", "chill_nudge", "icicle_poke", "snowball_toss", "shiver_wave");
+        add("skimia", "Skimia", MythType.GALE, Rarity.RARE, 22, 62, 40, 85, 1.8f, 0.7f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Glides on broad flaps like a lost kite. Whistles a tune it made up.", "updraft_slam", "dive_peck", "umbrage_spin", "wind_whistle");
+        add("aeriia", "Aeriia", MythType.GALE, Rarity.COMMON, 17, 48, 37, 67, 1.7f, 0.8f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
+            "Trails a long ribbon of whatever it likes. Leaves a swirl of leaves behind.", "bubble_barge", "pinfeather_pop", "gust_flap", "whirl_swipe");
+        add("ribbonia", "Ribbonia", MythType.TIDE, Rarity.EPIC, 23, 69, 46, 95, 1.8f, 0.7f, Temperament.CURIOUS, MoveStyle.FLOAT,
+            "Glides on broad flaps like a lost kite. Spits water at arguments.", "whirlpool_waltz", "sting_tendril", "pearl_pop", "brine_bolt");
+        add("excavick", "Excavick", MythType.FLAME, Rarity.COMMON, 19, 68, 47, 31, 0.9f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Warms cold hands without being asked.", "wick_flare", "hot_potato", "ash_fling", "smoulder_nuzzle", "stoke");
+        add("spadeling", "Spadeling", MythType.GEAR, Rarity.RARE, 29, 88, 69, 36, 1.0f, 0.9f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Rattles with joy and with worry.", "cog_catapult", "spring_snap", "umbrage_spin", "gearbox_grind", "oil_and_polish");
+        add("digard", "Digard", MythType.FLAME, Rarity.COMMON, 22, 68, 52, 29, 0.9f, 0.8f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Big shovels, tiny eyes, huge ambitions. Leaves tiny scorch marks on its favourite things.", "ember_spit", "grindstone_spin", "kindle_rush", "pincer_pinch", "stoke");
+        add("spadeette", "Spadeette", MythType.GEAR, Rarity.UNCOMMON, 22, 76, 50, 34, 0.9f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Surfaces rarely and always in a mood. Never loses a screw, just misplaces it.", "piston_punch", "steam_squeak", "root_slam", "petal_storm");
+        add("teeterard", "Teeterard", MythType.FLAME, Rarity.COMMON, 14, 46, 28, 82, 0.5f, 1.7f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Tip-toes through puddles like they are gossip. Leaves tiny scorch marks on its favourite things.", "bonfire_stomp", "backdraft", "hot_potato", "flare_gun");
+        add("eleving", "Eleving", MythType.SHADE, Rarity.UNCOMMON, 18, 53, 38, 95, 0.5f, 1.6f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Walks on legs twice as long as its patience. Dims nearby torches by accident.", "sulk_slam", "puddle_lunge", "nightmare_nibble", "lights_out");
+        add("elevskin", "Elevskin", MythType.GALE, Rarity.RARE, 18, 64, 42, 95, 0.5f, 1.8f, Temperament.CURIOUS, MoveStyle.WALK,
+            "Tip-toes through puddles like they are gossip. Hates standing still in the wind.", "zap", "gust_flap", "talon_tap", "feather_dart");
+        add("highby", "Highby", MythType.SHADE, Rarity.RARE, 18, 49, 36, 95, 0.5f, 1.9f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Tip-toes through puddles like they are gossip. Dims nearby torches by accident.", "whisper_beam", "backdraft", "pounce_in_dark", "lights_out");
+        add("scutling", "Scutling", MythType.FROST, Rarity.UNCOMMON, 21, 63, 80, 29, 0.8f, 0.7f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Shivers even in summer.", "gravel_gob", "shiver_wave", "glide_tackle", "snowball_toss", "frost_coat");
+        add("curlling", "Curlling", MythType.GROVE, Rarity.COMMON, 17, 50, 67, 25, 0.8f, 0.9f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Hard outside, softest inside, and annoyed about both. Sprouts something new every morning.", "branch_swat", "tangle_stomp", "thorn_toss", "moss_slosh", "bark_up");
+        add("cuirula", "Cuirula", MythType.GROVE, Rarity.COMMON, 19, 46, 84, 24, 0.9f, 0.8f, Temperament.NEUTRAL, MoveStyle.WADDLE,
+            "Hard outside, softest inside, and annoyed about both. Tends moss on its own back.", "branch_swat", "vine_lash", "moss_slosh", "petal_storm", "bark_up");
+        add("rollling", "Rollling", MythType.GEAR, Rarity.COMMON, 20, 50, 67, 27, 0.7f, 0.9f, Temperament.SHY, MoveStyle.WADDLE,
+            "Rolls into a ball at the first sign of anything. Oils itself with berry juice.", "rivet_rattle", "pressure_release", "chain_flail", "clatter_clap");
+        add("idolette", "Idolette", MythType.STONE, Rarity.UNCOMMON, 21, 66, 57, 56, 0.9f, 0.9f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Three heads, one opinion, short legs. Hums low when it is content.", "gravel_gob", "ember_spit", "pebble_punch", "heat_shimmer");
+        add("tripus", "Tripus", MythType.FLAME, Rarity.UNCOMMON, 21, 61, 58, 51, 0.9f, 1.2f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A stack of faces that all disagree. Leaves tiny scorch marks on its favourite things.", "heat_shimmer", "smoulder_nuzzle", "sunbeam_sip", "flare_gun");
+        add("tikiling", "Tikiling", MythType.RADIANT, Rarity.EPIC, 29, 88, 82, 66, 0.5f, 1.3f, Temperament.CURIOUS, MoveStyle.HOP,
+            "A stack of faces that all disagree. Makes a faint bell sound when it hops.", "glitter_spin", "twinkle_spit", "ribbon_lash", "lantern_lob");
+        add("effigola", "Effigola", MythType.GROVE, Rarity.UNCOMMON, 25, 65, 56, 52, 0.9f, 1.0f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Three heads, one opinion, short legs. Tends moss on its own back.", "branch_swat", "pollen_puff", "petal_storm", "rubble_rumble");
+        add("jaggia", "Jaggia", MythType.GEAR, Rarity.UNCOMMON, 18, 63, 63, 56, 0.4f, 1.3f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Shards that chime when it gets annoyed. Oils itself with berry juice.", "gearbox_grind", "pressure_release", "cog_catapult", "piston_punch");
+        add("quartzine", "Quartzine", MythType.GEAR, Rarity.RARE, 20, 76, 65, 52, 0.4f, 1.3f, Temperament.TERRITORIAL, MoveStyle.SCUTTLE,
+            "Grows a new spike whenever it has a big idea. Rattles with joy and with worry.", "piston_punch", "cold_snap", "clatter_clap", "steam_squeak");
+        add("quartzite", "Quartzite", MythType.STONE, Rarity.COMMON, 16, 51, 53, 45, 0.5f, 1.3f, Temperament.CURIOUS, MoveStyle.SCUTTLE,
+            "Clicks along on little feet, humming softly. Hums low when it is content.", "dust_cough", "rubble_rumble", "crumble_cannon", "grindstone_spin");
+        add("amethyia", "Amethyia", MythType.RADIANT, Rarity.UNCOMMON, 21, 57, 64, 49, 0.5f, 0.8f, Temperament.PEACEFUL, MoveStyle.SCUTTLE,
+            "Clicks along on little feet, humming softly. Glints whenever someone looks its way.", "glint_nudge", "gearbox_grind", "lantern_lob", "pressure_release");
+        add("mechanby", "Mechanby", MythType.STONE, Rarity.COMMON, 19, 44, 64, 40, 0.8f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Whirs happily and ticks when worried. Hums low when it is content.", "pincer_pinch", "rockslide_rush", "grindstone_spin", "gravel_gob");
+        add("mechanling", "Mechanling", MythType.FLAME, Rarity.COMMON, 16, 39, 58, 36, 0.8f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Sneezes sparks when it gets excited.", "ash_fling", "smoulder_nuzzle", "piston_punch", "heat_shimmer", "stoke");
+        add("tinkerette", "Tinkerette", MythType.STONE, Rarity.COMMON, 21, 54, 60, 35, 0.9f, 1.1f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A tidy little machine with one very big lens. Hums low when it is content.", "pincer_pinch", "grindstone_spin", "slush_slap", "crumble_cannon");
+        add("tinkerin", "Tinkerin", MythType.SPARK, Rarity.COMMON, 20, 50, 61, 35, 0.8f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Chugs forward on treads and good intentions. Can never stay quiet for long.", "snowdrift_slam", "zip_dash", "zap", "storm_sneeze");
+        add("hyacia", "Hyacia", MythType.VENOM, Rarity.RARE, 21, 57, 52, 87, 0.7f, 1.3f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "A flower with feet and a very sunny outlook. Not as dangerous as it pretends.", "petal_storm", "tangle_stomp", "tail_prick", "barb_barrage", "sleep_it_off");
+        add("florling", "Florling", MythType.FLAME, Rarity.COMMON, 17, 47, 42, 68, 0.8f, 1.1f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Nods along to every conversation. Warms cold hands without being asked.", "singe", "glitter_spin", "wick_flare", "ember_spit", "hearth_hug");
+        add("pollenia", "Pollenia", MythType.GROVE, Rarity.RARE, 22, 54, 48, 91, 0.7f, 1.4f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Nods along to every conversation. Smells of rain on leaves.", "creeper_trip", "moss_slosh", "spore_burst", "gooey_grab");
+        add("florola", "Florola", MythType.GROVE, Rarity.RARE, 24, 53, 48, 92, 0.7f, 1.6f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "A flower with feet and a very sunny outlook. Smells of rain on leaves.", "tangle_stomp", "thorn_toss", "branch_swat", "petal_storm");
+        add("sunnyette", "Sunnyette", MythType.NORMAL, Rarity.UNCOMMON, 21, 53, 59, 61, 0.5f, 0.9f, Temperament.SHY, MoveStyle.HOP,
+            "Peeks out of its jagged crown and chirps. Naps in sunbeams and calls it training.", "pebble_flick", "mega_sneeze", "ash_fling", "scuffle", "snack_break");
+        add("hatchling", "Hatchling", MythType.GALE, Rarity.RARE, 20, 54, 73, 70, 0.7f, 0.9f, Temperament.PEACEFUL, MoveStyle.HOP,
+            "Still wearing half of its shell. Rides every breeze it finds.", "flutter_bump", "dust_devil", "cotton_gust", "snowball_toss");
+        add("hatchette", "Hatchette", MythType.NORMAL, Rarity.UNCOMMON, 21, 44, 55, 66, 0.6f, 0.8f, Temperament.CURIOUS, MoveStyle.HOP,
+            "Still wearing half of its shell. Collects shiny pebbles and forgets where.", "pebble_flick", "steamroll", "stink_eye", "tantrum");
+        add("benedby", "Benedby", MythType.NORMAL, Rarity.UNCOMMON, 17, 46, 53, 67, 0.5f, 0.8f, Temperament.NEUTRAL, MoveStyle.HOP,
+            "Hatched yesterday and has opinions already. Likes being counted, loudly.", "ruckus", "tackle", "pebble_flick", "wind_whistle");
     }
     // </generated:species-methods>
 

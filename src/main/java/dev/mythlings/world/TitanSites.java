@@ -38,6 +38,7 @@ import java.io.Reader;
 import java.io.Writer;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -66,12 +67,14 @@ public final class TitanSites {
     /** setBlock flags: 2 = send to clients, 16 = no neighbour shape updates, 32 = no item drops when replacing plants/snow. */
     private static final int FLAGS = 2 | 16 | 32;
 
-    private static Saved saved;                              // server thread only
+    private static final List<Saved> sites = new ArrayList<>();      // server thread only: 3 to 5 Titans per world
     private static volatile Thread scan;
     private static volatile boolean stopping;
     private static final Map<String, BlockState> STATES = new HashMap<>();
+    private static final String MARKER = "mythlings_titans.properties";   // written once the whole set has been planned
 
-    public static Optional<Saved> current() { return Optional.ofNullable(saved); }
+    public static Optional<Saved> current() { return sites.isEmpty() ? Optional.empty() : Optional.of(sites.get(0)); }
+    public static List<Saved> all() { return List.copyOf(sites); }
 
     public static void register() {
         ServerLifecycleEvents.SERVER_STARTED.register(TitanSites::onStart);
@@ -82,26 +85,26 @@ public final class TitanSites {
     }
 
     // ------------------------------------------------------------------ find + save
-    private static Path file(MinecraftServer server) { return server.getWorldPath(LevelResource.ROOT).resolve(FILE); }
+    private static Path file(MinecraftServer server, int i) {
+        return server.getWorldPath(LevelResource.ROOT).resolve(i == 0 ? FILE : "mythlings_titan_" + i + ".properties");
+    }
 
     private static void onStart(MinecraftServer server) {
-        stopping = false;
+        stopping = false; sites.clear();
         ServerLevel level = server.overworld();
-        Path f = file(server);
-        if (Files.exists(f)) {
+        for (int i = 0; i < TitanPlanner.MAX_TITANS; i++) {
+            Path f = file(server, i);
+            if (!Files.exists(f)) break;
             Properties p = new Properties();
             try (Reader r = Files.newBufferedReader(f)) { p.load(r); } catch (IOException e) { LOG.warn("Could not read {}: {}", f, e.toString()); }
             Optional<Saved> s = Saved.fromProperties(p);
-            if (s.isPresent()) {
-                saved = s.get();
-                if (saved.status() == Status.NONE) LOG.info("Titan: this world has no suitable mountain range (delete {} to scan again).", FILE);
-                else LOG.info("Titan site loaded: x={} z={} crown y={} status={} ({} of {} chunks shaped)", saved.x(), saved.z(), saved.y0(),
-                        saved.status(), saved.done().size(), TitanPlanner.footprintChunks(saved.site()).size());
-                return;
-            }
-            LOG.warn("{} is unreadable; scanning again.", FILE);
+            if (s.isEmpty()) { LOG.warn("{} is unreadable; ignoring it.", f); break; }
+            if (s.get().status() != Status.NONE) sites.add(s.get());
+            else if (i == 0) { /* old "no site" marker: fall through to a fresh scan for the whole set */ break; }
         }
-        startScan(server, level);
+        boolean complete = Files.exists(server.getWorldPath(LevelResource.ROOT).resolve(MARKER));
+        LOG.info("Titans loaded: {} site(s), plan complete={}", sites.size(), complete);
+        if (!complete) startScan(server, level);        // new world, or an old one-Titan world that gets its extra Titans now
     }
 
     private static void startScan(MinecraftServer server, ServerLevel level) {
@@ -109,6 +112,7 @@ public final class TitanSites {
         final ChunkGenerator gen = level.getChunkSource().getGenerator();
         final RandomState random = level.getChunkSource().randomState();
         final TagKey<Biome> range = TagKey.create(Registries.BIOME, Mythlings.id("titan_range"));
+        final List<Site> existing = new ArrayList<>(); for (Saved s : sites) existing.add(s.site());
         TitanPlanner.Terrain terrain = new TitanPlanner.Terrain() {
             @Override public int surface(int x, int z) { return gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, random) - 1; }
             @Override public boolean isRange(int x, int y, int z) {
@@ -117,39 +121,46 @@ public final class TitanSites {
         };
         Thread t = new Thread(() -> {
             long t0 = System.currentTimeMillis();
-            Optional<Site> found;
-            try { found = TitanPlanner.find(seed, terrain, () -> stopping); }
+            List<Site> found;
+            try { found = TitanPlanner.findAll(seed, terrain, () -> stopping, existing); }
             catch (RuntimeException e) { LOG.error("Titan scan failed", e); return; }
             if (stopping) return;
-            final Optional<Site> result = found;
             server.execute(() -> {
-                saved = result.map(s -> Saved.planned(seed, s)).orElse(Saved.none(seed));
+                for (int i = existing.size(); i < found.size(); i++) sites.add(Saved.planned(seed, found.get(i)));
                 save(server);
-                if (result.isPresent()) LOG.info("Titan site chosen in {} ms: x={} z={} crown y={} ({} blocks from the origin, limit {})",
-                        System.currentTimeMillis() - t0, saved.x(), saved.z(), saved.y0(), Math.round(result.get().distanceFromOrigin()), TitanPlanner.MAX_RADIUS);
-                else LOG.warn("Titan: no mountain range suitable for a Titan within {} blocks. No Titan this world.", TitanPlanner.SEARCH_LIMIT);
+                try { Files.writeString(server.getWorldPath(LevelResource.ROOT).resolve(MARKER), "titans=" + sites.size() + "\n"); }
+                catch (IOException e) { LOG.warn("Could not write {}: {}", MARKER, e.toString()); }
+                LOG.info("Titan sites chosen in {} ms: {} Titan(s) (wanted {}, limit {} blocks from the origin)",
+                        System.currentTimeMillis() - t0, sites.size(), TitanPlanner.titanCount(seed), TitanPlanner.MAX_RADIUS);
+                for (Saved s : sites) LOG.info("  Titan eyrie x={} z={} crown y={}", s.x(), s.z(), s.y0());
+                if (sites.size() < TitanPlanner.MIN_TITANS) LOG.warn("Titan: only {} suitable mountain range(s) found; fewer than the minimum of {}.", sites.size(), TitanPlanner.MIN_TITANS);
             });
         }, "mythlings-titan-scan");
         t.setDaemon(true);
         scan = t;
         t.start();
-        LOG.info("Titan: scanning for the Titan's mountain range in the background (nothing is loaded; the server keeps running).");
+        LOG.info("Titan: scanning for the Titans' mountain ranges in the background (nothing is loaded; the server keeps running).");
     }
 
     private static void save(MinecraftServer server) {
-        if (saved == null) return;
-        Path f = file(server);
-        try (Writer w = Files.newBufferedWriter(f)) { saved.toProperties().store(w, "Mythlings Titan site. Do not delete: it prevents a second Titan."); }
-        catch (IOException e) { LOG.warn("Could not write {}: {}", f, e.toString()); }
+        for (int i = 0; i < sites.size(); i++) {
+            Path f = file(server, i);
+            try (Writer w = Files.newBufferedWriter(f)) { sites.get(i).toProperties().store(w, "Mythlings Titan site " + i + ". Do not delete: it prevents a duplicate Titan."); }
+            catch (IOException e) { LOG.warn("Could not write {}: {}", f, e.toString()); }
+        }
     }
 
-    /** Hooks for the Titan creature step: the first spawn marks ACTIVE, the kill marks DEFEATED. A DEFEATED/ACTIVE Titan is never planned again. */
-    public static void markActive(MinecraftServer server) { if (saved != null) { saved = saved.withStatus(Status.ACTIVE); save(server); } }
-    public static void markDefeated(MinecraftServer server) { if (saved != null) { saved = saved.withStatus(Status.DEFEATED); save(server); } }
+    /** Hooks for the Titan creature step (index = which Titan). */
+    public static void markActive(MinecraftServer server, int i) { if (i < sites.size()) { sites.set(i, sites.get(i).withStatus(Status.ACTIVE)); save(server); } }
+    public static void markDefeated(MinecraftServer server, int i) { if (i < sites.size()) { sites.set(i, sites.get(i).withStatus(Status.DEFEATED)); save(server); } }
 
     // ------------------------------------------------------------------ shape
     private static void pass(MinecraftServer server) {
-        if (saved == null || saved.status() == Status.NONE) return;
+        for (int i = 0; i < sites.size(); i++) passOne(server, sites.get(i));
+    }
+
+    private static void passOne(MinecraftServer server, Saved saved) {
+        if (saved.status() == Status.NONE) return;
         Site site = saved.site();
         List<long[]> all = TitanPlanner.footprintChunks(site);
         if (saved.done().size() >= all.size()) return;
@@ -219,12 +230,13 @@ public final class TitanSites {
     private static int commandLocate(CommandContext<CommandSourceStack> ctx) {
         CommandSourceStack src = ctx.getSource();
         ServerPlayer p = src.getPlayer();
-        if (p == null || !p.isCreative()) { src.sendFailure(Component.literal("The Titan's mountain only reveals itself to creative-mode players.")); return 0; }
-        if (saved == null) { src.sendSuccess(() -> Component.literal("Titan: still scanning for a mountain range, try again in a moment."), false); return 1; }
-        if (saved.status() == Status.NONE) { src.sendSuccess(() -> Component.literal("Titan: this world has no suitable mountain range."), false); return 1; }
-        final Saved s = saved;
-        src.sendSuccess(() -> Component.literal("Titan eyrie at x=" + s.x() + " z=" + s.z() + " (crown y=" + s.y0() + ", " + s.status().name().toLowerCase() + ", "
-                + s.done().size() + "/" + TitanPlanner.footprintChunks(s.site()).size() + " chunks shaped)"), false);
+        if (p == null || !p.isCreative()) { src.sendFailure(Component.literal("The Titans' mountains only reveal themselves to creative-mode players.")); return 0; }
+        if (sites.isEmpty()) { src.sendSuccess(() -> Component.literal("Titans: still scanning for mountain ranges, or this world has none. Try again in a moment."), false); return 1; }
+        for (int i = 0; i < sites.size(); i++) {
+            final Saved s = sites.get(i); final int n = i + 1;
+            src.sendSuccess(() -> Component.literal("Titan " + n + " eyrie at x=" + s.x() + " z=" + s.z() + " (crown y=" + s.y0() + ", " + s.status().name().toLowerCase() + ", "
+                    + s.done().size() + "/" + TitanPlanner.footprintChunks(s.site()).size() + " chunks shaped)"), false);
+        }
         return 1;
     }
 }

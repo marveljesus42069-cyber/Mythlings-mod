@@ -1,8 +1,12 @@
 {
- "type": "minecraft:forest_rock",
- "config": {
-  "state": {
-   "Name": "minecraft:raw_copper_block"
+  "type": "minecraft:block_blob",
+  "config": {
+    "state": {
+      "Name": "minecraft:raw_copper_block"
+    },
+    "can_place_on": {
+      "type": "minecraft:matching_block_tag",
+      "tag": "minecraft:forest_rock_can_place_on"
+    }
   }
- }
 }

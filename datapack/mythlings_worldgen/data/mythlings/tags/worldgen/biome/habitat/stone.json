@@ -1,10 +1,10 @@
 {
- "replace": false,
- "values": [
-  "mythlings:tinkerwaste",
-  "mythlings:emberlee_barrens",
-  "mythlings:cragwhistle_peaks",
-  "mythlings:sunken_choir",
-  "mythlings:wyrmspine_foothills"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:tinkerwaste",
+    "mythlings:emberlee_barrens",
+    "mythlings:cragwhistle_peaks",
+    "mythlings:sunken_choir",
+    "mythlings:wyrmspine_foothills"
+  ]
 }

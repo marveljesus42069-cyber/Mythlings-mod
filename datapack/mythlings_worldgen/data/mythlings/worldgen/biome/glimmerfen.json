@@ -116,6 +116,5 @@
     ],
     "misc": []
   },
-  "spawn_costs": {},
-  "creature_spawn_probability": 0.35
+  "spawn_costs": {}
 }

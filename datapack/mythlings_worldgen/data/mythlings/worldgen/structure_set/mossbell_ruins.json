@@ -1,14 +1,14 @@
 {
- "structures": [
-  {
-   "structure": "mythlings:mossbell_ruins",
-   "weight": 1
+  "structures": [
+    {
+      "structure": "mythlings:mossbell_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 18,
+    "separation": 8,
+    "salt": 1101
   }
- ],
- "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 22,
-  "separation": 10,
-  "salt": 1101
- }
 }

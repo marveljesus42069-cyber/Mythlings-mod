@@ -1,14 +1,14 @@
 {
- "structures": [
-  {
-   "structure": "mythlings:monolith",
-   "weight": 1
+  "structures": [
+    {
+      "structure": "mythlings:monolith",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 14,
+    "separation": 6,
+    "salt": 1105
   }
- ],
- "placement": {
-  "type": "minecraft:random_spread",
-  "spacing": 18,
-  "separation": 8,
-  "salt": 1105
- }
 }

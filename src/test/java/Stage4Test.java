@@ -26,7 +26,7 @@ public class Stage4Test {
 
         // ---- roster integrity ----
         Collection<Species> all = Species.all();
-        check(all.size() == 525, "525 creatures (29 handwritten + 496 generated), got " + all.size());
+        check(all.size() == 1158, "1158 creatures (29 handwritten + 496 + 480 + 152 generated + Blackhole), got " + all.size());
         Set<String> names = new HashSet<>();
         String[] banned = {"fang", "paw", "horn", "wing", "claw"};
         int maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;
@@ -39,7 +39,7 @@ public class Stage4Test {
             if (s.legendary()) { legendaries++; minLegendaryTotal = Math.min(minLegendaryTotal, total); }
             else maxOrdinaryTotal = Math.max(maxOrdinaryTotal, total);
         }
-        check(legendaries == 10, "10 legendaries so far");
+        check(legendaries == 11, "11 legendaries (10 Choir + Blackhole)");
         check(minLegendaryTotal > maxOrdinaryTotal, "every legendary out-stats every ordinary (" + minLegendaryTotal + " > " + maxOrdinaryTotal + ")");
         // every Mythling has exactly 4 damaging attacks (support moves are extra)
         int withSupport = 0; EnumMap<Temperament, Integer> tc = new EnumMap<>(Temperament.class);

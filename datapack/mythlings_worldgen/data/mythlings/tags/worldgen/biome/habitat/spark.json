@@ -1,8 +1,8 @@
 {
- "replace": false,
- "values": [
-  "mythlings:tinkerwaste",
-  "mythlings:stormcrown_plateau",
-  "mythlings:wyrmspine_range"
- ]
+  "replace": false,
+  "values": [
+    "mythlings:tinkerwaste",
+    "mythlings:stormcrown_plateau",
+    "mythlings:wyrmspine_range"
+  ]
 }
