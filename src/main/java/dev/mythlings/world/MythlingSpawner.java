@@ -46,6 +46,7 @@ public final class MythlingSpawner {
         int nearby = level.getEntitiesOfClass(MythlingEntity.class, p.getBoundingBox().inflate(SpawnDirector.CAP_RADIUS), m -> !m.isOwned()).size();
         int spawned = 0;
         var rnd = level.getRandom();
+        java.util.Random jr = new java.util.Random(rnd.nextLong());
         for (int attempt = 0; attempt < SpawnDirector.ATTEMPTS && SpawnDirector.wantsMore(nearby) && spawned < SpawnDirector.MAX_PER_CYCLE; attempt++) {
             double ang = rnd.nextDouble() * Math.PI * 2, dist = SpawnDirector.MIN_DIST + rnd.nextDouble() * (SpawnDirector.MAX_DIST - SpawnDirector.MIN_DIST);
             int x = (int) Math.floor(p.getX() + Math.cos(ang) * dist), z = (int) Math.floor(p.getZ() + Math.sin(ang) * dist);
@@ -68,11 +69,11 @@ public final class MythlingSpawner {
                 if (!Habitat.fits(r, clock, sky, water, pos.getY(), sea)) continue;
                 cands.add(r);
             }
-            var pick = SpawnDirector.pick(cands, rnd);
+            var pick = SpawnDirector.pick(cands, jr);
             if (pick.isEmpty()) continue;
             EntityType<?> type = Mythlings.SPECIES_TYPES.get(pick.get().species().id());
             if (type == null) continue;
-            int n = SpawnDirector.groupSize(pick.get(), nearby, rnd);
+            int n = SpawnDirector.groupSize(pick.get(), nearby, jr);
             for (int i = 0; i < n; i++) {
                 BlockPos at = i == 0 ? pos : pos.offset(rnd.nextInt(5) - 2, 0, rnd.nextInt(5) - 2);
                 if (type.spawn(level, at, EntitySpawnReason.NATURAL) != null) { nearby++; spawned++; }
