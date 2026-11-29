@@ -2404,9 +2404,9 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("mirewick", "Mirewick", MythType.SHADE, Rarity.UNCOMMON, 22, 58, 34, 66, 0.5f, 0.9f, Temperament.CURIOUS, MoveStyle.FLOAT,
             "A will-o-wisp in a cracked marsh lantern. It lures travellers off the path and then politely gives directions back.", "whisper_beam", "dusk_spit", "creep_nibble", "lights_out", "wisp_away");
         add("leechette", "Leechette", MythType.VENOM, Rarity.UNCOMMON, 24, 60, 36, 58, 0.5f, 1.2f, Temperament.AGGRESSIVE, MoveStyle.SCUTTLE,
-            "A glossy leech with a round, hopeful mouth. It only wants a hug; the hug is the problem.", "nibble_nip", "drool_dart", "slime_stomp", "tail_prick", "sleep_it_off");
+            "A glossy leech with a round, hopeful mouth. It only wants a hug; the hug is the problem.", "nibble_nip", "drool_dart", "tail_prick", "slime_stomp", "sleep_it_off");
         add("newtle", "Newtle", MythType.TIDE, Rarity.UNCOMMON, 24, 54, 44, 62, 1.2f, 0.8f, Temperament.CURIOUS, MoveStyle.WALK,
-            "A bright orange newt with a frill of gills. Claims every puddle as its own and every ripple as an insult.", "fin_flick", "squirt", "belly_wave", "dribble_dunk", "tide_nap");
+            "A bright orange newt with a frill of gills. Claims every puddle as its own and every ripple as an insult.", "fin_flick", "belly_wave", "squirt", "dribble_dunk", "tide_nap");
         add("herondell", "Herondell", MythType.TIDE, Rarity.RARE, 26, 66, 46, 78, 0.8f, 1.2f, Temperament.SHY, MoveStyle.WALK,
             "A grey heron that stands so still the fog forgets it. Strikes only once, and never misses.", "dive_peck", "brine_bolt", "whirlpool_waltz", "talon_tap", "kelp_cloak");
         add("snapweed", "Snapweed", MythType.GROVE, Rarity.RARE, 34, 70, 68, 30, 0.8f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WALK,
@@ -2420,7 +2420,7 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("dartfly", "Dartfly", MythType.GALE, Rarity.UNCOMMON, 21, 58, 34, 82, 1.0f, 0.6f, Temperament.SHY, MoveStyle.FLOAT,
             "A dragonfly with a stitched-glass tail. Hovers where the reeds meet the light and darts at anything that blinks.", "flutter_bump", "wind_whistle", "dust_devil", "whirl_swipe", "tuck_and_drift");
         add("skipmud", "Skipmud", MythType.TIDE, Rarity.UNCOMMON, 25, 55, 46, 64, 0.9f, 0.8f, Temperament.CURIOUS, MoveStyle.HOP,
-            "A fish that left the water on a dare and never went back. Skips across mud faster than you can slip.", "fin_flick", "pearl_pop", "drizzle_burst", "dribble_dunk", "tide_nap");
+            "A fish that left the water on a dare and never went back. Skips across mud faster than you can slip.", "fin_flick", "dribble_dunk", "drizzle_burst", "pearl_pop", "tide_nap");
         add("sporecap", "Sporecap", MythType.VENOM, Rarity.UNCOMMON, 28, 54, 48, 38, 0.6f, 0.9f, Temperament.TERRITORIAL, MoveStyle.WADDLE,
             "A mushroom with strong feelings about personal space. The cloud it makes when startled glitters.", "nibble_nip", "mist_mutter", "pustule_pop", "gooey_grab", "rubbery_hide");
         add("mistmoor", "Mistmoor", MythType.SHADE, Rarity.RARE, 28, 64, 40, 70, 0.6f, 1.1f, Temperament.SHY, MoveStyle.FLOAT,
@@ -2440,7 +2440,7 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("weepwillow", "Weepwillow", MythType.GROVE, Rarity.RARE, 32, 62, 54, 42, 0.6f, 1.3f, Temperament.PEACEFUL, MoveStyle.WALK,
             "A young willow that cries after every rain, from happiness. Whatever it shelters is calm by evening.", "bramble_hug", "pollen_puff", "petal_storm", "leaf_whap", "photosynth_nap");
         add("boggle", "Boggle", MythType.SHADE, Rarity.UNCOMMON, 24, 59, 40, 64, 0.6f, 1.1f, Temperament.CURIOUS, MoveStyle.WALK,
-            "A hairy little bog goblin in a coat of duckweed. Swaps shiny pebbles for secrets and is bad at both.", "gloom_grab", "dusk_spit", "boo_stomp", "sulk_slam", "dream_sip");
+            "A hairy little bog goblin in a coat of duckweed. Swaps shiny pebbles for secrets and is bad at both.", "gloom_grab", "sulk_slam", "boo_stomp", "dusk_spit", "dream_sip");
         add("sallowander", "Sallowander", MythType.VENOM, Rarity.RARE, 27, 66, 44, 72, 1.2f, 0.6f, Temperament.SHY, MoveStyle.WALK,
             "A black salamander with glowing sallow spots. The brighter the spots, the less you should touch it.", "tail_prick", "fever_gaze", "slime_stomp", "gooey_grab", "rubbery_hide");
         add("lanternfin", "Lanternfin", MythType.TIDE, Rarity.RARE, 29, 64, 42, 58, 0.8f, 1.2f, Temperament.TERRITORIAL, MoveStyle.FLOAT,
@@ -2452,15 +2452,15 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("mirestag", "Mirestag", MythType.GROVE, Rarity.RARE, 44, 70, 58, 76, 1.2f, 2.0f, Temperament.PEACEFUL, MoveStyle.WALK,
             "A bog stag with antlers of living reed. Wades chest-deep without a ripple and carries its rider dry.", "sprout_ram", "thorn_toss", "tangle_stomp", "leaf_whap", "bark_up");
         add("peatox", "Peatox", MythType.STONE, Rarity.RARE, 56, 78, 74, 40, 1.2f, 1.3f, Temperament.PEACEFUL, MoveStyle.WALK,
-            "A slow ox cut from black peat. Steams in the cold and is warm to lean on all winter.", "rockslide_rush", "geode_lob", "quarry_quake", "grit_grind", "stoneface");
+            "A slow ox cut from black peat. Steams in the cold and is warm to lean on all winter.", "rockslide_rush", "geode_lob", "grit_grind", "quarry_quake", "stoneface");
         add("fenstrider", "Fenstrider", MythType.TIDE, Rarity.RARE, 42, 66, 52, 92, 1.2f, 1.6f, Temperament.SHY, MoveStyle.WALK,
             "A long-legged marsh strider that crosses water without a splash. Its stride is a rhythm, and riders pick up the beat.", "bubble_barge", "brine_bolt", "whirlpool_waltz", "fin_flick", "kelp_cloak");
         add("bogback", "Bogback", MythType.GROVE, Rarity.RARE, 58, 64, 82, 28, 1.1f, 1.4f, Temperament.PEACEFUL, MoveStyle.WALK,
             "A tortoise as wide as a cart with a shell full of ferns. Never hurried, never lost, and happy to give lifts.", "bramble_hug", "seed_spit", "tangle_stomp", "creeper_trip", "photosynth_nap");
         add("muckhide", "Muckhide", MythType.TIDE, Rarity.RARE, 60, 72, 66, 34, 1.2f, 1.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
-            "A mud-coated hippo of the deep bog. Hides underwater and surfaces under riders who ask kindly.", "dribble_dunk", "ink_blot", "belly_wave", "wet_noodle", "tide_nap");
+            "A mud-coated hippo of the deep bog. Hides underwater and surfaces under riders who ask kindly.", "dribble_dunk", "belly_wave", "ink_blot", "wet_noodle", "tide_nap");
         add("gloomwolf", "Gloomwolf", MythType.SHADE, Rarity.RARE, 44, 76, 52, 88, 1.2f, 1.6f, Temperament.NEUTRAL, MoveStyle.WALK,
-            "A big, quiet wolf of the moor. Its eyes light the way home and never the way in.", "pounce_in_dark", "whisper_beam", "umbrage_spin", "gloom_grab", "wisp_away");
+            "A big, quiet wolf of the moor. Its eyes light the way home and never the way in.", "pounce_in_dark", "gloom_grab", "umbrage_spin", "whisper_beam", "wisp_away");
         add("reedbuck", "Reedbuck", MythType.GROVE, Rarity.RARE, 40, 64, 50, 94, 1.2f, 1.8f, Temperament.SHY, MoveStyle.WALK,
             "A pale antelope striped like reeds in the wind. Fast enough that a rider only needs to hold on.", "sprout_ram", "pollen_puff", "petal_storm", "creeper_trip", "photosynth_nap");
         add("fenbison", "Fenbison", MythType.GROVE, Rarity.EPIC, 62, 80, 70, 56, 1.2f, 1.8f, Temperament.NEUTRAL, MoveStyle.WALK,

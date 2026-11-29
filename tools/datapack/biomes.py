@@ -67,7 +67,7 @@ CUSTOM = {
  "lanternroot_caverns": dict(name="Lanternroot Caverns", t=0.6, rain=0.0, climate=dict(t=[0.0,0.5],h=[0.5,1.0],c=[0.0,0.7],e=[-1.0,0.5],w=[-1.0,1.0],d=[0.2,0.9]),
     sky="#8fd9a8", fog="#2f6a4a", water="#4fd9a0", water_fog="#1f6a50", grass="#6fe08a", foliage="#5fd07a", particle=("minecraft:spore_blossom_air",0.006), precip=False, cave=True,
     veg=["minecraft:lush_caves_vegetation","minecraft:cave_vines","minecraft:spore_blossom","minecraft:glow_lichen"], custom=[], boulder=None, underground=[],
-    mobs=[("ambient","minecraft:bat",4,1,2),("water_ambient","minecraft:tropical_fish",5,2,4)], habitat=["grove","radiant","venom"], sets=[]),
+    mobs=[("ambient","minecraft:bat",4,1,2),("water_ambient","minecraft:tropical_fish",5,2,4)], habitat=["radiant","venom"], sets=[]),
 
  # ---- The Titan range. Two biomes that together make ONE enormous mountain range. The apex biome takes the very top of the world's
  # mountain terrain (lowest erosion, far inland, peak ridges, either weirdness sign); the foothills wrap it as the lower flanks.
