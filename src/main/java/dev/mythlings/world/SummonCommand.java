@@ -59,7 +59,7 @@ public final class SummonCommand {
         double rad = Math.toRadians(yaw);
         double dist = 2.0 + sp.width();
         m.snapTo(p.x - Math.sin(rad) * dist, p.y, p.z + Math.cos(rad) * dist, yaw + 180f, 0f);
-        int lv = level > 0 ? level : Levels.wildLevel(sp.rarity(), world.random.nextDouble());
+        int lv = level > 0 ? level : Levels.wildLevel(sp.rarity(), world.getRandom().nextDouble());
         m.setShiny(shiny);
         m.restoreProgress(lv, 0);
         m.setHealth(m.getMaxHealth());
