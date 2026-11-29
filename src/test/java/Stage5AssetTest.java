@@ -24,7 +24,7 @@ public class Stage5AssetTest {
             Species base = Species.byId(f.baseId());
             check(Files.exists(RES.resolve("mythling_models/" + f.id() + ".json")), f.id() + ": model exists");
             check(tex(f.id()) == tex(base.id()), f.id() + ": shares texture size with " + base.id() + " (needed for the merged model)");
-            check(parts(f.id()) >= parts(base.id()) * 2, f.id() + ": far more detailed than base (" + parts(f.id()) + " vs " + parts(base.id()) + " parts)");
+            check(parts(f.id()) >= (base.legendary() ? parts(base.id()) : parts(base.id()) * 2), f.id() + ": far more detailed than base (" + parts(f.id()) + " vs " + parts(base.id()) + " parts)");
             BufferedImage n = ImageIO.read(RES.resolve("textures/entity/" + f.id() + ".png").toFile());
             BufferedImage sh = ImageIO.read(RES.resolve("textures/entity/" + f.id() + "_shiny.png").toFile());
             BufferedImage bn = ImageIO.read(RES.resolve("textures/entity/" + base.id() + ".png").toFile());

@@ -95,6 +95,19 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("antivenin_mend", "Antivenin", MythType.VENOM, AbilityKind.HEAL, 25, 400, 0, 0, null, 0));
 
         // ---- Stage 5 form abilities ----
+        // ---- Auralith line: Mega and MAX form abilities ----
+        ranged("sunrise_volley", "Sunrise Volley", MythType.RADIANT, 95, 55, 13, "minecraft:glowing", 80);
+        add(new Ability("halo_flare", "Halo Flare", MythType.RADIANT, AbilityKind.AREA, 90, 150, 0, 6.0, "minecraft:blindness", 60));
+        ranged("solar_judgement", "Solar Judgement", MythType.RADIANT, 115, 90, 16, "minecraft:glowing", 100);
+        add(new Ability("zenith_collapse", "Zenith Collapse", MythType.RADIANT, AbilityKind.AREA, 115, 200, 0, 9.0, "minecraft:blindness", 100));
+        ranged("cinder_comet", "Cinder Comet", MythType.FLAME, 95, 55, 13, "minecraft:slowness", 50);
+        add(new Ability("scorch_ring", "Scorch Ring", MythType.FLAME, AbilityKind.AREA, 90, 150, 0, 6.0, "minecraft:weakness", 80));
+        ranged("crimson_lance", "Crimson Lance", MythType.FLAME, 115, 90, 17, "minecraft:slowness", 80);
+        add(new Ability("sunfall", "Sunfall", MythType.FLAME, AbilityKind.AREA, 115, 200, 0, 9.0, "minecraft:weakness", 120));
+        ranged("moonbeam_lance", "Moonbeam Lance", MythType.FROST, 95, 55, 13, "minecraft:slowness", 60);
+        add(new Ability("frost_halo", "Frost Halo", MythType.FROST, AbilityKind.AREA, 90, 150, 0, 6.0, "minecraft:slowness", 100));
+        ranged("glacial_moonfall", "Glacial Moonfall", MythType.FROST, 115, 90, 16, "minecraft:slowness", 100);
+        add(new Ability("eclipse_tide", "Eclipse Tide", MythType.FROST, AbilityKind.AREA, 115, 200, 0, 9.0, "minecraft:weakness", 120));
         ranged("steam_cannon", "Steam Cannon", MythType.GEAR, 85, 60, 12, "minecraft:slowness", 60);
         add(new Ability("boiler_burst", "Boiler Burst", MythType.GEAR, AbilityKind.AREA, 80, 150, 0, 4.5, "minecraft:weakness", 80));
         ranged("basilisk_stare", "Basilisk Stare", MythType.VENOM, 80, 70, 10, "minecraft:weakness", 100);

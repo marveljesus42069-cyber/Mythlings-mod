@@ -352,7 +352,7 @@ public final class Evolution {
         }
         for (Form f : forms) {
             if (!by.containsKey(f.baseId())) bad.add("form " + f.id() + " has unknown base " + f.baseId());
-            else if (!next(links, f.baseId()).isEmpty()) bad.add("form " + f.id() + " is on a non-final species " + f.baseId());
+            else if (!next(links, f.baseId()).isEmpty() && !LEGENDARY_SPLITS.contains(f.baseId())) bad.add("form " + f.id() + " is on a non-final species " + f.baseId());
         }
         return bad;
     }

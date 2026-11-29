@@ -10,15 +10,15 @@ public class Stage5Test {
         int withForm = 0;
         for (Species s : Species.all()) if (!Form.forSpecies(s.id()).isEmpty()) withForm++;
         check(withForm > 0 && withForm < Species.all().size() / 2, "only some species have forms (" + withForm + " of " + Species.all().size() + ")");
-        check(Form.all().stream().filter(f -> f.kind() == FormKind.MEGA).count() == 6, "6 mega forms");
-        check(Form.all().stream().filter(f -> f.kind() == FormKind.MAX).count() == 5, "5 MAX forms");
+        check(Form.all().stream().filter(f -> f.kind() == FormKind.MEGA).count() == 9, "9 mega forms");
+        check(Form.all().stream().filter(f -> f.kind() == FormKind.MAX).count() == 8, "8 MAX forms");
         Set<String> perKind = new HashSet<>();
         for (Form f : Form.all()) {
             Species base = Species.byId(f.baseId());
             check(base != null, f.id() + ": base species exists");
             check(perKind.add(f.baseId() + "/" + f.kind()), f.id() + ": one form per kind per species");
             check(f.id().startsWith(f.kind() == FormKind.MEGA ? "mega_" : "max_"), f.id() + ": id prefix matches kind");
-            check(!base.legendary(), f.id() + ": ordinary species only for now");
+            check(!base.legendary() || base.id().equals("auralith") || base.id().equals("solarith") || base.id().equals("lunarith"), f.id() + ": ordinary species or the Auralith line");
             check(f.hp(base) > base.hp() && f.attack(base) > base.attack() && f.defense(base) > base.defense(), f.id() + ": stronger than base");
             check(f.scale() > 1.2f, f.id() + ": visibly larger hitbox");
             check(f.extraAbilityIds().size() >= 2 && f.abilities(base).stream().noneMatch(Objects::isNull), f.id() + ": exclusive abilities resolve");
@@ -33,7 +33,8 @@ public class Stage5Test {
         check(Form.all().stream().filter(f -> f.kind() == FormKind.MAX).allMatch(f -> f.spdMult() < 1.0), "MAX is slower");
         check(FormKind.MAX.durationTicks < FormKind.MEGA.durationTicks, "MAX is shorter than Mega");
         check(Form.find("kettlebum", FormKind.MEGA).isPresent() && Form.find("kettlebum", FormKind.MAX).isEmpty(), "kettlebum has Mega but no MAX");
-        check(Form.find("auralith", FormKind.MEGA).isEmpty(), "legendaries have none yet");
+        check(Form.find("auralith", FormKind.MEGA).isPresent() && Form.find("auralith", FormKind.MAX).isPresent(), "Auralith has Mega and MAX");
+        for (String b : new String[]{"auralith", "solarith", "lunarith"}) check(Form.find(b, FormKind.MEGA).isPresent() && Form.find(b, FormKind.MAX).isPresent(), b + " has both Mega and MAX");
 
         // timer behaviour
         Form mega = Form.byId("mega_kettlebum"); FormTimer t = new FormTimer();

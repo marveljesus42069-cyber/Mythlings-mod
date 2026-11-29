@@ -42,6 +42,20 @@ public record Form(String id, String baseId, FormKind kind, String displayName, 
             "A glacier-sized head with iceberg fists.", "avalanche", "glacier_hurl");
         add("max_lumbershrug", "lumbershrug", FormKind.MAX, "MAX Lumbershrug", 2.0f, 1.80, 1.45, 1.35, 0.85,
             "The elder tree that the whole forest grew around.", "elder_slam", "sap_barrage");
+
+        // ---- Auralith line: every version has a Mega and a MAX ----
+        add("mega_auralith", "auralith", FormKind.MEGA, "Mega Auralith", 1.4f, 1.15, 1.35, 1.20, 1.15,
+            "The dawn takes a body of armour: twin wings of light, a spinning halo and a sun at its back.", "sunrise_volley", "halo_flare");
+        add("max_auralith", "auralith", FormKind.MAX, "MAX Auralith", 1.8f, 1.80, 1.40, 1.30, 0.85,
+            "Noon made flesh. Three halos, a crown of spires and a sky it carries with it.", "solar_judgement", "zenith_collapse");
+        add("mega_solarith", "solarith", FormKind.MEGA, "Mega Solarith", 1.4f, 1.15, 1.40, 1.15, 1.15,
+            "A forge-bright war-saint, with plumes of living flame along its shoulders.", "cinder_comet", "scorch_ring");
+        add("max_solarith", "solarith", FormKind.MAX, "MAX Solarith", 1.8f, 1.80, 1.45, 1.25, 0.85,
+            "A falling sun in plate armour. The ground glows where it has stood.", "crimson_lance", "sunfall");
+        add("mega_lunarith", "lunarith", FormKind.MEGA, "Mega Lunarith", 1.4f, 1.20, 1.30, 1.25, 1.10,
+            "A moon-knight under a crescent of cold light, with shards of ice for pauldrons.", "moonbeam_lance", "frost_halo");
+        add("max_lunarith", "lunarith", FormKind.MAX, "MAX Lunarith", 1.8f, 1.85, 1.35, 1.35, 0.85,
+            "A full moon on legs. The tides of the world lean towards it.", "glacial_moonfall", "eclipse_tide");
     }
 
     public static Form byId(String id) { return BY_ID.get(id); }

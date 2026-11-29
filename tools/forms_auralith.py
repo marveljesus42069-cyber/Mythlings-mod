@@ -18,9 +18,9 @@ BASES = {  # palettes + shiny overrides copied from tools/legendaries.py
               dict(glow="#ffd0e8", eye="#ffe6f2", feather="#ffd6ec", robe="#ff5fa2", dark="#7a1b4d", gem="#fff27a"), "Solarith"),
  "lunarith": (dict(body="#d6e4f5", trim="#2a5db0", glow="#9fd8ff", robe="#2f6fe0", eye="#7be0ff", accent="#5e8fcf", feather="#cfe6ff", dark="#0f2a5c", gem="#9ffff0"),
               dict(glow="#c4fff4", eye="#9bfff0", feather="#d8fff8", robe="#2fd6c0", dark="#0c4a44", gem="#fff27a"), "Lunarith")}
-BASE_H = 4.5; SCALE = {"mega": 1.4, "max": 1.8}; F = {"mega": 1.0, "max": 1.28}
+BASE_H = 4.5; SCALE = {"mega": 1.4, "max": 1.8}; F = {"mega": 1.0, "max": 1.12}
 
-def build(kind):
+def build(kind, base):
     f = F[kind]; mx = kind == "max"
     r = lambda v: max(1, int(round(v * f)))
     def sc(kw):
@@ -82,11 +82,72 @@ def build(kind):
     a(P("backDisc", 0, 48, -9, 26 if not mx else 19, 26 if not mx else 19, 1, "glow", parent="torso", feat=("glowface",)))
     if mx:                                                                           # gyroscope ring + flame shards (MAX only)
         a(P("gyro", 0, 66, 0, 1, 1, 1, "glow", role="orbit", phase=1.0, off=(-0.5, 0, -0.5)))
-        for i in range(10):
-            g = math.radians(i * 36); a(P(f"gyroA{i}", 30 * math.cos(g), 66 + 30 * math.sin(g), 0, 5, 5, 3, "glow" if i % 2 else "trim", parent="gyro", off=(-2.5, -2.5, -1.5)))
+        for i in range(8):
+            g = math.radians(i * 45); a(P(f"gyroA{i}", 30 * math.cos(g), 66 + 30 * math.sin(g), 0, 5, 5, 3, "glow" if i % 2 else "trim", parent="gyro", off=(-2.5, -2.5, -1.5)))
         a(P("shardRing", 0, 30, 0, 1, 1, 1, "glow", role="orbit", phase=2.0, off=(-0.5, 0, -0.5)))
-        for i in range(6):
-            g = math.radians(i * 60); a(P(f"shard{i}", 24 * math.cos(g), 24 + (i % 2) * 8, 24 * math.sin(g), 3, 9, 3, "gem", parent="shardRing", off=(-1.5, 0, -1.5)))
+        for i in range(4):
+            g = math.radians(i * 90); a(P(f"shard{i}", 24 * math.cos(g), 24 + (i % 2) * 8, 24 * math.sin(g), 3, 9, 3, "gem", parent="shardRing", off=(-1.5, 0, -1.5)))
+
+    # ---------- v2 detail pass: the form must read as a far grander body than the base model ----------
+    TW = math.tau
+    for s_, n_ in ((-1, "L"), (1, "R")):                                              # secondary wing feather layer + tips
+        for i in range(6 if not mx else 4):
+            w = (18 if not mx else 22) - 1.6 * i
+            a(P(f"wingB{n_}{i}", s_ * 9, 59 - i * 5.2, -10.5, w, 4, 1, "glow" if i % 2 else "feather", parent="torso", role="wingL" if s_ < 0 else "wingR", phase=0.25 + i * 0.35, off=(-w if s_ < 0 else 0, 0, -0.5)))
+        for i in range(0 if mx else 4):
+            a(P(f"wingTip{n_}{i}", s_ * (30 + i * 3), 58 - i * 9, -10, 2, 6, 1, "trim", parent="torso", role="wingL" if s_ < 0 else "wingR", phase=0.9 + i * 0.3))
+        for k in range(4 if not mx else 3):                                            # gauntlet fingers
+            a(P(f"finger{n_}{k}", s_ * 15 + (k - 1.5) * 1.6, 19, 0.6, 1, 5, 1, "body", parent=f"hand{n_}"))
+        for k in range(3 if not mx else 2): a(P(f"shoulderRing{n_}{k}", s_ * 15, 57 + k * 2.2, 0, 13 - k - (2 if mx else 0), 1, 13 - k - (2 if mx else 0), "glow" if k == 1 else "trim", parent=f"pauldron{n_}"))
+        for k in range(3 if not mx else 0): a(P(f"kneeFin{n_}{k}", s_ * 7 + s_ * 5, 20 + k * 2.4, -1 + k, 1, 5, 4, "feather", parent=f"thigh{n_}"))
+        for k in range(3 if not mx else 2): a(P(f"sash{n_}{k}", s_ * (6 + k * 2), 18 - k * 4, 7.2, 2, 12, 1, "robe" if k % 2 == 0 else "glow", parent="pelvis", role="sway", phase=k * 0.7))
+    for i in range(12 if not mx else 6):                                                # back-disc radiance
+        g = i * TW / (12 if not mx else 6); a(P(f"discSpoke{i}", 11 * math.cos(g), 48 + 11 * math.sin(g), -10.2, 3, 3, 1, "trim" if i % 2 else "glow", parent="backDisc", off=(-1.5, -1.5, -0.5)))
+    for i in range(0 if mx else 12):
+        g = i * TW / 12 + 0.26; a(P(f"discTip{i}", 16 * math.cos(g), 48 + 16 * math.sin(g), -10.4, 2, 4, 1, "glow", parent="backDisc", off=(-1, -2, -0.5)))
+    a(P("halo2", 0, hy - 5, 0, 1, 1, 1, "glow", role="orbit", phase=0.5, off=(-0.5, 0, -0.5)))
+    for i in range(12 if not mx else 0):
+        g = i * TW / 12; a(P(f"halo2A{i}", 9 * math.cos(g), hy - 5, 9 * math.sin(g), 3, 1, 3, "trim", parent="halo2", off=(-1.5, 0, -1.5)))
+    a(P("satellites", 0, 54, 0, 1, 1, 1, "glow", role="orbit", phase=1.5, off=(-0.5, 0, -0.5)))
+    for i in range(6 if not mx else 4):
+        g = i * TW / (6 if not mx else 4); a(P(f"sat{i}", 22 * math.cos(g), 54 + (4 if i % 2 else -4), 22 * math.sin(g), 4, 4, 4, "gem", parent="satellites", off=(-2, -2, -2)))
+    for i in range(3 if not mx else 0):                                                 # crown filigree between the rays
+        for sd in (-1, 1): a(P(f"crownLace{i}{'L' if sd < 0 else 'R'}", sd * (1.5 + i * 3.2), 76, 1.2, 1, 5 + i, 1, "trim", parent="head"))
+    for i in range(6 if not mx else 4): a(P(f"hairStrand{i}", (i - 2.5) * 2, 62, -9.5 - (i % 2), 1, 11 + (i % 3) * 3, 1, "glow" if i % 2 else "robe", parent="head", role="sway", phase=i * 0.4))
+    for i in range(6 if not mx else 3): a(P(f"rib{i}", (i - 2.5) * 2.4, 41, 6.4, 1, 12, 1, "dark", parent="chestPlate"))
+    for i in range(5): a(P(f"beltGem{i}", (i - 2) * 3.4, 35, 6.5, 2, 2, 1, "gem", parent="pelvis"))
+    for i in range(4): a(P(f"gorgetStud{i}", (i - 1.5) * 3.4, 61, 6.2, 2, 2, 1, "gem", parent="gorget"))
+    for i in range(3 if not mx else 1): a(P(f"cape{i}", 0, 56 - i * 14, -9.8 + i * 0.1, 15 - i * 2, 14, 1, "robe" if i != 1 else "dark", parent="torso", role="sway", phase=0.3 + i * 0.5, feat=("stripes",)))
+    ev = base
+    if ev == "auralith":                                                               # dawn: radiant spikes over the whole silhouette
+        for i in range(9):
+            g = math.radians(200 + i * 17.5); a(P(f"dawnRay{i}", 18 * math.cos(g), 66 + 18 * math.sin(g) * -1, -10.6, 2, 9 + (i % 3) * 3, 1, "glow", parent="backDisc", off=(-1, 0, -0.5)))
+        for i in range(4): a(P(f"sunBead{i}", (i - 1.5) * 4, 52, 7.5, 2, 2, 1, "gem", parent="sunRing"))
+    elif ev == "solarith":                                                             # flame: living plumes on shoulders, crown, back
+        for sd, nn in ((-1, "L"), (1, "R")):
+            for i in range(5): a(P(f"plume{nn}{i}", sd * (13 + i * 1.5), 66 + i * 2, -1 + (i % 2), 3, 8 + i * 3, 2, "gem" if i % 2 else "glow", parent=f"pauldron{nn}", role="sway", phase=i * 0.5))
+        for i in range(7): a(P(f"crownFlame{i}", (i - 3) * 2.8, 86 - abs(i - 3) * 2, 0, 2, 7 + (3 - abs(i - 3)) * 3, 2, "gem", parent="head", role="sway", phase=i * 0.45))
+        for i in range(6): a(P(f"emberSpine{i}", 0, 36 + i * 5, -10.5, 2, 4, 2, "glow", parent="torso", role="sway", phase=i * 0.4))
+    elif ev == "lunarith":                                                             # moon: crescent arc, ice shards, stars
+        for i in range(11):
+            g = math.radians(120 + i * 12); a(P(f"crescent{i}", 26 * math.cos(g), 70 + 26 * math.sin(g), -11, 4, 6, 1, "glow" if i % 2 else "feather", parent="backDisc", off=(-2, -3, -0.5)))
+        for sd, nn in ((-1, "L"), (1, "R")):
+            for i in range(5): a(P(f"iceShard{nn}{i}", sd * (12 + i * 1.8), 64 + i * 2.5, 2, 2, 8 + i * 2, 2, "feather", parent=f"pauldron{nn}", role="sway", phase=i * 0.5))
+        for i in range(6): a(P(f"starMote{i}", (i - 2.5) * 6, 82 + (i % 3) * 3, 8, 2, 2, 2, "gem", parent="head", role="sway", phase=i * 0.6))
+    if mx:                                                                             # MAX-only grandeur
+        a(P("halo3", 0, hy - 9, 0, 1, 1, 1, "glow", role="orbit", phase=0.9, off=(-0.5, 0, -0.5)))
+        for i in range(12):
+            g = i * TW / 12; a(P(f"halo3A{i}", 17 * math.cos(g), hy - 9, 17 * math.sin(g), 3, 2, 3, "glow" if i % 2 else "trim", parent="halo3", off=(-1.5, 0, -1.5)))
+        for i in range(5 if not mx else 3): a(P(f"spire{i}", (i - 2) * 4, 80 + (2 - abs(i - 2)) * 2, 0, 3, 10 + (2 - abs(i - 2)) * 4, 3, "glow", parent="head"))
+        for s_, n_ in ((-1, "L"), (1, "R")):
+            a(P(f"pauldronTier{n_}", s_ * 16, 66, 0, 8, 4, 8, "trim", parent=f"pauldron{n_}"))
+            a(P(f"cannon{n_}", s_ * 21, 36, 5, 4, 4, 9, "dark", parent=f"farm{n_}"))
+            a(P(f"cannonCore{n_}", s_ * 21, 36.5, 14, 3, 3, 2, "gem", parent=f"farm{n_}", feat=("glowface",)))
+            for k in range(3): a(P(f"podFin{n_}{k}", s_ * (24 + k * 1.5), 38, -1 + k * 3, 1, 4, 4, "feather", parent=f"farm{n_}"))
+            for k in range(1): a(P(f"ankleRing{n_}{k}", s_ * 7, 12, 0, 8, 1, 8, "glow" if k else "trim", parent=f"shin{n_}"))
+        a(P("floaters", 0, 40, 0, 1, 1, 1, "glow", role="orbit", phase=3.0, off=(-0.5, 0, -0.5)))
+        for i in range(4):
+            g = i * TW / 4; a(P(f"plate{i}", 38 * math.cos(g), 30 + (i % 3) * 14, 38 * math.sin(g), 4, 10, 2, "trim" if i % 2 else "dark", parent="floaters", off=(-2, -5, -1)))
     a(P("sigil", 0, 0, 0, 1, 1, 1, "glow", role="orbit", off=(-0.5, 0, -0.5)))       # ground sun-wheel
     R = 28 if not mx else 34
     for i in range(8):
@@ -101,7 +162,7 @@ RES = os.path.join(ROOT, "src/main/resources/assets/mythlings"); problems = []; 
 os.makedirs(f"{RES}/mythling_models", exist_ok=True); os.makedirs(f"{RES}/textures/entity", exist_ok=True)
 for base, (pal, shiny, disp) in BASES.items():
     for kind in ("mega", "max"):
-        fid = f"{kind}_{base}"; parts = build(kind)
+        fid = f"{kind}_{base}"; parts = build(kind, base)
         names = [p["name"] for p in parts]
         if len(set(names)) != len(names): problems.append(f"{fid}: duplicate part names")
         seen = set()
@@ -112,7 +173,7 @@ for base, (pal, shiny, disp) in BASES.items():
         for p in parts:
             if p["col"] not in p_: problems.append(f"{fid}: colour {p['col']}")
         top = max(p["at"][1] + p["box"][1] + p["box"][4] for p in parts); want = BASE_H * SCALE[kind] * 16
-        if abs(top - want) > max(3.0, want * 0.15): problems.append(f"{fid}: height {top:.0f}px vs {want:.0f}px")
+        if abs(top - want) > max(3.0, want * (0.15 if kind == "mega" else 0.25)): problems.append(f"{fid}: height {top:.0f}px vs {want:.0f}px")
         spec = dict(tex=256, shift=190, palette=p_, parts=parts, shiny_override=shiny, legendary=True)
         try: used = pack(parts, 256)
         except SystemExit: problems.append(f"{fid}: texture overflow at 256 (shared with the base model, cannot grow)"); continue

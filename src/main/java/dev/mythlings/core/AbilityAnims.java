@@ -23,6 +23,10 @@ public final class AbilityAnims {
         m(AnimStyle.FLARE, "wick_flare", "gust_flap", "inferno_wick", "tempest_flap");
         m(AnimStyle.CURL, "clank_guard", "shell_up", "bastion");
         m(AnimStyle.MEND, "bubble_mend", "fern_mend");
+        // Auralith line forms
+        m(AnimStyle.BEAM, "sunrise_volley", "solar_judgement", "cinder_comet", "crimson_lance", "moonbeam_lance", "glacial_moonfall");
+        m(AnimStyle.FLARE, "halo_flare", "scorch_ring", "frost_halo");
+        m(AnimStyle.BURST, "zenith_collapse", "sunfall", "eclipse_tide");
         // Legendary exclusives
         m(AnimStyle.DECREE, "dawnbeam", "umbral_lance", "crescendo", "aurora_lance", "thorn_lance", "pendulum_beam", "venom_lance");
         m(AnimStyle.CATACLYSM, "radiant_nova", "landslide", "whiteout", "eruption", "bloom_nova", "chime_blast", "miasma_bloom");
