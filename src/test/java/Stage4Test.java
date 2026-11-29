@@ -26,7 +26,7 @@ public class Stage4Test {
 
         // ---- roster integrity ----
         Collection<Species> all = Species.all();
-        check(all.size() == 1200, "1200 creatures (29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts), got " + all.size());
+        check(all.size() == 1260, "1260 creatures (29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
         Set<String> names = new HashSet<>();
         String[] banned = {"fang", "paw", "horn", "wing", "claw"};
         int maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;
