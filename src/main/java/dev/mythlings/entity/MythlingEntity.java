@@ -185,7 +185,7 @@ public class MythlingEntity extends PathfinderMob {
         boolean boss = species().legendary() && !isOwned() && isAlive();
         if (!boss) { if (bossBar != null) { bossBar.removeAllPlayers(); bossBar = null; } return; }
         if (bossBar == null) {
-            bossBar = new ServerBossEvent(getDisplayName(), bossColor(species().type()), BossEvent.BossBarOverlay.NOTCHED_10);
+            bossBar = new ServerBossEvent(java.util.UUID.randomUUID(), getDisplayName(), bossColor(species().type()), BossEvent.BossBarOverlay.NOTCHED_10);
             bossBar.setDarkenScreen(false);
         }
         if (tickCount % 10 == 0) {
@@ -590,7 +590,7 @@ public class MythlingEntity extends PathfinderMob {
             }
         }
         String biomeId = biome.unwrapKey().map(k -> k.identifier().toString()).orElse("");
-        boolean day = level().getDayTime() % 24000L < 12500L;
+        boolean day = level().getOverworldClockTime() % 24000L < 12500L;
         return new Evolution.Context(mythLevel(), wins, day, level().isRaining(), level().canSeeSky(pos), pos.getY(), biomeId, tags, usedItem);
     }
 

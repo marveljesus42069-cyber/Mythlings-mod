@@ -56,7 +56,7 @@ public final class LegendaryEncounters {
         Block altar = BuiltInRegistries.BLOCK.getValue(Identifier.parse(site.altar()));
         if (!level.getBlockState(pos).is(altar)) return false;
         ResourceKey<Structure> key = ResourceKey.create(Registries.STRUCTURE, Mythlings.id(site.structure()));
-        StructureStart start = level.structureManager().getStructureWithPieceAt(pos, key);
+        StructureStart start = level.structureManager().getStructureWithPieceAt(pos, h -> h.is(key));
         if (start == null || !start.isValid()) return false;
         BoundingBox box = start.getBoundingBox();
         int cx = (box.minX() + box.maxX()) / 2, cz = (box.minZ() + box.maxZ()) / 2;
