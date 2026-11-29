@@ -162,8 +162,10 @@ public class MythlingEntity extends PathfinderMob {
         if (formTimer.tick()) endFormEffects();   // timer ran out
         updateBossBar();
         // Owned Mythlings recover out of combat so a fainted one is not stuck at 1 HP forever.
-        if (isOwned() && getTarget() == null && tickCount % 100 == 0 && getHealth() < getMaxHealth()) {
-            heal(1.0f + getMaxHealth() * 0.02f);
+        // QoL: recovery is twice as fast while the trainer is within 16 blocks.
+        if (isOwned() && getTarget() == null && getHealth() < getMaxHealth()) {
+            boolean near = level().getPlayerByUUID(owner) instanceof Player op2 && op2.distanceToSqr(this) < 256.0;
+            if (tickCount % (near ? 50 : 100) == 0) heal(1.0f + getMaxHealth() * 0.02f);
         }
     }
 
