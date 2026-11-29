@@ -90,6 +90,7 @@ public class Mythlings implements ModInitializer {
 
         // World integration: natural spawns by habitat tag, legendary shrines, orb loot in datapack chests. All work without the datapack.
         dev.mythlings.world.MythlingSpawns.register();
+        dev.mythlings.world.MythlingSpawner.register();
         dev.mythlings.world.LegendaryEncounters.register();
         dev.mythlings.world.SummonCommand.register();
         dev.mythlings.world.ModLoot.register();

@@ -46,7 +46,7 @@ def biome_json(bid, b):
     if b.get("particle"): eff["particle"] = {"options": {"type": b["particle"][0]}, "probability": b["particle"][1]}
     if b.get("cave"): eff["mood_sound"] = {"sound": "minecraft:ambient.cave", "tick_delay": 6000, "block_search_extent": 8, "offset": 2.0}
     j = {"has_precipitation": b.get("precip", True), "temperature": b["t"], "downfall": b["rain"], "effects": eff,
-         "carvers": CARVERS, "features": steps, "spawners": spawners, "spawn_costs": {}}
+         "carvers": CARVERS, "features": steps, "spawners": spawners, "spawn_costs": {}, "creature_spawn_probability": 0.35}
     if b.get("snow"): j["temperature"] = -0.4; j["has_precipitation"] = True
     return j
 

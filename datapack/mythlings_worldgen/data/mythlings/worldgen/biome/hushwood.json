@@ -109,5 +109,6 @@
     "water_ambient": [],
     "misc": []
   },
-  "spawn_costs": {}
+  "spawn_costs": {},
+  "creature_spawn_probability": 0.35
 }
