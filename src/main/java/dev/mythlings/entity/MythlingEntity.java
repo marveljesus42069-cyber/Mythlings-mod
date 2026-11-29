@@ -538,6 +538,34 @@ public class MythlingEntity extends PathfinderMob {
         return Component.literal(f != null ? f.displayName() : species().displayName());
     }
 
+    // ---------- QoL: party-screen actions ----------
+    /** Can this player climb on right now? (same rules as right-clicking). */
+    public Mounts.Result mountResult(net.minecraft.world.entity.player.Player player) {
+        return Mounts.canMount(species(), owner != null && owner.equals(player.getUUID()), owner != null, isVehicle(), captureSeq != null || pendingAbility != null,
+                mythLevel(), bond.level(), getHealth() / getMaxHealth());
+    }
+
+    /** Teleports this Mythling next to its owner (same dimension only). Returns false when it could not come. */
+    public boolean callTo(ServerPlayer player) {
+        if (owner == null || !owner.equals(player.getUUID()) || level() != player.level() || captureSeq != null) {
+            player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + " cannot come right now."));
+            return false;
+        }
+        setTarget(null); getNavigation().stop();
+        double a = Math.toRadians(player.getYRot());
+        snapTo(player.getX() - Math.sin(a) * 1.6, player.getY(), player.getZ() + Math.cos(a) * 1.6, player.getYRot(), 0f);
+        player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + " came running!"));
+        return true;
+    }
+
+    /** Calls this Mythling to its owner and puts them in the saddle, if its bond/level allow riding. */
+    public void callAndMount(ServerPlayer player) {
+        Mounts.Result r = mountResult(player);
+        if (r != Mounts.Result.OK) { player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(Mounts.message(r, species()))); return; }
+        if (!callTo(player)) return;
+        player.startRiding(this);
+    }
+
     // ---------- Ownership / data ----------
     public boolean isOwned() { return owner != null; }
 

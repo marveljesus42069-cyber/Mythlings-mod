@@ -36,11 +36,30 @@ public final class PartyServer {
         PayloadTypeRegistry.clientboundPlay().register(PartyStatePayload.TYPE, PartyStatePayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(PartyActionPayload.TYPE, (payload, ctx) -> handle(ctx.player(), payload));
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, env) ->
-                dispatcher.register(Commands.literal("party").executes(PartyServer::openCommand)));
+                dispatcher.register(Commands.literal("party").executes(PartyServer::openCommand)
+                        .then(Commands.literal("call").executes(c -> quick(c, 0)))       // /party call : everything you have out runs to you
+                        .then(Commands.literal("ride").executes(c -> quick(c, 1)))       // /party ride : call your first rideable Mythling and climb on
+                        .then(Commands.literal("recall").executes(c -> quick(c, 2)))));  // /party recall : put everything back in its orb
     }
 
     private static int openCommand(CommandContext<CommandSourceStack> c) {
         if (c.getSource().getEntity() instanceof ServerPlayer p) sendState(p, true);
+        return 1;
+    }
+
+    private static int quick(CommandContext<CommandSourceStack> c, int mode) {
+        if (!(c.getSource().getEntity() instanceof ServerPlayer p)) return 0;
+        List<MythlingEntity> mine = out(p.level().getServer(), p.getUUID());
+        if (mine.isEmpty()) { p.sendOverlayMessage(Component.literal("You have no Mythlings out. Open /party to send one out.")); return 0; }
+        switch (mode) {
+            case 0 -> mine.forEach(m -> m.callTo(p));
+            case 1 -> {
+                for (MythlingEntity m : mine) if (m.mountResult(p) == dev.mythlings.core.Mounts.Result.OK) { m.callAndMount(p); return 1; }
+                p.sendOverlayMessage(Component.literal("None of your Mythlings out can carry you right now (check level and bond)."));
+            }
+            default -> mine.forEach(m -> m.recallToOrb((ServerLevel) m.level(), p));
+        }
+        sendState(p, false);
         return 1;
     }
 
@@ -59,7 +78,8 @@ public final class PartyServer {
         List<PartyStatePayload.Entry> entries = new ArrayList<>();
         for (MythlingEntity m : out(p.level().getServer(), p.getUUID()))
             entries.add(new PartyStatePayload.Entry(m.getUUID().toString(), m.species().id(), m.mythLevel(),
-                    m.getHealth(), m.getMaxHealth(), m.preferredMove() == null ? "" : m.preferredMove()));
+                    m.getHealth(), m.getMaxHealth(), m.preferredMove() == null ? "" : m.preferredMove(), m.bond().level(), m.isShiny(),
+                    m.mountResult(p) == dev.mythlings.core.Mounts.Result.OK));
         ServerPlayNetworking.send(p, new PartyStatePayload(open, entries));
     }
 
@@ -93,6 +113,17 @@ public final class PartyServer {
             case PartyActionPayload.SET_MOVE -> {
                 MythlingEntity m = find(server, p.getUUID(), a.a());
                 if (m != null) m.setPreferredMove(PartyRules.validMove(m.abilities(), a.b()));
+            }
+            case PartyActionPayload.CALL -> {
+                MythlingEntity m = find(server, p.getUUID(), a.a());
+                if (m != null) m.callTo(p);
+            }
+            case PartyActionPayload.MOUNT -> {
+                MythlingEntity m = find(server, p.getUUID(), a.a());
+                if (m != null) m.callAndMount(p);
+            }
+            case PartyActionPayload.RECALL_ALL -> {
+                for (MythlingEntity m : out(server, p.getUUID())) m.recallToOrb((ServerLevel) m.level(), p);
             }
             default -> { }
         }

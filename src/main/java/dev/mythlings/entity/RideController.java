@@ -6,6 +6,7 @@ import dev.mythlings.core.Mounts.RideAbility;
 import dev.mythlings.core.RidePhase;
 import dev.mythlings.core.Species;
 import net.fabricmc.fabric.api.event.player.AttackEntityCallback;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -53,8 +54,10 @@ public final class RideController {
         Species s = m.species();
         Mounts.Profile pr = Mounts.of(s);
         if (pr == null) return;
-        if (stamina == null || stamina.max() != pr.staminaMax()) stamina = new Mounts.Stamina(pr.staminaMax());
         int bl = m.bond().level();
+        int staminaMax = Mounts.staminaFor(pr, bl);
+        if (stamina == null || stamina.max() != staminaMax) stamina = new Mounts.Stamina(staminaMax);
+        p.resetFallDistance();   // QoL: a rider never takes fall damage, and none is left over when they hop off
         EnumSet<RideAbility> ab = Mounts.abilities(s, bl);
 
         Input in = p.getLastClientInput();
@@ -88,10 +91,10 @@ public final class RideController {
 
         boolean wantSprint = in.sprint() && fwd > 0 && sprintUnlocked && stamina.any();
         sprinting = wantSprint;
-        double speed = m.getAttributeValue(Attributes.MOVEMENT_SPEED) * 1.5 * Mounts.speedFactor(pr, bl, wantSprint, sprintUnlocked, stamina.any());
+        double speed = Math.min(Mounts.speedCap(pr.kind()), m.getAttributeValue(Attributes.MOVEMENT_SPEED) * 1.5 * Mounts.speedFactor(pr, bl, wantSprint, sprintUnlocked, stamina.any()));
         if (m.isInWater() && pr.kind() != Kind.WATER) speed *= 0.6;
         if (flying && !stamina.any()) speed *= 0.6;           // out of stamina: only a slow glide to the ground
-        double accel = flying || pr.kind() == Kind.HOVER ? 0.08 : (groundNow ? 0.22 : 0.05);
+        double accel = flying || pr.kind() == Kind.HOVER ? 0.14 : (groundNow ? 0.32 : 0.10);   // snappier than before
         double nvx = cur.x + (dx * speed - cur.x) * accel, nvz = cur.z + (dz * speed - cur.z) * accel;
 
         double vy = cur.y;
@@ -127,10 +130,11 @@ public final class RideController {
                         if (m.isInWater()) vy = jump ? 0.1 : Math.max(cur.y - 0.01, -0.05);
                         else if (m.onGround()) {
                             vy = -0.02;
+                            if (m.horizontalCollision && fwd > 0 && !jump && !pr.flies()) vy = 0.42;   // QoL auto-hop: climbs one-block steps without a jump key
                             if (jumpEdge && !pr.flies()) {
-                                boolean leap = ab.contains(RideAbility.LEAP) && stamina.current() >= 40;
+                                boolean leap = ab.contains(RideAbility.LEAP) && stamina.current() >= 25;
                                 vy = leap ? 0.5 + pr.leapPower() * 0.25 : 0.42;
-                                if (leap) { nvx += fx * 0.35; nvz += fz * 0.35; drain = 40; m.playSound(SoundEvents.HORSE_JUMP, 0.8f, 0.8f); }
+                                if (leap) { nvx += fx * 0.35; nvz += fz * 0.35; drain = 25; m.playSound(SoundEvents.HORSE_JUMP, 0.8f, 0.8f); }
                             }
                         } else vy = (cur.y - 0.08) * 0.98;
                     }
@@ -148,18 +152,24 @@ public final class RideController {
         if (m.horizontalCollision) m.setDeltaMovement(m.getDeltaMovement().multiply(0.5, 1, 0.5));
         if (stomped) m.rideStomp();
 
-        stamina.tick(drain, groundNow);
+        stamina.tick(drain, groundNow, fwd == 0 && str == 0);
         m.setRideData(RidePhase.pack(phase, sprinting, bl));
 
         // ---- Bond grows slowly while riding (capped like all passive bond: Devoted and Soulbound still need Bond Treats) ----
         if (++bondTick >= 400) { bondTick = 0; m.bond().addPassive(); }
 
-        // ---- Stamina readout ----
-        if (++hint >= 10) {
+        // ---- Stamina readout (colour-coded bar, percent, and a SPRINT / EXHAUSTED tag) ----
+        if (++hint >= 5) {
             hint = 0;
-            if (stamina.fraction() < 1.0 || phase.airborne()) {
-                int filled = (int) Math.round(stamina.fraction() * 10);
-                p.sendOverlayMessage(Component.literal("Stamina " + "|".repeat(filled) + ".".repeat(10 - filled)));
+            if (stamina.fraction() < 1.0 || phase.airborne() || sprinting) {
+                int filled = (int) Math.round(stamina.fraction() * 20);
+                ChatFormatting col = stamina.fraction() > 0.5 ? ChatFormatting.GREEN : stamina.fraction() > 0.25 ? ChatFormatting.YELLOW : ChatFormatting.RED;
+                Component bar = Component.literal("Stamina ").withStyle(ChatFormatting.GRAY)
+                        .append(Component.literal("|".repeat(filled)).withStyle(col))
+                        .append(Component.literal("|".repeat(20 - filled)).withStyle(ChatFormatting.DARK_GRAY))
+                        .append(Component.literal(" " + Math.round(stamina.fraction() * 100) + "%").withStyle(col))
+                        .append(Component.literal(!stamina.any() ? "  EXHAUSTED" : sprinting ? "  SPRINT" : "").withStyle(!stamina.any() ? ChatFormatting.RED : ChatFormatting.AQUA));
+                p.sendOverlayMessage(bar);
             }
         }
     }

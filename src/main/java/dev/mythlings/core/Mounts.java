@@ -51,9 +51,9 @@ public final class Mounts {
         if (seat.kind() == Kind.FLYING) bond = Math.max(bond, 3);
         int minLevel = switch (s.rarity()) { case COMMON -> 10; case UNCOMMON -> 15; case RARE -> 25; case EPIC -> 40; case LEGENDARY -> 70; };
         // Speed is a multiplier on the Mythling's own movement-speed attribute: heavy species stay slower than agile ones.
-        double base = Math.max(0.9, Math.min(1.9, 0.9 + s.speed() / 110.0));
+        double base = Math.max(1.6, Math.min(2.9, 1.5 + s.speed() / 70.0));   // QoL update: mounts are about 1.7x faster than before
         double leap = 0.5 + Math.min(0.35, s.height() * 0.08);
-        int stamina = switch (seat.kind()) { case FLYING -> 600; case HOVER -> 300; case WATER -> 400; case GROUND -> 200; };
+        int stamina = switch (seat.kind()) { case FLYING -> 1400; case HOVER -> 700; case WATER -> 900; case GROUND -> 500; };
         return new Profile(seat.kind(), seat.y(), seat.z(), minLevel, bond, base, leap, stamina);
     }
 
@@ -117,9 +117,15 @@ public final class Mounts {
     /** Speed multiplier applied to the Mythling's movement attribute while ridden. Bond makes it a little faster; sprinting a lot. */
     public static double speedFactor(Profile p, int bondLevel, boolean sprinting, boolean sprintUnlocked, boolean staminaLeft) {
         double f = p.speedBase() * (0.85 + 0.05 * Math.max(0, Math.min(4, bondLevel)));
-        if (sprinting && sprintUnlocked && staminaLeft) f *= p.kind() == Kind.FLYING ? 1.6 : 1.5;
+        if (sprinting && sprintUnlocked && staminaLeft) f *= p.kind() == Kind.FLYING ? 1.8 : 1.9;
         return f;
     }
+
+    /** Stamina pool for this mount at this bond level: +10% per bond level (Soulbound mounts last 40% longer). */
+    public static int staminaFor(Profile p, int bondLevel) { return (int) Math.round(p.staminaMax() * (1.0 + 0.1 * Math.max(0, Math.min(4, bondLevel)))); }
+
+    /** Hard cap on blocks per tick so fast mounts never outrun chunk loading: ground 1.2 (24 b/s), water 1.3, hover 1.4, flying 1.6. */
+    public static double speedCap(Kind k) { return switch (k) { case GROUND -> 1.2; case WATER -> 1.3; case HOVER -> 1.4; case FLYING -> 1.6; }; }
 
     /**
      * Stamina: drains while sprinting/surging/boosting/flying hard, refills when calm. Flying mounts drain slowly just to stay up
@@ -127,6 +133,7 @@ public final class Mounts {
      */
     public static final class Stamina {
         private final int max; private int cur; private int regenDelay;
+        public static final int DELAY = 12, GROUND_REGEN = 5, AIR_REGEN = 2;
         public Stamina(int max) { this.max = max; this.cur = max; }
         public int current() { return cur; }
         public int max() { return max; }
@@ -134,23 +141,26 @@ public final class Mounts {
         public boolean any() { return cur > 0; }
         public void restore() { cur = max; regenDelay = 0; }
         /** @param use ticks-worth of drain this tick (0 = resting). */
-        public void tick(int use, boolean onGroundOrWater) {
-            if (use > 0) { cur = Math.max(0, cur - use); regenDelay = 20; return; }
+        public void tick(int use, boolean onGroundOrWater) { tick(use, onGroundOrWater, false); }
+        /** @param resting standing still: recovers 50% faster. */
+        public void tick(int use, boolean onGroundOrWater, boolean resting) {
+            if (use > 0) { cur = Math.max(0, cur - use); regenDelay = DELAY; return; }
             if (regenDelay > 0) { regenDelay--; return; }
-            cur = Math.min(max, cur + (onGroundOrWater ? 3 : 1));
+            int r = onGroundOrWater ? GROUND_REGEN : AIR_REGEN;
+            cur = Math.min(max, cur + (resting ? r + r / 2 : r));
         }
     }
 
     /** Flight tuning shared by the entity and the tests. */
     public static final class Flight {
         private Flight() {}
-        public static final double MAX_CLIMB = 0.42, MAX_DESCENT = 0.55, GLIDE_FALL = 0.04, ACCEL = 0.12;
+        public static final double MAX_CLIMB = 0.6, MAX_DESCENT = 0.8, GLIDE_FALL = 0.04, ACCEL = 0.16;
         /** Vertical speed from the rider's look pitch (degrees, negative = looking up) and forward input. */
         public static double vertical(double pitchDeg, double forward, boolean ascendKey, boolean descendKey, boolean gliding) {
             double v = 0;
-            if (forward > 0) v = -Math.sin(Math.toRadians(pitchDeg)) * 0.55;
-            if (ascendKey) v += 0.25;
-            if (descendKey) v -= 0.3;
+            if (forward > 0) v = -Math.sin(Math.toRadians(pitchDeg)) * 0.8;
+            if (ascendKey) v += 0.4;
+            if (descendKey) v -= 0.4;
             if (gliding && v <= 0) v = Math.max(v, -GLIDE_FALL);
             return Math.max(-MAX_DESCENT, Math.min(MAX_CLIMB, v));
         }
@@ -164,7 +174,7 @@ public final class Mounts {
             if (gliding) return 0;
             int d = 1;
             if (climbing) d += 1;
-            if (boosting) d += 3;
+            if (boosting) d += 2;
             return d;
         }
     }
@@ -180,7 +190,7 @@ public final class Mounts {
     }
 
     /** Max turn per tick: big heavy mounts turn slowly, light ones quickly. */
-    public static float turnRate(Profile p, Species s) { return (float) Math.max(4.0, Math.min(14.0, 16.0 - s.height() * 2.2)) * (p.flies() ? 0.85f : 1f); }
+    public static float turnRate(Profile p, Species s) { return (float) Math.max(7.0, Math.min(20.0, 22.0 - s.height() * 2.2)) * (p.flies() ? 0.85f : 1f); }
 
     /** Where the rider sits, relative to the mount's feet in its own (yaw-rotated) frame. */
     public static double[] seat(Profile p, float scale) { return new double[]{0, p.seatY() * scale, p.seatZ() * scale}; }

@@ -19,7 +19,7 @@ public class MountTest {
             ok(Math.abs(p.seatZ()) < 0.5, "seat roughly centred front/back: " + id);
             ok(p.minLevel() >= 10 && p.minLevel() <= 70, "level gate " + id);
             ok(p.minBond() >= 1 && p.minBond() <= 4, "bond gate " + id);
-            ok(p.speedBase() >= 0.9 && p.speedBase() <= 1.9, "speed sane " + id);
+            ok(p.speedBase() >= 1.6 && p.speedBase() <= 2.9, "speed sane " + id);
             ok(Mounts.rideable(s), "rideable() " + id);
             if (s.rarity() == Rarity.LEGENDARY) ok(p.minBond() >= 3, "legendary mounts need Devoted+: " + id);
             if (p.kind() != Kind.GROUND && s.rarity() == Rarity.LEGENDARY) ok(p.minBond() == 4, "special legendary mounts need Soulbound: " + id);
@@ -64,13 +64,13 @@ public class MountTest {
         ok(Mounts.speedFactor(op, 2, true, true, false) == Mounts.speedFactor(op, 2, false, true, false), "no stamina, no sprint");
         ok(Mounts.of(Species.byId("tumbledown")).speedBase() < Mounts.of(Species.byId("nivalune")).speedBase(), "mountain slower than stag");
         double max = 0; for (String id : ids) max = Math.max(max, Mounts.speedFactor(Mounts.of(Species.byId(id)), 4, true, true, true));
-        ok(max < 3.2, "no absurd mount speed: " + max);
+        ok(max < 6.5, "no absurd mount speed: " + max);
 
         // Stamina.
         Stamina st = new Stamina(100);
         for (int i = 0; i < 40; i++) st.tick(3, true);
         ok(st.current() == 0 && !st.any(), "drains to zero");
-        for (int i = 0; i < 19; i++) st.tick(0, true);
+        for (int i = 0; i < Stamina.DELAY - 1; i++) st.tick(0, true);
         ok(st.current() == 0, "refill is delayed after use");
         for (int i = 0; i < 100; i++) st.tick(0, true);
         ok(st.current() > 0, "refills later");
@@ -80,6 +80,13 @@ public class MountTest {
         Stamina gnd = new Stamina(100); gnd.tick(100, true); for (int i = 0; i < 40; i++) gnd.tick(0, true);
         ok(gnd.current() > air.current(), "ground refills faster than air");
         st.restore(); ok(st.fraction() == 1.0, "restore");
+        Mounts.Profile pg = Mounts.of(Species.byId(ids.get(0)));
+        ok(Mounts.staminaFor(pg, 4) > Mounts.staminaFor(pg, 0) && Mounts.staminaFor(pg, 0) == pg.staminaMax(), "bond lengthens stamina");
+        ok(pg.staminaMax() >= 500, "ground stamina pool is at least 500");
+        Stamina rest = new Stamina(1000), move = new Stamina(1000); rest.tick(900, true); move.tick(900, true);
+        for (int i = 0; i < 60; i++) { rest.tick(0, true, true); move.tick(0, true, false); }
+        ok(rest.current() > move.current(), "standing still recovers faster");
+        for (Mounts.Kind k : Mounts.Kind.values()) ok(Mounts.speedCap(k) >= 1.0 && Mounts.speedCap(k) <= 1.7, "speed cap sane " + k);
 
         // Flight maths.
         ok(Flight.vertical(-45, 1, false, false, false) > 0, "look up + forward climbs");
@@ -102,7 +109,7 @@ public class MountTest {
         ok(Mounts.turnToward(10, 12, 10) == 12f, "does not overshoot");
         float y = 0; for (int i = 0; i < 100; i++) y = Mounts.turnToward(y, 135, 7);
         ok(Math.abs(y - 135) < 0.01, "converges");
-        for (String id : ids) { Species s = Species.byId(id); float r = Mounts.turnRate(Mounts.of(s), s); ok(r >= 3f && r <= 14f, "turn rate sane " + id); }
+        for (String id : ids) { Species s = Species.byId(id); float r = Mounts.turnRate(Mounts.of(s), s); ok(r >= 3f && r <= 21f, "turn rate sane " + id); }
         ok(Mounts.turnRate(Mounts.of(Species.byId("tumbledown")), Species.byId("tumbledown")) < Mounts.turnRate(Mounts.of(Species.byId("oxwell")), Species.byId("oxwell")), "bigger turns slower");
 
         // Seat in entity space scales with the entity scale.
