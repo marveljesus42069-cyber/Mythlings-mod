@@ -16,7 +16,7 @@ public final class ClientParty {
     public static void receive(PartyStatePayload p) {
         out = p.out();
         Minecraft mc = Minecraft.getInstance();
-        if (p.open() && !(mc.screen instanceof PartyScreen)) mc.setScreen(new PartyScreen());
-        else if (mc.screen instanceof PartyScreen s) s.refresh();
+        if (p.open() && !(mc.gui.screen() instanceof PartyScreen)) mc.gui.setScreen(new PartyScreen());
+        else if (mc.gui.screen() instanceof PartyScreen s) s.refresh();
     }
 }
