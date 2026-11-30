@@ -19,7 +19,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.CustomData;
@@ -44,7 +43,7 @@ public final class TownNpcs {
 
     public static void register() {
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
-            if (hand != InteractionHand.MAIN_HAND || entity.getType() != EntityType.VILLAGER) return InteractionResult.PASS;
+            if (hand != InteractionHand.MAIN_HAND || !"villager".equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath())) return InteractionResult.PASS;
             Set<String> tags = entity.entityTags();
             String role = tags.contains(HEALER) ? HEALER : tags.contains(LOREKEEPER) ? LOREKEEPER : tags.contains(QUESTMASTER) ? QUESTMASTER : tags.contains(FOLK) ? FOLK : null;
             if (role == null) return InteractionResult.PASS;
