@@ -95,6 +95,16 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Not a note and not a rest: the place where the song falls out of the world. It does not hate you. It only pulls.",
             "gravity_well", "singularity", "spaghettify", "event_horizon", "veil_mend");
 
+        add("ruinmaw", "Ruinmaw", MythType.FLAME, Rarity.EPIC, 130, 125, 85, 70, 3.2f, 6.4f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+            "A gaunt, seam-cracked colossus with a jaw in three hinges and eyes too small for its face. It does not hunt. It simply arrives, and the ground remembers.",
+            "calamity_beam", "tong_swing", "seam_burst", "wax_drip", "hearth_hug");
+        add("cragtyrant", "Cragtyrant", MythType.STONE, Rarity.EPIC, 140, 115, 100, 55, 3.4f, 5.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A mountain that learned to walk, armoured in overlapping slabs and crowned with three horns. The cracks in its hide glow where it is angriest.",
+            "tectonic_stomp", "scree_roll", "boulder_barrage", "geode_lob", "shell_up");
+        add("hollowstar", "Hollowstar", MythType.SHADE, Rarity.EPIC, 110, 120, 80, 95, 3.0f, 5.6f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+            "A skeletal sky-wyrm with a star burning in its empty chest. Its halo is made of stars that broke, and it carries them everywhere, gently.",
+            "starfall_requiem", "pounce_in_dark", "hollow_nova", "eclipse", "wisp_away");
+
         // <generated:species-calls>
         roster0();
         roster1();

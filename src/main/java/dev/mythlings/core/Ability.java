@@ -108,6 +108,13 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("frost_halo", "Frost Halo", MythType.FROST, AbilityKind.AREA, 90, 150, 0, 6.0, "minecraft:slowness", 100));
         ranged("glacial_moonfall", "Glacial Moonfall", MythType.FROST, 115, 90, 16, "minecraft:slowness", 100);
         add(new Ability("eclipse_tide", "Eclipse Tide", MythType.FROST, AbilityKind.AREA, 115, 200, 0, 9.0, "minecraft:weakness", 120));
+        // ---- Titan-scale Epics: Ruinmaw, Cragtyrant, Hollowstar ----
+        ranged("calamity_beam", "Calamity Beam", MythType.FLAME, 110, 80, 18, "minecraft:slowness", 80);
+        add(new Ability("seam_burst", "Seam Burst", MythType.FLAME, AbilityKind.AREA, 100, 170, 0, 8.0, "minecraft:weakness", 100));
+        add(new Ability("tectonic_stomp", "Tectonic Stomp", MythType.STONE, AbilityKind.AREA, 100, 170, 0, 8.0, "minecraft:slowness", 100));
+        ranged("boulder_barrage", "Boulder Barrage", MythType.STONE, 105, 80, 16, "minecraft:slowness", 60);
+        ranged("starfall_requiem", "Starfall Requiem", MythType.SHADE, 110, 80, 20, "minecraft:blindness", 80);
+        add(new Ability("hollow_nova", "Hollow Nova", MythType.SHADE, AbilityKind.AREA, 100, 170, 0, 8.0, "minecraft:blindness", 100));
         ranged("steam_cannon", "Steam Cannon", MythType.GEAR, 85, 60, 12, "minecraft:slowness", 60);
         add(new Ability("boiler_burst", "Boiler Burst", MythType.GEAR, AbilityKind.AREA, 80, 150, 0, 4.5, "minecraft:weakness", 80));
         ranged("basilisk_stare", "Basilisk Stare", MythType.VENOM, 80, 70, 10, "minecraft:weakness", 100);

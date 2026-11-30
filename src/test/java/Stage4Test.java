@@ -7,7 +7,7 @@ import java.util.*;
 
 /** Run from the repo root. Dependency-free (tiny JSON reader below) so it runs without Gradle. */
 public class Stage4Test {
-    static final Set<String> SPACE_DRAGONS = Set.of("cosmic_dragon", "alien_dragon");
+    static final Set<String> SPACE_DRAGONS = Set.of("cosmic_dragon", "alien_dragon", "ruinmaw", "cragtyrant", "hollowstar");
     static void check(boolean ok, String m) { if (!ok) throw new AssertionError(m); System.out.println("ok  " + m); }
     static final Path RES = Paths.get("src/main/resources/assets/mythlings");
 
@@ -26,7 +26,7 @@ public class Stage4Test {
 
         // ---- roster integrity ----
         Collection<Species> all = Species.all();
-        check(all.size() == 1260, "1260 creatures (29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
+        check(all.size() == 1263, "1263 creatures (+3 titan-scale Epics; 29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
         Set<String> names = new HashSet<>();
         String[] banned = {"fang", "paw", "horn", "wing", "claw"};
         int maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;

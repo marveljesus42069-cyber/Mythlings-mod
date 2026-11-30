@@ -27,6 +27,9 @@ public final class AbilityAnims {
         m(AnimStyle.BEAM, "sunrise_volley", "solar_judgement", "cinder_comet", "crimson_lance", "moonbeam_lance", "glacial_moonfall");
         m(AnimStyle.FLARE, "halo_flare", "scorch_ring", "frost_halo");
         m(AnimStyle.BURST, "zenith_collapse", "sunfall", "eclipse_tide");
+        // Titan-scale Epics
+        m(AnimStyle.BEAM, "calamity_beam", "boulder_barrage", "starfall_requiem");
+        m(AnimStyle.BURST, "seam_burst", "tectonic_stomp", "hollow_nova");
         // Legendary exclusives
         m(AnimStyle.DECREE, "dawnbeam", "umbral_lance", "crescendo", "aurora_lance", "thorn_lance", "pendulum_beam", "venom_lance");
         m(AnimStyle.CATACLYSM, "radiant_nova", "landslide", "whiteout", "eruption", "bloom_nova", "chime_blast", "miasma_bloom");

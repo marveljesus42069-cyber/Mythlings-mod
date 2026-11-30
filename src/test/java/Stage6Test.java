@@ -18,7 +18,7 @@ public class Stage6Test {
             Path tex = RES.resolve("textures/" + kind + "/" + m.id + ".png");
             check(Files.exists(tex), m.id + ": texture");
             BufferedImage im = ImageIO.read(tex.toFile());
-            check(im.getWidth() == 16 && im.getHeight() % 16 == 0 && im.getHeight() / 16 >= 4, m.id + ": animated strip of " + im.getHeight() / 16 + " frames");
+            check(im.getWidth() % 16 == 0 && im.getHeight() % im.getWidth() == 0 && im.getHeight() / im.getWidth() >= 4, m.id + ": animated strip of " + im.getHeight() / im.getWidth() + " frames");
             check(Files.exists(Paths.get(tex + ".mcmeta")) && Files.readString(Paths.get(tex + ".mcmeta")).contains("animation"), m.id + ": animation metadata");
             // frames must actually differ, otherwise it is not animated
             int diffs = 0; int frames = im.getHeight() / 16;

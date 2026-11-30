@@ -204,6 +204,8 @@ import dragons2
 dragons2.build(part, limb, species)
 import blackhole
 blackhole.build(part, limb, species)
+import kaiju
+kaiju.build(part, limb, species)
 import forms
 forms.build(part, limb, species)
 import roster
