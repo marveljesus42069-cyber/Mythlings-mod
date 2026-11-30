@@ -443,3 +443,160 @@ BUILDERS = {  # id -> builder
 }
 
 for _sid in list(VAULTS): BUILDERS[_sid] = _with_vault(_sid, BUILDERS[_sid])
+
+# ======================================================================================================================
+# THE TOWN: heal center, lorekeeper's hall, quest hall, market, cottages. Villager NPCs carry mod tags (core: world/TownNpcs.java).
+# ======================================================================================================================
+def _stairs(m, facing, half="bottom"): return f"minecraft:{m}_stairs[facing={facing},half={half}]"
+def _door(g, x, y, z, facing, mat="oak"):
+    g.set(x, y, z, f"minecraft:{mat}_door[facing={facing},half=lower,hinge=left,open=false,powered=false]")
+    g.set(x, y + 1, z, f"minecraft:{mat}_door[facing={facing},half=upper,hinge=left,open=false,powered=false]")
+def _gable(g, x0, z0, w, d, yb, roof, plank):
+    """Gable roof along x: stairs on both slopes, planks in the gable ends, ridge slab."""
+    k = 0
+    while True:
+        zn, zs, y = z0 - 1 + k, z0 + d - k, yb + k
+        if zn > zs: break
+        if zn == zs:
+            g.fill(x0 - 1, y, zn, x0 + w, y, zn, f"minecraft:{roof}_slab[type=bottom]"); break
+        for x in range(x0 - 1, x0 + w + 1):
+            g.set(x, y, zn, _stairs(roof, "north")); g.set(x, y, zs, _stairs(roof, "south"))
+        if zs - zn > 1:
+            for x in (x0, x0 + w - 1): g.fill(x, y, zn + 1, x, y, zs - 1, f"minecraft:{plank}_planks")
+        k += 1
+def _building(g, x0, z0, w, d, y0, wall, floor, roof, plank, door_side, glass="minecraft:glass_pane", height=4, post="minecraft:stripped_oak_log"):
+    g.fill(x0, y0, z0, x0 + w - 1, y0, z0 + d - 1, floor)
+    g.shell(x0, y0 + 1, z0, x0 + w - 1, y0 + height, z0 + d - 1, wall)
+    g.fill(x0 + 1, y0 + 1, z0 + 1, x0 + w - 2, y0 + height - 1, z0 + d - 2, None)
+    for cx in (x0, x0 + w - 1):
+        for cz in (z0, z0 + d - 1): g.pillar(cx, cz, y0 + 1, y0 + height, post)
+    for x in range(x0 + 2, x0 + w - 2, 3):
+        for z in (z0, z0 + d - 1): g.set(x, y0 + 2, z, glass)
+    for z in range(z0 + 2, z0 + d - 2, 3):
+        for x in (x0, x0 + w - 1): g.set(x, y0 + 2, z, glass)
+    g.fill(x0, y0 + height + 1, z0, x0 + w - 1, y0 + height + 1, z0 + d - 1, None)
+    _gable(g, x0, z0, w, d, y0 + height + 1, roof, plank)
+    mx, mz = x0 + w // 2, z0 + d // 2
+    if door_side == "south": g.fill(mx, y0 + 1, z0 + d - 1, mx, y0 + 2, z0 + d - 1, None); _door(g, mx, y0 + 1, z0 + d - 1, "south"); return mx, z0 + d - 2
+    if door_side == "north": g.fill(mx, y0 + 1, z0, mx, y0 + 2, z0, None); _door(g, mx, y0 + 1, z0, "north"); return mx, z0 + 1
+    if door_side == "west": g.fill(x0, y0 + 1, mz, x0, y0 + 2, mz, None); _door(g, x0, y0 + 1, mz, "west"); return x0 + 1, mz
+    g.fill(x0 + w - 1, y0 + 1, mz, x0 + w - 1, y0 + 2, mz, None); _door(g, x0 + w - 1, y0 + 1, mz, "east"); return x0 + w - 2, mz
+def _lamp(g, x, z, y0):
+    g.pillar(x, z, y0 + 1, y0 + 3, "minecraft:oak_fence"); g.set(x, y0 + 4, z, "minecraft:lantern[hanging=false]")
+def _bed(g, foot_x, z, y, facing, colour="red"):
+    dx = {"west": -1, "east": 1}.get(facing, 0); dz = {"north": -1, "south": 1}.get(facing, 0)
+    g.set(foot_x, y, z, f"minecraft:{colour}_bed[facing={facing},occupied=false,part=foot]"); g.set(foot_x + dx, y, z + dz, f"minecraft:{colour}_bed[facing={facing},occupied=false,part=head]")
+def _cottage(g, x0, z0, y0, wall, roof, plank, door_side="north", folk=None):
+    ix, iz = _building(g, x0, z0, 7, 7, y0, wall, "minecraft:spruce_planks", roof, plank, door_side)
+    g.set(x0 + 1, y0 + 1, z0 + 5, "minecraft:crafting_table"); g.set(x0 + 5, y0 + 1, z0 + 5, "minecraft:furnace[facing=north,lit=false]")
+    _bed(g, x0 + 1, z0 + 1, y0 + 1, "east", "blue" if wall.endswith("white_terracotta") else "red")
+    g.set(x0 + 3, y0 + 4, z0 + 3, "minecraft:lantern[hanging=true]"); g.set(x0 + 5, y0 + 1, z0 + 1, "minecraft:barrel[facing=up,open=false]")
+    g.set(x0 + 3, y0 + 1, z0 + 1, "minecraft:white_carpet")
+    if folk: g.npc(x0 + 3, y0 + 1, z0 + 4, "mythlings_townsfolk", folk, "minecraft:none", 0.0 if door_side == "north" else 180.0)
+
+def town():
+    g = Grid(45, 20, 45, 41); c = 22; y0 = FOUND
+    base(g, "minecraft:dirt")
+    g.fill(0, y0, 0, 44, y0, 44, "minecraft:grass_block")
+    g.scatter((0, y0, 0, 44, y0, 44), [("minecraft:grass_block", 8), ("minecraft:coarse_dirt", 1), ("minecraft:podzol", 1)], 0.25)
+    def path(x1, z1, x2, z2, b="minecraft:dirt_path"):
+        for x in range(min(x1, x2), max(x1, x2) + 1):
+            for z in range(min(z1, z2), max(z1, z2) + 1):
+                if g.get(x, y0, z): g.set(x, y0, z, b)
+    path(c - 1, 0, c + 1, 44); path(0, c - 1, 44, c + 1)                                 # crossroads
+    path(c - 1, 12, c + 1, 15, "minecraft:stone_bricks")
+    g.disc(c, c, 7, y0, "minecraft:stone_bricks"); g.disc(c, c, 6, y0, "minecraft:polished_andesite"); g.ring(c, c, 5, y0, "minecraft:stone_bricks", 1.0)
+    g.scatter((c - 7, y0, c - 7, c + 7, y0, c + 7), [("minecraft:cracked_stone_bricks", 1), ("minecraft:mossy_stone_bricks", 1), ("minecraft:polished_andesite", 5)], 0.3)
+    # ---- fountain
+    g.disc(c, c, 3, y0, "minecraft:stone_bricks"); g.disc(c, c, 2, y0, "minecraft:water"); g.set(c, y0, c, "minecraft:water")
+    g.ring(c, c, 3, y0 + 1, "minecraft:stone_brick_slab[type=bottom]", 1.0)
+    g.pillar(c, c, y0 + 1, y0 + 3, "minecraft:quartz_pillar"); g.set(c, y0 + 4, c, "minecraft:sea_lantern")
+    for dx, dz in ((1, 0), (-1, 0), (0, 1), (0, -1)): g.set(c + dx, y0 + 3, c + dz, "minecraft:quartz_slab[type=bottom]")
+    for k in range(8):
+        a = k * math.pi / 4; _lamp(g, c + round(7.5 * math.cos(a)), c + round(7.5 * math.sin(a)), y0)
+    g.npc(c + 5, y0 + 1, c + 4, "mythlings_townsfolk", "Townsperson", "minecraft:none", 90.0)
+
+    # ---- HEAL CENTER (north): white walls, red roof, a red cross over the door
+    hx0, hz0, hw, hd = 14, 2, 17, 11
+    _building(g, hx0, hz0, hw, hd, y0, "minecraft:quartz_block", "minecraft:smooth_quartz", "brick", "stone_brick", "south", glass="minecraft:pink_stained_glass_pane", height=5, post="minecraft:quartz_pillar")
+    # door is wide: a double-width entrance
+    g.fill(c - 1, y0 + 1, hz0 + hd - 1, c + 1, y0 + 3, hz0 + hd - 1, None); _door(g, c - 1, y0 + 1, hz0 + hd - 1, "south"); _door(g, c + 1, y0 + 1, hz0 + hd - 1, "south"); g.set(c, y0 + 1, hz0 + hd - 1, "minecraft:glass"); g.set(c, y0 + 2, hz0 + hd - 1, "minecraft:glass")
+    cz = hz0 + hd - 1                                                                    # red cross on the front wall
+    for dx, dy in ((0, 0), (-1, 0), (1, 0), (0, 1), (0, -1)): g.set(c + dx, y0 + 5 + dy - 0, cz, "minecraft:red_concrete")
+    g.set(c, y0 + 5, cz, "minecraft:white_concrete")
+    for x in (c - 4, c + 4): g.set(x, y0 + 3, cz, "minecraft:pink_stained_glass")
+    # interior
+    g.fill(hx0 + 1, y0 + 1, hz0 + 1, hx0 + hw - 2, y0 + 1, hz0 + hd - 2, None)
+    g.fill(hx0 + 1, y0, hz0 + 1, hx0 + hw - 2, y0, hz0 + hd - 2, "minecraft:smooth_quartz")
+    g.fill(c - 3, y0, hz0 + 3, c + 3, y0, hz0 + 7, "minecraft:pink_carpet") if False else None
+    for x in range(c - 4, c + 5): g.set(x, y0 + 1, hz0 + 5, "minecraft:quartz_slab[type=bottom]"); g.set(x, y0 + 2, hz0 + 5, None)   # reception counter
+    g.fill(hx0 + 1, y0 + 1, hz0 + 1, hx0 + hw - 2, y0 + 3, hz0 + 1, None)
+    for i, x in enumerate(range(c - 5, c + 6, 2)):                                       # the healing machine: six glowing cradles on the back wall
+        g.set(x, y0 + 1, hz0 + 1, "minecraft:white_concrete"); g.set(x, y0 + 2, hz0 + 1, "minecraft:sea_lantern"); g.set(x, y0 + 3, hz0 + 1, "minecraft:pink_stained_glass")
+        g.set(x, y0 + 1, hz0 + 2, "minecraft:quartz_stairs[facing=south,half=bottom]")
+    for x in (hx0 + 2, hx0 + hw - 3): g.set(x, y0 + 4, hz0 + 4, "minecraft:lantern[hanging=true]"); g.set(x, y0 + 4, hz0 + 8, "minecraft:lantern[hanging=true]")
+    g.set(c, y0 + 5, hz0 + 5, "minecraft:lantern[hanging=true]")
+    for z in (hz0 + 7, hz0 + 9):                                                          # recovery beds on both sides
+        _bed(g, hx0 + 3, z, y0 + 1, "west", "pink"); _bed(g, hx0 + hw - 3, z, y0 + 1, "east", "pink")
+    g.set(hx0 + 1, y0 + 1, hz0 + 3, "minecraft:flower_pot"); g.chest(hx0 + hw - 2, y0 + 1, hz0 + 2, "mythlings:chests/sanctuary", "west")
+    for x, z, b in ((hx0 + 2, hz0 + 2, "minecraft:pink_tulip"), ):
+        pass
+    g.npc(c, y0 + 1, hz0 + 4, "mythlings_healer", "Mythling Nurse", "minecraft:cleric", 0.0)   # behind the counter, facing the door
+
+    # ---- LOREKEEPER'S HALL (east): dark library with a reading lectern
+    lx0, lz0, lw, ld = 31, 15, 11, 13
+    _building(g, lx0, lz0, lw, ld, y0, "minecraft:dark_oak_planks", "minecraft:spruce_planks", "dark_oak", "dark_oak", "west", glass="minecraft:glass_pane", height=5, post="minecraft:stripped_dark_oak_log")
+    g.fill(lx0 + 1, y0 + 1, lz0 + 1, lx0 + lw - 2, y0 + 5, lz0 + ld - 2, None)
+    for z in range(lz0 + 1, lz0 + ld - 1):
+        if z != lz0 + ld // 2:
+            for y in (y0 + 1, y0 + 2, y0 + 3): g.set(lx0 + lw - 2, y, z, "minecraft:bookshelf")
+    for x in range(lx0 + 2, lx0 + lw - 2, 2):
+        for z in (lz0 + 1, lz0 + ld - 2):
+            for y in (y0 + 1, y0 + 2): g.set(x, y, z, "minecraft:bookshelf")
+    mx, mz = lx0 + lw // 2 + 1, lz0 + ld // 2
+    g.fill(mx - 2, y0, mz - 2, mx + 2, y0, mz + 2, "minecraft:red_carpet"); g.fill(mx - 1, y0, mz - 1, mx + 1, y0, mz + 1, "minecraft:red_wool")
+    g.set(mx, y0 + 1, mz + 1, "minecraft:lectern[facing=west,has_book=false,powered=false]"); g.set(mx + 1, y0 + 1, mz - 1, "minecraft:enchanting_table")
+    g.set(lx0 + 2, y0 + 1, lz0 + 2, "minecraft:cartography_table"); g.set(lx0 + 2, y0 + 1, lz0 + ld - 3, "minecraft:lectern[facing=east,has_book=false,powered=false]")
+    for z in (lz0 + 3, lz0 + ld - 4): g.set(lx0 + 4, y0 + 5, z, "minecraft:lantern[hanging=true]")
+    g.set(mx, y0 + 5, mz, "minecraft:lantern[hanging=true]")
+    g.chest(lx0 + 1, y0 + 1, lz0 + ld - 2, "mythlings:chests/ruins", "east")
+    g.npc(mx - 1, y0 + 1, mz, "mythlings_lorekeeper", "Lorekeeper", "minecraft:librarian", 90.0)
+
+    # ---- QUEST HALL (west): stone hall, a long notice board and a banner-red carpet
+    qx0, qz0, qw, qd = 3, 15, 11, 13
+    _building(g, qx0, qz0, qw, qd, y0, "minecraft:stone_bricks", "minecraft:polished_andesite", "stone_brick", "spruce", "east", glass="minecraft:glass_pane", height=5, post="minecraft:stripped_spruce_log")
+    g.fill(qx0 + 1, y0 + 1, qz0 + 1, qx0 + qw - 2, y0 + 5, qz0 + qd - 2, None)
+    for z in range(qz0 + 2, qz0 + qd - 2):                                               # notice board along the back wall: bookshelf-free, spruce and cartography
+        g.set(qx0 + 1, y0 + 2, z, "minecraft:spruce_planks"); g.set(qx0 + 1, y0 + 3, z, "minecraft:birch_planks")
+    for z in range(qz0 + 3, qz0 + qd - 3, 2): g.set(qx0 + 2, y0 + 3, z, "minecraft:lantern[hanging=false]") if False else g.set(qx0 + 2, y0 + 4, z, "minecraft:lantern[hanging=true]")
+    g.fill(qx0 + 3, y0, qz0 + 3, qx0 + qw - 3, y0, qz0 + qd - 4, "minecraft:red_carpet")
+    for z in (qz0 + 2, qz0 + qd - 3): g.set(qx0 + 3, y0 + 1, z, "minecraft:barrel[facing=up,open=false]")
+    g.set(qx0 + 3, y0 + 1, qz0 + qd // 2 - 2, "minecraft:lectern[facing=east,has_book=false,powered=false]"); g.set(qx0 + 3, y0 + 1, qz0 + qd // 2 + 2, "minecraft:smithing_table")
+    g.chest(qx0 + 1, y0 + 1, qz0 + 1, "mythlings:chests/ruins", "south")
+    g.npc(qx0 + 4, y0 + 1, qz0 + qd // 2, "mythlings_questmaster", "Quest Master", "minecraft:cartographer", 270.0)
+    for z in (qz0 + 4, qz0 + qd - 5): g.set(qx0 - 1, y0 + 1, z, "minecraft:oak_fence")
+
+    # ---- cottages (N corners and S corners)
+    _cottage(g, 4, 3, y0, "minecraft:white_terracotta", "spruce", "spruce", "south", "Villager")
+    _cottage(g, 34, 3, y0, "minecraft:stripped_birch_log", "dark_oak", "birch", "south")
+    _cottage(g, 4, 34, y0, "minecraft:light_gray_terracotta", "stone_brick", "oak", "north")
+    _cottage(g, 34, 34, y0, "minecraft:stripped_cherry_log", "mangrove", "cherry", "north", "Baker")
+    # ---- market stalls (south of the plaza)
+    for sx, wool, folk in ((12, "minecraft:red_wool", "Merchant"), (27, "minecraft:blue_wool", "Berry Seller")):
+        for dx, dz in ((0, 0), (4, 0), (0, 3), (4, 3)): g.pillar(sx + dx, 31 + dz, y0 + 1, y0 + 3, "minecraft:oak_fence")
+        g.fill(sx - 1, y0 + 4, 30, sx + 5, y0 + 4, 35, wool)
+        for dx in range(5): g.set(sx + dx, y0 + 1, 31, "minecraft:barrel[facing=up,open=false]" if dx % 2 == 0 else "minecraft:hay_block")
+        g.set(sx + 2, y0 + 3, 31, "minecraft:lantern[hanging=true]"); g.npc(sx + 2, y0 + 1, 33, "mythlings_townsfolk", folk, "minecraft:none", 0.0)
+    # ---- trainer yard: orb-practice rail with targets at the southern gate
+    for x in (18, 26): g.pillar(x, 41, y0 + 1, y0 + 3, "minecraft:oak_fence")
+    g.fill(18, y0 + 3, 41, 26, y0 + 3, 41, "minecraft:oak_fence")
+    for x in (20, 22, 24): g.set(x, y0 + 2, 41, "minecraft:target")
+    # ---- gardens: flowers and bushes along the roads
+    for x, z, b in ((17, 24, "minecraft:azure_bluet"), (27, 20, "minecraft:cornflower"), (16, 19, "minecraft:allium"), (28, 26, "minecraft:pink_tulip"), (24, 28, "minecraft:oxeye_daisy"),
+                    (19, 29, "minecraft:poppy"), (14, 29, "minecraft:dandelion"), (30, 30, "minecraft:lily_of_the_valley"), (16, 14, "minecraft:rose_bush[half=lower]")):
+        if g.get(x, y0, z) == "minecraft:grass_block": g.set(x, y0 + 1, z, b)
+    for x, z in ((2, 12), (42, 12), (2, 30), (42, 30)):                                   # four small trees at the corners
+        g.pillar(x, z, y0 + 1, y0 + 4, "minecraft:oak_log"); g.fill(x - 2, y0 + 4, z - 2, x + 2, y0 + 5, z + 2, "minecraft:oak_leaves[persistent=true]"); g.fill(x - 1, y0 + 6, z - 1, x + 1, y0 + 6, z + 1, "minecraft:oak_leaves[persistent=true]")
+    return g
+
+BUILDERS["mythling_town"] = town

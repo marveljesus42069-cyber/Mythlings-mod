@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:mythling_town",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 18,
+  "separation": 8,
+  "salt": 1301
+ }
+}

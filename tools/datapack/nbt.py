@@ -7,12 +7,16 @@ class L(list):
 class Int(int): pass
 class Byte(int): pass
 class Long(int): pass
+class Float(float): pass
+class Double(float): pass
 
 def _s(w, s): b = s.encode("utf-8"); w.write(struct.pack(">H", len(b))); w.write(b)
 def _tag_of(v):
     if isinstance(v, bool): return 1
     if isinstance(v, Byte): return 1
     if isinstance(v, Long): return 4
+    if isinstance(v, Float): return 5
+    if isinstance(v, Double): return 6
     if isinstance(v, int): return 3
     if isinstance(v, str): return 8
     if isinstance(v, L): return 9
@@ -23,6 +27,8 @@ def _payload(w, v):
     if t == 1: w.write(struct.pack(">b", int(v)))
     elif t == 3: w.write(struct.pack(">i", v))
     elif t == 4: w.write(struct.pack(">q", v))
+    elif t == 5: w.write(struct.pack(">f", v))
+    elif t == 6: w.write(struct.pack(">d", v))
     elif t == 8: _s(w, v)
     elif t == 9:
         w.write(struct.pack(">bi", v.tag, len(v)))
@@ -43,6 +49,8 @@ def loads(data: bytes) -> dict:
         if t == 2: return struct.unpack(">h", r.read(2))[0]
         if t == 3: return struct.unpack(">i", r.read(4))[0]
         if t == 4: return struct.unpack(">q", r.read(8))[0]
+        if t == 5: return struct.unpack(">f", r.read(4))[0]
+        if t == 6: return struct.unpack(">d", r.read(8))[0]
         if t == 8: return rs()
         if t == 9:
             et, n = struct.unpack(">bi", r.read(5)); return [rp(et) for _ in range(n)]

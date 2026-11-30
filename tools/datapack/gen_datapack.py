@@ -59,7 +59,7 @@ def main():
     if os.path.isdir(PACK): shutil.rmtree(PACK)
     for d in [os.path.join(MOD_DATA, "tags", "worldgen", "biome", "habitat")]:
         if os.path.isdir(d): shutil.rmtree(d)
-    w(os.path.join(PACK, "pack.mcmeta"), {"pack": {"pack_format": PACK_FORMAT, "description": "Mythlings world generation: 17 biomes, 21 structures, legendary shrines, the Titan range. Needs a NEW world."}})
+    w(os.path.join(PACK, "pack.mcmeta"), {"pack": {"pack_format": PACK_FORMAT, "description": "Mythlings world generation: 17 biomes, 22 structures (incl. the Mythling town), legendary shrines, the Titan range. Needs a NEW world."}})
 
     # ---- features ----
     for fid, (step, conf, place) in F.FEATURES.items():
@@ -76,6 +76,7 @@ def main():
         "hushwood_temple": ("temple", 28, 12, 1104), "monolith": ("monolith", 18, 8, 1105), "wyrm_ribcage": ("ribcage", 14, 5, 1106),
         "wishing_well": ("sanctuary", 20, 9, 1201), "trainer_camp": ("ruins", 24, 10, 1202), "lookout_tower": ("monolith", 22, 10, 1203),
         "crystal_grotto": ("temple", 26, 11, 1204), "scrap_workshop": ("tinker", 26, 12, 1205),
+        "mythling_town": ("town", 18, 8, 1301),
         "shrine_dawnspire": ("shrine_dawnspire", 14, 6, 2101), "shrine_moonless": ("moonless", 30, 14, 2102), "shrine_cairn": ("cairn", 30, 14, 2103),
         "shrine_choir": ("choir", 30, 14, 2104), "shrine_spiral": ("spiral", 30, 14, 2105), "shrine_henge": ("henge", 30, 14, 2106), "shrine_forge": ("forge", 30, 14, 2107),
         "shrine_greenheart": ("greenheart", 30, 14, 2108), "shrine_clockwork": ("clockwork", 30, 14, 2109), "shrine_stinger": ("stinger", 30, 14, 2110),
@@ -90,6 +91,8 @@ def main():
     for bid, b in B.CUSTOM.items():
         for s in b.get("sets", []): tags.setdefault(s, []).append("mythlings:" + bid)
     for t, mem in extra_tag_members.items(): tags.setdefault(t, []).extend("mythlings:" + m for m in mem)
+    tags["town"] = ["minecraft:plains", "minecraft:sunflower_plains", "minecraft:meadow", "minecraft:forest", "minecraft:flower_forest", "minecraft:birch_forest", "minecraft:taiga",
+                    "minecraft:savanna", "minecraft:snowy_plains", "minecraft:cherry_grove", "mythlings:lullabloom_meadow", "mythlings:plushfold_downs"]
     tags["spiral"] = ["minecraft:deep_ocean", "minecraft:deep_cold_ocean", "minecraft:deep_lukewarm_ocean", "minecraft:deep_frozen_ocean"]
     for t, mem in tags.items():
         w(rd("tags", "worldgen", "biome", "has_structure", t + ".json"), {"replace": False, "values": sorted(dict.fromkeys(mem))})
