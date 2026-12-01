@@ -72,7 +72,16 @@ public final class FxFlair {
         if (c.e.has(FxEvent.MISS) && melee) return;
         if (ranged && c.fam == Family.DRAGON && c.st != AnimStyle.SPIT) dragonBreath(c);
         if (ranged && c.fam != Family.DRAGON && c.tier >= 2 && c.dist > 1.5) trail(c);
-        if (c.st.legendaryOnly && ULTIMATES.contains(c.sp)) ultimate(c, ix, iy, iz);
+        if (c.st.legendaryOnly && ULTIMATES.contains(c.sp)) {
+            int e0 = c.ess.size(), f0 = c.fill.size();
+            ultimate(c, ix, iy, iz); ultimateExtras(c, ix, iy, iz);
+            for (java.util.List<FxSpec> l : java.util.List.of(c.ess.subList(e0, c.ess.size()), c.fill.subList(f0, c.fill.size())))
+                for (FxSpec f : l) {                                   // polish every ultimate layer: colour glide, punchy pop, living flicker
+                    if (f.rgb2 < 0 && !f.kind.equals("chunk") && !f.kind.equals("plate")) f.to(FxTheme.mix(f.rgb, f.rgb == c.G ? c.P : c.G, 0.6));
+                    if (f.size1 > 1.5f && f.pop == 0) f.pop(0.2f);
+                    if ((f.kind.equals("glow") || f.kind.equals("flare") || f.kind.equals("ember")) && f.flicker == 0) f.flicker(0.15f);
+                }
+        }
         else if (c.st.legendaryOnly && (area || ranged)) { galaxy(c, ix, iy + 1.2, iz, 2.4 * c.k, 3); }
         if (area || (c.tier >= 2 && (ranged || melee))) crackBurst(c, ix, iy - 0.1, iz, Math.min(6.5, Math.max(2.0, (area ? e.radius() : 2.2) * (c.tier == 3 ? 1.1 : 0.8))), area ? 1 : 3);
         if (e.kind() == AbilityKind.SELF_GUARD.ordinal() && (c.fam == Family.ARMOR || c.th.type == MythType.GEAR || c.th.type == MythType.STONE))
@@ -187,6 +196,26 @@ public final class FxFlair {
                 c.fill(c.mk("glow", x + Math.cos(a + 0.3) * rr, y + hh, z + Math.sin(a + 0.3) * rr, hold - 2, c.G).size(0.14f * (float) c.k, 0.1f).delay(lat * 2 + j % 3 + 2).alpha(0.8f).fade(0.2f, 0.4f)); } }
         c.add(c.mk("plate", x, y + r * 0.95 - 0.2 * c.k, z, hold, c.P).size(0.4f * (float) c.k, 0.38f * (float) c.k).spin(0.02f).delay(6).fade(0.2f, 0.3f));
         FxPlanner.ringSprite(c, x, y - 0.4 * c.k, z, r * 2.8, 14, c.G, 8);
+    }
+
+
+    /** A finishing layer unique to each ultimate, built from the v2 sprites (shock rings, sparkles, bolts, smoke, petals, hearts). */
+    static void ultimateExtras(FxPlanner.Ctx c, double x, double y, double z) {
+        double k = c.k; int d = c.e.kind() == AbilityKind.RANGED.ordinal() ? 3 : 1;
+        c.add(c.mk("shock", x, y + 0.1, z, 16, c.S).to(c.P).size((float) (0.6 * k), (float) (6.5 * k)).delay(d + 1).alpha(0.8f).fade(0.03f, 0.7f));
+        for (int i = 0; i < 14; i++) c.add(c.mk("sparkle", x + c.rr(-2, 2) * k, y + c.rr(0.2, 2.5) * k, z + c.rr(-2, 2) * k, 22, c.G).vel(0, c.rr(0.02, 0.09), 0).par(0.96, 0, 0.01).size((float) (0.3 * k), 0.03f).spin(0.1f).delay(d + i % 6).pop(0.3f));
+        switch (c.sp) {
+            case "auralith" -> { c.add(c.mk("flare", x, y + 2.5 * k, z, 20, c.G).to(c.P).size(0.4f, (float) (5.5 * k)).spin(0.04f).delay(d).alpha(0.8f)); }
+            case "hush", "ancient_cosmic_dragon", "cosmic_dragon" -> { for (int i = 0; i < 8; i++) c.add(c.mk("void", x, y + 1.5, z, 16, c.S).to(c.P).size((float) (0.2 * k), (float) ((1.0 + i * 0.4) * k)).spin(0.08f * (i % 2 == 0 ? 1 : -1)).alpha(0.5f).delay(d + i).fade(0.1f, 0.6f)); }
+            case "tumbledown", "mace_colossus" -> { for (int i = 0; i < 10; i++) { double a = i / 10.0 * Math.PI * 2; c.add(c.mk("smoke", x, y, z, 28, 0x7A6F60).to(0x2A2622).motion(FxMotion.RADIAL).par(a, 0.92, 0).vel(0.4 * k, 0.03, 0).size((float) (0.5 * k), (float) (1.6 * k)).alpha(0.6f).delay(d + 2)); } }
+            case "ostinato", "horologon" -> { for (int i = 0; i < 12; i++) { double a = i / 12.0 * Math.PI * 2; c.add(c.mk("rune", x + Math.cos(a) * 3.2 * k, y + 0.2, z + Math.sin(a) * 3.2 * k, 18, c.G).size(0.4f * (float) k, 0.2f).spin(0.1f).delay(d + i / 2).fade(0.1f, 0.4f)); } }
+            case "oomphalo" -> { for (int i = 0; i < 10; i++) { double a = i / 10.0 * Math.PI * 2; c.add(c.mk("drop", x, y, z, 24, c.P).motion(FxMotion.BOUNCE).par(0.95, 0.04, -0.3).vel(Math.cos(a) * 0.2, 0.5, Math.sin(a) * 0.2).size((float) (0.35 * k), 0.12f).delay(d + 2)); } }
+            case "nivalune", "scorvane" -> { for (int i = 0; i < 8; i++) { double a = i / 8.0 * Math.PI * 2; c.add(c.mk("icicle", x + Math.cos(a) * 2.0 * k, y, z + Math.sin(a) * 2.0 * k, 18, c.G).vel(0, 0.14, 0).par(0.95, 0, 0).size((float) (0.9 * k), (float) (0.6 * k)).roll(Math.PI / 2).delay(d + i % 4)); } }
+            case "kilnagog" -> { for (int i = 0; i < 8; i++) c.add(c.mk("smoke", x + c.rr(-1.5, 1.5), y + 0.5, z + c.rr(-1.5, 1.5), 34, 0x5A4C44).to(0x1A1614).vel(0, c.rr(0.06, 0.14), 0).par(0.96, -0.002, 0.02).size((float) (0.6 * k), (float) (2.2 * k)).alpha(0.6f).delay(d + 2 + i % 4)); }
+            case "eldervine" -> { for (int i = 0; i < 16; i++) c.add(c.mk("petal", x + c.rr(-2.5, 2.5), y + 3, z + c.rr(-2.5, 2.5), 30, i % 2 == 0 ? c.P : c.S).vel(c.rr(-0.04, 0.04), -0.06, c.rr(-0.04, 0.04)).par(0.99, 0, 0.05).size(0.3f * (float) k, 0.2f).spin(0.2f).delay(d + 6 + i % 6)); }
+            case "alien_dragon" -> { for (int i = 0; i < 6; i++) c.add(c.mk("bolt", x, y + 1, z, 6, c.G).to(c.P).motion(FxMotion.JAG).par(0.4, 0, i).vel(c.rr(-3, 3), c.rr(0, 3), c.rr(-3, 3)).size((float) (1.2 * k), (float) (0.8 * k)).align().flicker(0.5f).delay(d + i)); }
+            default -> { }
+        }
     }
 
     // ------------------------------------------------------------------ ultimates (one per legendary)

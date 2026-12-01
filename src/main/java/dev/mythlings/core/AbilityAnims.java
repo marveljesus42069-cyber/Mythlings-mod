@@ -87,10 +87,11 @@ public final class AbilityAnims {
     }
     // </generated:anim-methods>
 
-    public static boolean has(String abilityId) { return M.containsKey(abilityId); }
+    static void register(AnimStyle s, String id) { M.put(id, s); }
+    public static boolean has(String abilityId) { return M.containsKey(FormMoves.baseId(abilityId)); }
 
     public static AnimStyle of(Ability a) {
-        AnimStyle s = M.get(a.id());
+        AnimStyle s = M.get(FormMoves.baseId(a.id()));
         if (s != null) return s;
         return switch (a.kind()) {   // safety net for abilities added later
             case MELEE -> AnimStyle.LUNGE; case RANGED -> AnimStyle.SPIT; case AREA -> AnimStyle.BURST;

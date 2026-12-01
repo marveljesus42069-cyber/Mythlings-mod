@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smithing_transform",
+  "template": "mythlings:mythlite_ingot",
+  "base": "mythlings:mythlite_chestplate",
+  "addition": "minecraft:elytra",
+  "result": {
+    "id": "mythlings:mythlite_wings",
+    "count": 1
+  }
+}

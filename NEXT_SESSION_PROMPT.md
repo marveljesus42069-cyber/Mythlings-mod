@@ -1,3 +1,5 @@
+> Session 7: see README "Session 7" (catch/switch/2-vs-1, Learnset, real move names). FIRST: `./gradlew build` and fix signatures in world/BattleServer, client/BattleScreen, MythlingEntity hooks; then in-game test a 2-vs-1, a switch, a catch.
+
 # Prompt for the next session (Mythlings, Fabric, MC 26.2)
 
 > Session 4 update: see README "Session 4". Still open: build, wiring of StructurePlanner/SpawnScaling/FightTactics, items, species, lore, all in-game QA.

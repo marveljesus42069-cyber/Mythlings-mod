@@ -3,7 +3,7 @@
 Draws the sprites for the custom attack-particle system (Python + Pillow + numpy).  Run from the repo root:  python3 tools/attackfx.py
 
 Writes, under src/main/resources/assets/mythlings:
-  textures/particle/fx_<kind>_0..5.png   six animation frames per kind, 32x32, WHITE/GREY on transparent so the game can tint them per element
+  textures/particle/fx_<kind>_0..5.png   eight animation frames per kind, 64x64, WHITE/GREY on transparent so the game can tint them per element
   particles/fx_<kind>.json               the particle definitions (one sprite list per kind)
   tools/preview/attackfx_sheet.png       a contact sheet of every frame (for a quick look)
 The list of kinds comes from FxPlanner.KINDS in the Java source so the two can never drift.
@@ -14,7 +14,7 @@ from PIL import Image
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 A = os.path.join(ROOT, "src/main/resources/assets/mythlings")
-FRAMES, OUT, SS = 6, 32, 64
+FRAMES, OUT, SS = 8, 64, 128
 
 def kinds_from_java():
     src = open(os.path.join(ROOT, "src/main/java/dev/mythlings/core/FxPlanner.java")).read()
@@ -180,11 +180,69 @@ def f_orb(i):
     sh = blob(-0.18, -0.2, 0.16); a = np.clip(core + rim + 0.25 * np.exp(-(R / 0.8) ** 2) , 0, 1) * (1 - sm(0.9, 1.0, R))
     return a, np.clip(0.6 + 0.3 * core + 0.5 * sh, 0, 1)
 
+# ---------------------------------------------------------------- new kinds (v2): directional sprites point along +X
+def f_bolt(i):
+    rng = np.random.default_rng(300 + i); n = 9; pts = [(-0.95, 0.0)]
+    for k in range(1, n): pts.append((-0.95 + 1.9 * k / n, rng.uniform(-0.3, 0.3) * math.sin(math.pi * k / n) + 0.0))
+    pts.append((0.95, 0.0)); d = np.full_like(R, 9)
+    for (ax, ay), (bx, by) in zip(pts, pts[1:]): d = np.minimum(d, seg_dist(ax, ay, bx, by))
+    mx, my = pts[4]; fork = np.minimum(seg_dist(mx, my, mx + 0.32, my + 0.42 * (1 if i % 2 else -1)), seg_dist(pts[6][0], pts[6][1], pts[6][0] + 0.25, pts[6][1] - 0.35 * (1 if i % 2 else -1)))
+    core = np.exp(-(d / 0.035) ** 2); halo = 0.5 * np.exp(-(d / 0.16) ** 2); fk = 0.7 * np.exp(-(fork / 0.03) ** 2)
+    return np.clip(core + halo + fk, 0, 1), 0.65 + 0.35 * np.clip(core + fk, 0, 1)
+def f_slash(i):                                   # a crescent blade of light, bulging toward +X (the direction of travel)
+    d1 = np.hypot(X + 0.2, Y) - 1.1; d2 = np.hypot(X + 0.78 + 0.03 * math.sin(i), Y) - 1.1
+    body = sm(0.04, -0.04, d1) * sm(-0.04, 0.04, d2)
+    edge = np.exp(-(d1 / 0.05) ** 2) * (d2 > 0)
+    a = np.clip(body * (0.65 + 0.35 * (X + 1) / 2) + 0.7 * edge, 0, 1)
+    return a, np.clip(0.6 + 0.4 * edge + 0.2 * (X > 0.5), 0, 1)
+def f_smoke(i):
+    rng = np.random.default_rng(40); a = np.zeros_like(R)
+    for k in range(12):
+        ang = rng.uniform(0, math.tau) + i * 0.04 * (1 if k % 2 else -1); rad = rng.uniform(0.0, 0.5)
+        a += blob(math.cos(ang) * rad, math.sin(ang) * rad, rng.uniform(0.2, 0.34)) * rng.uniform(0.3, 0.6)
+    a = np.clip(a * (1 - sm(0.7, 1.0, R)), 0, 1) * 0.85; return a, 0.35 + 0.35 * np.clip(a, 0, 1)
+def f_heart(i):
+    x = X * 1.25; y = -(Y - 0.05) * 1.35; v = (x * x + y * y - 1) ** 3 - x * x * y ** 3
+    a = sm(0.08, -0.02, v); hi = blob(-0.28, -0.3 - 0.02 * math.sin(i), 0.14)
+    return a, np.clip(0.72 + 0.3 * hi - 0.15 * sm(0.1, 0.9, R), 0, 1)
+def f_sparkle(i):                                 # twinkling four-point glint that breathes over the 8 frames
+    t = 0.55 + 0.45 * math.sin(i / FRAMES * math.tau); xr, yr = rot(math.pi / 4 * (i % 2))
+    long = np.exp(-(np.abs(Y) / (0.035 + 0.01 * t)) ** 2) * np.clip(1 - np.abs(X) / (0.4 + 0.55 * t), 0, 1) ** 1.4
+    long2 = np.exp(-(np.abs(X) / (0.035 + 0.01 * t)) ** 2) * np.clip(1 - np.abs(Y) / (0.4 + 0.55 * t), 0, 1) ** 1.4
+    dg = 0.45 * np.exp(-(np.abs(xr * yr) * 90)) * np.exp(-R * 3.0) * t
+    a = np.clip(long + long2 + dg + np.exp(-(R / 0.13) ** 2) * 1.2, 0, 1); return a, 0.85 + 0.15 * np.exp(-(R / 0.2) ** 2)
+def f_petal(i):
+    xr, yr = rot(i * 0.4 + 0.5); e = (xr / 0.8 + 0.12) ** 2 + (yr / (0.5 - 0.18 * np.clip(xr, -1, 1) ** 2)) ** 2
+    a = sm(1, 0.82, e) * sm(0.95, 0.7, np.abs(yr) / np.maximum(0.55 - 0.3 * (xr + 0.6) ** 2, 0.05) + 0.0 * xr) * 1.0
+    vein = np.exp(-(yr / 0.03) ** 2) * (np.abs(xr) < 0.6); return np.clip(a, 0, 1), np.clip(0.9 - 0.25 * vein + 0.1 * xr, 0.4, 1)
+def f_icicle(i):                                  # a long faceted spear, tip toward +X
+    body = (np.abs(Y) / 0.2 + np.maximum(X - 0.15, 0) / 0.8 * 0 + 0) < 1; tip = np.clip((0.95 - X) / 1.1, 0, 1); w = 0.22 * np.clip(tip, 0, 1) ** 0.8
+    a = sm(1.0, 0.8, np.abs(Y) / np.maximum(w, 0.02)) * (X > -0.9) * (X < 0.95) * sm(-0.95, -0.7, X)
+    facet = np.where(Y > 0, 1.0, 0.62); core = np.exp(-(Y / 0.05) ** 2) * 0.35; shine = np.exp(-(((X - 0.1 + 0.1 * math.sin(i)) / 0.12) ** 2) - (Y / 0.08) ** 2) * 0.5
+    return np.clip(a, 0, 1), np.clip(0.55 * facet + core + shine, 0.3, 1)
+def f_claw(i):                                    # three parallel claw rakes
+    a = np.zeros_like(R)
+    for k, off in enumerate((-0.42, 0.0, 0.42)):
+        yy = Y - off + 0.28 * (X ** 2) * (1 if i % 2 == 0 else 1); lenx = 0.95 - 0.15 * abs(off)
+        a = np.maximum(a, np.exp(-(yy / (0.07 * np.clip(1 - (X + 1) / 2 * 0.55, 0.3, 1))) ** 2) * (np.abs(X) < lenx) * sm(-lenx, -lenx + 0.5, X) * (0.7 + 0.3 * math.sin(i + k)))
+    return np.clip(a, 0, 1), 0.8 + 0.2 * np.clip(a, 0, 1)
+def f_shock(i):                                   # a thick, ragged shockwave ring (dust and energy), brighter on the rim
+    rag = 0.04 * np.sin(TH * 9 + i * 0.7) + 0.03 * np.sin(TH * 17 - i * 1.1)
+    rim = np.exp(-((R - 0.78 - rag) / 0.07) ** 2); body = np.exp(-((R - 0.7 - rag) / 0.22) ** 2) * 0.55
+    return np.clip(rim + body, 0, 1) * (1 - sm(0.92, 1.0, R)), 0.6 + 0.4 * np.clip(rim, 0, 1)
+
+BLOOM = {"star", "spark", "arc", "bolt", "sparkle", "flare", "rune", "streak", "slash", "icicle"}
 DRAW = {k[2:]: v for k, v in globals().items() if k.startswith("f_")}
 
 def render(kind, i):
     a, l = DRAW[kind](i)
     a = np.clip(a, 0, 1); l = np.clip(l, 0, 1)
+    if kind in BLOOM:                                          # faint soft halo so bright cores read well against any sky
+        halo = np.zeros_like(a)
+        for sh in (3, 6, 10): halo += np.roll(np.roll(a, sh, 0), 0, 1) * 0 + np.roll(a, sh, 1) * 0
+        from PIL import ImageFilter
+        blur = np.asarray(Image.fromarray((a * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(SS / 28))).astype(np.float32) / 255.0
+        a = np.clip(np.maximum(a, blur * 0.55), 0, 1); l = np.where(a > 0, np.maximum(l, 0.55), l)
     img = np.zeros((SS, SS, 4), dtype=np.float32); img[..., 0] = img[..., 1] = img[..., 2] = l * 255; img[..., 3] = a * 255
     # premultiply before resampling so edges do not halo
     pm = img.copy(); pm[..., :3] *= (pm[..., 3:4] / 255.0)

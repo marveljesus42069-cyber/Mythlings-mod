@@ -9,6 +9,8 @@ public record FxEvent(int phase, int style, int kind, int type, int flags, Strin
                       float range, float radius, int chargeTicks, int seed,
                       double ox, double oy, double oz, double tx, double ty, double tz) {
     public static final int CHARGE = 0, RELEASE = 1, ACCENT = 2;
+    /** Non-attack phases (see FxCosmetics). */
+    public static final int EVOLVE = 3, CAPTURE_START = 4, CAPTURE_CLICK = 5, CAPTURE_WIN = 6, CAPTURE_FAIL = 7, LEVELUP = 8, FORM_MEGA = 9, FORM_MAX = 10, FORM_END = 11, REVIVE = 12, HEART = 13, POOF = 14;
     public static final int SHINY = 1, MEGA = 2, MAX = 4, LEGENDARY = 8, CRIT = 16, MISS = 32, SUPER = 64;
 
     public boolean has(int flag) { return (flags & flag) != 0; }

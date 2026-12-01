@@ -14,8 +14,9 @@ public final class FxPlanner {
     /** Every particle sprite kind. Each has a registered particle type "fx_<kind>" and tools/attackfx.py draws its sprites. */
     public static final String[] KINDS = {"glow", "star", "spark", "ember", "drop", "bubble", "leaf", "wisp", "cog", "arc", "ring",
             "streak", "chunk", "flake", "shard", "rune", "plate", "swirl", "flare",
-            "galaxy", "nebula", "void", "scale", "crack", "orb"};
-    public static final int CAP_NORMAL = 150, CAP_LEGEND = 260, CAP_ULTIMATE = 400;
+            "galaxy", "nebula", "void", "scale", "crack", "orb",
+            "bolt", "slash", "smoke", "heart", "sparkle", "petal", "icicle", "claw", "shock"};
+    public static final int CAP_NORMAL = 240, CAP_LEGEND = 400, CAP_ULTIMATE = 620;
 
     /** 1 up close, tapering to 0 beyond 72 blocks. */
     public static double lod(double dist) {
@@ -26,6 +27,7 @@ public final class FxPlanner {
     }
     public static int cap(FxEvent e) {
         AnimStyle st = AnimStyle.values()[Math.max(0, Math.min(AnimStyle.values().length - 1, e.style()))];
+        if (e.phase() >= FxEvent.EVOLVE) return CAP_LEGEND;
         if (st.legendaryOnly) return CAP_ULTIMATE;
         return (e.has(FxEvent.LEGENDARY) || e.has(FxEvent.MEGA) || e.has(FxEvent.MAX)) ? CAP_LEGEND : CAP_NORMAL;
     }
@@ -37,7 +39,8 @@ public final class FxPlanner {
         switch (e.phase()) {
             case FxEvent.CHARGE -> charge(c);
             case FxEvent.RELEASE -> release(c);
-            default -> accent(c);
+            case FxEvent.ACCENT -> accent(c);
+            default -> FxCosmetics.plan(c);
         }
         return c.finish((int) Math.max(8, cap(e) * lod));
     }
@@ -136,6 +139,7 @@ public final class FxPlanner {
         ringSprite(c, x, y, z, 1.6 * k + 0.4, 10, c.S, delay);
         ringParticles(c, x, y - 0.2, z, 1.4 * k, 10, c.n(14), c.P, "glow", 0.16 * k, delay, false);
         sphereBurst(c, x, y, z, c.n(12), 0.28 * strength, 16, 0.02, 0.9, 0, true, delay, 0.2 * k);
+        FxElements.impact(c, x, y, z, delay, strength);
         for (int i = 0; i < c.n(4); i++)
             c.fill(c.mk("wisp", x, y, z, 18, FxTheme.mix(c.S, 0x303030, 0.4)).vel(c.rr(-0.06, 0.06), c.rr(0.02, 0.09), c.rr(-0.06, 0.06)).par(0.94, -0.002, 0).size(0.25f * (float) k, 0.6f * (float) k).delay(delay + 1).alpha(0.7f));
     }
@@ -286,6 +290,7 @@ public final class FxPlanner {
         }
         if (c.tier >= 2 && c.st != AnimStyle.CATACLYSM && c.st != AnimStyle.DECREE) runeCircle(c, x, y - 0.5 * c.k, z, T, 1.2 * c.k);
         if (c.e.has(FxEvent.SHINY)) formExtras(c, x, y, z);
+        FxElements.charge(c, x, y, z, T);
         FxFlair.charge(c);
     }
     static int healColor(Ctx c) { return FxTheme.mix(c.P, 0x7CFF9A, 0.55); }
@@ -337,6 +342,7 @@ public final class FxPlanner {
                 if (i % 2 == 0) c.fill(c.mk(c.motif(i), px, py, pz, 12, i % 4 == 0 ? c.S : c.P).vel(Math.cos(a) * 0.1, 0.02, Math.sin(a) * 0.1).par(0.9, 0.01, 0).size(0.14f * (float) c.k, 0.02f).delay(i / 2 + pass * 3 + 1));
             }
         }
+        FxElements.melee(c, x, y, z, base, reach);
         if (!e.has(FxEvent.MISS)) impact(c, e.tx(), e.ty(), e.tz(), N / 2 + 1, c.tier >= 2 ? 1.2 : 0.9);
         else for (int i = 0; i < c.n(5); i++) c.fill(c.mk("wisp", e.tx(), e.ty() - 0.4, e.tz(), 12, c.S).vel(c.rr(-0.04, 0.04), 0.03, c.rr(-0.04, 0.04)).par(0.94, 0, 0).size(0.15f, 0.4f).alpha(0.5f).delay(4));
         if (c.st == AnimStyle.CHARGE) for (int i = 0; i < c.n(10); i++)     // dash: a streak of afterimages
@@ -349,18 +355,9 @@ public final class FxPlanner {
         double dist = Math.max(1.0, c.dist); int travel = (int) Math.max(3, Math.min(16, Math.round(dist / 1.5)));
         // muzzle flash
         flash(c, x, y, z, 0.7 * c.k, 6, 0);
-        // the projectile: halo + white core, travelling together
-        c.add(c.mk("glow", x, y, z, travel, c.P).motion(FxMotion.LINE).par(-0.2, 0, 0).vel(c.dx, c.dy, c.dz).size((float) (0.45 * c.k), (float) (0.4 * c.k)).alpha(0.9f).fade(0.02f, 0.02f));
-        c.add(c.mk(c.motif(0), x, y, z, travel, c.G).motion(FxMotion.LINE).par(-0.2, 0, 0).vel(c.dx, c.dy, c.dz).size((float) (0.28 * c.k), (float) (0.24 * c.k)).fade(0.02f, 0.02f).spin(0.25f));
-        for (int s = 0; s < (c.tier >= 2 ? 4 : 2); s++)         // corkscrew of element fragments
-            c.add(c.mk(c.motif(s + 1), x, y, z, travel, s % 2 == 0 ? c.S : c.P).motion(FxMotion.HELIX).par(0.38 * c.k, s * Math.PI * 2 / (c.tier >= 2 ? 4 : 2), travel * 0.45).vel(c.dx, c.dy, c.dz).size((float) (0.16 * c.k), 0.1f).spin(0.2f).fade(0.05f, 0.05f));
-        // energy trail that follows the projectile
-        for (int i = 0; i <= travel; i++) {
-            double u = i / (double) travel, eu = 1 - Math.pow(1 - u, 1.4);
-            double px = x + c.dx * eu, py = y + c.dy * eu, pz = z + c.dz * eu;
-            c.add(c.mk("glow", px, py, pz, 9, c.P).vel(c.rr(-0.015, 0.015), c.rr(-0.015, 0.015), c.rr(-0.015, 0.015)).par(0.92, 0, 0).size((float) (0.3 * c.k), 0.02f).alpha(0.7f).delay(i).fade(0.05f, 0.8f));
-            c.fill(c.mk(c.motif(i), px, py, pz, 12, i % 2 == 0 ? c.S : c.G).vel(c.rr(-0.05, 0.05), c.rr(-0.03, 0.06), c.rr(-0.05, 0.05)).par(0.9, 0.003, 0).size((float) (0.16 * c.k), 0.02f).delay(i));
-        }
+        // the projectile body and wake are unique per element (core/FxElements)
+        FxElements.projectileBody(c, x, y, z, travel);
+        c.add(c.mk("glow", x, y, z, travel, c.P).motion(FxMotion.LINE).par(-0.2, 0, 0).vel(c.dx, c.dy, c.dz).size((float) (0.6 * c.k), (float) (0.5 * c.k)).alpha(0.45f).fade(0.02f, 0.02f));
         impact(c, e.tx(), e.ty(), e.tz(), travel, c.tier >= 2 ? 1.3 : 1.0);
     }
 

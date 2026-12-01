@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:battle_arena",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 34,
+  "separation": 15,
+  "salt": 1402
+ }
+}

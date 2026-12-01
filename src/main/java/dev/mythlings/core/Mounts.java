@@ -116,16 +116,16 @@ public final class Mounts {
 
     /** Speed multiplier applied to the Mythling's movement attribute while ridden. Bond makes it a little faster; sprinting a lot. */
     public static double speedFactor(Profile p, int bondLevel, boolean sprinting, boolean sprintUnlocked, boolean staminaLeft) {
-        double f = p.speedBase() * (0.85 + 0.05 * Math.max(0, Math.min(4, bondLevel)));
-        if (sprinting && sprintUnlocked && staminaLeft) f *= p.kind() == Kind.FLYING ? 1.8 : 1.9;
+        double f = p.speedBase() * 1.25 * (0.85 + 0.05 * Math.max(0, Math.min(4, bondLevel)));   // walking 25% faster than before
+        if (sprinting && sprintUnlocked && staminaLeft) f *= p.kind() == Kind.FLYING ? 2.1 : 2.3;   // sprint/surge much faster
         return f;
     }
 
     /** Stamina pool for this mount at this bond level: +10% per bond level (Soulbound mounts last 40% longer). */
     public static int staminaFor(Profile p, int bondLevel) { return (int) Math.round(p.staminaMax() * (1.0 + 0.1 * Math.max(0, Math.min(4, bondLevel)))); }
 
-    /** Hard cap on blocks per tick so fast mounts never outrun chunk loading: ground 1.2 (24 b/s), water 1.3, hover 1.4, flying 1.6. */
-    public static double speedCap(Kind k) { return switch (k) { case GROUND -> 1.2; case WATER -> 1.3; case HOVER -> 1.4; case FLYING -> 1.6; }; }
+    /** Hard cap on blocks per tick so fast mounts never outrun chunk loading: ground 1.6 (32 b/s), water 1.6, hover 1.7, flying 2.0. */
+    public static double speedCap(Kind k) { return switch (k) { case GROUND -> 1.6; case WATER -> 1.6; case HOVER -> 1.7; case FLYING -> 2.0; }; }
 
     /**
      * Stamina: drains while sprinting/surging/boosting/flying hard, refills when calm. Flying mounts drain slowly just to stay up

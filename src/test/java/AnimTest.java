@@ -36,7 +36,7 @@ public class AnimTest {
             else check(ex == 0, s.id() + " uses no legendary-exclusive animation");
         }
         for (Form f : Form.all()) for (Ability a : f.abilities(Species.byId(f.baseId())))
-            if (!legendAbilities.contains(a.id())) check(!AbilityAnims.of(a).legendaryOnly, f.id() + " ability " + a.id() + " is not legendary-only");
+            if (!legendAbilities.contains(FormMoves.baseId(a.id()))) check(!AbilityAnims.of(a).legendaryOnly, f.id() + " ability " + a.id() + " is not legendary-only");
 
         // ---- curves: neutral at both ends, continuous, strong enough to see ----
         AnimPose zero = new AnimPose();

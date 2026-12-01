@@ -64,7 +64,7 @@ public class MountTest {
         ok(Mounts.speedFactor(op, 2, true, true, false) == Mounts.speedFactor(op, 2, false, true, false), "no stamina, no sprint");
         ok(Mounts.of(Species.byId("tumbledown")).speedBase() < Mounts.of(Species.byId("nivalune")).speedBase(), "mountain slower than stag");
         double max = 0; for (String id : ids) max = Math.max(max, Mounts.speedFactor(Mounts.of(Species.byId(id)), 4, true, true, true));
-        ok(max < 6.5, "no absurd mount speed: " + max);
+        ok(max < 9.5, "no absurd mount speed: " + max);
 
         // Stamina.
         Stamina st = new Stamina(100);
@@ -86,7 +86,7 @@ public class MountTest {
         Stamina rest = new Stamina(1000), move = new Stamina(1000); rest.tick(900, true); move.tick(900, true);
         for (int i = 0; i < 60; i++) { rest.tick(0, true, true); move.tick(0, true, false); }
         ok(rest.current() > move.current(), "standing still recovers faster");
-        for (Mounts.Kind k : Mounts.Kind.values()) ok(Mounts.speedCap(k) >= 1.0 && Mounts.speedCap(k) <= 1.7, "speed cap sane " + k);
+        for (Mounts.Kind k : Mounts.Kind.values()) ok(Mounts.speedCap(k) >= 1.0 && Mounts.speedCap(k) <= 2.1, "speed cap sane " + k);
 
         // Flight maths.
         ok(Flight.vertical(-45, 1, false, false, false) > 0, "look up + forward climbs");

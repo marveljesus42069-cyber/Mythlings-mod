@@ -10,8 +10,16 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
     private static final Map<String, Species> BY_ID = new LinkedHashMap<>();
     private static void add(String id, String name, MythType t, Rarity r, int hp, int atk, int def, int spd,
                             float w, float h, Temperament tm, MoveStyle ms, String blurb, String... abilities) {
-        BY_ID.put(id, new Species(id, name, t, r, hp, atk, def, spd, w, h, tm, ms, List.of(abilities), blurb));
+        float up = Math.max(1f, MIN_HEIGHT / h);               // every Mythling stands at least 2 blocks tall; the model is scaled up by the same factor
+        if (up > 1f) SIZE_UP.put(id, up);
+        BY_ID.put(id, new Species(id, name, t, r, hp, atk, def, spd, w * up, h * up, tm, ms, List.of(abilities), blurb));
     }
+
+    /** Smallest standing height of any Mythling (blocks). The models are authored at their natural size; the hitbox and the rendering are scaled by {@link #sizeUp}. */
+    public static final float MIN_HEIGHT = 2.0f;
+    private static final Map<String, Float> SIZE_UP = new HashMap<>();
+    /** Factor the authored model is enlarged by to reach {@link #MIN_HEIGHT} (1 for species already that tall). */
+    public static float sizeUp(String id) { return SIZE_UP.getOrDefault(id, 1f); }
 
     static {
         // ---- Starter set (steps 1-3) ----
@@ -95,13 +103,13 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Not a note and not a rest: the place where the song falls out of the world. It does not hate you. It only pulls.",
             "gravity_well", "singularity", "spaghettify", "event_horizon", "veil_mend");
 
-        add("ruinmaw", "Ruinmaw", MythType.FLAME, Rarity.EPIC, 130, 125, 85, 70, 3.2f, 6.4f, Temperament.AGGRESSIVE, MoveStyle.WALK,
+        add("ruinmaw", "Ruinmaw", MythType.FLAME, Rarity.EPIC, 175, 155, 105, 78, 3.8f, 7.7f, Temperament.AGGRESSIVE, MoveStyle.WALK,
             "A gaunt, seam-cracked colossus with a jaw in three hinges and eyes too small for its face. It does not hunt. It simply arrives, and the ground remembers.",
             "calamity_beam", "tong_swing", "seam_burst", "wax_drip", "hearth_hug");
-        add("cragtyrant", "Cragtyrant", MythType.STONE, Rarity.EPIC, 140, 115, 100, 55, 3.4f, 5.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
+        add("cragtyrant", "Cragtyrant", MythType.STONE, Rarity.EPIC, 190, 140, 133, 62, 4.1f, 6.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "A mountain that learned to walk, armoured in overlapping slabs and crowned with three horns. The cracks in its hide glow where it is angriest.",
             "tectonic_stomp", "scree_roll", "boulder_barrage", "geode_lob", "shell_up");
-        add("hollowstar", "Hollowstar", MythType.SHADE, Rarity.EPIC, 110, 120, 80, 95, 3.0f, 5.6f, Temperament.NEUTRAL, MoveStyle.FLOAT,
+        add("hollowstar", "Hollowstar", MythType.SHADE, Rarity.EPIC, 150, 150, 100, 112, 3.5f, 7.0f, Temperament.NEUTRAL, MoveStyle.FLOAT,
             "A skeletal sky-wyrm with a star burning in its empty chest. Its halo is made of stars that broke, and it carries them everywhere, gently.",
             "starfall_requiem", "pounce_in_dark", "hollow_nova", "eclipse", "wisp_away");
 

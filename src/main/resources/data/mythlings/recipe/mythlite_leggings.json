@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "###",
+    "# #",
+    "# #"
+  ],
+  "key": {
+    "#": "mythlings:mythlite_ingot"
+  },
+  "result": {
+    "id": "mythlings:mythlite_leggings",
+    "count": 1
+  }
+}

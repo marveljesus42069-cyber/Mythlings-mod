@@ -54,7 +54,14 @@ def ruinmaw(P, L, species):
     d(P("bulb", 0, 31, z + 2, 9, 9, 9, "glow", parent=prev, role="wave", phase=4.6, off=(-4.5, 0, -9), feat=("glow",)))
     for k, (dx, dy) in enumerate(((5, 0), (-5, 0), (0, 5), (0, -5))):
         d(P(f"bulbSpike{k}", dx, 35 + dy, z - 7, 2, 2, 5, "ember", parent="bulb", role="sway", phase=k, off=(-1, -1, -2), feat=("glow",)))
-    species("ruinmaw", 256, 12, dict(skin="#2a1c1c", skin2="#47282a", glow="#ff4a1a", ember="#ffb347", bone="#d8c8b0", eye="#fff2d0", accent="#ff4a1a", spot="#ff7a2a", belly="#47282a"), D,
+    for s, n in ((-1, "L"), (1, "R")):                                                                # v2: bone pauldron spikes, knee spurs, exposed rib-cage glow
+        for i in range(3): d(P(f"pauld{n}{i}", s * (17 + i * 1.5), 74 - i * 1.5, 3, 2, 9 - i * 2, 2, "bone", parent=f"shoulder{n}", off=(-1, 0, -1), rot=(0, 0, s * (20 + i * 12))))
+        d(P(f"knee{n}", s * 14, 36, 8, 3, 8, 3, "bone", parent=f"thigh{n}", off=(-1.5, 0, -1.5), rot=(-50, 0, 0)))
+        for i in range(4): d(P(f"rib{n}{i}", s * 11.5, 49 + i * 5, 12, 2, 3, 9, "bone", parent="torso", off=(-1, 0, -1), rot=(0, s * 10, 0)))
+    for i in range(4): d(P(f"vent{i}", (i - 1.5) * 5, 77, -3, 3, 7, 3, "ember", parent="torso", role="sway", phase=i * .9, off=(-1.5, 0, -1.5), feat=("glow",)))   # heat vents
+    d(P("furnace", 0, 56, 13.5, 8, 10, 2, "ember", parent="torso", feat=("glowface",)))                # the furnace in its chest
+    for i in range(5): d(P(f"tailSpike{i}", 0, 42 - i * .8, -20 - i * 12, 2, 8 - i, 2, "bone", parent=f"tail{i}", off=(-1, 0, -1)))
+    species("ruinmaw", 512, 12, dict(skin="#2a1c1c", skin2="#47282a", glow="#ff4a1a", ember="#ffb347", bone="#d8c8b0", eye="#fff2d0", accent="#ff4a1a", spot="#ff7a2a", belly="#47282a"), D,
             shiny_override=dict(glow="#3ad8ff", ember="#9ff4ff", accent="#3ad8ff", spot="#6ae8ff", skin="#1c2530", skin2="#2a3d4a", eye="#e8ffff"))
 
 
@@ -94,6 +101,12 @@ def cragtyrant(P, L, species):
         prev = f"tail{i}"; z -= 12
     d(P("club", 0, 30, z - 2, 14, 14, 14, "rock", parent=prev, role="wave", phase=3.5, off=(-7, 0, -7), feat=("spots",)))
     for k in range(5): d(P(f"clubSpike{k}", (k - 2) * 4, 36 + (k % 2) * 3, z - 2, 2, 6, 2, "horn", parent="club", off=(-1, 0, -1)))
+    for s, n in ((-1, "L"), (1, "R")):                                                                # v2: crest ridges, armoured knees, lava cracks in the thighs
+        for i in range(4): d(P(f"crest{n}{i}", s * (6 + i * 1.5), 80 - i * 1.2, 34 - i * 4, 2, 9 - i, 3, "horn", parent="skull", off=(-1, 0, -1.5), rot=(-25 + i * 6, 0, s * 12)))
+        d(P(f"kneeplate{n}", s * 14, 40, 8, 13, 8, 8, "rock2", parent=f"thigh{n}", off=(-6.5, 0, 0), feat=("spots", "bands")))
+        for i in range(3): d(P(f"lava{n}{i}", s * 14, 36 - i * 5, 9.2, 8 - i * 2, 1, 1, "amber", parent=f"thigh{n}", off=(-4, 0, 0), feat=("glow",)))
+    for i in range(6): d(P(f"ridge{i}", 0, 82 - i * 1.4, 24 - i * 6, 3, 7 + (i % 2) * 3, 3, "horn", parent="belly", off=(-1.5, 0, -1.5)))   # a row of spikes over the slabs
+    for i in range(5): d(P(f"heartglow{i}", (i - 2) * 4, 60, 25.4, 3, 8 - abs(i - 2) * 2, 1, "amber", parent="chest", off=(-1.5, 0, 0), feat=("glowface",)))
     species("cragtyrant", 512, 40, dict(rock="#6a6e74", rock2="#4c5056", hide="#5a4a3a", horn="#d8cfb4", bone="#e8e0c8", amber="#ffb23a", glow="#ffb23a", moss="#5f7a52", eye="#ffe8a0", accent="#ffb23a", spot="#8a8e94", belly="#5a4a3a", band="#34373c"), D,
             shiny_override=dict(glow="#6affd8", rock="#9a6ad8", rock2="#6a3fa8", hide="#3a2a5a", amber="#6affd8", horn="#f0e0ff", accent="#6affd8", moss="#3fa88a", spot="#c8a0ff", band="#2a1a44"))
 
@@ -143,7 +156,12 @@ def hollowstar(P, L, species):
         for k in range(n):
             a = math.radians(k * 360 / n)
             d(P(f"{piv}s{k}", rad * math.cos(a), cy + (3 if k % 2 else -3), rad * math.sin(a), 4, 4, 4, col if k % 2 == 0 else "star", parent=piv, off=(-2, -2, -2), rot=(0, -k * 40, 45), feat=("glow",)))
-    species("hollowstar", 256, 90, dict(void="#0b1030", bone="#cfd8e6", bone2="#9aa8c4", core="#59f0ff", gold="#ffd36a", glow="#59f0ff", star="#fff7c2", mem="#3a4a9a", eye="#59f0ff", accent="#59f0ff", spot="#ffd36a", belly="#0b1030"), D,
+    for s, n in ((-1, "L"), (1, "R")):                                                                # v2: a crown of antler-bones, spectral claws, long star-lit finger bones
+        for i in range(3): d(P(f"antler{n}{i}", s * (5 + i * 2), cy + 27 + i * 2, 38 - i * 3, 1, 9 - i * 2, 1, "bone", parent="skull", off=(-.5, 0, -.5), rot=(-20 - i * 12, 0, s * (18 + i * 10)), feat=("glow",) if i == 2 else ()))
+        for i in range(4): d(P(f"talon{n}{i}", s * (12 + i * 1.5), cy - 6, 14 + i * 3, 1, 9, 1, "bone2", parent="spine", off=(-.5, -9, -.5), rot=(10, 0, s * 8)))
+    for i in range(6): d(P(f"coronaRay{i}", 0, cy - 2, 2, 1, 18 + (i % 2) * 8, 1, "star", parent="starCore", role="orbit", phase=i * 1.05, off=(-.5, 0, -.5), rot=(0, 0, i * 60), feat=("glow",)))   # rays of the hollow star
+    for i in range(6): d(P(f"dust{i}", (i - 2.5) * 4, cy - 14 - (i % 3) * 3, -6 - i * 3, 2, 2, 2, "star", parent="spine", role="sway", phase=i * .8, off=(-1, -1, -1), feat=("glow",)))
+    species("hollowstar", 512, 90, dict(void="#0b1030", bone="#cfd8e6", bone2="#9aa8c4", core="#59f0ff", gold="#ffd36a", glow="#59f0ff", star="#fff7c2", mem="#3a4a9a", eye="#59f0ff", accent="#59f0ff", spot="#ffd36a", belly="#0b1030"), D,
             shiny_override=dict(glow="#ff6ad8", core="#ff6ad8", gold="#a8ff6a", star="#fff0fb", mem="#7a2a6a", eye="#ff6ad8", accent="#ff6ad8", spot="#a8ff6a", bone="#f0d8e8", bone2="#c8a0b8", void="#2a0a28"))
 
 
@@ -151,4 +169,10 @@ def build(P, L, species):
     r = lambda v: max(1, int(round(v)))
     P2 = lambda n, x, y, z, w, h, d, *a, **k: P(n, x, y, z, r(w), r(h), r(d), *a, **k)
     L2 = lambda n, x, y, z, w, h, d, *a, **k: L(n, x, y, z, r(w), r(h), r(d), *a, **k)
-    ruinmaw(P2, L2, species); cragtyrant(P2, L2, species); hollowstar(P2, L2, species)
+    F = {"ruinmaw": 1.2, "cragtyrant": 1.2, "hollowstar": 1.18}
+    def scaled(fn, key):
+        f = F[key]
+        S = lambda n, x, y, z, w, h, d, *a, **k: P2(n, x * f, y * f, z * f, w * f, h * f, d * f, *a, **{**k, **({"off": tuple(o * f for o in k["off"])} if k.get("off") else {})})
+        T = lambda n, x, y, z, w, h, d, *a, **k: L2(n, x * f, y * f, z * f, w * f, h * f, d * f, *a, **k)
+        fn(S, T, species)
+    scaled(ruinmaw, "ruinmaw"); scaled(cragtyrant, "cragtyrant"); scaled(hollowstar, "hollowstar")

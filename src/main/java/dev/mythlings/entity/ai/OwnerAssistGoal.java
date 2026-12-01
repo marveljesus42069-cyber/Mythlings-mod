@@ -15,7 +15,7 @@ public class OwnerAssistGoal extends Goal {
 
     @Override
     public boolean canUse() {
-        if (m.isVehicle() || !m.isOwned() || !(m.level() instanceof ServerLevel level)) return false;
+        if (m.isInBattle() || m.isVehicle() || !m.isOwned() || !(m.level() instanceof ServerLevel level)) return false;
         Player owner = level.getPlayerByUUID(m.getOwnerUuid());
         if (owner == null) return false;
         LivingEntity t = null;

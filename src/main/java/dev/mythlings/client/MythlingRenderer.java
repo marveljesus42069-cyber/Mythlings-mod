@@ -24,9 +24,11 @@ import java.util.Map;
  */
 public class MythlingRenderer extends MobRenderer<MythlingEntity, MythlingRenderState, MythlingModel> {
     private final Map<String, Identifier> normal = new HashMap<>(), shiny = new HashMap<>();
+    private final float sizeUp;
 
     public MythlingRenderer(EntityRendererProvider.Context ctx, Species s) {
         super(ctx, new MythlingModel(variantsOf(s), s.moveStyle(), s.legendary()), Math.max(0.25f, s.width() * 0.45f));
+        this.sizeUp = Species.sizeUp(s.id());
         for (String id : variantsOf(s).keySet()) {
             normal.put(id, Mythlings.id("textures/entity/" + id + ".png"));
             shiny.put(id, Mythlings.id("textures/entity/" + id + "_shiny.png"));
@@ -59,6 +61,7 @@ public class MythlingRenderer extends MobRenderer<MythlingEntity, MythlingRender
         state.ridePhase = state.ridden ? e.ridePhase() : dev.mythlings.core.RidePhase.GROUND;
         state.rideT = e.rideProgress(partialTick);
         state.rideSprint = state.ridden && e.rideSprinting();
+        state.carry = e.carryStyle().ordinal();   // 0 none, 1 shoulder, 2 arms
     }
 
     // ---- Visual-only nameplate: caught marker, name, tier-coloured level and level pips ----
@@ -87,7 +90,11 @@ public class MythlingRenderer extends MobRenderer<MythlingEntity, MythlingRender
     /** Form models are authored at final world size, so cancel the entity SCALE (which only exists for hitbox and reach). */
     @Override
     protected void scale(MythlingRenderState state, PoseStack poseStack) {
+        // Carried by a player: sit lower than the default passenger point (the top of the head). Local frame: +z forward, -x to the player's right. Tune in game.
+        if (state.carry == 1) poseStack.translate(-0.42f, -0.62f, 0.02f);       // shoulder
+        else if (state.carry == 2) poseStack.translate(0.0f, -1.05f, 0.55f);    // held in the arms
         if (state.scale != 0f && state.scale != 1f) { float inv = 1f / state.scale; poseStack.scale(inv, inv, inv); }
+        if (sizeUp != 1f) poseStack.scale(sizeUp, sizeUp, sizeUp);          // models are authored small; every Mythling is at least 2 blocks tall (Species.sizeUp)
     }
 
     @Override

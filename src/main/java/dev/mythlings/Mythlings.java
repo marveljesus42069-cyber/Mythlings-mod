@@ -49,6 +49,7 @@ public class Mythlings implements ModInitializer {
                     out.accept(ModBlocks.MYTHLITE_ORE); out.accept(ModBlocks.DEEPSLATE_MYTHLITE_ORE);
                     out.accept(ModItems.RAW_MYTHLITE); out.accept(ModItems.MYTHLITE_INGOT);
                     out.accept(ModBlocks.RAW_MYTHLITE_BLOCK); out.accept(ModBlocks.MYTHLITE_BLOCK);
+                    dev.mythlings.item.MythliteGear.ALL.values().forEach(out::accept);
                     ModItems.ESSENCES.values().forEach(out::accept); ModItems.SIGILS.values().forEach(out::accept); ModItems.SUMMON_ORBS.values().forEach(out::accept);
                 }).build();
         Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, id("main"), tab);
@@ -96,8 +97,13 @@ public class Mythlings implements ModInitializer {
         dev.mythlings.world.ModLoot.register();
         dev.mythlings.entity.RideController.register();   // rider left-click = the Mythling uses its move (Devoted bond or better)
         dev.mythlings.world.TitanSites.register();      // the one Titan per world: site search, saved location, mountain crown
+        dev.mythlings.world.BattleServer.register();   // turn-based Mythling-vs-Mythling fights (pick your attack)
         dev.mythlings.party.PartyServer.register();   // /party screen: max 2 out, send out / recall / pick moves
         dev.mythlings.world.TownNpcs.register();   // town Nurse / Lorekeeper / Quest Master / townsfolk (villagers tagged by the datapack town)
+        dev.mythlings.world.Pickup.register();   // put a carried Mythling down (right-click ground / sneak-click)
+        dev.mythlings.world.QuestServer.register();   // quest log, daily quests, trainer, market, journal data, hotkey actions
+        dev.mythlings.world.CharacterNpcs.register();   // named people of the new structures: stories, guides, gifts, lore milestones
+        dev.mythlings.item.WingsServer.register();   // Mythlite Wings: 50 blocks/second boost + trail
         dev.mythlings.world.StructureGuarantee.register();   // >= 6 of every structure type per world (seed-planned, pasted near players)
 
         ResourceKey<EntityType<?>> orbKey = ResourceKey.create(Registries.ENTITY_TYPE, id("orb"));

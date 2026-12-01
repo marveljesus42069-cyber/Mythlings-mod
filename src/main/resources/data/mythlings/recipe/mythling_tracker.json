@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:compass",
+    "mythlings:mythlite_ingot",
+    "minecraft:amethyst_shard"
+  ],
+  "result": {
+    "id": "mythlings:mythling_tracker",
+    "count": 1
+  }
+}

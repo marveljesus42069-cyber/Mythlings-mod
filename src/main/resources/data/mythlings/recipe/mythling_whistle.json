@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:iron_ingot",
+    "mythlings:mythlite_ingot",
+    "minecraft:string"
+  ],
+  "result": {
+    "id": "mythlings:mythling_whistle",
+    "count": 1
+  }
+}

@@ -16,7 +16,7 @@ public class FxTest {
 
     public static void main(String[] a) throws Exception {
         Set<String> kinds = new HashSet<>(Arrays.asList(FxPlanner.KINDS));
-        check(kinds.size() == FxPlanner.KINDS.length && kinds.size() >= 19, "particle kinds unique and plentiful: " + kinds.size());
+        check(kinds.size() == FxPlanner.KINDS.length && kinds.size() >= 34, "particle kinds unique and plentiful: " + kinds.size());
 
         // every style x every ability kind x every phase yields valid, bounded, finite particles
         int combos = 0; quiet++;
@@ -134,7 +134,7 @@ public class FxTest {
         for (String k : FxPlanner.KINDS) {
             check(Files.exists(res.resolve("particles/fx_" + k + ".json")), "particle definition fx_" + k);
             String json = Files.readString(res.resolve("particles/fx_" + k + ".json"));
-            for (int i = 0; i < 6; i++) { check(json.contains("mythlings:fx_" + k + "_" + i), "frame listed fx_" + k + "_" + i); check(Files.exists(res.resolve("textures/particle/fx_" + k + "_" + i + ".png")), "frame texture exists fx_" + k + "_" + i); }
+            for (int i = 0; i < 8; i++) { check(json.contains("mythlings:fx_" + k + "_" + i), "frame listed fx_" + k + "_" + i); check(Files.exists(res.resolve("textures/particle/fx_" + k + "_" + i + ".png")), "frame texture exists fx_" + k + "_" + i); }
         }
 
         // no vanilla particles anywhere in the attack path
@@ -146,6 +146,61 @@ public class FxTest {
         check(!attackCode.contains("ParticleTypes") && !attackCode.contains("sendParticles"), "ability execution (charge, release, effects) uses no vanilla particles");
         String hit = ent.substring(ent.indexOf("private void hit("), ent.indexOf("private void applyEffect"));
         check(!hit.contains("ParticleTypes") && hit.contains("AttackFx.accent"), "hit effects use the custom accent");
+
+        // ---- v2: gradients, alignment, new motions, element identity, cosmetics, ambient ----
+        FxSpec g = new FxSpec().color(0xFFFFFF).to(0xFF0000).size(0.2f, 1f).pop(0.5f).flicker(0.5f);
+        check(g.colorAt(0) == 0xFFFFFF && g.colorAt(1) == 0xFF0000 && g.colorAt(0.5) != 0xFFFFFF, "colour gradient runs from rgb to rgb2");
+        check(g.sizeAt(0.2) > g.size0 + (g.size1 - g.size0) * 0.2 * 0.2 * (3 - 0.4) && g.alphaAt(0.5, 3) <= 1f, "pop overshoots, flicker stays in range");
+        check(Math.abs(FxAlign.roll(-1, 0, 0, 0, 0)) < 1e-4 && Math.abs(FxAlign.roll(0, 1, 0, 0, 0) - Math.PI / 2) < 1e-4 && Float.isNaN(FxAlign.roll(0, 0, 0, 0, 0)), "heading roll: right = 0, up = 90 degrees, none for zero");
+        double[] q = new double[3];
+        FxSpec bn = new FxSpec().motion(FxMotion.BOUNCE).pos(0, 5, 0).par(0.95, 0.04, -5).vel(0.1, 0.1, 0).life(40);
+        double minY = 99; for (int t = 0; t <= 40; t++) { FxMotion.pos(bn, t, q); minY = Math.min(minY, q[1]); check(Double.isFinite(q[0] + q[1]), "bounce finite"); }
+        check(minY >= -0.001, "BOUNCE never sinks below its floor: " + minY);
+        FxSpec jg = new FxSpec().motion(FxMotion.JAG).par(0.4, 0, 3).vel(5, 0, 0).life(10); FxMotion.pos(jg, 0, q); double x0 = q[0]; FxMotion.pos(jg, 10, q);
+        check(Math.abs(x0) < 1e-6 && Math.abs(q[0] - 5) < 1e-6, "JAG starts and ends on its line");
+        FxSpec wv = new FxSpec().motion(FxMotion.WAVE).par(0.5, 2, 0).vel(0, 0, 6).life(20); FxMotion.pos(wv, 5, q); check(Math.abs(q[0]) > 0.01 || Math.abs(q[1]) > 0.01, "WAVE weaves off the line");
+
+        // every element throws its own projectile: fingerprints differ, and each uses its own sprites
+        Set<Integer> bodies = new HashSet<>(); Set<String> headKinds = new HashSet<>();
+        for (MythType t : MythType.values()) {
+            List<FxSpec> pl = FxPlanner.plan(ev(1, AnimStyle.SPIT, AbilityKind.RANGED, t, 0, "", 1.2f, 5), 5);
+            bodies.add(fingerprint(pl)); headKinds.addAll(kindsOf(pl));
+            check(pl.size() > 25, t + " projectile is rich (" + pl.size() + " particles)");
+        }
+        check(bodies.size() == MythType.values().length, "12 elements -> 12 distinct projectiles: " + bodies.size());
+        check(headKinds.containsAll(Set.of("icicle", "bolt", "slash", "petal", "smoke", "orb", "void", "sparkle")), "new element sprites are used: " + headKinds);
+        boolean aligned = false, gradient = false; for (MythType t : MythType.values()) for (FxSpec f : FxPlanner.plan(ev(1, AnimStyle.SPIT, AbilityKind.RANGED, t, 0, "", 1.2f, 5), 5)) { aligned |= f.align; gradient |= f.rgb2 >= 0; }
+        check(aligned && gradient, "attacks use heading-aligned sprites and colour gradients");
+        Set<Integer> impacts = new HashSet<>(); for (MythType t : MythType.values()) impacts.add(fingerprint(FxPlanner.plan(ev(1, AnimStyle.BONK, AbilityKind.MELEE, t, 0, "", 1.2f, 5), 5)));
+        check(impacts.size() == MythType.values().length, "each element has its own melee + impact");
+        check(kindsOf(FxPlanner.plan(ev(0, AnimStyle.SPIT, AbilityKind.RANGED, MythType.SPARK, 0, "", 1.2f, 5), 5)).contains("bolt"), "lightning charge crackles with bolts");
+
+        // cosmetic phases: bounded, finite, distinct, deterministic, round-trip
+        Set<Integer> cos = new HashSet<>(); quiet++;
+        for (int ph = FxEvent.EVOLVE; ph <= FxEvent.POOF; ph++) for (MythType t : MythType.values()) for (int fl : new int[]{0, FxEvent.SHINY, FxEvent.LEGENDARY | FxEvent.MAX}) {
+            FxEvent ce = new FxEvent(ph, AnimStyle.LUNGE.ordinal(), 0, t.ordinal(), fl, "", 1.4f, 1f, 0f, 0f, 0, 9, 0, 1, 0, 0, 1, 0);
+            List<FxSpec> o = FxPlanner.plan(ce, 5);
+            check(!o.isEmpty() && o.size() <= FxPlanner.cap(ce), "cosmetic phase " + ph + "/" + t + " within cap (" + o.size() + ")");
+            for (FxSpec f : o) { check(kinds.contains(f.kind) && f.life <= 60 && f.delay <= 40 && f.size1 < 12, "sane cosmetic spec " + f.kind);
+                for (int age : new int[]{0, f.life / 2, f.life}) { FxMotion.pos(f, age, q); check(Double.isFinite(q[0] + q[1] + q[2]) && Math.abs(q[1]) < 80, "finite cosmetic position " + f.motion); } }
+            if (t == MythType.FLAME && fl == 0) cos.add(fingerprint(o));
+            check(FxEvent.decode(ce.encode()).equals(ce), "cosmetic packet round-trips");
+        }
+        quiet--; check(cos.size() == FxEvent.POOF - FxEvent.EVOLVE + 1, "all " + cos.size() + " non-attack effects look different");
+        check(kindsOf(FxPlanner.plan(new FxEvent(FxEvent.CAPTURE_WIN, 0, 0, 0, 0, "", 1f, 1f, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0), 5)).contains("heart"), "a successful capture throws hearts and stars");
+
+        // ambient auras
+        check(FxAmbient.plan(MythType.FLAME, "pipkin", 0, 0.6, 1.0, 5, 1).isEmpty(), "ordinary Mythlings have no aura");
+        int auraSpecs = 0; for (int t = 0; t < 120; t++) { for (FxSpec f : FxAmbient.plan(MythType.FROST, "nivalune", FxEvent.LEGENDARY | FxEvent.SHINY, 1.2, 3.0, t, 7)) { auraSpecs++;
+            FxMotion.pos(f, f.life, q); check(kinds.contains(f.kind) && Double.isFinite(q[0] + q[1] + q[2]), "ambient spec sane " + f.kind); } }
+        check(auraSpecs > 60, "legendary shiny aura is lively: " + auraSpecs + " particles in 6 seconds");
+        Set<String> aur = new HashSet<>(); for (int t = 0; t < 120; t++) for (FxSpec f : FxAmbient.plan(MythType.FLAME, "x", FxEvent.MAX, 1.5, 2.5, t, 3)) aur.add(f.kind);
+        check(aur.contains("smoke") && aur.contains("shock"), "MAX aura has dust and pulses: " + aur);
+
+        // no vanilla particles in the non-attack code either
+        for (String f : new String[]{"core/FxCosmetics.java", "core/FxAmbient.java", "core/FxElements.java"}) check(!Files.readString(Paths.get("src/main/java/dev/mythlings").resolve(f)).contains("ParticleTypes"), f + " uses no vanilla particle types");
+        String ent2 = Files.readString(Paths.get("src/main/java/dev/mythlings/entity/MythlingEntity.java"));
+        check(!ent2.contains("sendParticles"), "MythlingEntity sends no raw particle packets any more");
 
         System.out.println("ALL FX CHECKS PASSED (" + combos + " style/kind/type/phase combinations)");
     }

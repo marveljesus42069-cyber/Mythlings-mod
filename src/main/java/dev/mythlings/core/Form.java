@@ -72,8 +72,9 @@ public record Form(String id, String baseId, FormKind kind, String displayName, 
 
     /** Base kit plus the form's exclusive abilities. */
     public List<Ability> abilities(Species s) {
-        List<Ability> out = new ArrayList<>(s.abilities());
-        for (String a : extraAbilityIds) out.add(Ability.byId(a));
+        List<Ability> out = new ArrayList<>();
+        for (Ability a : s.abilities()) if (a != null) out.add(FormMoves.boost(a, kind));      // Mega/MAX versions: stronger, renamed
+        for (String a : extraAbilityIds) out.add(FormMoves.boost(Ability.byId(a), kind));
         return out;
     }
 }

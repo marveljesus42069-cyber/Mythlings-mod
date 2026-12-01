@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "mythlings:mythlite"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "mythlings:mythlite"
+      }
+    ]
+  }
+}

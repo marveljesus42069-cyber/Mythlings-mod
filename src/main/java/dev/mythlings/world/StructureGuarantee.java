@@ -43,7 +43,22 @@ public final class StructureGuarantee {
     public static final List<String> TYPES = List.of("hushwood_temple", "lullabloom_sanctuary", "monolith", "mossbell_ruins", "shrine_cairn", "shrine_choir",
             "shrine_clockwork", "shrine_dawnspire", "shrine_forge", "shrine_greenheart", "shrine_henge", "shrine_moonless", "shrine_spiral", "shrine_stinger",
             "tinker_lab", "wyrm_ribcage",
-            "wishing_well", "trainer_camp", "lookout_tower", "crystal_grotto", "scrap_workshop");
+            "wishing_well", "trainer_camp", "lookout_tower", "crystal_grotto", "scrap_workshop",
+            // session 10: landmarks with named NPCs (core/Characters)
+            "archive_ruins", "battle_arena", "hermit_hut", "ranger_station", "fossil_quarry", "star_observatory", "fishers_pier", "poacher_camp",
+            "nursery_garden", "memorial_grove", "caravan_camp", "prospector_dig", "wanderers_inn");
+
+    public record Found(String type, int x, int z) {}
+    /** Nearest planned spot whose type starts with {@code prefix} (server thread only). Used by GUIDE characters. */
+    public static java.util.Optional<Found> nearest(String prefix, double x, double z) {
+        Spot best = null; double bd = Double.MAX_VALUE;
+        for (Spot s : spots) {
+            if (!s.type().startsWith(prefix)) continue;
+            double d = Math.hypot(s.x() - x, s.z() - z);
+            if (d < bd) { bd = d; best = s; }
+        }
+        return best == null ? java.util.Optional.empty() : java.util.Optional.of(new Found(best.type(), best.x(), best.z()));
+    }
 
     private record Spot(String type, int x, int z, boolean placed) {}
     private static final List<Spot> spots = new ArrayList<>();     // server thread only
@@ -72,12 +87,15 @@ public final class StructureGuarantee {
                 catch (NumberFormatException e) { LOG.warn("Bad entry {}", k); }
             }
             LOG.info("Structure guarantee: {} planned spots loaded ({} placed)", spots.size(), spots.stream().filter(Spot::placed).count());
+            Set<String> have = new HashSet<>(); for (Spot sp : spots) have.add(sp.type());
+            List<String> missing = new ArrayList<>(TYPES); missing.removeAll(have);
+            if (!missing.isEmpty()) startPlan(server, missing);     // worlds made before a structure existed get its guaranteed spots on the next start
             return;
         }
-        startPlan(server);
+        startPlan(server, TYPES);
     }
 
-    private static void startPlan(MinecraftServer server) {
+    private static void startPlan(MinecraftServer server, List<String> types) {
         ServerLevel level = server.overworld();
         final long seed = level.getSeed();
         final ChunkGenerator gen = level.getChunkSource().getGenerator();
@@ -85,9 +103,9 @@ public final class StructureGuarantee {
         StructurePlanner.Placeable land = (x, z) -> gen.getBaseHeight(x, z, Heightmap.Types.WORLD_SURFACE_WG, level, random) > SEA + 1;
         Thread t = new Thread(() -> {
             List<Spot> out = new ArrayList<>();
-            try { for (String type : TYPES) for (Pos p : StructurePlanner.plan(seed, type, List.of(), StructurePlanner.MIN_PER_TYPE, land)) { if (stopping) return; out.add(new Spot(type, p.x(), p.z(), false)); } }
+            try { for (String type : types) for (Pos p : StructurePlanner.plan(seed, type, List.of(), StructurePlanner.MIN_PER_TYPE, land)) { if (stopping) return; out.add(new Spot(type, p.x(), p.z(), false)); } }
             catch (RuntimeException e) { LOG.error("Structure planning failed", e); return; }
-            server.execute(() -> { spots.addAll(out); save(server); LOG.info("Structure guarantee planned {} spots for {} types", out.size(), TYPES.size()); });
+            server.execute(() -> { spots.addAll(out); save(server); LOG.info("Structure guarantee planned {} spots for {} types", out.size(), types.size()); });
         }, "mythlings-structure-plan");
         t.setDaemon(true); planner = t; t.start();
     }

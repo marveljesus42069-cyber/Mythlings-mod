@@ -84,7 +84,9 @@ public class MythlingEntity extends PathfinderMob {
     private final Map<String, Integer> cooldowns = new HashMap<>();
     /** Owner's optional preferred move (ability id); null = fully automatic. Persisted. */
     private String preferredMove = null;
+    private boolean inTurnBattle = false;   // server only, never saved: set by world/BattleServer while a turn-based fight runs
     private final dev.mythlings.core.Boosts boosts = new dev.mythlings.core.Boosts();
+    private dev.mythlings.core.Ivs ivs = dev.mythlings.core.Ivs.neutral();   // hidden individual values; old saves stay at x1.0
     private final dev.mythlings.core.Bond bond = new dev.mythlings.core.Bond();
     /** Boss health bar: only for wild legendaries (a captured one has no bar). */
     private ServerBossEvent bossBar;
@@ -153,6 +155,8 @@ public class MythlingEntity extends PathfinderMob {
         if (!cooldowns.isEmpty()) cooldowns.replaceAll((k, v) -> Math.max(0, v - 1));
         if (boosts.any()) tickBoosts();
         bond.tick();
+        if (isCarried()) tickCarried();
+        tickGiant();
         if (getControllingPassenger() instanceof ServerPlayer rider) ride.tick(rider);
         else if (ride.phase() != RidePhase.GROUND || entityData.get(DATA_RIDE) != 0) ride.reset();
         // Passive of the Alien Dragon, Xeno Hide: its alien biology shrugs off poison and wither.
@@ -163,7 +167,7 @@ public class MythlingEntity extends PathfinderMob {
         updateBossBar();
         // Owned Mythlings recover out of combat so a fainted one is not stuck at 1 HP forever.
         // QoL: recovery is twice as fast while the trainer is within 16 blocks.
-        if (isOwned() && getTarget() == null && getHealth() < getMaxHealth()) {
+        if (isOwned() && !inTurnBattle && getTarget() == null && getHealth() < getMaxHealth()) {
             boolean near = level().getPlayerByUUID(owner) instanceof Player op2 && op2.distanceToSqr(this) < 256.0;
             if (tickCount % (near ? 50 : 100) == 0) heal(1.0f + getMaxHealth() * 0.02f);
         }
@@ -172,28 +176,10 @@ public class MythlingEntity extends PathfinderMob {
     /** Client-side ambient particles: legendaries always shimmer, shinies sparkle. */
     private void ambientFx() {
         Species s = species();
-        Form form = activeForm();
-        if (form != null) {
-            double w = getBbWidth() * 0.6, h = getBbHeight();
-            if (form.kind() == FormKind.MEGA) {   // a tight swirl of light around the body
-                double ang = tickCount * 0.35;
-                level().addParticle(dev.mythlings.world.MythFx.star(), getX() + Math.cos(ang) * w, getY() + (tickCount % 20) / 20.0 * h, getZ() + Math.sin(ang) * w, 0, 0.01, 0);
-                if (random.nextInt(4) == 0) level().addParticle(FX.get(s.type()), getRandomX(0.7), getY() + random.nextDouble() * h, getRandomZ(0.7), 0, 0.02, 0);
-            } else {                              // MAX: heavy type-coloured aura and dust at the feet
-                for (int i = 0; i < 2; i++) level().addParticle(FX.get(s.type()), getRandomX(0.9), getY() + random.nextDouble() * h, getRandomZ(0.9), 0, 0.03, 0);
-                if (random.nextInt(3) == 0) level().addParticle(dev.mythlings.world.MythFx.gust(), getRandomX(1.0), getY() + 0.1, getRandomZ(1.0), 0, 0.01, 0);
-            }
-        }
+        dev.mythlings.client.FxPlayer.ambient(this);            // type-coloured aura, form swirl/dust, legendary halo, shiny glints (core/FxAmbient)
         if (s.legendary() && random.nextInt(2) == 0 && dev.mythlings.world.ModParticles.MOTES.containsKey(s.id())) {
             double ang = tickCount * 0.12 + random.nextDouble();
             level().addParticle(dev.mythlings.world.ModParticles.MOTES.get(s.id()), getX() + Math.cos(ang) * getBbWidth() * 0.7, getY() + random.nextDouble() * getBbHeight(), getZ() + Math.sin(ang) * getBbWidth() * 0.7, 0, 0.02, 0);
-        }
-        if (s.legendary() && random.nextInt(3) == 0) {
-            level().addParticle(FX.get(s.type()), getRandomX(0.8), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.8), 0, 0.02, 0);
-        }
-        if (isShiny() && random.nextInt(s.legendary() || form != null ? 4 : 10) == 0) {
-            level().addParticle(dev.mythlings.world.MythFx.glow(), getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.01, 0);
-            if (s.legendary()) level().addParticle(dev.mythlings.world.MythFx.star(), getRandomX(0.6), getY() + random.nextDouble() * getBbHeight(), getRandomZ(0.6), 0, 0.03, 0);
         }
     }
 
@@ -246,6 +232,8 @@ public class MythlingEntity extends PathfinderMob {
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (captureSeq != null) return false;   // untouchable while inside the orb
+        if (inTurnBattle) return false;         // turn-based fights change HP only through BattleServer
+        if (isCarried()) return false;          // no damage while being carried
         amount *= (float) boosts.takenMult();
         var attacker = source.getEntity();
         // Owners and their other Mythlings never hurt this one.
@@ -253,6 +241,8 @@ public class MythlingEntity extends PathfinderMob {
             if (attacker.getUUID().equals(owner)) return false;
             if (attacker instanceof MythlingEntity m && owner.equals(m.owner)) return false;
         }
+        // Mythlite weapons (sword, axe, pickaxe, shovel, hoe) hit Mythlings for +20%.
+        if (attacker instanceof LivingEntity le && !(attacker instanceof MythlingEntity)) amount *= dev.mythlings.item.MythliteGear.outgoingMult(le);
         // Our own hit() already applied the defense stat; everything else goes through it here.
         if (attacker != null && !(attacker instanceof MythlingEntity)) {
             amount = (float) DamageCalc.incoming(amount, statDefense(), isShiny());
@@ -268,11 +258,13 @@ public class MythlingEntity extends PathfinderMob {
     private void faint(ServerLevel level) {
         pendingAbility = null; pendingTarget = null;
         endForm();
-        ItemStack sealed = SealedOrbItem.seal(this, dev.mythlings.core.OrbTier.BASIC, 1.0f);
         Player p = level.getPlayerByUUID(owner);
-        if (p != null) { if (!p.getInventory().add(sealed)) p.drop(sealed, false); }
-        else spawnAtLocation(level, sealed);
-        level.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + 0.5, getZ(), 12, 0.3, 0.3, 0.3, 0.02);
+        if (!SealedOrbItem.refillOutOrb(p, this, 1.0f)) {          // the orb it came out of is kept and refilled; otherwise hand out a fresh one
+            ItemStack sealed = SealedOrbItem.seal(this, dev.mythlings.core.OrbTier.BASIC, 1.0f);
+            if (p != null) { if (!p.getInventory().add(sealed)) p.drop(sealed, false); }
+            else spawnAtLocation(level, sealed);
+        }
+        dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.POOF, this);
         playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 0.7f);
         discard();
     }
@@ -283,6 +275,7 @@ public class MythlingEntity extends PathfinderMob {
         // Released orbs keep their stored shiny flag; every other spawn gets a roll.
         if (reason != EntitySpawnReason.SPAWN_ITEM_USE) {
             if (Shiny.roll(random.nextDouble())) setShiny(true);
+            ivs = dev.mythlings.core.Ivs.roll(new java.util.Random(random.nextLong()));   // 1 in 1024 for all four = 31
             int wild = Levels.wildLevel(species().rarity(), random.nextDouble());
             if (species().rarity() != dev.mythlings.core.Rarity.LEGENDARY) {   // progression: gentle near spawn / in young worlds (distance from the origin ~ world spawn)
                 int centre = dev.mythlings.core.SpawnScaling.centre(Math.hypot(getX(), getZ()), 0, level.getLevel().getOverworldClockTime() / 24000L, species().rarity());
@@ -300,6 +293,8 @@ public class MythlingEntity extends PathfinderMob {
 
     // ---------- Combat ----------
     public dev.mythlings.core.Boosts boosts() { return boosts; }
+    public dev.mythlings.core.Ivs ivs() { return ivs; }
+    public void setIvs(dev.mythlings.core.Ivs v) { ivs = v == null ? dev.mythlings.core.Ivs.neutral() : v.copy(); applyFormAttributes(activeForm()); }
     public dev.mythlings.core.Bond bond() { return bond; }
     public boolean hasCooldowns() { return cooldowns.values().stream().anyMatch(v -> v > 0); }
     public void clearCooldowns() { cooldowns.clear(); }
@@ -312,7 +307,7 @@ public class MythlingEntity extends PathfinderMob {
             if (tickCount % 20 == 0) addEffect(new MobEffectInstance(MobEffects.SPEED, 40, 0, false, false));
         }
         if (tickCount % 20 == 0 && level() instanceof ServerLevel sl)
-            sl.sendParticles(dev.mythlings.world.MythFx.glow(), getX(), getY() + getBbHeight() * 0.6, getZ(), 3, getBbWidth() * 0.4, getBbHeight() * 0.3, getBbWidth() * 0.4, 0.01);
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.HEART, this);
     }
 
     /** True while a charge/dash move is winding up, so the AI speed cap does not cut the dash short. */
@@ -336,6 +331,8 @@ public class MythlingEntity extends PathfinderMob {
 
     public boolean tryAbility(LivingEntity target) {
         if (pendingAbility != null) return false;   // already mid-animation
+        if (inTurnBattle) return false;             // the turn-based battle decides what happens
+        if (dev.mythlings.world.BattleServer.intercept(this, target)) return false;   // owned vs wild Mythling = turn-based, never real-time
         double hpFrac = getHealth() / getMaxHealth();
         java.util.Optional<Ability> pick = dev.mythlings.core.MoveChoice.choose(abilities(), preferredMove, this::cooldownLeft, distanceTo(target), hpFrac, typesOf(target));
         if (pick.isPresent() && isOwned() && !isVehicle() && pick.get().kind() != dev.mythlings.core.AbilityKind.MELEE
@@ -431,6 +428,7 @@ public class MythlingEntity extends PathfinderMob {
 
     private boolean isValidEnemy(LivingEntity e) {
         if (e == this || !e.isAlive()) return false;
+        if (e instanceof MythlingEntity om && (om.isOwned() || isOwned()) && om.isOwned() != isOwned()) return false;   // owned vs wild is turn-based only
         if (e instanceof Player p && (p.isCreative() || p.isSpectator())) return false;
         if (owner != null) {
             if (e.getUUID().equals(owner)) return false;
@@ -444,6 +442,7 @@ public class MythlingEntity extends PathfinderMob {
         int def = target instanceof MythlingEntity m ? m.statDefense() : 50;
         boolean crit = random.nextFloat() < boosts.critChance(0.0625f);
         double dmg = DamageCalc.damage(a.power(), statAttack(), def, mult, isShiny(), crit);
+        if (!(target instanceof MythlingEntity)) dmg *= dev.mythlings.item.MythliteGear.incomingMult(target);   // Mythlite armor: -5% per piece (-20% full set)
         if (dmg > 0 && target.hurtServer(server, damageSources().mobAttack(this), (float) dmg)) {
             if (!target.isAlive()) awardKillXp(target);
             else if (a.effect() != null) applyEffect(target, a);
@@ -468,7 +467,7 @@ public class MythlingEntity extends PathfinderMob {
         pendingAbility = null; pendingTarget = null; setTarget(null); getNavigation().stop();
         entityData.set(DATA_CAPTURE, captureSeq.encode());
         entityData.set(DATA_CAPTURE_START, (int) server.getGameTime());
-        server.sendParticles(dev.mythlings.world.MythFx.rune(), getX(), getY() + getBbHeight() * 0.5, getZ(), 30, 0.4, 0.5, 0.4, 0.4);
+        dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.CAPTURE_START, this);
         playSound(SoundEvents.ENDER_EYE_LAUNCH, 0.8f, 1.3f);
         if (orb != null) orb.holdForCapture(captureSeq.total() + 5);
     }
@@ -483,7 +482,7 @@ public class MythlingEntity extends PathfinderMob {
         for (int i = 0; i < seq.shakes(); i++) {
             if (captureTick == seq.clickTick(i)) {   // each shake ends in a click that climbs in pitch
                 playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.9f, 0.8f + 0.25f * i);
-                server.sendParticles(dev.mythlings.world.MythFx.snap(), getX(), getY() + 0.3, getZ(), 6, 0.15, 0.05, 0.15, 0.05);
+                dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.CAPTURE_CLICK, this);
             }
         }
         if (captureTick >= seq.outcomeTick()) finishCapture(server, seq);
@@ -495,24 +494,29 @@ public class MythlingEntity extends PathfinderMob {
         entityData.set(DATA_CAPTURE_START, -1);
         if (orb != null && orb.isAlive()) orb.discard();
         if (seq.success()) {
-            ItemStack sealed = SealedOrbItem.seal(this, tier);
-            Player p = by != null ? server.getPlayerByUUID(by) : null;
-            if (p != null) { if (!p.getInventory().add(sealed)) p.drop(sealed, false); }
-            else spawnAtLocation(server, sealed);
-            if (p instanceof ServerPlayer sp) {
-                CaughtData.markCaught(sp, species().id());
-                sp.sendOverlayMessage(Component.literal("Gotcha! " + species().displayName() + " was caught!"));
-            }
-            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + 0.5, getZ(), 30, 0.3, 0.4, 0.3, 0.06);
-            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + 0.5, getZ(), 20, 0.3, 0.4, 0.3, 0.1);
-            playSound(SoundEvents.PLAYER_LEVELUP, 0.9f, 1.4f);
-            discard();
+            completeCatch(server, tier, by != null ? server.getPlayerByUUID(by) : null);
         } else {
-            server.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.4, 0.4, 0.05);
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.CAPTURE_FAIL, this);
             playSound(SoundEvents.ITEM_BREAK.value(), 0.9f, 0.7f);
             Player p = by != null ? server.getPlayerByUUID(by) : null;
             if (p != null) p.sendOverlayMessage(Component.literal(seq.shakes() >= 3 ? "So close! It broke free!" : "Oh no! It broke free!"));
         }
+    }
+
+    /** Server only. The catch succeeded (thrown orb or in-battle throw): seal into an orb, count it for the journal and quests, remove the wild one. */
+    public void completeCatch(ServerLevel server, OrbTier tier, Player p) {
+        ItemStack sealed = SealedOrbItem.seal(this, tier);
+        if (p != null) { if (!p.getInventory().add(sealed)) p.drop(sealed, false); }
+        else spawnAtLocation(server, sealed);
+        if (p instanceof ServerPlayer sp) {
+            CaughtData.markCaught(sp, species().id());
+            if (isShiny()) sp.addTag(dev.mythlings.core.Dex.shinyTag(species().id()));   // journal: shiny caught
+            dev.mythlings.world.QuestServer.onCatch(sp, species());                      // daily quests
+            sp.sendOverlayMessage(Component.literal("Gotcha! " + species().displayName() + " was caught!"));
+        }
+        dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.CAPTURE_WIN, this);
+        playSound(SoundEvents.PLAYER_LEVELUP, 0.9f, 1.4f);
+        discard();
     }
 
     /** Client: the capture animation playing on this Mythling, or null. */
@@ -568,6 +572,80 @@ public class MythlingEntity extends PathfinderMob {
         player.startRiding(this);
     }
 
+    // ---------- Pick up and carry (PickupRules) ----------
+    /** Being carried = riding a player. Small ones sit on the shoulder, medium ones are held in the arms (the renderer offsets the model). */
+    public boolean isCarried() { return getVehicle() instanceof Player; }
+    private double formScale() { Form f = activeForm(); return f == null ? 1.0 : f.scale(); }
+    public PickupRules.Carry carryStyle() { return isCarried() ? PickupRules.carry(PickupRules.size(species(), formScale())) : PickupRules.Carry.NONE; }
+
+    /** The Mythling this player is carrying right now, or null. */
+    public static MythlingEntity carriedBy(Player p) {
+        for (Entity e : p.getPassengers()) if (e instanceof MythlingEntity m) return m;
+        return null;
+    }
+
+    private boolean recentlyHurt() { return getLastHurtByMob() != null && tickCount - getLastHurtByMobTimestamp() < 600; }
+
+    /** Server only: empty-hand right-click. Shows the reason when it fails; a startled wild Mythling hops away (or fights back if hostile). */
+    public void tryPickUp(ServerPlayer player) {
+        boolean mine = owner != null && owner.equals(player.getUUID());
+        boolean busy = captureSeq != null || pendingAbility != null || isVehicle() || getTarget() != null && mine && getTarget().isAlive() && distanceToSqr(getTarget()) < 100.0;
+        PickupRules.Result r = PickupRules.check(species(), formScale(), owner != null, mine, busy, carriedBy(player) != null,
+                bond.points(), recentlyHurt(), random.nextDouble());
+        if (r == PickupRules.Result.OK) {
+            setTarget(null); getNavigation().stop();
+            if (startRiding(player, true)) {
+                setYRot(player.yBodyRot);
+                player.sendOverlayMessage(Component.literal(PickupRules.message(r, species()) + " (right-click the ground to put it down)"));
+                playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7f, 1.6f);
+                dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.HEART, this);
+            }
+            return;
+        }
+        player.sendOverlayMessage(Component.literal(PickupRules.message(r, species())));
+        if (r == PickupRules.Result.STARTLED) startle(player);
+    }
+
+    private void startle(ServerPlayer player) {
+        Vec3 away = position().subtract(player.position()).multiply(1, 0, 1);
+        away = away.lengthSqr() < 1.0E-4 ? new Vec3(1, 0, 0) : away.normalize();
+        setDeltaMovement(away.x * 0.5, 0.45, away.z * 0.5);
+        playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 1.9f);
+        dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.POOF, this);
+        if (PickupRules.startleAttacks(species().temperament())) setTarget(player);
+    }
+
+    /** Server only: sets this carried Mythling down at the given spot (it keeps its owner, bond and health). */
+    public void putDown(Vec3 where) {
+        stopRiding();
+        snapTo(where.x, where.y, where.z, getYRot(), 0f);
+        setDeltaMovement(Vec3.ZERO);
+        getNavigation().stop();
+        playSound(SoundEvents.AMETHYST_BLOCK_STEP, 0.8f, 1.2f);
+    }
+
+    private void tickCarried() {
+        getNavigation().stop();
+        if (getVehicle() instanceof Player p) setYRot(p.yBodyRot);
+        if (getTarget() != null) setTarget(null);
+        fallDistance = 0;
+        if (owner != null && tickCount % 1200 == 0) bond.addPassive();   // being carried counts as staying close
+    }
+
+    // ---------- Giants: roar when they spot a target (GiantFx) ----------
+    private boolean giantHadTarget; private int giantRoarClock = GiantFx.ROAR_COOLDOWN;
+    private void tickGiant() {
+        if (!GiantFx.isGiant(species(), formScale())) return;
+        giantRoarClock++;
+        boolean has = getTarget() != null;
+        if (GiantFx.shouldRoar(has, giantHadTarget, giantRoarClock)) {
+            giantRoarClock = 0;
+            playSound(species().type() == MythType.SHADE ? SoundEvents.WARDEN_ROAR : SoundEvents.RAVAGER_ROAR, 3.0f, GiantFx.roarPitch(species(), formScale()));
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.POOF, this);
+        }
+        giantHadTarget = has;
+    }
+
     // ---------- Ownership / data ----------
     public boolean isOwned() { return owner != null; }
 
@@ -584,6 +662,11 @@ public class MythlingEntity extends PathfinderMob {
             }
             return net.minecraft.world.InteractionResult.SUCCESS;
         }
+        // Right-click with an empty hand (not sneaking) picks up small/medium Mythlings (PickupRules decides who and when).
+        if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && !player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && !Mounts.rideable(species()) && !isCarried()) {
+            if (!level().isClientSide() && player instanceof ServerPlayer sp) tryPickUp(sp);
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
         if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && owner != null && owner.equals(player.getUUID())) {
             if (!level().isClientSide()) {
                 preferredMove = dev.mythlings.core.MoveChoice.next(abilities(), preferredMove);
@@ -593,6 +676,45 @@ public class MythlingEntity extends PathfinderMob {
         }
         return super.mobInteract(player, hand);
     }
+    // ---------- Turn-based battle hooks (called by world/BattleServer) ----------
+    public boolean isInBattle() { return inTurnBattle; }
+    public void setInBattle(boolean v) { inTurnBattle = v; if (v) { pendingAbility = null; pendingTarget = null; getNavigation().stop(); } }
+    public int statSpeed() { Form f = activeForm(); return (int) Math.max(1, Math.round(ivs.apply(dev.mythlings.core.Ivs.SPD, f != null ? f.speed(species()) : species().speed()) * Levels.speedMult(mythLevel()))); }
+
+    /** Plays the move's animation and custom particles without dealing damage (the battle already worked out the result). */
+    public void showMove(Ability a, LivingEntity target, boolean miss) {
+        if (!(level() instanceof ServerLevel server) || !isAlive()) return;
+        AnimStyle style = AbilityAnims.of(a);
+        entityData.set(DATA_ANIM, style.ordinal() + 1);
+        entityData.set(DATA_ANIM_START, (int) level().getGameTime());
+        boolean targeted = a.kind() == dev.mythlings.core.AbilityKind.MELEE || a.kind() == dev.mythlings.core.AbilityKind.RANGED;
+        dev.mythlings.world.AttackFx.release(this, a, style, targeted ? target : null, miss);
+        playSound(a.kind() == dev.mythlings.core.AbilityKind.HEAL ? SoundEvents.AMETHYST_BLOCK_CHIME : SoundEvents.PLAYER_ATTACK_STRONG, 0.8f, 1.1f);
+    }
+    /** The owned Mythling won: XP and win count, then the wild one goes down (its death is counted for quests and the trainer). */
+    public void battleWon(MythlingEntity foe) {
+        if (!(level() instanceof ServerLevel server)) return;
+        awardKillXp(foe);
+        foe.hurtServer(server, damageSources().mobAttack(this), Float.MAX_VALUE);
+    }
+    /** The owned Mythling lost: it faints into a Sealed Orb with 1 HP, as in every other defeat. */
+    public void battleFaint() { if (level() instanceof ServerLevel server && owner != null) faint(server); }
+    /** The second Mythling of a 2-vs-1 win also earns its XP and win count (the wild one is already down). */
+    public void battleShareXp(MythlingEntity foe) { if (level() instanceof ServerLevel) awardKillXp(foe); }
+    /** Switching out mid-battle: seal into an orb with the CURRENT health and tag it so the battle can find it again. Server only. */
+    public ItemStack sealForBattle(int benchRef) {
+        pendingAbility = null; pendingTarget = null;
+        endForm();
+        ItemStack sealed = SealedOrbItem.seal(this, dev.mythlings.core.OrbTier.BASIC);
+        dev.mythlings.world.BattleServer.tagBench(sealed, benchRef);
+        return sealed;
+    }
+    /** Switching in: this Mythling was just released from a Sealed Orb for the battle; give it a cry and a puff. */
+    public void sentOutEffect(ServerLevel level) {
+        dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.POOF, this);
+        playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 1.2f);
+    }
+
     public String preferredMove() { return preferredMove; }
     /** Party screen: set the preferred move directly (null = Auto). Caller has already validated it against this species' moves. */
     public void setPreferredMove(String id) { this.preferredMove = id; }
@@ -600,9 +722,11 @@ public class MythlingEntity extends PathfinderMob {
     public void recallToOrb(ServerLevel level, Player owner) {
         pendingAbility = null; pendingTarget = null;
         endForm();
-        ItemStack sealed = SealedOrbItem.seal(this, dev.mythlings.core.OrbTier.BASIC);
-        if (!owner.getInventory().add(sealed)) owner.drop(sealed, false);
-        level.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + 0.5, getZ(), 12, 0.3, 0.3, 0.3, 0.02);
+        if (!SealedOrbItem.refillOutOrb(owner, this, getHealth())) {
+            ItemStack sealed = SealedOrbItem.seal(this, dev.mythlings.core.OrbTier.BASIC);
+            if (!owner.getInventory().add(sealed)) owner.drop(sealed, false);
+        }
+        dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.POOF, this);
         playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 0.8f, 1.0f);
         discard();
     }
@@ -691,13 +815,13 @@ public class MythlingEntity extends PathfinderMob {
         if (next == null) return null;
         float ratio = getHealth() / getMaxHealth();
         next.snapTo(getX(), getY(), getZ(), getYRot(), getXRot());
-        next.setOwnerUuid(owner); next.setShiny(isShiny());
+        next.setOwnerUuid(owner); next.setShiny(isShiny()); next.setIvs(ivs);
         next.restoreProgress(mythLevel(), xp);
         if (hasCustomName()) next.setCustomName(getCustomName());
         next.setHealth(Math.max(1f, ratio * next.getMaxHealth()));
         server.addFreshEntity(next);
         next.playAnim(AnimStyle.EVOLVE);
-        server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + getBbHeight() * 0.5, getZ(), 40, 0.4, 0.5, 0.4, 0.08);
+        dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.EVOLVE, next);
         playSound(SoundEvents.BEACON_POWER_SELECT, 1.0f, 1.3f);
         discard();
         return next;
@@ -710,8 +834,8 @@ public class MythlingEntity extends PathfinderMob {
     public String variantId() { Form f = activeForm(); return f != null ? f.id() : species().id(); }
     public FormTimer formTimer() { return formTimer; }
 
-    public int statAttack() { Form f = activeForm(); return (int) Math.round(Levels.scaled(f != null ? f.attack(species()) : species().attack(), mythLevel()) * boosts.attackMult()); }
-    public int statDefense() { Form f = activeForm(); return (int) Math.round(Levels.scaled(f != null ? f.defense(species()) : species().defense(), mythLevel()) * boosts.defenseMult()); }
+    public int statAttack() { Form f = activeForm(); return (int) Math.round(Levels.scaled(ivs.apply(dev.mythlings.core.Ivs.ATK, f != null ? f.attack(species()) : species().attack()), mythLevel()) * boosts.attackMult()); }
+    public int statDefense() { Form f = activeForm(); return (int) Math.round(Levels.scaled(ivs.apply(dev.mythlings.core.Ivs.DEF, f != null ? f.defense(species()) : species().defense()), mythLevel()) * boosts.defenseMult()); }
 
     // ---------- Levels ----------
     public int mythLevel() { return entityData.get(DATA_LEVEL); }
@@ -730,13 +854,18 @@ public class MythlingEntity extends PathfinderMob {
         xp = p.xp();
         if (p.levelsGained() > 0) {
             float oldMax = getMaxHealth();
+            int oldLevel = mythLevel();
             entityData.set(DATA_LEVEL, p.level());
+            java.util.List<Ability> learned = dev.mythlings.core.Learnset.learnedBetween(species(), oldLevel, p.level());
             applyFormAttributes(activeForm());
             setHealth(Math.min(getMaxHealth(), getHealth() + (getMaxHealth() - oldMax)));   // level-ups never cost health
-            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + getBbHeight() * 0.5, getZ(), 20, 0.4, 0.5, 0.4, 0.05);
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.LEVELUP, this);
             playSound(SoundEvents.PLAYER_LEVELUP, 0.8f, 1.0f);
             Player o = owner != null ? server.getPlayerByUUID(owner) : null;
-            if (o != null) o.sendOverlayMessage(Component.literal(species().displayName() + " reached level " + p.level() + "!"));
+            if (o != null) {
+                o.sendOverlayMessage(Component.literal(species().displayName() + " reached level " + p.level() + "!"));
+                for (Ability a : learned) o.sendSystemMessage(Component.literal(species().displayName() + " learned " + a.name() + "!"));
+            }
         }
         checkEvolution("");   // levels, wins, situations and places are all checked here (stones come through useStone)
     }
@@ -781,7 +910,8 @@ public class MythlingEntity extends PathfinderMob {
         } else gain = Levels.xpForVanillaKill(target.getMaxHealth());
         grantXp(gain);
     }
-    public List<Ability> abilities() { Form f = activeForm(); return f != null ? f.abilities(species()) : species().abilities(); }
+    /** Moves known right now: a form's own kit while transformed, otherwise what this species has LEARNED by its level (core/Learnset). */
+    public List<Ability> abilities() { Form f = activeForm(); return f != null ? f.abilities(species()) : dev.mythlings.core.Learnset.moves(species(), mythLevel()); }
 
     /** Server only. Starts the species' form of the given kind if it has one, is off cooldown and not already transformed. */
     public FormResult tryTransform(FormKind kind) {
@@ -816,36 +946,25 @@ public class MythlingEntity extends PathfinderMob {
     private void applyFormAttributes(Form f) {
         Species s = species();
         var hp = getAttribute(Attributes.MAX_HEALTH);
-        if (hp != null) hp.setBaseValue(Levels.scaled(f == null ? s.hp() : f.hp(s), mythLevel()));
+        if (hp != null) hp.setBaseValue(Levels.scaled(ivs.apply(dev.mythlings.core.Ivs.HP, f == null ? s.hp() : f.hp(s)), mythLevel()));
         var scale = getAttribute(Attributes.SCALE);       // drives hitbox + reach; the renderer cancels it for the model
         if (scale != null) scale.setBaseValue(f == null ? 1.0 : f.scale());
         var spd = getAttribute(Attributes.MOVEMENT_SPEED);
-        if (spd != null) spd.setBaseValue((0.15 + (f == null ? s.speed() : f.speed(s)) * 0.002) * Levels.speedMult(mythLevel()));
+        if (spd != null) spd.setBaseValue((0.15 + ivs.apply(dev.mythlings.core.Ivs.SPD, f == null ? s.speed() : f.speed(s)) * 0.002) * Levels.speedMult(mythLevel()));
         refreshDimensions();
     }
 
     private void formFx(ServerLevel server, Form f, boolean start) {
-        ParticleOptions fx = FX.get(species().type());
-        double h = getBbHeight(), w = getBbWidth();
         if (!start) {
-            server.sendParticles(dev.mythlings.world.MythFx.puff(), getX(), getY() + h * 0.5, getZ(), 20, w * 0.4, h * 0.3, w * 0.4, 0.03);
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.FORM_END, this);
             playSound(SoundEvents.BEACON_DEACTIVATE, 1.0f, 1.2f);
             return;
         }
-        if (f.kind() == FormKind.MEGA) {   // spiralling burst of light
-            for (int i = 0; i < 60; i++) {
-                double a = i * 0.45, y = i / 60.0 * h;
-                server.sendParticles(dev.mythlings.world.MythFx.star(), getX() + Math.cos(a) * w, getY() + y, getZ() + Math.sin(a) * w, 1, 0, 0.02, 0, 0.0);
-            }
-            server.sendParticles(dev.mythlings.world.MythFx.star(), getX(), getY() + h * 0.5, getZ(), 40, w * 0.5, h * 0.4, w * 0.5, 0.1);
+        if (f.kind() == FormKind.MEGA) {   // spiral of light, crown of stars
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.FORM_MEGA, this);
             playSound(SoundEvents.BEACON_ACTIVATE, 1.2f, 1.0f);
-        } else {                           // MAX: shockwave ring + roar
-            for (int i = 0; i < 90; i++) {
-                double a = i / 90.0 * Math.PI * 2;
-                server.sendParticles(dev.mythlings.world.MythFx.gust(), getX() + Math.cos(a) * w * 1.3, getY() + 0.2, getZ() + Math.sin(a) * w * 1.3, 1, 0, 0.05, 0, 0.02);
-            }
-            server.sendParticles(fx, getX(), getY() + h * 0.5, getZ(), 80, w * 0.6, h * 0.5, w * 0.6, 0.15);
-            server.sendParticles(dev.mythlings.world.MythFx.burst(), getX(), getY() + h * 0.5, getZ(), 1, 0, 0, 0, 0.0);
+        } else {                           // MAX: dark shockwave + roar
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.FORM_MAX, this);
             playSound(SoundEvents.ENDER_DRAGON_GROWL, 1.0f, 0.8f);
         }
     }
@@ -860,6 +979,7 @@ public class MythlingEntity extends PathfinderMob {
     protected void addAdditionalSaveData(ValueOutput out) {
         super.addAdditionalSaveData(out);
         out.putBoolean("Shiny", isShiny());
+        if (!ivs.isLegacy()) out.putString("Ivs", ivs.save());
         out.putInt("Level", mythLevel());
         out.putInt("Xp", xp);
         out.putInt("Wins", wins);
@@ -876,6 +996,7 @@ public class MythlingEntity extends PathfinderMob {
     protected void readAdditionalSaveData(ValueInput in) {
         super.readAdditionalSaveData(in);
         setShiny(in.getBooleanOr("Shiny", false));
+        ivs = dev.mythlings.core.Ivs.load(in.getStringOr("Ivs", ""));
         formTimer.load(in.getStringOr("Form", ""), in.getIntOr("FormTicks", 0), in.getIntOr("FormCooldown", 0));
         entityData.set(DATA_LEVEL, Levels.clamp(in.getIntOr("Level", Levels.LEGACY_LEVEL)));   // older saves have no level: they load as 50 (unchanged stats)
         xp = Math.max(0, in.getIntOr("Xp", 0));

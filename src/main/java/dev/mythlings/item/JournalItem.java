@@ -12,13 +12,15 @@ import net.minecraft.world.level.Level;
 
 import java.util.Set;
 
-/** Listener's Journal: right-click to read your collection progress (caught species, by rarity, and the ten Choir notes). UNCOMPILED. */
+/** Listener's Journal: right-click to open the journal screen (sneak: chat summary). Old doc: read your collection progress (caught species, by rarity, and the ten Choir notes). UNCOMPILED. */
 public class JournalItem extends Item {
     public JournalItem(Properties props) { super(props); }
 
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand hand) {
         if (level.isClientSide()) return InteractionResult.SUCCESS;
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) dev.mythlings.world.QuestServer.sendDex(sp, true);   // the journal screen (silhouettes, shinies, habitat hints, progress)
+        if (!player.isShiftKeyDown()) return InteractionResult.SUCCESS;   // sneak + right-click still prints the old chat summary
         Set<String> caught = CaughtLog.speciesFrom(player.entityTags());
         player.sendSystemMessage(Component.literal("== Listener's Journal: " + CaughtLog.progress(caught) + " species heard =="));
         StringBuilder sb = new StringBuilder();

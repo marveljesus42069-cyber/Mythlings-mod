@@ -1,0 +1,15 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:frozen_peaks",
+  "minecraft:jagged_peaks",
+  "minecraft:meadow",
+  "minecraft:stony_peaks",
+  "minecraft:windswept_forest",
+  "minecraft:windswept_hills",
+  "mythlings:cragwhistle_peaks",
+  "mythlings:rimeglass_reach",
+  "mythlings:stormcrown_plateau",
+  "mythlings:tinkerwaste"
+ ]
+}

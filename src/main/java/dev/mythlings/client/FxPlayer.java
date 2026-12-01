@@ -20,7 +20,7 @@ public final class FxPlayer {
     /** At most this many attack events are expanded per client tick; extras (charge-ups and accents first) are dropped so a brawl of many Mythlings cannot stall the game. */
     public static final int EVENTS_PER_TICK = 10, EVENTS_PER_TICK_HARD = 16;
     private static int eventsThisTick = 0;
-    public static final int MAX_LIVE = 1800, SOFT_LIVE = 1100, MAX_QUEUE = 3000, SOFT_QUEUE = 1500, SPAWN_PER_TICK = 160;
+    public static final int MAX_LIVE = 2600, SOFT_LIVE = 1700, MAX_QUEUE = 4500, SOFT_QUEUE = 2300, SPAWN_PER_TICK = 240;
     /** Handed to FxParticle.Provider for the particle about to be created (client thread only). */
     static volatile FxSpec next;
 
@@ -38,6 +38,22 @@ public final class FxPlayer {
         for (FxSpec s : FxPlanner.plan(e, d)) {
             if (QUEUE.size() >= MAX_QUEUE || (s.filler && QUEUE.size() >= SOFT_QUEUE)) continue;
             QUEUE.add(new Pending(now + s.delay, s));
+        }
+    }
+
+    /** Idle aura of a special Mythling (legendary / shiny / form): a few particles per tick at its feet, built locally on this client. */
+    public static void ambient(dev.mythlings.entity.MythlingEntity m) {
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.level == null || mc.player == null || m.isInvisible()) return;
+        double d2 = mc.player.distanceToSqr(m);
+        if (d2 > 48 * 48) return;
+        int flags = (m.isShiny() ? dev.mythlings.core.FxEvent.SHINY : 0) | (m.species().legendary() ? dev.mythlings.core.FxEvent.LEGENDARY : 0);
+        dev.mythlings.core.Form form = m.activeForm();
+        if (form != null) flags |= form.kind() == dev.mythlings.core.FormKind.MEGA ? dev.mythlings.core.FxEvent.MEGA : dev.mythlings.core.FxEvent.MAX;
+        for (FxSpec s : dev.mythlings.core.FxAmbient.plan(m.species().type(), m.species().id(), flags, m.getBbWidth(), m.getBbHeight(), m.tickCount, m.getId())) {
+            if (FxParticle.alive >= SOFT_LIVE) return;
+            s.x += m.getX(); s.y += m.getY(); s.z += m.getZ();
+            spawn(mc, s);
         }
     }
 

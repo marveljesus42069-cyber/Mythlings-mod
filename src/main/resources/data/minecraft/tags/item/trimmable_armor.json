@@ -1,0 +1,9 @@
+{
+  "replace": false,
+  "values": [
+    "mythlings:mythlite_helmet",
+    "mythlings:mythlite_chestplate",
+    "mythlings:mythlite_leggings",
+    "mythlings:mythlite_boots"
+  ]
+}

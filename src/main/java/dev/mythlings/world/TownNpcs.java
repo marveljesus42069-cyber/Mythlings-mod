@@ -37,7 +37,7 @@ import java.util.Set;
  */
 public final class TownNpcs {
     private TownNpcs() {}
-    public static final String HEALER = "mythlings_healer", LOREKEEPER = "mythlings_lorekeeper", QUESTMASTER = "mythlings_questmaster", FOLK = "mythlings_townsfolk";
+    public static final String HEALER = "mythlings_healer", LOREKEEPER = "mythlings_lorekeeper", QUESTMASTER = "mythlings_questmaster", FOLK = "mythlings_townsfolk", MARKET = "mythlings_market", TRAINER = "mythlings_trainer";
     private static final String HEARD = "mythlings_tale/";
     private static final float FULL = 100000f;   // same sentinel as the Revive Feather: SealedOrbItem clamps to the real max HP on release
 
@@ -45,13 +45,19 @@ public final class TownNpcs {
         UseEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
             if (hand != InteractionHand.MAIN_HAND || !"villager".equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath())) return InteractionResult.PASS;
             Set<String> tags = entity.entityTags();
-            String role = tags.contains(HEALER) ? HEALER : tags.contains(LOREKEEPER) ? LOREKEEPER : tags.contains(QUESTMASTER) ? QUESTMASTER : tags.contains(FOLK) ? FOLK : null;
+            String role = tags.contains(HEALER) ? HEALER : tags.contains(LOREKEEPER) ? LOREKEEPER : tags.contains(QUESTMASTER) ? QUESTMASTER
+                    : tags.contains(MARKET) ? MARKET : tags.contains(TRAINER) ? TRAINER : tags.contains(FOLK) ? FOLK : null;
             if (role == null) return InteractionResult.PASS;
+            // Without editing the town's structure files, a third of the tagged townsfolk work the market stalls and another third are trainers
+            // (stable per villager). A datapack that tags villagers mythlings_market / mythlings_trainer gets those roles directly.
+            if (role == FOLK) { int k = Math.floorMod(entity.getUUID().hashCode(), 3); if (k == 0) role = MARKET; else if (k == 1) role = TRAINER; }
             if (level.isClientSide() || !(player instanceof ServerPlayer sp)) return InteractionResult.SUCCESS;   // swallow the click so no trade screen opens
             switch (role) {
                 case HEALER -> heal(sp, entity);
                 case LOREKEEPER -> lore(sp, entity);
                 case QUESTMASTER -> quests(sp);
+                case MARKET -> QuestServer.marketTalk(sp, sp.getMainHandItem());
+                case TRAINER -> QuestServer.trainerTalk(sp);
                 default -> sp.sendSystemMessage(Component.literal("<Townsperson> ").withStyle(ChatFormatting.GRAY).append(Component.literal(TownLore.rumour(level.getRandom().nextInt(10_000))).withStyle(ChatFormatting.WHITE)));
             }
             return InteractionResult.SUCCESS;
@@ -82,7 +88,7 @@ public final class TownNpcs {
             healed++;
         }
         p.heal(p.getMaxHealth());
-        if (nurse.level() instanceof ServerLevel sl) sl.sendParticles(ParticleTypes.HEART, nurse.getX(), nurse.getY() + 1.6, nurse.getZ(), 10, 0.5, 0.4, 0.5, 0.0);
+        if (nurse.level() instanceof ServerLevel sl) AttackFx.cosmeticAt(sl, dev.mythlings.core.FxEvent.REVIVE, nurse.position(), dev.mythlings.core.MythType.RADIANT, 1.8f);
         nurse.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.0f, 1.3f);
         p.sendSystemMessage(Component.literal("<Nurse> ").withStyle(ChatFormatting.LIGHT_PURPLE).append(Component.literal(healed == 0
                 ? "Everyone looks perfectly well. Come back whenever you need us."
@@ -125,6 +131,9 @@ public final class TownNpcs {
         claimed = Quests.claimedFrom(p.entityTags());
         List<Quests.Quest> open = Quests.offers(caught, claimed, 3);
         p.sendSystemMessage(Component.literal("--- Quest Board ---  (" + claimed.size() + "/" + Quests.all().size() + " done)").withStyle(ChatFormatting.GOLD));
+        int tier = dev.mythlings.core.TownTier.tier(claimed.size());
+        p.sendSystemMessage(Component.literal("Town: " + dev.mythlings.core.TownTier.name(tier) + (dev.mythlings.core.TownTier.toNext(claimed.size()) > 0 ? " (" + dev.mythlings.core.TownTier.toNext(claimed.size()) + " more quests to grow)" : "")
+                + (dev.mythlings.core.TownTier.hasMarket(tier) ? "  Market open." : "") + (dev.mythlings.core.TownTier.hasTrainer(tier) ? "  Trainer open." : "")).withStyle(ChatFormatting.DARK_AQUA));
         if (open.isEmpty()) { p.sendSystemMessage(Component.literal("You have finished everything I can offer. The whole world thanks you.").withStyle(ChatFormatting.WHITE)); return; }
         for (Quests.Quest q : open) {
             int have = Math.min(q.n(), Quests.progress(q, caught));

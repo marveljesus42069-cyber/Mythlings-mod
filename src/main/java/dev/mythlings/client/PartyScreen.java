@@ -47,7 +47,7 @@ public class PartyScreen extends Screen {
         if (player == null) return list;
         for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
             ItemStack st = player.getInventory().getItem(i);
-            if (!(st.getItem() instanceof SealedOrbItem)) continue;
+            if (!(st.getItem() instanceof SealedOrbItem) || SealedOrbItem.isOut(st)) continue;
             CustomData data = st.get(DataComponents.CUSTOM_DATA);
             if (data == null) continue;
             CompoundTag t = data.copyTag();
@@ -109,7 +109,7 @@ public class PartyScreen extends Screen {
             addRenderableWidget(ride);
             addRenderableWidget(Button.builder(Component.literal("Recall"), b -> send(PartyActionPayload.RECALL, e.uuid(), "")).bounds(bx + 2 * (bw + 2), y, bw, 16).build());
             y += 20;
-            List<Ability> moves = sp.abilities();
+            List<Ability> moves = dev.mythlings.core.Learnset.moves(sp, e.level());
             int mx = left, mw = w / Math.max(1, moves.size() + 1);
             String cur = e.move();
             addRenderableWidget(Button.builder(Component.literal((cur.isEmpty() ? "> " : "") + "Auto"), b -> send(PartyActionPayload.SET_MOVE, e.uuid(), "")).bounds(mx, y, mw - 2, 16).build());

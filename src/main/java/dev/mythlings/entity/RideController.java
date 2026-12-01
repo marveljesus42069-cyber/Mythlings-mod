@@ -34,7 +34,7 @@ public final class RideController {
     private final MythlingEntity m;
     private Mounts.Stamina stamina;
     private RidePhase phase = RidePhase.GROUND;
-    private int phaseTicks, airTicks, bondTick, hint;
+    private int phaseTicks, airTicks, bondTick, hint, notFullTicks;
     private boolean jumpHeld, sprinting;
     private double hoverBoost;
 
@@ -94,7 +94,7 @@ public final class RideController {
         double speed = Math.min(Mounts.speedCap(pr.kind()), m.getAttributeValue(Attributes.MOVEMENT_SPEED) * 1.5 * Mounts.speedFactor(pr, bl, wantSprint, sprintUnlocked, stamina.any()));
         if (m.isInWater() && pr.kind() != Kind.WATER) speed *= 0.6;
         if (flying && !stamina.any()) speed *= 0.6;           // out of stamina: only a slow glide to the ground
-        double accel = flying || pr.kind() == Kind.HOVER ? 0.14 : (groundNow ? 0.32 : 0.10);   // snappier than before
+        double accel = flying || pr.kind() == Kind.HOVER ? 0.20 : (groundNow ? 0.45 : 0.14);   // snappier than before
         double nvx = cur.x + (dx * speed - cur.x) * accel, nvz = cur.z + (dz * speed - cur.z) * accel;
 
         double vy = cur.y;
@@ -153,6 +153,13 @@ public final class RideController {
         if (stomped) m.rideStomp();
 
         stamina.tick(drain, groundNow, fwd == 0 && str == 0);
+        // Stamina bar (action bar text; see StaminaBar) and daily-quest ride time.
+        double sf = stamina.fraction();
+        if (sf < 0.999) notFullTicks = 0; else notFullTicks++;
+        if (m.tickCount % 4 == 0 && dev.mythlings.core.StaminaBar.show(sf, phase.airborne(), notFullTicks))
+            p.sendOverlayMessage(Component.literal(dev.mythlings.core.StaminaBar.bar(sf) + "  " + dev.mythlings.core.StaminaBar.label(sf, pr.flies()))
+                    .withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(dev.mythlings.core.StaminaBar.rgb(sf))));
+        if (m.tickCount % 20 == 0) dev.mythlings.world.QuestServer.record(p, dev.mythlings.core.DailyQuests.Event.RIDE_SECONDS, "", 1);
         m.setRideData(RidePhase.pack(phase, sprinting, bl));
 
         // ---- Bond grows slowly while riding (capped like all passive bond: Devoted and Soulbound still need Bond Treats) ----
@@ -178,7 +185,7 @@ public final class RideController {
         if (to == RidePhase.TAKEOFF) m.playSound(SoundEvents.ENDER_DRAGON_FLAP, 1.2f, 0.9f);
         if (to == RidePhase.LANDING) {
             m.playSound(SoundEvents.GENERIC_BIG_FALL, 0.9f, 0.8f);
-            if (m.level() instanceof ServerLevel sl) sl.sendParticles(dev.mythlings.world.MythFx.gust(), m.getX(), m.getY() + 0.1, m.getZ(), 10, m.getBbWidth() * 0.4, 0.05, m.getBbWidth() * 0.4, 0.02);
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.POOF, m);
         }
     }
 

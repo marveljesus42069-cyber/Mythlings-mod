@@ -1,0 +1,16 @@
+{
+ "replace": false,
+ "values": [
+  "minecraft:birch_forest",
+  "minecraft:cherry_grove",
+  "minecraft:dark_forest",
+  "minecraft:flower_forest",
+  "minecraft:forest",
+  "minecraft:meadow",
+  "minecraft:old_growth_birch_forest",
+  "minecraft:old_growth_pine_taiga",
+  "minecraft:taiga",
+  "mythlings:lullabloom_meadow",
+  "mythlings:mossbell_hollow"
+ ]
+}

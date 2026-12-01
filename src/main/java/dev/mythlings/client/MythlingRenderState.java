@@ -19,4 +19,5 @@ public class MythlingRenderState extends LivingEntityRenderState {
     public RidePhase ridePhase = RidePhase.GROUND;   // riding: takeoff / flight / glide / landing (GROUND when not flying)
     public float rideT = 1f;      // 0..1 through a timed ride phase
     public boolean ridden, rideSprint;
+    public int carry;   // PickupRules.Carry ordinal: 0 none, 1 shoulder, 2 arms
 }

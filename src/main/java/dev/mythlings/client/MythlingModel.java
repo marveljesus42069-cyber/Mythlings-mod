@@ -85,7 +85,7 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
         // ---- Whole-body gait (as before) ----
         float rootY = 0, rootRoll = 0;
         float stride = switch (style) { case WALK -> 0.7f; case SCUTTLE -> 1.6f; case WADDLE -> 0.5f; case HOP -> 0.9f; case FLOAT -> 0f; };
-        if (s.ridden && s.rideSprint) stride *= 1.5f;   // a sprinting mount's legs really pump
+        if (s.ridden) stride *= s.rideSprint ? 1.9f : 1.2f;   // a sprinting mount's legs really pump
         switch (style) {
             case HOP -> rootY = -Math.abs((float) Math.sin(pos * 0.9f)) * 3.5f * spd;
             case WADDLE -> rootRoll = (float) Math.sin(pos * 0.5f) * 0.12f * spd;

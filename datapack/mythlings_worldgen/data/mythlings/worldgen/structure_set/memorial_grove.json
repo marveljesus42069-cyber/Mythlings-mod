@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:memorial_grove",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 30,
+  "separation": 13,
+  "salt": 1410
+ }
+}

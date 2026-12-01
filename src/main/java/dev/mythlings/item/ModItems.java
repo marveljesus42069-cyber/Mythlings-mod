@@ -84,8 +84,12 @@ public final class ModItems {
         utility("mythling_scanner", new ScannerItem(props("mythling_scanner", 1, Rarity.UNCOMMON, "Right-click any Mythling to read its level, type, rarity, stats and bond.", "Reusable.")));
         utility("revive_feather", new ReviveItem(props("revive_feather", 8, Rarity.RARE, "Hold it with a Sealed Orb in your other hand and use it.", "Fully restores the orb's Mythling.")));
         utility("listeners_journal", new JournalItem(props("listeners_journal", 1, Rarity.UNCOMMON, "Right-click to read your collection progress.", "Fills as you catch species.")));
+        utility("mythling_whistle", new WhistleItem(props("mythling_whistle", 1, Rarity.UNCOMMON, "Right-click to call your mount to you.", "Sneak + right-click calls it and climbs on.")));
+        utility("quest_log", new QuestLogItem(props("quest_log", 1, Rarity.UNCOMMON, "Right-click to open your quests.", "Shows daily quests, town quests and the trainer's challenge.")));
         RAW_MYTHLITE = simple("raw_mythlite");
         MYTHLITE_INGOT = simple("mythlite_ingot");
+        MythliteGear.register();   // Mythlite armor + tools (diamond-level; -20% damage from Mythlings in a full set, +20% vs Mythlings)
+        utility("mythling_tracker", new TrackerItem(props("mythling_tracker", 1, Rarity.UNCOMMON, "Right-click to find the nearest wild Mythling within 64 blocks.", "Sneak + right-click only looks for rare or better.")));
     }
 
     private static void heal(String path, float flat, float fraction, int stack, Rarity rarity, String tip) {

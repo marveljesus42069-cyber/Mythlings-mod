@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:ranger_station",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 24,
+  "separation": 10,
+  "salt": 1404
+ }
+}

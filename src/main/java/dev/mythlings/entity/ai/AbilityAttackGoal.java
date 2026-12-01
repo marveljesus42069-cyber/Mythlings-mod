@@ -15,7 +15,7 @@ public class AbilityAttackGoal extends Goal {
 
     public AbilityAttackGoal(MythlingEntity m) { this.m = m; setFlags(EnumSet.of(Flag.MOVE, Flag.LOOK)); }
 
-    @Override public boolean canUse() { LivingEntity t = m.getTarget(); return !m.isVehicle() && t != null && t.isAlive(); }
+    @Override public boolean canUse() { LivingEntity t = m.getTarget(); return !m.isInBattle() && !m.isVehicle() && t != null && t.isAlive(); }
     /** Owned fighters never chase further than this from their owner, so the fight stays in view. */
     static final double LEASH = 14.0, MAX_SPEED = 0.42;
     @Override public boolean canContinueToUse() { return canUse(); }

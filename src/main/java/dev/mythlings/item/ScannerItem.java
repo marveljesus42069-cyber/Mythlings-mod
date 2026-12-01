@@ -24,6 +24,10 @@ public class ScannerItem extends Item {
         player.sendSystemMessage(Component.literal("== " + sp.displayName() + (m.isShiny() ? " (Shiny)" : "") + " Lv." + m.mythLevel() + " (" + who + ") =="));
         player.sendSystemMessage(Component.literal(sp.type().name() + " type, " + sp.rarity().name().toLowerCase() + " | HP " + Math.round(m.getHealth()) + "/" + Math.round(m.getMaxHealth())
                 + " | Atk " + m.statAttack() + " | Def " + m.statDefense()));
+        if (!m.ivs().isLegacy()) {
+            var iv = m.ivs();
+            player.sendSystemMessage(Component.literal("IVs: " + iv.grade() + " (" + iv.percent() + "%) | HP " + iv.get(0) + " Atk " + iv.get(1) + " Def " + iv.get(2) + " Spd " + iv.get(3) + (iv.perfect() ? "  ** PERFECT 1/1024 **" : "")));
+        }
         player.sendSystemMessage(Component.literal(dev.mythlings.core.LoreText.fieldNote(sp)));
         if (mine) {
             player.sendSystemMessage(Component.literal("Bond: " + m.bond().levelName() + " (" + m.bond().points() + "/" + dev.mythlings.core.Bond.MAX + ")"

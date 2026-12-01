@@ -110,6 +110,21 @@ public final class TownLore {
         t("town", "listeners_t", "The Long Road", "The long road is to hear all ten notes of the Choir. Most Listeners do not finish it. They do not regret it.", "Walk anyway. It is a good road, and your partner will remember every step.");
         t("town", "closing_t", "Sit Down", "The town is yours for the night. Sit, eat, tell us what you have seen. We would love to hear it.", "Come back when you have seen more.");
 
+        // ---- the landmarks and their people (session 10) ----
+        t("place", "archive_t", "The Hollow Archive", "Out in the old hills stands a library with no words left in it. The Shade Mythlings read every book until the ink gave up.", "The Archivist stays anyway. Ask her about the overdue book, and bring something to sit on.");
+        t("place", "arena_t", "The Ashen Arena", "Trainers meet in the Ashen Arena to test their bond. The sand is soft, the rules are short, and the Champion bows first.", "Win or lose, shake hands afterwards. Nobody remembers the score, only whether you were kind.");
+        t("place", "hermit_t", "Hermits of the Hum", "Some Listeners walk away from towns and live quietly under mossy roofs. The Mythlings gather at their windows anyway.", "If you find one, bring berries and say nothing. That is how you say everything.");
+        t("place", "ranger_t", "The Rangers", "Rangers keep watch from tall wooden towers and know where every shrine lies. They are not guides, they say, only people who pay attention.", "They will point, if you ask. They will also tell you to pack a snack. Listen to the second part.");
+        t("place", "fossil_t", "Digging Up Wyrms", "The dig sites are tents, brushes and one nervous scholar. Everything they uncover is a mountain that decided to lie down.", "They ask visitors not to sneeze. This is a serious rule. Please respect it.");
+        t("place", "starwatch_t", "Starwatch", "Domes of glass stand on windy ridges so someone can look at the sky and take notes. The notes are mostly questions.", "The astronomer will tell you about the Blackhole, if you ask politely and do not wave at it.");
+        t("place", "pier_t", "Saltmurmur Pier", "A long pier runs out over the shoals. The old fisher on it has never caught the one fish he wants, and he is quietly pleased about that.", "Sit a while. Hold the rod. The sea is counting something, and you are now part of the count.");
+        t("place", "poacher_t", "The Poacher Years", "There was a time when some people kept Mythlings in cages. The camps are empty now, the bars bent, the doors open.", "One man stayed behind to tell the story. He does not ask for forgiveness. He asks you to do it better.");
+        t("place", "nursery_t", "The Nursery", "In a walled garden, young Mythlings nap in nests of hay. A very patient keeper makes soup and enforces quiet.", "Visitors are welcome if they are gentle. Visitors who wake the nap are made to carry hay.");
+        t("place", "grove_t", "Memorial Groves", "Small stones under dark trees remember Mythlings who went home to the Hum. Each stone has one line, written by a keeper who does not waste words.", "Light a candle. Read a line. Let the line be enough.");
+        t("place", "caravan_t", "The Wayfarer Caravans", "Painted wagons travel the roads with news, trinkets and soup. A caravan arrives like weather and leaves like a good memory.", "They trade fairly and gossip freely. Both are worth your time, in that order.");
+        t("place", "dig_t", "The Prospectors", "Mythlite is found where the Hum rings loudest, and a few stubborn folk dig for it with respect. The best ones hum while they dig.", "They will tell you the vein must be invited. They are not being poetic. They are being practical.");
+        t("place", "inn_t", "The Wanderer's Inn", "A roadside inn with a fire, a nurse and a very strict innkeeper. Travellers swap rumours over soup that no one questions.", "If your partners are hurt, the inn nurse will heal them. If your boots are muddy, Pippa will have something to say.");
+
         // ---- rumours (one-liners from townsfolk) ----
         r("I heard a Gale Mythling carried a baker over the river and was paid in bread. A fair rate.");
         r("There is a Mythling in the lake that only ever shows its left eye. I do not trust the right.");
@@ -152,5 +167,39 @@ public final class TownLore {
         r("There is a woman in the market who sells nothing but compliments. She has the best business here.");
         r("Do not try to name a Mythling after a person you owe money. They always know.");
         r("A Venom Mythling sneezed in the bakery. We have been eating very carefully ever since.");
+        r("A Ranger told me the nearest shrine is always the one you were not looking for. She was smiling when she said it.");
+        r("The Ashen Champion bows first at every match. I asked why. She said it is so nobody sees her knees shake.");
+        r("I met a hermit who talks to a kettle. The kettle, I am told, has opinions.");
+        r("There is a library in the hills with no words in it. The librarian still shushes people, out of habit.");
+        r("The dig-site scholar says never to sneeze near a bone. I sneezed. We do not speak of it.");
+        r("Someone at the Starwatch dome claims the sky is slowly turning around a single star. The rest of us are still arguing about it.");
+        r("At the pier they say a fish named Bartholomew has outwitted the old Captain for forty years. The Captain refuses to retire.");
+        r("The empty cages in the old camp are so tidy now. A man swept them, every one. Nobody asked him to.");
+        r("If you are tired of fighting, visit the Nursery. Everybody there is asleep, and the hay is very forgiving.");
+        r("They put one stone for every Mythling at the Memorial Grove. The stones have jokes on them. The jokes are the sad part.");
+        r("Painted wagons passed through at dawn. By noon the whole town was humming a tune none of us could place.");
+        r("A prospector told me Mythlite must be asked, not dug. I said I did not understand. She said that was the correct amount of understanding.");
+        r("The innkeeper says never to ask about the stew. A boy asked. The stew now has his name on it.");
+        r("Heal Centers are the safest place in the land. The Wanderer's Inn is the second, and has better soup.");
+        r("Rangers drink tea made from fallen pine needles. It tastes like a forest that has been told a secret.");
+        r("My uncle says the Arena trainers are strongest at dusk. My uncle has never won there, so he may be right.");
+        r("A fossil in a cliff face started humming when I walked by. I hummed back. We are now friends.");
+        r("The Archive's overdue book is eleven centuries late. The fine is an apology and a small thunderstorm.");
+        r("I leave berries on my windowsill. In the morning there is a pebble. I think we are trading.");
+        r("The Reformed Poacher gives away his gifts to anyone who listens to all four of his stories. He says it is the cheapest honest apology he knows.");
+        r("They say every character in the hills has a gift if you hear them out. I do not know who 'they' are, but they have not lied yet.");
+        r("A wanderer told me a goose once beat her in a staring contest. She now carries snacks for geese. The goose has not softened.");
+        r("The Starwatch astronomer says there are dragons beyond the last star. I asked if they are friendly. She said, 'Define friendly.'");
+        r("Hush has no footprints. Everyone agrees on that. No one agrees on what that means.");
+        r("If you listen to enough stories, people start thanking you for it. That is how you know you are collecting something real.");
+        r("The Nursery keeper says her first Mythling's first word was 'bwip'. She has never recovered from how proud she is.");
+        r("Never try to out-bow the Ashen Champion. A girl tried last month. They are both still bowing.");
+        r("There is a lamp in the Memorial Grove that never goes out. Nobody has seen it lit. Nobody has seen it dark.");
+        r("A Gale Mythling dropped a letter on my doorstep. It was addressed to somebody else. I delivered it anyway, and we are now friends.");
+        r("The caravan trader says the best deals are the ones you walk away from and come back to. I have been walking back and forth for an hour.");
+        r("They found a Shade Mythling sleeping on the inn's roof. The innkeeper charged it rent. It paid, in silence.");
+        r("Stories are a kind of currency up here. Collect enough and the right people start giving you things.");
+        r("The prospector says a good ingot rings like a bell. Mine rings like a spoon. I have been politely informed that is a different thing.");
+        r("I once saw three Mythlings share one berry. The fourth watched. I have never seen anything so well-behaved.");
     }
 }

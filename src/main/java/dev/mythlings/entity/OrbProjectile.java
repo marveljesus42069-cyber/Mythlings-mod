@@ -5,7 +5,6 @@ import dev.mythlings.core.OrbTier;
 import dev.mythlings.item.ModItems;
 import dev.mythlings.item.OrbItem;
 import dev.mythlings.item.SealedOrbItem;
-import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;

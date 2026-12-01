@@ -28,8 +28,9 @@ public class BondTreatItem extends Item {
         }
         m.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7f, 1.9f);
         if (m.level() instanceof net.minecraft.server.level.ServerLevel sl)
-            sl.sendParticles(dev.mythlings.world.MythFx.glow(), m.getX(), m.getY() + m.getBbHeight() + 0.2, m.getZ(), 4, 0.3, 0.2, 0.3, 0.01);
+            dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.HEART, m);
         if (!player.hasInfiniteMaterials()) stack.shrink(1);
+        if (player instanceof net.minecraft.server.level.ServerPlayer sp) dev.mythlings.world.QuestServer.record(sp, dev.mythlings.core.DailyQuests.Event.FEED_TREAT, "", 1);
         String up = m.bond().level() > before ? " Bond is now " + m.bond().levelName() + "!" : "";
         say(player, m.getTypeName().getString() + " loved it. Bond " + m.bond().points() + "/" + dev.mythlings.core.Bond.MAX + "." + up);
         return InteractionResult.SUCCESS;

@@ -1,6 +1,6 @@
 {
   "pack": {
-    "description": "Mythlings world generation: 17 biomes, 22 structures (incl. the Mythling town), legendary shrines, the Titan range. Needs a NEW world.",
+    "description": "Mythlings world generation: 17 biomes, 35 structures (town, shrines, arena, archive, inn, caravan and more), the Titan range. Needs a NEW world.",
     "min_format": [
       107,
       1

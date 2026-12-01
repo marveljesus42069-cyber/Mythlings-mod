@@ -167,7 +167,15 @@ public final class AnimCurves {
         AnimPose p = new AnimPose();
         t = Math.max(0, Math.min(1, t));
         switch (phase) {
-            case GROUND -> { if (sprint) { p.pitch = 0.12; p.tail = 0.25; p.dy = -0.4 * Math.abs(Math.sin(age * 0.9)) * speed; } }
+            case GROUND -> {
+                double sp = Math.max(0, Math.min(1, speed));
+                // trot: body rocks, bobs and sways with the stride
+                p.dy = -0.5 * Math.abs(Math.sin(age * 0.6)) * sp; p.roll = Math.sin(age * 0.3) * 0.035 * sp; p.pitch = 0.03 * Math.sin(age * 0.6) * sp; p.tail = 0.12 * sp;
+                if (sprint) {   // gallop: leans into the run, bounds off the ground, stretches and squashes, tail streams behind
+                    p.pitch = 0.20 + 0.07 * Math.sin(age * 0.9) * sp; p.tail = 0.40;
+                    p.dy = -1.0 * Math.abs(Math.sin(age * 0.9)) * sp - 0.3 * sp; p.sy = 0.035 * Math.sin(age * 1.8) * sp; p.roll = Math.sin(age * 0.45) * 0.05 * sp;
+                }
+            }
             case TAKEOFF -> {
                 double crouch = t < 0.35 ? Math.sin(t / 0.35 * Math.PI / 2) : Math.cos((t - 0.35) / 0.65 * Math.PI / 2);   // down, then back up
                 p.dy = 2.5 * (t < 0.35 ? crouch : 0) - 2.0 * (t >= 0.35 ? (1 - crouch) : 0);                           // sink, then lift off

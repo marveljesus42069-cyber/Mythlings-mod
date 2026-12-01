@@ -29,7 +29,7 @@ public class Stage4Test {
         check(all.size() == 1263, "1263 creatures (+3 titan-scale Epics; 29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
         Set<String> names = new HashSet<>();
         String[] banned = {"fang", "paw", "horn", "wing", "claw"};
-        int maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;
+        int maxTitanClass = 0, maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;
         for (Species s : all) {
             check(names.add(s.displayName()), "unique name " + s.displayName());
             for (String b : banned) check(!s.displayName().toLowerCase().endsWith(b), "no formulaic suffix '" + b + "' on " + s.displayName());
@@ -37,9 +37,11 @@ public class Stage4Test {
             check(s.width() > 0 && s.height() > 0 && s.blurb() != null && s.blurb().length() > 10, "size + blurb: " + s.id());
             int total = s.hp() + s.attack() + s.defense() + s.speed();
             if (s.legendary()) { legendaries++; minLegendaryTotal = Math.min(minLegendaryTotal, total); }
+            else if (java.util.Set.of("ruinmaw", "cragtyrant", "hollowstar").contains(s.id())) { maxTitanClass = Math.max(maxTitanClass, total); }   // Titan-class Epics may rival the weakest legendaries
             else maxOrdinaryTotal = Math.max(maxOrdinaryTotal, total);
         }
         check(legendaries == 13, "13 legendaries (10 Choir + Blackhole + Auralith's Solarith and Lunarith)");
+        check(maxTitanClass > maxOrdinaryTotal && maxTitanClass < 530, "Titan-class Epics (Ruinmaw, Cragtyrant, Hollowstar) are the strongest non-legendaries but stay below the top legendaries (" + maxTitanClass + ")");
         check(minLegendaryTotal > maxOrdinaryTotal, "every legendary out-stats every ordinary (" + minLegendaryTotal + " > " + maxOrdinaryTotal + ")");
         // every Mythling has exactly 4 damaging attacks (support moves are extra)
         int withSupport = 0; EnumMap<Temperament, Integer> tc = new EnumMap<>(Temperament.class);

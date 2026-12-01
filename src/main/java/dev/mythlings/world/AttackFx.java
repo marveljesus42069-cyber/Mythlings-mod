@@ -53,6 +53,17 @@ public final class AttackFx {
                 a.power() / 100f, (float) a.range(), (float) a.radius(), 0, m.getRandom().nextInt(), t.x, t.y, t.z, t.x, t.y, t.z));
     }
 
+    /** A non-attack effect (evolution, capture, level-up, forms...) at the Mythling's feet; one small packet, built by every client. */
+    public static void cosmetic(int phase, MythlingEntity m) {
+        if (!(m.level() instanceof ServerLevel level)) return;
+        Vec3 p = m.position();
+        send(level, new FxEvent(phase, AnimStyle.LUNGE.ordinal(), 0, m.species().type().ordinal(), flags(m), m.species().id(), m.getBbHeight(), 1f, 0f, 0f, 0, m.getRandom().nextInt(), p.x, p.y, p.z, p.x, p.y, p.z));
+    }
+    /** Same, at an arbitrary spot for a given element (used for bond hearts on NPCs). */
+    public static void cosmeticAt(ServerLevel level, int phase, Vec3 p, MythType type, float height) {
+        send(level, new FxEvent(phase, AnimStyle.LUNGE.ordinal(), 0, type.ordinal(), 0, "", height, 1f, 0f, 0f, 0, level.getRandom().nextInt(), p.x, p.y, p.z, p.x, p.y, p.z));
+    }
+
     private static int flags(MythlingEntity m) {
         int f = 0;
         if (m.isShiny()) f |= FxEvent.SHINY;

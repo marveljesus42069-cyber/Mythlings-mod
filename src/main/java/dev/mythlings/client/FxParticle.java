@@ -1,5 +1,6 @@
 package dev.mythlings.client;
 
+import dev.mythlings.core.FxAlign;
 import dev.mythlings.core.FxMotion;
 import dev.mythlings.core.FxSpec;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -26,6 +27,7 @@ public class FxParticle extends SingleQuadParticle {
         this.lit = !(s.kind.equals("chunk") || s.kind.equals("plate"));
         this.roll = (float) ((s.p1 * 7.0 + s.x * 3.0) % 6.283);
         if (!Float.isNaN(s.roll0)) this.roll = s.roll0;
+        if (s.align) { float r = headingRoll(0); if (!Float.isNaN(r)) this.roll = r; }
         this.oRoll = this.roll;
         alive++; counted = true;
         setSpriteFromAge(sprites);
@@ -37,12 +39,20 @@ public class FxParticle extends SingleQuadParticle {
         FxMotion.pos(spec, age, tmp);
         setPos(tmp[0], tmp[1], tmp[2]);
         float u = age / (float) lifetime;
-        float e = u * u * (3 - 2 * u);
-        quadSize = spec.size0 + (spec.size1 - spec.size0) * e;
-        float fin = spec.fadeIn <= 0 ? 1f : Math.min(1f, u / spec.fadeIn), fout = spec.fadeOut <= 0 ? 1f : Math.min(1f, (1f - u) / spec.fadeOut);
-        alpha = spec.alpha * Math.max(0f, Math.min(fin, fout));
-        roll += spec.spin;
+        quadSize = spec.sizeAt(u);
+        alpha = spec.alphaAt(u, age);
+        if (spec.rgb2 >= 0) { int c = spec.colorAt(u); rCol = ((c >> 16) & 255) / 255f; gCol = ((c >> 8) & 255) / 255f; bCol = (c & 255) / 255f; }
+        if (spec.align) { float r = headingRoll(age); if (!Float.isNaN(r)) roll = r; } else roll += spec.spin;
         setSpriteFromAge(sprites);
+    }
+
+    /** Roll that makes the sprite point along its own direction of travel as seen from the local player's camera (see core/FxAlign). */
+    private float headingRoll(int a) {
+        net.minecraft.client.player.LocalPlayer p = net.minecraft.client.Minecraft.getInstance().player;
+        if (p == null) return Float.NaN;
+        double[] p0 = new double[3], p1 = new double[3];
+        FxMotion.pos(spec, Math.max(0, a - 1), p0); FxMotion.pos(spec, Math.min(spec.life, a + 1), p1);
+        return FxAlign.roll(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2], p.getYRot(), p.getXRot());
     }
 
     @Override public void remove() { super.remove(); if (counted) { counted = false; alive = Math.max(0, alive - 1); } }
