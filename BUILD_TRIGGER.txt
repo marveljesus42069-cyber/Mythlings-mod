@@ -1,0 +1,1 @@
+Temporary build trigger for the Mythlings Fabric JAR. This branch is based on main and exists only to run the existing GitHub Actions build workflow.
