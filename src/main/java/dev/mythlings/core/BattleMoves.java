@@ -40,6 +40,13 @@ public final class BattleMoves {
         System.arraycopy(n, 0, ULTRA_NAME, 0, n.length);
     }
 
+    /** True when a battle message is the Ultra of some type being used. */
+    public static boolean isUltraText(String message) {
+        if (message == null) return false;
+        for (String n : ULTRA_NAME) if (n != null && message.contains(n)) return true;
+        return false;
+    }
+
     /** How many generated moves exist in total. */
     public static int poolSize() { return ADJ.length * NOUN.get(MythType.NORMAL).length * MythType.values().length; }
 
