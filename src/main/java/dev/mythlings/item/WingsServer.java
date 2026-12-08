@@ -50,7 +50,7 @@ public final class WingsServer {
             sl.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.2f, 1.4f);
             sl.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.5f, 0.7f);
             sl.sendParticles(ParticleTypes.SONIC_BOOM, sp.getX(), sp.getY() + 1, sp.getZ(), 1, 0, 0, 0, 0);
-            sl.sendParticles(ParticleTypes.FLASH, sp.getX(), sp.getY() + 1, sp.getZ(), 1, 0, 0, 0, 0);
+            sl.sendParticles(net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.FLASH, 0xFFFFFFFF), sp.getX(), sp.getY() + 1, sp.getZ(), 1, 0, 0, 0, 0);
             sp.sendOverlayMessage(Component.literal("OVERDRIVE").withStyle(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.BOLD));
             return InteractionResult.SUCCESS;
         });
