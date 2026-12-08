@@ -34,9 +34,9 @@ public class LearnsetTest {
             }
         }
         // stronger species reach stronger moves: average top power by rarity at level 160 rises
-        double[] avg = new double[5]; int[] n = new int[5];
+        double[] avg = new double[6]; int[] n = new int[6];
         for (Species s : Species.all()) { int r = s.rarity().ordinal(); avg[r] += Learnset.moves(s, 160).stream().mapToInt(Ability::power).max().orElse(0); n[r]++; }
-        for (int i = 0; i < 5; i++) if (n[i] > 0) avg[i] /= n[i];
+        for (int i = 0; i < 6; i++) if (n[i] > 0) avg[i] /= n[i];
         check(avg[0] < avg[2] && avg[2] < avg[4], "top power rises with rarity: " + Arrays.toString(avg));
         // legendaries and epics: signature moves never available to ordinary Mythlings, and they start with their own move at level 1
         Set<String> ordinaryIds = new HashSet<>();

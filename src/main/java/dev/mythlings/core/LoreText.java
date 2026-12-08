@@ -38,6 +38,7 @@ public final class LoreText {
             case UNCOMMON -> "Seen now and then.";
             case RARE -> "Few Listeners have heard one.";
             case EPIC -> "Spoken of in field-guides, rarely seen.";
+            case MYTHIC -> "Older than the Choir. Nobody agrees on what it is, only that it is the best of everything.";
             case LEGENDARY -> "One of the first notes. Treat it as an instrument, not a prize.";
         };
     }

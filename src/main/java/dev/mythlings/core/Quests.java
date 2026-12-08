@@ -87,6 +87,8 @@ public final class Quests {
         q("legend_1", "A Note Heard", "Catch a legendary Mythling.", Kind.CAUGHT_RARITY, 1, "LEGENDARY", "legendary_essence", 2);
         q("legend_3", "Three Notes", "Catch three legendary Mythlings.", Kind.CAUGHT_RARITY, 3, "LEGENDARY", "titan_fragment", 2);
         q("legend_10", "The Whole Choir", "Catch ten legendary Mythlings.", Kind.CAUGHT_RARITY, 10, "LEGENDARY", "legendary_orb", 5);
+        q("mythic_1", "Beyond the Choir", "Catch a Mythic Mythling.", Kind.CAUGHT_RARITY, 1, "MYTHIC", "legendary_orb", 3);
+        q("mythic_4", "The Best of Everything", "Catch all four Mythic Mythlings.", Kind.CAUGHT_RARITY, 4, "MYTHIC", "titan_fragment", 3);
         // ---- named species (tie-ins to the town's neighbours; every id is checked to exist by QuestsTest) ----
         String[][] named = {{"bumbly", "Bumbly's Bad Map", "Our baker lost a map to a Bumbly. Please catch one and let it explain.", "bond_treat"}, {"zippet", "Zippet in a Bottle", "A Zippet has been running circles around the market. Catch it before it sparks the awnings.", "improved_orb"},
                 {"cindrill", "Cindrill's Hearth", "A Cindrill has been drilling the firewood. Please be kind and catch it.", "burn_cure"}, {"glimmerow", "A Small Light", "A Glimmerow was seen near the old well. Catch it.", "bond_treat"},

@@ -25,5 +25,17 @@ public final class Wings {
     /** Particles to place along a path of {@code length} blocks so the trail has no gaps (one every 0.6 blocks, at least one). */
     public static int trailPoints(double length) { return Math.max(1, (int) Math.ceil(length / 0.6)); }
 
+    // ---- Overdrive: right-click while gliding. 5 seconds at 100 blocks/second, then a 60 second recharge (counted from activation). ----
+    public static final int OVERDRIVE_TICKS = 100, OVERDRIVE_COOLDOWN_TICKS = 1200, OVERDRIVE_RAMP_TICKS = 6;
+    /** Overdrive speed in blocks per tick (5.0 = 100 blocks/second). */
+    public static final double OVERDRIVE_SPEED = 5.0;
+    /** Speed during overdrive {@code tickInto} ticks after activation (ramps up in a few ticks so it feels like ignition), 0 once over. */
+    public static double overdriveSpeed(int tickInto) {
+        if (tickInto < 0 || tickInto >= OVERDRIVE_TICKS) return 0;
+        return OVERDRIVE_SPEED * Math.min(1.0, (tickInto + 1) / (double) OVERDRIVE_RAMP_TICKS);
+    }
+    /** Ticks left on the recharge, given ticks since activation (0 = ready). */
+    public static int cooldownLeft(int sinceActivation) { return Math.max(0, OVERDRIVE_COOLDOWN_TICKS - Math.max(0, sinceActivation)); }
+
     private Wings() {}
 }

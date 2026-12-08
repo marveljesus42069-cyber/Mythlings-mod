@@ -24,11 +24,11 @@ public final class Learnset {
     private static final int[] ATTACK_LEVELS      = { 1,  4,  9, 16, 24, 34, 45,  58,  75, 95};
     private static final int[][] SIGNATURE_RANK_LEVELS = {
             /* COMMON */ {1, 8, 20, 35, 50}, /* UNCOMMON */ {1, 7, 17, 30, 45}, /* RARE */ {1, 6, 14, 26, 40},
-            /* EPIC */ {1, 10, 22, 38, 55, 70}, /* LEGENDARY */ {1, 15, 30, 50, 70, 90}};
+            /* EPIC */ {1, 10, 22, 38, 55, 70}, /* LEGENDARY */ {1, 15, 30, 50, 70, 90}, /* MYTHIC */ {1, 12, 28, 48, 68, 88}};
     public static final int GUARD_LEVEL = 12, HEAL_LEVEL = 18, LEGENDARY_GUARD_LEVEL = 25, LEGENDARY_HEAL_LEVEL = 35;
 
-    public static int maxMoves(Rarity r) { return switch (r) { case LEGENDARY -> 6; case EPIC -> 5; default -> 4; }; }
-    public static int powerCap(Rarity r) { return switch (r) { case COMMON -> 70; case UNCOMMON -> 80; case RARE -> 95; case EPIC -> 110; case LEGENDARY -> 130; }; }
+    public static int maxMoves(Rarity r) { return switch (r) { case LEGENDARY, MYTHIC -> 6; case EPIC -> 5; default -> 4; }; }
+    public static int powerCap(Rarity r) { return switch (r) { case COMMON -> 70; case UNCOMMON -> 80; case RARE -> 95; case EPIC -> 110; case LEGENDARY -> 130; case MYTHIC -> 150; }; }
 
     /** Level at which a power-ladder attack of this power can be learned. */
     public static int levelForPower(int power) {
@@ -40,10 +40,10 @@ public final class Learnset {
     private static final Set<String> ORDINARY_KIT = new HashSet<>();  // ids that some Common/Uncommon/Rare species has in its own kit
     private static final Map<MythType, List<Ability>> LADDER = new EnumMap<>(MythType.class);
     static {
-        for (Species s : Species.all()) if (s.rarity() == Rarity.EPIC || s.rarity() == Rarity.LEGENDARY) for (String id : s.abilityIds()) EXCLUSIVE.add(id);
-        for (Species s : Species.all()) if (s.rarity() != Rarity.EPIC && s.rarity() != Rarity.LEGENDARY) for (String id : s.abilityIds()) ORDINARY_KIT.add(id);
+        for (Species s : Species.all()) if (s.rarity() == Rarity.EPIC || s.legendary()) for (String id : s.abilityIds()) EXCLUSIVE.add(id);
+        for (Species s : Species.all()) if (s.rarity() != Rarity.EPIC && !s.legendary()) for (String id : s.abilityIds()) ORDINARY_KIT.add(id);
         Set<String> seen = new HashSet<>();
-        for (Species s : Species.all()) if (s.rarity() != Rarity.EPIC && s.rarity() != Rarity.LEGENDARY)
+        for (Species s : Species.all()) if (s.rarity() != Rarity.EPIC && !s.legendary())
             for (Ability a : s.abilities()) if (a != null && !EXCLUSIVE.contains(a.id()) && seen.add(a.id()))
                 LADDER.computeIfAbsent(a.type(), k -> new ArrayList<>()).add(a);
         for (List<Ability> l : LADDER.values()) l.sort(Comparator.comparingInt(Ability::power).thenComparing(Ability::id));
@@ -66,7 +66,7 @@ public final class Learnset {
     private static List<Entry> build(Species s) {
         List<Entry> out = new ArrayList<>();
         Set<String> have = new HashSet<>();
-        boolean big = s.rarity() == Rarity.EPIC || s.rarity() == Rarity.LEGENDARY;
+        boolean big = s.rarity() == Rarity.EPIC || s.legendary();
         int[] rank = SIGNATURE_RANK_LEVELS[s.rarity().ordinal()];
         List<Ability> atk = new ArrayList<>(), sup = new ArrayList<>();
         for (Ability a : s.abilities()) {

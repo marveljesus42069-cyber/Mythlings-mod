@@ -1431,5 +1431,13 @@
   "item.mythlings.mythlite_axe": "Mythlite Axe",
   "item.mythlings.mythlite_shovel": "Mythlite Shovel",
   "item.mythlings.mythlite_hoe": "Mythlite Hoe",
-  "item.mythlings.mythling_tracker": "Mythling Tracker"
+  "item.mythlings.mythling_tracker": "Mythling Tracker",
+  "entity.mythlings.drakon": "Drakon",
+  "item.mythlings.drakon_relic": "Drakon Relic",
+  "entity.mythlings.nerox": "Nerox",
+  "item.mythlings.nerox_relic": "Nerox Relic",
+  "entity.mythlings.vorthrax": "Vorthrax",
+  "item.mythlings.vorthrax_relic": "Vorthrax Relic",
+  "entity.mythlings.amaterasu": "Amaterasu",
+  "item.mythlings.amaterasu_relic": "Amaterasu Relic"
 }

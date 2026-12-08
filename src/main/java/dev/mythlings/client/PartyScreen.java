@@ -63,7 +63,7 @@ public class PartyScreen extends Screen {
 
     private static ChatFormatting rarityColour(Rarity r) {
         return switch (r) { case COMMON -> ChatFormatting.GRAY; case UNCOMMON -> ChatFormatting.GREEN; case RARE -> ChatFormatting.AQUA;
-                            case EPIC -> ChatFormatting.LIGHT_PURPLE; case LEGENDARY -> ChatFormatting.GOLD; };
+                            case EPIC -> ChatFormatting.LIGHT_PURPLE; case LEGENDARY -> ChatFormatting.GOLD; case MYTHIC -> ChatFormatting.RED; };
     }
 
     private static ChatFormatting hpColour(double f) { return f > 0.5 ? ChatFormatting.GREEN : f > 0.25 ? ChatFormatting.YELLOW : ChatFormatting.RED; }

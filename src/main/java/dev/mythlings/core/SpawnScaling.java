@@ -23,7 +23,7 @@ public final class SpawnScaling {
 
     static int rarityBonus(Rarity r) {
         if (r == null) return 0;
-        switch (r.name()) { case "UNCOMMON": return 3; case "RARE": return 7; case "EPIC": return 12; case "LEGENDARY": return 20; default: return 0; }
+        switch (r.name()) { case "UNCOMMON": return 3; case "RARE": return 7; case "EPIC": return 12; case "LEGENDARY": return 20; case "MYTHIC": return 28; default: return 0; }
     }
 
     /** Level for one spawn: centre +-spread (spread widens with the centre), `roll` in [0,1). Never outside 1..100. */

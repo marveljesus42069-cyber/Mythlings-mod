@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MEM",
+    "EXE",
+    "MEM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "E": "mythlings:legendary_essence",
+    "X": "minecraft:totem_of_undying"
+  },
+  "result": {
+    "id": "mythlings:amaterasu_relic",
+    "count": 1
+  }
+}

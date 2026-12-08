@@ -156,11 +156,12 @@ def glyph(layer, kind, cx, cy, r, col, w=2.0, t=0.0):
 TYPE_COL = {"flame": "#ff7a2a", "tide": "#3d9fe0", "grove": "#58c24a", "spark": "#ffd93a", "frost": "#a8e8ff", "gale": "#9fe6d6", "stone": "#a39a86", "venom": "#b04fd8",
             "shade": "#7a55c8", "radiant": "#ffd870", "gear": "#b4b8c8", "normal": "#d8c4a0"}
 TYPE_GLYPH = {"flame": "flame", "tide": "drop", "grove": "leaf", "spark": "bolt", "frost": "snow", "gale": "swirl", "stone": "mountain", "venom": "fang", "shade": "moon", "radiant": "sun", "gear": "cog", "normal": "ring"}
-LEG_GLYPH = {"auralith": "sun", "hush": "moon", "tumbledown": "mountain", "ostinato": "bolt", "oomphalo": "swirl", "nivalune": "snow", "kilnagog": "flame", "eldervine": "leaf", "horologon": "clock", "scorvane": "sting"}
+LEG_GLYPH = {"auralith": "sun", "hush": "moon", "tumbledown": "mountain", "ostinato": "bolt", "oomphalo": "swirl", "nivalune": "snow", "kilnagog": "flame", "eldervine": "leaf", "horologon": "clock", "scorvane": "sting", "drakon": "flame", "nerox": "swirl", "vorthrax": "bolt", "amaterasu": "sun"}
 sys.path.insert(0, os.path.dirname(__file__))
 PAL = {"auralith": ("#ffd24a", "#a855f7", "#fff6c2"), "hush": ("#6d4fb3", "#ff5fa8", "#e0d4ff"), "tumbledown": ("#8a8478", "#6fae4a", "#ffe9a0"), "ostinato": ("#d9b24a", "#7fd8ff", "#e6fbff"),
        "oomphalo": ("#3d8fc6", "#e8c9a0", "#9ff3ff"), "nivalune": ("#9fe3ff", "#d28bff", "#6fffd0"), "kilnagog": ("#ff6a1f", "#8a4a3a", "#ffe08a"), "eldervine": ("#4faa3f", "#ff7fb0", "#c8ff9a"),
-       "horologon": ("#d9a441", "#4a6a9f", "#7fe8ff"), "scorvane": ("#7dff5a", "#b34cff", "#eaffc2")}
+       "horologon": ("#d9a441", "#4a6a9f", "#7fe8ff"), "scorvane": ("#7dff5a", "#b34cff", "#eaffc2"),
+       "drakon": ("#c4162c", "#ff9a1a", "#ffd0a0"), "nerox": ("#1d3a52", "#4ff0ff", "#d8ffff"), "vorthrax": ("#3a2a52", "#c070ff", "#f0d8ff"), "amaterasu": ("#f2b94a", "#8f4bff", "#fff6d8")}
 LEG_TYPE = {"auralith": "radiant", "hush": "shade", "tumbledown": "stone", "ostinato": "spark", "oomphalo": "tide", "nivalune": "frost", "kilnagog": "flame", "eldervine": "grove", "horologon": "gear", "scorvane": "venom"}
 
 def sparkle(layer, t, cols, pts):
@@ -505,6 +506,8 @@ ITEMS["experience_crystal"] = exp_crystal()
 ITEMS["mythling_scanner"] = scanner()
 ITEMS["revive_feather"] = feather((255, 225, 160))
 ITEMS["listeners_journal"] = journal()
+
+for _m in ("drakon", "nerox", "vorthrax", "amaterasu"): ITEMS[_m + "_relic"] = summoning_orb(_m)
 
 ANIMATED = {"orbs": 0}
 

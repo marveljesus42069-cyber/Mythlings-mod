@@ -44,12 +44,12 @@ public final class Mounts {
     public static Profile of(Species s) {
         MountSeats.Seat seat = MountSeats.TABLE.get(s.id());
         if (seat == null) return null;
-        boolean leg = s.rarity() == Rarity.LEGENDARY;
+        boolean leg = s.legendary();
         // Bond needed to climb on: common/uncommon Familiar, rare/epic Trusted, legendary Devoted. Flying/special legendary mounts: Soulbound.
-        int bond = switch (s.rarity()) { case COMMON, UNCOMMON -> 1; case RARE, EPIC -> 2; case LEGENDARY -> 3; };
+        int bond = switch (s.rarity()) { case COMMON, UNCOMMON -> 1; case RARE, EPIC -> 2; case LEGENDARY, MYTHIC -> 3; };
         if (leg && seat.kind() != Kind.GROUND) bond = 4;
         if (seat.kind() == Kind.FLYING) bond = Math.max(bond, 3);
-        int minLevel = switch (s.rarity()) { case COMMON -> 10; case UNCOMMON -> 15; case RARE -> 25; case EPIC -> 40; case LEGENDARY -> 70; };
+        int minLevel = switch (s.rarity()) { case COMMON -> 10; case UNCOMMON -> 15; case RARE -> 25; case EPIC -> 40; case LEGENDARY -> 70; case MYTHIC -> 70; };
         // Speed is a multiplier on the Mythling's own movement-speed attribute: heavy species stay slower than agile ones.
         double base = Math.max(1.6, Math.min(2.9, 1.5 + s.speed() / 70.0));   // QoL update: mounts are about 1.7x faster than before
         double leap = 0.5 + Math.min(0.35, s.height() * 0.08);

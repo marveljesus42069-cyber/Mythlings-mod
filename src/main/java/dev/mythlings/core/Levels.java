@@ -47,7 +47,7 @@ public final class Levels {
     }
 
     private static double rarityXpMult(Rarity r) {
-        return switch (r) { case COMMON -> 1.0; case UNCOMMON -> 1.3; case RARE -> 1.8; case EPIC -> 2.5; case LEGENDARY -> 5.0; };
+        return switch (r) { case COMMON -> 1.0; case UNCOMMON -> 1.3; case RARE -> 1.8; case EPIC -> 2.5; case LEGENDARY -> 5.0; case MYTHIC -> 8.0; };
     }
 
     /** XP for defeating a wild Mythling. Beating something above your level pays more; farming far weaker foes pays little. */

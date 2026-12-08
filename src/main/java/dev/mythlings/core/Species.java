@@ -113,6 +113,20 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "A skeletal sky-wyrm with a star burning in its empty chest. Its halo is made of stars that broke, and it carries them everywhere, gently.",
             "starfall_requiem", "pounce_in_dark", "hollow_nova", "eclipse", "wisp_away");
 
+        // ---- MYTHICS: the rarest tier, above the Legendaries. Each is a fusion of several creatures; summoned with its Relic (see ModItems / MythicRelicItem). ----
+        add("drakon", "Drakon", MythType.FLAME, Rarity.MYTHIC, 200, 195, 150, 118, 3.8f, 6.2f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Wolf, dragon and scorpion in one loyal, competitive body. It carries its stinger over its back like a banner and its fire behind its teeth.",
+            "dragonfire", "scorpion_sting", "rend_armor", "sky_dive", "pack_howl", "ember_ward");
+        add("nerox", "Nerox", MythType.TIDE, Rarity.MYTHIC, 215, 182, 168, 105, 4.4f, 5.2f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "Orca, shark, rhino and octopus, and cleverer than all four. It plays tricks with tides and keeps score of every one of them.",
+            "tentacle_crush", "rhino_charge", "sonar_pulse", "riptide_rush", "thick_hide", "tide_ward");
+        add("vorthrax", "Vorthrax", MythType.SHADE, Rarity.MYTHIC, 228, 205, 172, 88, 5.2f, 8.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Nobody has ever named either of its parents, the kaiju or the alien. It adapts to whatever hurts it, then gets curious about the thing that did.",
+            "void_breath", "adapt_armor", "tail_scythe", "crystal_storm", "regenerate", "colossal_crush");
+        add("amaterasu", "Amaterasu", MythType.RADIANT, Rarity.MYTHIC, 198, 188, 142, 134, 3.4f, 5.6f, Temperament.NEUTRAL, MoveStyle.WALK,
+            "A dark kitsune who crowned itself with dawn. Nine tails, gold-feathered wings, and a roar that sounds like sunrise coming for you.",
+            "dawn_roar", "nine_tail_sweep", "mirage_veil", "celestial_dive", "sunlit_mend", "eclipse_flare");
+
         // <generated:species-calls>
         roster0();
         roster1();
@@ -2633,7 +2647,8 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
 
     public static Species byId(String id) { return BY_ID.get(id); }
     public static Collection<Species> all() { return Collections.unmodifiableCollection(BY_ID.values()); }
-    public boolean legendary() { return rarity == Rarity.LEGENDARY; }
+    public boolean legendary() { return rarity == Rarity.LEGENDARY || rarity == Rarity.MYTHIC; }
+    public boolean mythic() { return rarity == Rarity.MYTHIC; }
 
     /** Hand-set knockback resistance (0..1). Auralith, the dawn guardian, is the immovable one. */
     private static final Map<String, Double> KNOCKBACK_OVERRIDE = Map.of("auralith", 0.9);

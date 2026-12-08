@@ -62,7 +62,7 @@ public final class Habitat {
     public static final int VANILLA_SHARE = 4;
 
     public static int baseWeight(Rarity r) {
-        return switch (r) { case COMMON -> 10; case UNCOMMON -> 6; case RARE -> 3; case EPIC -> 1; case LEGENDARY -> 0; };
+        return switch (r) { case COMMON -> 10; case UNCOMMON -> 6; case RARE -> 3; case EPIC -> 1; case LEGENDARY, MYTHIC -> 0; };
     }
 
     /**

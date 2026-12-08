@@ -5,6 +5,9 @@ public class WingsTest {
     static void check(boolean ok, String m) { if (!ok) throw new AssertionError(m); System.out.println("ok  " + m); }
 
     public static void main(String[] a) {
+        check(Wings.OVERDRIVE_SPEED * 20 == 100.0 && Wings.OVERDRIVE_TICKS == 100 && Wings.OVERDRIVE_COOLDOWN_TICKS == 1200, "overdrive: 100 blocks/second for 5 seconds, once a minute");
+        check(Wings.overdriveSpeed(0) > 0 && Wings.overdriveSpeed(0) < Wings.OVERDRIVE_SPEED && Wings.overdriveSpeed(10) == Wings.OVERDRIVE_SPEED && Wings.overdriveSpeed(100) == 0 && Wings.overdriveSpeed(-1) == 0, "overdrive ramps in, holds, ends");
+        check(Wings.cooldownLeft(0) == 1200 && Wings.cooldownLeft(1200) == 0 && Wings.cooldownLeft(5000) == 0, "overdrive recharge");
         check(Wings.TOP * 20 == 50.0, "top speed is exactly 50 blocks/second");
         check(Wings.nextSpeed(1.0, true) > 1.0 && Wings.nextSpeed(1.0, false) == 1.0, "forward accelerates, otherwise speed is kept");
         check(Wings.nextSpeed(2.45, true) == Wings.TOP && Wings.nextSpeed(9.0, false) == Wings.TOP, "never above 50 blocks/second");

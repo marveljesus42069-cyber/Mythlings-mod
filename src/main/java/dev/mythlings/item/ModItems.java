@@ -54,6 +54,11 @@ public final class ModItems {
                 ESSENCES.put(r.type().name().toLowerCase(), Registry.register(BuiltInRegistries.ITEM, ek, new Item(new Item.Properties().setId(ek).stacksTo(64).rarity(Rarity.UNCOMMON))));
             }
         }
+        for (var r : dev.mythlings.core.MythicRelics.all()) {
+            ResourceKey<Item> rk = key(r.itemId());
+            Registry.register(BuiltInRegistries.ITEM, rk, new MythicRelicItem(r.species(), new Item.Properties().setId(rk)
+                    .stacksTo(1).rarity(Rarity.EPIC).component(DataComponents.ENCHANTMENT_GLINT_OVERRIDE, true)));
+        }
         heal("healing_berry", 12f, 0f, 64, Rarity.COMMON, "Restores 12 HP to your Mythling.");
         heal("minor_healing_potion", 25f, 0f, 16, Rarity.COMMON, "Restores 25 HP to your Mythling.");
         heal("greater_healing_potion", 0f, 0.40f, 16, Rarity.UNCOMMON, "Restores 40% of your Mythling's max HP.");

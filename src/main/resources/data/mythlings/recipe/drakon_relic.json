@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MEM",
+    "EXE",
+    "MEM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "E": "mythlings:legendary_essence",
+    "X": "minecraft:dragon_head"
+  },
+  "result": {
+    "id": "mythlings:drakon_relic",
+    "count": 1
+  }
+}

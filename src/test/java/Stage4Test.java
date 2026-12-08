@@ -26,7 +26,7 @@ public class Stage4Test {
 
         // ---- roster integrity ----
         Collection<Species> all = Species.all();
-        check(all.size() == 1263, "1263 creatures (+3 titan-scale Epics; 29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
+        check(all.size() == 1267, "1267 creatures (+4 Mythics; +3 titan-scale Epics; 29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
         Set<String> names = new HashSet<>();
         String[] banned = {"fang", "paw", "horn", "wing", "claw"};
         int maxTitanClass = 0, maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;
@@ -36,6 +36,7 @@ public class Stage4Test {
             check(!s.abilities().isEmpty() && !s.abilities().contains(null), "abilities resolve: " + s.id());
             check(s.width() > 0 && s.height() > 0 && s.blurb() != null && s.blurb().length() > 10, "size + blurb: " + s.id());
             int total = s.hp() + s.attack() + s.defense() + s.speed();
+            if (s.mythic()) continue;
             if (s.legendary()) { legendaries++; minLegendaryTotal = Math.min(minLegendaryTotal, total); }
             else if (java.util.Set.of("ruinmaw", "cragtyrant", "hollowstar").contains(s.id())) { maxTitanClass = Math.max(maxTitanClass, total); }   // Titan-class Epics may rival the weakest legendaries
             else maxOrdinaryTotal = Math.max(maxOrdinaryTotal, total);

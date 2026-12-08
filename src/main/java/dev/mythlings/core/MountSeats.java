@@ -8,6 +8,10 @@ final class MountSeats {
     record Seat(Mounts.Kind kind, double y, double z) {}
     static final Map<String, Seat> TABLE = new LinkedHashMap<>();
     static {
+        TABLE.put("drakon", new Seat(Mounts.Kind.FLYING, 4.0, -0.1));
+        TABLE.put("nerox", new Seat(Mounts.Kind.WATER, 4.3, 0.0));
+        TABLE.put("vorthrax", new Seat(Mounts.Kind.GROUND, 6.6, 0.1));
+        TABLE.put("amaterasu", new Seat(Mounts.Kind.FLYING, 3.7, -0.1));
         TABLE.put("alien_dragon", new Seat(Mounts.Kind.FLYING, 2.062, -0.08));
         TABLE.put("bogback", new Seat(Mounts.Kind.GROUND, 0.812, -0.043));
         TABLE.put("bogsnapper", new Seat(Mounts.Kind.GROUND, 0.875, -0.05));

@@ -30,7 +30,7 @@ public class DexScreen extends Screen {
     private void label(int x, int y, int w, Component text) { addRenderableWidget(new StringWidget(x, y, w, 12, text, this.font)); }
     private static String cap(String s) { return s.charAt(0) + s.substring(1).toLowerCase(); }
     private static ChatFormatting rarityColour(Rarity r) {
-        return switch (r) { case COMMON -> ChatFormatting.GRAY; case UNCOMMON -> ChatFormatting.GREEN; case RARE -> ChatFormatting.AQUA; case EPIC -> ChatFormatting.LIGHT_PURPLE; case LEGENDARY -> ChatFormatting.GOLD; };
+        return switch (r) { case COMMON -> ChatFormatting.GRAY; case UNCOMMON -> ChatFormatting.GREEN; case RARE -> ChatFormatting.AQUA; case EPIC -> ChatFormatting.LIGHT_PURPLE; case LEGENDARY -> ChatFormatting.GOLD; case MYTHIC -> ChatFormatting.RED; };
     }
 
     @Override

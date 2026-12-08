@@ -30,6 +30,19 @@ public final class AbilityAnims {
         // Titan-scale Epics
         m(AnimStyle.BEAM, "calamity_beam", "boulder_barrage", "starfall_requiem");
         m(AnimStyle.BURST, "seam_burst", "tectonic_stomp", "hollow_nova");
+        // Mythics
+        m(AnimStyle.DECREE, "dragonfire", "void_breath");
+        m(AnimStyle.WHIP, "scorpion_sting", "nine_tail_sweep");
+        m(AnimStyle.BONK, "rend_armor");
+        m(AnimStyle.CATACLYSM, "sky_dive", "crystal_storm", "celestial_dive");
+        m(AnimStyle.BASTION, "pack_howl", "adapt_armor", "mirage_veil", "thick_hide");
+        m(AnimStyle.REVERIE, "ember_ward", "regenerate", "sunlit_mend", "tide_ward");
+        m(AnimStyle.SLAM, "tentacle_crush", "colossal_crush");
+        m(AnimStyle.CHARGE, "rhino_charge");
+        m(AnimStyle.FLARE, "sonar_pulse", "dawn_roar");
+        m(AnimStyle.BEAM, "riptide_rush");
+        m(AnimStyle.SPIN, "tail_scythe");
+        m(AnimStyle.BURST, "eclipse_flare");
         // Legendary exclusives
         m(AnimStyle.DECREE, "dawnbeam", "umbral_lance", "crescendo", "aurora_lance", "thorn_lance", "pendulum_beam", "venom_lance");
         m(AnimStyle.CATACLYSM, "radiant_nova", "landslide", "whiteout", "eruption", "bloom_nova", "chime_blast", "miasma_bloom");
