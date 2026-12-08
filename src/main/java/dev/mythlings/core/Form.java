@@ -56,6 +56,24 @@ public record Form(String id, String baseId, FormKind kind, String displayName, 
             "A moon-knight under a crescent of cold light, with shards of ice for pauldrons.", "moonbeam_lance", "frost_halo");
         add("max_lunarith", "lunarith", FormKind.MAX, "MAX Lunarith", 1.8f, 1.85, 1.35, 1.35, 0.85,
             "A full moon on legs. The tides of the world lean towards it.", "glacial_moonfall", "eclipse_tide");
+
+        // ---- Mythics: every one has a Mega and a MAX ----
+        add("mega_drakon", "drakon", FormKind.MEGA, "Mega Drakon", 1.25f, 1.15, 1.35, 1.20, 1.15,
+            "Wings of ember and a tail crowned with a venom sun. The pack runs beneath it.", "emberstorm_dive", "venom_nova");
+        add("max_drakon", "drakon", FormKind.MAX, "MAX Drakon", 1.6f, 1.70, 1.40, 1.30, 0.90,
+            "Every scale is a coal. The sky behind it is on fire.", "wyrmfire_apocalypse", "stinger_cataclysm");
+        add("mega_nerox", "nerox", FormKind.MEGA, "Mega Nerox", 1.25f, 1.15, 1.35, 1.20, 1.15,
+            "A whirlpool wears its armour. The tentacles never stop moving.", "maelstrom_grip", "echo_quake");
+        add("max_nerox", "nerox", FormKind.MAX, "MAX Nerox", 1.6f, 1.70, 1.40, 1.30, 0.90,
+            "A tidal wave with a horn on it. Even the sea steps aside.", "leviathan_tide", "kraken_collapse");
+        add("mega_vorthrax", "vorthrax", FormKind.MEGA, "Mega Vorthrax", 1.25f, 1.15, 1.35, 1.20, 1.15,
+            "The dorsal crystals open like a second skull of light.", "plasma_roar", "crystal_surge");
+        add("max_vorthrax", "vorthrax", FormKind.MAX, "MAX Vorthrax", 1.6f, 1.70, 1.40, 1.30, 0.90,
+            "Nobody has finished measuring it. Nobody wants to.", "annihilation_beam", "world_breaker");
+        add("mega_amaterasu", "amaterasu", FormKind.MEGA, "Mega Amaterasu", 1.25f, 1.15, 1.35, 1.20, 1.15,
+            "Nine tails burn gold, and a halo of beads orbits the crown.", "solar_tail_whirl", "golden_dawn");
+        add("max_amaterasu", "amaterasu", FormKind.MAX, "MAX Amaterasu", 1.6f, 1.70, 1.40, 1.30, 0.90,
+            "A dawn and an eclipse at once, each trying to outshine the other.", "sun_goddess_blaze", "eclipse_sovereign");
     }
 
     public static Form byId(String id) { return BY_ID.get(id); }

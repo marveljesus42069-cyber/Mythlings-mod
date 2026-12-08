@@ -1439,5 +1439,19 @@
   "entity.mythlings.vorthrax": "Vorthrax",
   "item.mythlings.vorthrax_relic": "Vorthrax Relic",
   "entity.mythlings.amaterasu": "Amaterasu",
-  "item.mythlings.amaterasu_relic": "Amaterasu Relic"
+  "item.mythlings.amaterasu_relic": "Amaterasu Relic",
+  "form.mythlings.mega_drakon": "Mega Drakon",
+  "form.mythlings.max_drakon": "MAX Drakon",
+  "form.mythlings.mega_nerox": "Mega Nerox",
+  "form.mythlings.max_nerox": "MAX Nerox",
+  "form.mythlings.mega_vorthrax": "Mega Vorthrax",
+  "form.mythlings.max_vorthrax": "MAX Vorthrax",
+  "form.mythlings.mega_amaterasu": "Mega Amaterasu",
+  "form.mythlings.max_amaterasu": "MAX Amaterasu",
+  "key.mythlings.move1": "Mount: Move 1",
+  "key.mythlings.move2": "Mount: Move 2",
+  "key.mythlings.move3": "Mount: Move 3",
+  "key.mythlings.move4": "Mount: Move 4",
+  "key.mythlings.move5": "Mount: Move 5",
+  "key.mythlings.ultra": "Mount: Ultra move"
 }

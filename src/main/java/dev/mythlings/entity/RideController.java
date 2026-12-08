@@ -91,7 +91,7 @@ public final class RideController {
 
         boolean wantSprint = in.sprint() && fwd > 0 && sprintUnlocked && stamina.any();
         sprinting = wantSprint;
-        double speed = Math.min(Mounts.speedCap(pr.kind()), m.getAttributeValue(Attributes.MOVEMENT_SPEED) * 1.5 * Mounts.speedFactor(pr, bl, wantSprint, sprintUnlocked, stamina.any()));
+        double speed = Math.min(Mounts.speedCap(m.species(), pr.kind()), m.getAttributeValue(Attributes.MOVEMENT_SPEED) * 1.5 * Mounts.speedFactor(pr, bl, wantSprint, sprintUnlocked, stamina.any()));
         if (m.isInWater() && pr.kind() != Kind.WATER) speed *= 0.6;
         if (flying && !stamina.any()) speed *= 0.6;           // out of stamina: only a slow glide to the ground
         double accel = flying || pr.kind() == Kind.HOVER ? 0.20 : (groundNow ? 0.45 : 0.14);   // snappier than before

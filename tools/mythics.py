@@ -20,8 +20,50 @@ def chain(d, P, prefix, p0, thetas, seg, w0, w1, cols, parent, role="wave", phas
     return (x, y, z), prev
 
 
+
+TEX = 1024
+HEIGHT = {"drakon": 76, "nerox": 70, "vorthrax": 118, "amaterasu": 72}      # tallest authored y (px) of each base model, for the form crowns
+SIZE = {"mega": 1.25, "max": 1.6}
+
+def nm(n, kind): return n if not kind else f"{kind}_{n}"
+
+def _hexmix(h, to, t):
+    a = [int(h[i:i + 2], 16) for i in (1, 3, 5)]; b = [int(to[i:i + 2], 16) for i in (1, 3, 5)]
+    return "#%02x%02x%02x" % tuple(int(round(x + (y - x) * t)) for x, y in zip(a, b))
+
+def pal(kind, d):
+    """Mega: brighter and more luminous. MAX: dark plated bodies with a hot, saturated core."""
+    if not kind: return d
+    q = dict(d)
+    for k, v in d.items():
+        if not (isinstance(v, str) and v.startswith("#")): continue
+        if k in ("glow", "accent", "crystal", "crystal2", "violet", "gold", "crimson", "fire", "venom", "eye"):
+            q[k] = _hexmix(v, "#ffffff", .18 if kind == "mega" else .08)
+        else:
+            q[k] = _hexmix(v, "#ffffff", .14) if kind == "mega" else _hexmix(v, "#000000", .30)
+    return q
+
+def extras(d, P, kind, sid, top):
+    """What makes a Mega / MAX body: an orbiting ring of light, a crown of spires, a ground sigil; MAX adds a second ring and a halo of blades."""
+    if not kind: return
+    mx = kind == "max"; col = {"drakon": "crimson", "nerox": "glow", "vorthrax": "crystal", "amaterasu": "gold"}[sid]; col2 = {"drakon": "fire", "nerox": "silver", "vorthrax": "crystal2", "amaterasu": "violet"}[sid]
+    d(P("aura", 0, top * .55, 0, 1, 1, 1, col, role="orbit"))
+    n = 14 if mx else 10; R = 30 if sid != "vorthrax" else 38
+    for i in range(n):
+        a = math.radians(i * 360 / n)
+        d(P(f"auraBead{i}", R * math.cos(a), top * .55 + (i % 3) * 3, R * math.sin(a), 3, 3, 3, col if i % 2 == 0 else col2, parent="aura", off=(-1.5, -1.5, -1.5), feat=("glow",)))
+    d(P("sigil", 0, 0, 0, 1, 1, 1, col, role="orbit", phase=1))
+    for i in range(8 if not mx else 12):
+        a = math.radians(i * 360 / (8 if not mx else 12)); r = 34 if sid != "vorthrax" else 44
+        d(P(f"sigilRune{i}", r * math.cos(a), 0, r * math.sin(a), 5, 1, 5, col if i % 2 == 0 else col2, parent="sigil", off=(-2.5, 0, -2.5), feat=("glow",)))
+    for i in range(5 if not mx else 9):                                                                    # a crown of floating spires above the head
+        a = math.radians(i * 360 / (5 if not mx else 9))
+        d(P(f"crownSpire{i}", 9 * math.cos(a), top + 6 + (i % 2) * 3, 9 * math.sin(a), 2, 8 + (i % 2) * 4, 2, col2, parent="aura", off=(-1, 0, -1), feat=("glow",)))
+    if mx:
+        for i in range(6): d(P(f"blade{i}", 16 * math.cos(i * 1.047), top * .8, 16 * math.sin(i * 1.047), 2, 14, 2, col, parent="aura", off=(-1, 0, -1), rot=(0, 0, 10 * (i % 2 * 2 - 1)), feat=("glow",)))
+
 # ============================================================================================================== DRAKON
-def drakon(P, L, species):
+def drakon(P, L, species, kind=None):
     D = []; d = D.append
     for z, sides in ((16, (("L", "legA"), ("R", "legB"))), (-16, (("L", "legB"), ("R", "legA")))):          # four wolf legs, digitigrade
         for n, role in sides:
@@ -63,13 +105,13 @@ def drakon(P, L, species):
         d(P(f"wingArm{n}", bx, 60, 12, arm, 3, 3, "fur2", parent=f"wingBase{n}", role=role, off=(0, -1.5, -1.5) if s > 0 else (-arm, -1.5, -1.5), feat=("veins",)))
         d(P(f"wingFore{n}", s * (12 + arm - 2), 60, 12, 3, 22, 3, "fur2", parent=f"wingBase{n}", role=role, off=(-1.5, 0, -1.5), rot=(0, 0, s * -8)))
         d(P(f"wingClaw{n}", s * (12 + arm - 2), 82, 12, 2, 6, 2, "bone", parent=f"wingBase{n}", role=role, off=(-1, 0, -1), rot=(-30, 0, 0)))
-        rows = [(12, 20), (8, 38), (4, 44), (0, 46), (-4, 44), (-8, 38), (-12, 28), (-16, 18)]
-        for k, (z, ln) in enumerate(rows):                                                                  # trailing sails, scalloped
-            ln = ln - (k % 2) * 3
-            d(P(f"sail{n}{k}", bx, 59 - k * 0.5, z, ln, 1, 4, "mem" if k % 2 == 0 else "mem2", parent=f"wingBase{n}", role=role, phase=.1 + k * .05,
-                off=(0, -.5, -2) if s > 0 else (-ln, -.5, -2), feat=("veins", "spots")))
-        for k in range(4):                                                                                  # finger bones fanning back
-            d(P(f"finger{n}{k}", s * (12 + arm - 2 - k * 7), 60.5, 12, 1, 1, 12 + k * 4, "bone", parent=f"wingBase{n}", role=role, off=(-.5, -.5, -(12 + k * 4)), phase=.1 + k * .05))
+        rows = [(12, 22), (8, 40), (4, 46), (0, 48), (-4, 46), (-8, 42), (-12, 34), (-16, 26)]
+        for k, (z0, ln) in enumerate(rows):                                                                 # membrane panels fanned from the wrist like real bat wings
+            d(P(f"sail{n}{k}", bx, 58.5 - k * 0.45, 12, ln, 2, 5, "mem" if k % 2 == 0 else "mem2", parent=f"wingBase{n}", role=role, phase=.1 + k * .05,
+                off=(0, -1, -2.5) if s > 0 else (-ln, -1, -2.5), rot=(0, s * (k - 1) * 7, -s * k * 1.5), feat=("veins", "spots")))
+        for k in range(4):                                                                                  # finger bones along the fan edges
+            ln = 44 - k * 3
+            d(P(f"finger{n}{k}", bx, 60.2, 12, ln, 2, 2, "bone", parent=f"wingBase{n}", role=role, off=(0, -1, -1) if s > 0 else (-ln, -1, -1), rot=(0, s * (k * 14 + 2), -s * k * 2), phase=.1 + k * .05))
         d(P(f"wingGlow{n}", s * 30, 61, 4, 3, 1, 8, "crimson", parent=f"wingBase{n}", role=role, off=(-1.5, -.5, -4), feat=("glow",)))
     # scorpion tail: eight armoured segments arching over the back, a bulb, then a down-curved stinger
     for i in range(3): d(P(f"tailRoot{i}", 0, 44 + i * 2, -22 - i * 5, 11 - i * 2, 10, 7, "fur", parent="barrel", role="wave", phase=i * .4, off=(-(11 - i * 2) / 2, 0, -4)))
@@ -79,14 +121,15 @@ def drakon(P, L, species):
     d(P("bulb", ex, ey - 2, ez, 8, 8, 8, "venom", parent=prev, role="tail", phase=5.5, off=(-4, 0, -4), feat=("glow",)))
     d(P("stinger", ex, ey - 8, ez + 3, 3, 12, 3, "bone", parent=prev, role="tail", phase=5.6, off=(-1.5, 0, -1.5), rot=(150, 0, 0)))
     d(P("stingTip", ex, ey - 17, ez + 8, 2, 5, 2, "venom", parent=prev, role="tail", phase=5.7, off=(-1, 0, -1), rot=(150, 0, 0), feat=("glow",)))
-    species("drakon", 512, 26, dict(fur="#17141a", fur2="#2c2430", crimson="#c4162c", ember="#7a1020", fire="#ff7a1a", eye="#ff2a2a", bone="#e6dcc8", horn="#3a2a2a",
-            mem="#5c0f1c", mem2="#8a1a2e", plate="#241a22", plate2="#42202c", venom="#ff4a3a", black="#0a0810", glow="#ff3a2a", accent="#c4162c", spot="#ff5a2a", belly="#7a1020", band="#10080c"), D,
+    extras(d, P, kind, "drakon", HEIGHT["drakon"])
+    species(nm("drakon", kind), TEX, 26, pal(kind, dict(fur="#17141a", fur2="#2c2430", crimson="#c4162c", ember="#7a1020", fire="#ff7a1a", eye="#ff2a2a", bone="#e6dcc8", horn="#3a2a2a",
+            mem="#5c0f1c", mem2="#8a1a2e", plate="#241a22", plate2="#42202c", venom="#ff4a3a", black="#0a0810", glow="#ff3a2a", accent="#c4162c", spot="#ff5a2a", belly="#7a1020", band="#10080c")), D,
             shiny_override=dict(fur="#e8e2ee", fur2="#bdb4cc", crimson="#2a8cff", ember="#1a3a7a", fire="#7ad0ff", eye="#3affc8", horn="#8aa0c0", mem="#1c3c7a", mem2="#2e5cb0",
                                 plate="#a8b4d0", plate2="#6a7aa8", venom="#3affc8", glow="#3ab0ff", accent="#2a8cff", spot="#7ad0ff", belly="#1a3a7a", band="#6a7aa8"))
 
 
 # ============================================================================================================== NEROX
-def nerox(P, L, species):
+def nerox(P, L, species, kind=None):
     D = []; d = D.append
     cy = 46                                                                                                 # the hull floats on eight tentacles
     d(P("hull", 0, cy, 0, 28, 24, 52, "orca", feat=("veins",)))
@@ -141,14 +184,15 @@ def nerox(P, L, species):
         d(L(f"tenC{n}", s * (20 + sw * 2), cy - 31, z0, 5, 14, 5, "tent", parent=f"tenA{n}", feat=("veins",)))
         d(P(f"tenTip{n}", s * (21 + sw * 2), 1, z0 + 1, 4, 4, 8, "tent2", parent=f"tenA{n}", off=(-2, 0, -4)))
         for i in range(3): d(P(f"sucker{n}{i}", s * (14 + i * 2.6 + .5), cy - 4 - i * 14, z0 + 4.6, 2, 2, 1, "glow", parent=f"tenA{n}", feat=("glow",)))
-    species("nerox", 512, 58, dict(orca="#0e1620", shark="#46607a", white="#eef3f6", silver="#8ea2b2", plate="#7e8a94", plate2="#5a6670", horn="#d8d0b4", horn2="#f4eed8", tooth="#f4f4ee",
-            eye="#7affff", tent="#3a2a66", tent2="#5a3f9a", glow="#4ff0ff", accent="#4ff0ff", spot="#6a86a0", belly="#eef3f6", band="#33404a"), D,
+    extras(d, P, kind, "nerox", HEIGHT["nerox"])
+    species(nm("nerox", kind), TEX, 58, pal(kind, dict(orca="#0e1620", shark="#46607a", white="#eef3f6", silver="#8ea2b2", plate="#7e8a94", plate2="#5a6670", horn="#d8d0b4", horn2="#f4eed8", tooth="#f4f4ee",
+            eye="#7affff", tent="#3a2a66", tent2="#5a3f9a", glow="#4ff0ff", accent="#4ff0ff", spot="#6a86a0", belly="#eef3f6", band="#33404a")), D,
             shiny_override=dict(orca="#3a0e1c", shark="#7a3a52", white="#fff2f4", silver="#c28ea2", plate="#c8a46a", plate2="#9a7a42", horn="#fff0c0", horn2="#ffffff",
                                 tent="#126a52", tent2="#1ea080", glow="#ffe04f", accent="#ffe04f", eye="#ffe04f", spot="#c28ea2", belly="#fff2f4", band="#4a2a30"))
 
 
 # ============================================================================================================== VORTHRAX
-def vorthrax(P, L, species):
+def vorthrax(P, L, species, kind=None):
     D = []; d = D.append
     for s, n, role in ((-1, "L", "legA"), (1, "R", "legB")):                                               # huge reptile legs
         d(L(f"thigh{n}", s * 16, 52, -4, 18, 26, 20, "skin", role=role, feat=("spots", "veins")))
@@ -203,14 +247,15 @@ def vorthrax(P, L, species):
         if i % 2 == 0: d(P(f"tcrys{i}", 0, 48 - i * 1.4 + h, z - 2, 4, 10 - i * .5, 4, "crystal", parent=f"tail{i}", role="wave", phase=i * .5, off=(-2, 0, -2), rot=(-14, 0, 0), feat=("glow",)))
         prev = f"tail{i}"; z -= 12
     d(P("tailBlade", 0, 28, z - 2, 6, 6, 18, "plate", parent=prev, role="wave", phase=5.2, off=(-3, 0, -9), feat=("bands",)))
-    species("vorthrax", 512, 74, dict(skin="#2a2430", skin2="#40324a", plate="#1a1620", plate2="#2c2438", bone="#d8d0e0", crystal="#a24bff", crystal2="#d28bff", glow="#c070ff", eye="#fff0a0",
-            accent="#a24bff", spot="#5a4a78", belly="#40324a", band="#100c16"), D,
+    extras(d, P, kind, "vorthrax", HEIGHT["vorthrax"])
+    species(nm("vorthrax", kind), TEX, 74, pal(kind, dict(skin="#2a2430", skin2="#40324a", plate="#1a1620", plate2="#2c2438", bone="#d8d0e0", crystal="#a24bff", crystal2="#d28bff", glow="#c070ff", eye="#fff0a0",
+            accent="#a24bff", spot="#5a4a78", belly="#40324a", band="#100c16")), D,
             shiny_override=dict(skin="#2e3a30", skin2="#44604a", plate="#1c2a20", plate2="#2c4232", bone="#f0f0d0", crystal="#ff7a2a", crystal2="#ffc06a", glow="#ff9a3a", eye="#9affb0",
                                 accent="#ff7a2a", spot="#6a8a5a", belly="#44604a", band="#101c14"))
 
 
 # ============================================================================================================== AMATERASU
-def amaterasu(P, L, species):
+def amaterasu(P, L, species, kind=None):
     D = []; d = D.append
     for z, sides in ((14, (("L", "legA"), ("R", "legB"))), (-14, (("L", "legB"), ("R", "legA")))):
         for n, role in sides:
@@ -253,11 +298,11 @@ def amaterasu(P, L, species):
         d(P(f"wingBase{n}", bx, 48, 8, 5, 5, 5, "gold", role=role, off=(-2.5, -2.5, -2.5)))
         d(P(f"wingArm{n}", bx, 50, 8, 18, 4, 4, "white", parent=f"wingBase{n}", role=role, off=(0, -2, -2) if s > 0 else (-18, -2, -2), feat=("veins",)))
         d(P(f"wingFore{n}", s * 26, 50, 8, 4, 4, 4, "gold", parent=f"wingBase{n}", role=role, off=(-2, -2, -2)))
-        for r_, (ln0, y0, col, step) in enumerate(((46, 49, "gold", 5), (40, 52, "white", 5), (30, 55, "gold2", 5))):
-            for k in range(6):                                                                              # overlapping feathers fanned from front to back
-                z = 8 - k * step; ln = ln0 - k * 3 - (k % 2) * 2
-                d(P(f"feather{n}{r_}{k}", bx, y0 - k * .4 - r_ * 0.2, z, ln, 1, 6, col if k % 2 == 0 else ("white" if col == "gold" else "gold"), parent=f"wingBase{n}", role=role,
-                    phase=.08 + k * .05 + r_ * .02, off=(0, -.5, -3) if s > 0 else (-ln, -.5, -3), feat=("veins", "stripes")))
+        for r_, (ln0, y0, col) in enumerate(((46, 49, "gold"), (40, 50.4, "white"), (32, 51.8, "gold2"))):
+            for k in range(7):                                                                              # overlapping feathers fanned out from the wrist, longest at the front
+                ln = ln0 - k * 2 - (k % 2) * 2
+                d(P(f"feather{n}{r_}{k}", bx, y0 - k * .5, 8, ln, 2, 7, col if k % 2 == 0 else ("white" if col == "gold" else "gold"), parent=f"wingBase{n}", role=role,
+                    phase=.08 + k * .05 + r_ * .02, off=(0, -1, -3.5) if s > 0 else (-ln, -1, -3.5), rot=(0, s * (k * 7 - 3 + r_ * 2), -s * (k * 1.2 + r_ * 2)), feat=("veins", "stripes")))
         d(P(f"wingGlow{n}", s * 44, 49, 0, 3, 1, 14, "violet", parent=f"wingBase{n}", role=role, off=(-1.5, -.5, -7), feat=("glow",)))
     # nine great fluffy tails fanned behind in an arc
     for k in range(9):
@@ -270,13 +315,21 @@ def amaterasu(P, L, species):
     for i in range(5):
         a = math.radians(i * 72)
         d(P(f"orb{i}", 26 * math.cos(a), 56 + (i % 2) * 8, 26 * math.sin(a), 3, 3, 3, "violet" if i % 2 else "gold", parent="orbs", off=(-1.5, -1.5, -1.5), feat=("glow",)))
-    species("amaterasu", 512, 112, dict(fur="#14111c", white="#f4f0ff", gold="#f2b94a", gold2="#d4922a", violet="#8f4bff", eye="#ffe27a", black="#0a0810", glow="#b58cff",
-            accent="#f2b94a", spot="#5a4a78", belly="#f4f0ff", band="#2a2236"), D,
+    extras(d, P, kind, "amaterasu", HEIGHT["amaterasu"])
+    species(nm("amaterasu", kind), TEX, 112, pal(kind, dict(fur="#14111c", white="#f4f0ff", gold="#f2b94a", gold2="#d4922a", violet="#8f4bff", eye="#ffe27a", black="#0a0810", glow="#b58cff",
+            accent="#f2b94a", spot="#5a4a78", belly="#f4f0ff", band="#2a2236")), D,
             shiny_override=dict(fur="#f4f0ff", white="#14111c", gold="#9ad8ff", gold2="#5a9ad0", violet="#ff4bb0", eye="#9affe0", glow="#ff8cd8", accent="#9ad8ff", spot="#a08ab8", belly="#14111c", band="#d8d0e8"))
 
 
 def build(P, L, species):
     r = lambda v: max(1, int(round(v)))
-    P2 = lambda n, x, y, z, w, h, d, *a, **k: P(n, x, y, z, r(w), r(h), r(d), *a, **{**k, **({"off": tuple(round(o) if abs(o) >= 1 else o for o in k["off"])} if False else {})})
-    L2 = lambda n, x, y, z, w, h, d, *a, **k: L(n, x, y, z, r(w), r(h), r(d), *a, **k)
-    for fn in (drakon, nerox, vorthrax, amaterasu): fn(P2, L2, species)
+    def make(f):
+        sc = lambda v: v * f
+        def P2(n, x, y, z, w, h, d, *a, **k):
+            if "off" in k and k["off"]: k = dict(k, off=tuple(round(o * f, 2) for o in k["off"]))
+            return P(n, round(sc(x), 1), round(sc(y), 1), round(sc(z), 1), r(sc(w)), r(sc(h)), r(sc(d)), *a, **k)
+        def L2(n, x, y, z, w, h, d, *a, **k): return L(n, round(sc(x), 1), round(sc(y), 1), round(sc(z), 1), r(sc(w)), r(sc(h)), r(sc(d)), *a, **k)
+        return P2, L2
+    for kind in (None, "mega", "max"):
+        P2, L2 = make(SIZE.get(kind, 1.0))
+        for fn in (drakon, nerox, vorthrax, amaterasu): fn(P2, L2, species, kind)

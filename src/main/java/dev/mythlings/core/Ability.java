@@ -141,6 +141,23 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         ranged("celestial_dive", "Celestial Dive", MythType.RADIANT, 150, 80, 26, "minecraft:glowing", 100);
         add(new Ability("sunlit_mend", "Sunlit Mend", MythType.RADIANT, AbilityKind.HEAL, 40, 380, 0, 0, null, 0));
         add(new Ability("eclipse_flare", "Eclipse Flare", MythType.SHADE, AbilityKind.AREA, 150, 190, 0, 12.0, "minecraft:blindness", 120));
+        // ---- Mythic form moves ----
+        ranged("emberstorm_dive", "Emberstorm Dive", MythType.FLAME, 115, 70, 18, "minecraft:slowness", 80);
+        add(new Ability("venom_nova", "Venom Nova", MythType.VENOM, AbilityKind.AREA, 115, 190, 0, 9.0, "minecraft:poison", 120));
+        ranged("wyrmfire_apocalypse", "Wyrmfire Apocalypse", MythType.FLAME, 140, 95, 20, "minecraft:slowness", 100);
+        add(new Ability("stinger_cataclysm", "Stinger Cataclysm", MythType.VENOM, AbilityKind.AREA, 140, 220, 0, 11.0, "minecraft:poison", 160));
+        melee("maelstrom_grip", "Maelstrom Grip", MythType.TIDE, 115, 55, 6.0, "minecraft:slowness", 100);
+        add(new Ability("echo_quake", "Echo Quake", MythType.TIDE, AbilityKind.AREA, 115, 190, 0, 9.0, "minecraft:blindness", 100));
+        ranged("leviathan_tide", "Leviathan Tide", MythType.TIDE, 140, 95, 20, "minecraft:slowness", 100);
+        add(new Ability("kraken_collapse", "Kraken Collapse", MythType.TIDE, AbilityKind.AREA, 140, 220, 0, 11.0, "minecraft:slowness", 140));
+        ranged("plasma_roar", "Plasma Roar", MythType.SHADE, 118, 75, 20, "minecraft:blindness", 100);
+        add(new Ability("crystal_surge", "Crystal Surge", MythType.SHADE, AbilityKind.AREA, 118, 190, 0, 9.0, "minecraft:weakness", 120));
+        ranged("annihilation_beam", "Annihilation Beam", MythType.SHADE, 145, 100, 24, "minecraft:blindness", 120);
+        add(new Ability("world_breaker", "World Breaker", MythType.STONE, AbilityKind.AREA, 145, 230, 0, 12.0, "minecraft:slowness", 140));
+        melee("solar_tail_whirl", "Solar Tail Whirl", MythType.RADIANT, 112, 55, 7.0, "minecraft:glowing", 100);
+        add(new Ability("golden_dawn", "Golden Dawn", MythType.RADIANT, AbilityKind.AREA, 115, 190, 0, 9.0, "minecraft:blindness", 100));
+        ranged("sun_goddess_blaze", "Sun Goddess Blaze", MythType.RADIANT, 142, 95, 22, "minecraft:glowing", 120);
+        add(new Ability("eclipse_sovereign", "Eclipse Sovereign", MythType.SHADE, AbilityKind.AREA, 142, 225, 0, 11.0, "minecraft:blindness", 140));
         ranged("steam_cannon", "Steam Cannon", MythType.GEAR, 85, 60, 12, "minecraft:slowness", 60);
         add(new Ability("boiler_burst", "Boiler Burst", MythType.GEAR, AbilityKind.AREA, 80, 150, 0, 4.5, "minecraft:weakness", 80));
         ranged("basilisk_stare", "Basilisk Stare", MythType.VENOM, 80, 70, 10, "minecraft:weakness", 100);

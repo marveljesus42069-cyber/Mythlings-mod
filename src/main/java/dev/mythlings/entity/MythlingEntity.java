@@ -788,6 +788,32 @@ public class MythlingEntity extends PathfinderMob {
         return true;
     }
 
+    /** Server only: the rider casts move {@code idx} (0..4 regular, 5 = Ultra) from the saddle at whatever they are looking at. */
+    public void rideCast(Player rider, int idx) {
+        if (!(level() instanceof ServerLevel server) || !(rider instanceof ServerPlayer sp) || getControllingPassenger() != rider || pendingAbility != null || inTurnBattle) return;
+        java.util.List<Ability> kit = dev.mythlings.core.BattleMoves.forBattle(species(), mythLevel());
+        if (idx < 0 || idx >= kit.size()) return;
+        Ability a = kit.get(idx);
+        Form form = activeForm(); if (form != null) a = dev.mythlings.core.FormMoves.boost(a, form.kind());
+        int cd = cooldownLeft(a.id());
+        if (cd > 0) { sp.sendOverlayMessage(net.minecraft.network.chat.Component.literal(a.name() + " recharging: " + (cd + 19) / 20 + "s")); return; }
+        LivingEntity target = null;
+        if (a.kind() == dev.mythlings.core.AbilityKind.MELEE || a.kind() == dev.mythlings.core.AbilityKind.RANGED) {
+            Vec3 eye = rider.getEyePosition(), look = rider.getLookAngle(); double best = 1e9, reach = Math.max(8.0, a.range() + 6);
+            for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(reach), x -> isValidEnemy(x) && !getPassengers().contains(x))) {
+                Vec3 to = e.getBoundingBox().getCenter().subtract(eye); double d = to.length();
+                if (d > reach || d < 0.5 || to.normalize().dot(look) < 0.9) continue;
+                if (d < best) { best = d; target = e; }
+            }
+            if (target == null) { sp.sendOverlayMessage(net.minecraft.network.chat.Component.literal("No target in sight for " + a.name() + ".")); return; }
+            if (dev.mythlings.world.BattleServer.intercept(this, target)) return;      // wild Mythlings are always fought turn-based
+        } else if (a.kind() == dev.mythlings.core.AbilityKind.AREA) {
+            for (LivingEntity e : server.getEntitiesOfClass(LivingEntity.class, getBoundingBox().inflate(Math.max(3.0, a.radius())), x -> x instanceof MythlingEntity w && !w.isOwned()))
+                if (dev.mythlings.world.BattleServer.intercept(this, e)) return;
+        }
+        useAbility(a, target);
+    }
+
     /** Server only: sync the riding phase to clients (the start tick only changes when the phase does). */
     public void setRideData(int packed) {
         int old = entityData.get(DATA_RIDE);

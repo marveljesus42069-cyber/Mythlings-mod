@@ -54,8 +54,13 @@ public final class Mounts {
         double base = Math.max(1.6, Math.min(2.9, 1.5 + s.speed() / 70.0));   // QoL update: mounts are about 1.7x faster than before
         double leap = 0.5 + Math.min(0.35, s.height() * 0.08);
         int stamina = switch (seat.kind()) { case FLYING -> 1400; case HOVER -> 700; case WATER -> 900; case GROUND -> 500; };
+        if (elite(s)) { base = Math.max(base, 3.3); leap = Math.max(leap, 1.1); stamina *= 3; }   // the best mounts in the game
         return new Profile(seat.kind(), seat.y(), seat.z(), minLevel, bond, base, leap, stamina);
     }
+
+    /** The Mythic mounts (everything but Vorthrax): much faster, three times the stamina, higher speed cap. */
+    public static boolean elite(Species s) { return s.mythic() && !s.id().equals("vorthrax"); }
+    public static double speedCap(Species s, Kind k) { return elite(s) ? speedCap(k) * 1.9 : speedCap(k); }
 
     public static boolean rideable(Species s) { return MountSeats.TABLE.containsKey(s.id()); }
 

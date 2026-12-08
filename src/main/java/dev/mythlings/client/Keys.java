@@ -16,6 +16,7 @@ import net.minecraft.client.KeyMapping;
 public final class Keys {
     private Keys() {}
     private static KeyMapping party, quests, whistle, journal;
+    private static final KeyMapping[] moves = new KeyMapping[6];
 
     public static void register() {
         KeyMapping.Category cat = KeyMapping.Category.register(Mythlings.id("main"));
@@ -23,8 +24,11 @@ public final class Keys {
         quests = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mythlings.quests", InputConstants.Type.KEYSYM, InputConstants.KEY_J, cat));
         whistle = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mythlings.whistle", InputConstants.Type.KEYSYM, InputConstants.KEY_H, cat));
         journal = KeyMappingHelper.registerKeyMapping(new KeyMapping("key.mythlings.journal", InputConstants.Type.KEYSYM, InputConstants.KEY_K, cat));
+        int[] mk = {InputConstants.KEY_Z, InputConstants.KEY_X, InputConstants.KEY_C, InputConstants.KEY_V, InputConstants.KEY_B, InputConstants.KEY_N};   // moves 1-5 and the Ultra, cast while riding
+        for (int i = 0; i < 6; i++) moves[i] = KeyMappingHelper.registerKeyMapping(new KeyMapping(i < 5 ? "key.mythlings.move" + (i + 1) : "key.mythlings.ultra", InputConstants.Type.KEYSYM, mk[i], cat));
         ClientTickEvents.END_CLIENT_TICK.register(mc -> {
             if (mc.player == null) return;
+            for (int i = 0; i < 6; i++) while (moves[i].consumeClick()) ClientPlayNetworking.send(new KeyActionPayload(KeyActionPayload.RIDE_MOVE, i));
             while (party.consumeClick()) ClientPlayNetworking.send(new KeyActionPayload(KeyActionPayload.OPEN_PARTY, 0));
             while (quests.consumeClick()) ClientPlayNetworking.send(new KeyActionPayload(KeyActionPayload.OPEN_QUESTS, 0));
             while (journal.consumeClick()) ClientPlayNetworking.send(new KeyActionPayload(KeyActionPayload.OPEN_DEX, 0));

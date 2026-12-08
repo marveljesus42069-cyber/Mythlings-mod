@@ -152,19 +152,26 @@ def layer_tex(dark):
     return im
 
 def wing_tex():
-    im = Image.new("RGBA", (64, 32), (0, 0, 0, 0)); d = ImageDraw.Draw(im)
-    for y in range(32):
-        for x in range(0, 22):                                      # the elytra wing occupies roughly (22,0)-(44,32); paint feathered crystal panels
-            pass
-    for y in range(32):
-        for x in range(22, 44):
-            k = ((x - 22) // 3 + (y // 4)) % 3; fx = (x - 22) / 22.0; fy = y / 32.0
-            base = [hx("#2fd0c2"), hx("#5fe8da"), hx("#1aa7b8")][k]
-            c = mix(base, hx("#f2c94c"), max(0, 1 - fx * 5) * .8) if x < 26 else base                       # gold leading edge
-            c = mix(c, hx("#8f5bff"), fy ** 3 * .55)                                                          # violet bleed toward the tips
-            if (x - 22) % 3 == 0 or y % 4 == 0: c = sh(c, .72)
-            if y % 4 == 1 and (x - 22) % 3 == 1: c = lit(c, .45)
-            im.putpixel((x, y), tuple(c) + (255,))
+    """Elytra UV: each wing box is 10x20x2 at (22,0): front face (24..34, 2..22), back face (36..46, 2..22), thin sides. We paint a feathered silhouette:
+    transparent gaps between long blade feathers on the trailing edge and a pointed tip, so it reads as a wing and not a slab."""
+    im = Image.new("RGBA", (64, 32), (0, 0, 0, 0))
+    def paint(x0, mirror):
+        for x in range(10):
+            u = (9 - x) if mirror else x                      # u=0 is the leading edge (the arm), u=9 the free trailing edge
+            ymax = 2 + int(20 - u * 1.2) - (3 if u % 2 == 1 else 0)        # long blade feathers, every other one shorter: a scalloped, pointed trailing edge
+            for y in range(2, min(22, ymax)):
+                k = (u // 2) % 3
+                base = [hx("#2fd0c2"), hx("#5fe8da"), hx("#1aa7b8")][k]
+                c = mix(base, hx("#f2c94c"), 0.9) if u == 0 else base                                    # gold leading edge
+                c = mix(c, hx("#8f5bff"), (max(0, (y - 2) / 20.0) ** 2) * .65)                           # violet bleed toward the tips
+                if (y + u) % 5 == 0: c = sh(c, .75)                                                       # feather seams
+                if y == 2: c = lit(c, .4)
+                if y == ymax - 1: c = lit(c, .5)                                                          # glowing feather tips
+                im.putpixel((x0 + x, y), tuple(c) + (255,))
+    paint(24, False); paint(36, True)
+    for y in range(2, 22):                                         # thin side faces: solid gold
+        for x in (22, 23, 34, 35): im.putpixel((x, y), (242, 201, 76, 255))
+    for x in range(24, 34): im.putpixel((x, 0), (242, 201, 76, 255)); im.putpixel((x, 1), (200, 160, 50, 255))
     return im
 
 def main():

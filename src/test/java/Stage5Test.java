@@ -10,15 +10,15 @@ public class Stage5Test {
         int withForm = 0;
         for (Species s : Species.all()) if (!Form.forSpecies(s.id()).isEmpty()) withForm++;
         check(withForm > 0 && withForm < Species.all().size() / 2, "only some species have forms (" + withForm + " of " + Species.all().size() + ")");
-        check(Form.all().stream().filter(f -> f.kind() == FormKind.MEGA).count() == 9, "9 mega forms");
-        check(Form.all().stream().filter(f -> f.kind() == FormKind.MAX).count() == 8, "8 MAX forms");
+        check(Form.all().stream().filter(f -> f.kind() == FormKind.MEGA).count() == 13, "13 mega forms");
+        check(Form.all().stream().filter(f -> f.kind() == FormKind.MAX).count() == 12, "12 MAX forms");
         Set<String> perKind = new HashSet<>();
         for (Form f : Form.all()) {
             Species base = Species.byId(f.baseId());
             check(base != null, f.id() + ": base species exists");
             check(perKind.add(f.baseId() + "/" + f.kind()), f.id() + ": one form per kind per species");
             check(f.id().startsWith(f.kind() == FormKind.MEGA ? "mega_" : "max_"), f.id() + ": id prefix matches kind");
-            check(!base.legendary() || base.id().equals("auralith") || base.id().equals("solarith") || base.id().equals("lunarith"), f.id() + ": ordinary species or the Auralith line");
+            check(!base.legendary() || base.id().equals("auralith") || base.id().equals("solarith") || base.id().equals("lunarith") || base.mythic(), f.id() + ": ordinary species, the Auralith line or a Mythic");
             check(f.hp(base) > base.hp() && f.attack(base) > base.attack() && f.defense(base) > base.defense(), f.id() + ": stronger than base");
             check(f.scale() > 1.2f, f.id() + ": visibly larger hitbox");
             check(f.extraAbilityIds().size() >= 2 && f.abilities(base).stream().noneMatch(Objects::isNull), f.id() + ": exclusive abilities resolve");

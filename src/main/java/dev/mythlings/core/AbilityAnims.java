@@ -30,6 +30,11 @@ public final class AbilityAnims {
         // Titan-scale Epics
         m(AnimStyle.BEAM, "calamity_beam", "boulder_barrage", "starfall_requiem");
         m(AnimStyle.BURST, "seam_burst", "tectonic_stomp", "hollow_nova");
+        // Mythic forms
+        m(AnimStyle.BEAM, "emberstorm_dive", "wyrmfire_apocalypse", "leviathan_tide", "plasma_roar", "annihilation_beam", "sun_goddess_blaze");
+        m(AnimStyle.LUNGE, "maelstrom_grip", "solar_tail_whirl");
+        m(AnimStyle.BURST, "venom_nova", "stinger_cataclysm", "kraken_collapse", "world_breaker", "eclipse_sovereign");
+        m(AnimStyle.FLARE, "echo_quake", "crystal_surge", "golden_dawn");
         // Mythics
         m(AnimStyle.DECREE, "dragonfire", "void_breath");
         m(AnimStyle.WHIP, "scorpion_sting", "nine_tail_sweep");

@@ -71,6 +71,7 @@ public final class QuestServer {
             case KeyActionPayload.WHISTLE -> Whistle.blow(p, a.arg() == 1);
             case KeyActionPayload.OPEN_DEX -> sendDex(p, true);
             case KeyActionPayload.CLAIM_DAILY -> { claimDaily(p, a.arg()); sendLog(p, false); }
+            case KeyActionPayload.RIDE_MOVE -> { if (p.getVehicle() instanceof MythlingEntity m) m.rideCast(p, a.arg()); }
             default -> { }
         }
     }
