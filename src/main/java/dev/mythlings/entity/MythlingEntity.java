@@ -594,7 +594,7 @@ public class MythlingEntity extends PathfinderMob {
                 bond.points(), recentlyHurt(), random.nextDouble());
         if (r == PickupRules.Result.OK) {
             setTarget(null); getNavigation().stop();
-            if (startRiding(player, true)) {
+            if (startRiding(player, true, true)) {
                 setYRot(player.yBodyRot);
                 player.sendOverlayMessage(Component.literal(PickupRules.message(r, species()) + " (right-click the ground to put it down)"));
                 playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 0.7f, 1.6f);
