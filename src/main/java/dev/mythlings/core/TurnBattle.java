@@ -37,8 +37,10 @@ public final class TurnBattle {
         /** Convenience: stats straight from the species table and level (no forms / boosts). */
         public static Fighter of(Species s, int level, boolean shiny, double hpFraction) {
             double max = Levels.scaled(s.hp(), level);
-            return new Fighter(s.displayName(), s.type(), level, max * hpFraction, max, Levels.scaled(s.attack(), level),
-                    Levels.scaled(s.defense(), level), (int) Math.max(1, Math.round(s.speed() * Levels.speedMult(level))), shiny, Learnset.moves(s, level));
+            Fighter f = new Fighter(s.displayName(), s.type(), level, max * hpFraction, max, Levels.scaled(s.attack(), level),
+                    Levels.scaled(s.defense(), level), (int) Math.max(1, Math.round(s.speed() * Levels.speedMult(level))), shiny, BattleMoves.forBattle(s, level));
+            f.cooldown.put(f.moves.get(f.moves.size() - 1).id(), BattleMoves.ULTRA_CHARGE_ROUNDS);     // the Ultra charges for a few rounds first
+            return f;
         }
 
         public int cooldownLeft(Ability a) { return cooldown.getOrDefault(a.id(), 0); }
@@ -74,7 +76,7 @@ public final class TurnBattle {
     public Fighter side(int i) { return i == 0 ? mine : foe; }
 
     /** Turns a move is unavailable after use. 20-tick moves can be spammed; 400-tick moves sit out 4 turns. */
-    public static int turnCooldown(Ability a) { return Math.max(0, Math.min(4, a.cooldownTicks() / 80)); }
+    public static int turnCooldown(Ability a) { return Math.max(0, Math.min(a.id().startsWith("ultra_") ? 6 : 4, a.cooldownTicks() / 80)); }
 
     /** Plays one round. {@code choice} is an index into mine.moves, RUN, or (when every move is cooling down) 0 for Struggle. */
     public List<Event> playRound(int choice) {

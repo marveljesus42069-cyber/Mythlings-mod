@@ -19,6 +19,11 @@ jobs:
         with: { gradle-version: '9.8.0' }
       - name: Build mod jar
         run: gradle assemble --no-daemon --stacktrace
+      - name: API probe
+        continue-on-error: true
+        run: |
+          J=$(find ~/.gradle/caches/fabric-loom -name 'minecraft-*.jar' | grep -v sources | head -3); echo "$J"
+          for j in $J; do for c in net.minecraft.client.gui.GuiGraphics net.minecraft.client.gui.GuiGraphicsExtractor net.minecraft.client.gui.screens.Screen net.minecraft.client.gui.components.AbstractWidget; do echo "== $c in $j"; javap -cp $j $c 2>&1 | grep -iE "fill|drawString|text\(|render|extract|pose|scale|translate|blit|class " | head -40; done; done
       - uses: actions/upload-artifact@v4
         with:
           name: mythlings-jar
