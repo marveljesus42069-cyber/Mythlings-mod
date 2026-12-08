@@ -199,6 +199,30 @@ public class MythlingEntity extends PathfinderMob {
             }
         }
         bossBar.setProgress(Math.max(0f, getHealth() / getMaxHealth()));
+        if (species().mythic()) mythicPhases();
+    }
+    private int bossPhase = 0, bossTicks = 0;
+    private void mythicPhases() {
+        ServerLevel sl = (ServerLevel) level();
+        boolean engaged = getTarget() != null || getLastHurtByMob() != null;
+        if (engaged) bossTicks++;
+        int ph = dev.mythlings.core.MythicBoss.phase(getHealth() / getMaxHealth());
+        if (ph > bossPhase) {
+            bossPhase = ph;
+            sl.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 3f, 0.8f);
+            addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 100, 3));
+            for (int i = 0; i < dev.mythlings.core.MythicBoss.ADDS_PER_PHASE; i++) {
+                var m = net.minecraft.world.entity.EntityType.ZOMBIE.create(sl, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+                if (m == null) continue;
+                m.setPos(getX() + random.nextInt(9) - 4, getY(), getZ() + random.nextInt(9) - 4);
+                sl.addFreshEntity(m);
+            }
+            bossBar.setName(Component.literal("§c" + species().displayName() + " — Phase " + (ph + 1) + "  Lv." + mythLevel()));
+        }
+        if (dev.mythlings.core.MythicBoss.enraged(bossTicks) && tickCount % 40 == 0) {
+            addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.STRENGTH, 60, 1));
+            bossBar.setColor(BossEvent.BossBarColor.RED);
+        }
     }
     private static BossEvent.BossBarColor bossColor(MythType t) {
         return switch (t) {
@@ -221,6 +245,10 @@ public class MythlingEntity extends PathfinderMob {
         if (s.legendary()) {
             if (essence != null) spawnAtLocation(level, new ItemStack(essence, LegendarySummons.REWARD_ESSENCE_MIN + random.nextInt(LegendarySummons.REWARD_ESSENCE_MAX - LegendarySummons.REWARD_ESSENCE_MIN + 1)));
             spawnAtLocation(level, new ItemStack(dev.mythlings.item.ModItems.MYTHLITE_INGOT, LegendarySummons.REWARD_MYTHLITE_MIN + random.nextInt(LegendarySummons.REWARD_MYTHLITE_MAX - LegendarySummons.REWARD_MYTHLITE_MIN + 1)));
+            if (s.mythic()) {
+                spawnAtLocation(level, new ItemStack(dev.mythlings.item.ModItems.MEGA_CORE, dev.mythlings.core.MythicBoss.megaCores(s)));
+                spawnAtLocation(level, new ItemStack(dev.mythlings.item.ModItems.MAX_CRYSTAL, dev.mythlings.core.MythicBoss.maxCrystals(s)));
+            }
             if (random.nextDouble() < LegendarySummons.REWARD_SIGIL_CHANCE)
                 spawnAtLocation(level, new ItemStack(dev.mythlings.item.ModItems.SIGILS.get(LegendarySummons.nextInChain(s.id()))));
         } else if (essence != null && recentlyHit && random.nextDouble() < LegendarySummons.essenceChance(s.rarity())) {
