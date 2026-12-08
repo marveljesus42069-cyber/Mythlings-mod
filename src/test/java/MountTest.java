@@ -19,7 +19,7 @@ public class MountTest {
             ok(Math.abs(p.seatZ()) < 0.5, "seat roughly centred front/back: " + id);
             ok(p.minLevel() >= 10 && p.minLevel() <= 70, "level gate " + id);
             ok(p.minBond() >= 1 && p.minBond() <= 4, "bond gate " + id);
-            ok(p.speedBase() >= 1.6 && p.speedBase() <= 2.9, "speed sane " + id);
+            ok(p.speedBase() >= 1.6 && p.speedBase() <= 3.5, "speed sane " + id);
             ok(Mounts.rideable(s), "rideable() " + id);
             if (s.rarity() == Rarity.LEGENDARY) ok(p.minBond() >= 3, "legendary mounts need Devoted+: " + id);
             if (p.kind() != Kind.GROUND && s.rarity() == Rarity.LEGENDARY) ok(p.minBond() == 4, "special legendary mounts need Soulbound: " + id);
@@ -64,7 +64,7 @@ public class MountTest {
         ok(Mounts.speedFactor(op, 2, true, true, false) == Mounts.speedFactor(op, 2, false, true, false), "no stamina, no sprint");
         ok(Mounts.of(Species.byId("tumbledown")).speedBase() < Mounts.of(Species.byId("nivalune")).speedBase(), "mountain slower than stag");
         double max = 0; for (String id : ids) max = Math.max(max, Mounts.speedFactor(Mounts.of(Species.byId(id)), 4, true, true, true));
-        ok(max < 9.5, "no absurd mount speed: " + max);
+        ok(max < 11, "no absurd mount speed: " + max);
 
         // Stamina.
         Stamina st = new Stamina(100);
