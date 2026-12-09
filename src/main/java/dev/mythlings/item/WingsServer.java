@@ -68,10 +68,12 @@ public final class WingsServer {
             Vec3 look = p.getLookAngle();
             p.setDeltaMovement(look.scale(od)); p.hurtMarked = true; p.fallDistance = 0;
             jets(osl, p, look, od, into);
-            if (into % 20 == 0) p.sendOverlayMessage(Component.literal("OVERDRIVE  " + (Wings.OVERDRIVE_TICKS - into + 19) / 20 + "s").withStyle(net.minecraft.ChatFormatting.AQUA));
+            if (into % 4 == 0) p.sendOverlayMessage(Component.literal("OVERDRIVE " + Wings.meter(into) + " " + (Wings.OVERDRIVE_TICKS - into + 19) / 20 + "s").withStyle(net.minecraft.ChatFormatting.AQUA));
             LAST.put(p.getUUID(), p.position());
             return;
         }
+        if (into > Wings.OVERDRIVE_TICKS && into < Wings.OVERDRIVE_COOLDOWN_TICKS && into % 10 == 0)
+            p.sendOverlayMessage(Component.literal("Overdrive " + Wings.meter(into)).withStyle(net.minecraft.ChatFormatting.DARK_AQUA));
         if (into == Wings.OVERDRIVE_TICKS) p.sendOverlayMessage(Component.literal("Overdrive spent. Recharging...").withStyle(net.minecraft.ChatFormatting.GRAY));
         if (into == Wings.OVERDRIVE_COOLDOWN_TICKS) {
             p.sendOverlayMessage(Component.literal("Overdrive READY").withStyle(net.minecraft.ChatFormatting.GREEN, net.minecraft.ChatFormatting.BOLD));

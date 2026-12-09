@@ -38,4 +38,14 @@ public final class Wings {
     public static int cooldownLeft(int sinceActivation) { return Math.max(0, OVERDRIVE_COOLDOWN_TICKS - Math.max(0, sinceActivation)); }
 
     private Wings() {}
+
+    /** 10-cell boost meter: draining during Overdrive, refilling while it recharges, full when ready. */
+    public static String meter(int into) {
+        double f;
+        if (into < 0 || into >= OVERDRIVE_COOLDOWN_TICKS) f = 1.0;
+        else if (into < OVERDRIVE_TICKS) f = 1.0 - (double) into / OVERDRIVE_TICKS;
+        else f = (double) (into - OVERDRIVE_TICKS) / (OVERDRIVE_COOLDOWN_TICKS - OVERDRIVE_TICKS);
+        int n = (int) Math.round(f * 10);
+        return "\u2590" + "\u2588".repeat(n) + "\u2591".repeat(10 - n) + "\u258C";
+    }
 }
