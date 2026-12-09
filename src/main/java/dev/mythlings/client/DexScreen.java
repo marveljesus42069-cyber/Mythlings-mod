@@ -23,6 +23,7 @@ public class DexScreen extends Screen {
     private static final int PER_PAGE = 8;
     private MythType type;   // null = overview
     private int page;
+    private boolean hall;   // Mythic Hall page
 
     public DexScreen() { super(Component.literal("Listener's Journal")); }
     public void refresh() { rebuildWidgets(); }
@@ -41,7 +42,27 @@ public class DexScreen extends Screen {
         label(left, y, w, Component.literal("Listener's Journal").withStyle(ChatFormatting.BOLD).append(
                 Component.literal("   " + caught.size() + "/" + Species.all().size() + " (" + Dex.overallPercent(caught) + "%)   shinies: " + shiny.size()).withStyle(ChatFormatting.GRAY)));
         y += 18;
+        if (hall) {
+            String[][] lore = {
+                {"drakon", "Wyrm of the ember sky. Its wings fan the air into firestorms; mounted, it is the fastest flier alive."},
+                {"nerox", "Tide leviathan of the deep trenches. Crushes ships and armour alike; carries riders through any ocean."},
+                {"vorthrax", "Colossal shade-beast of the void. Too vast to ride, it ends the stoutest fortress in a breath."},
+                {"amaterasu", "Nine-tailed dawn goddess. Her light mends allies and her eclipse flare scorches the sky."}};
+            for (String[] l : lore) {
+                Species sp = Species.byId(l[0]); if (sp == null) continue;
+                boolean got = caught.contains(sp.id());
+                label(left, y, w, Component.literal(sp.displayName() + "  " + cap(sp.type().name()) + "  HP " + sp.hp() + "  ATK " + sp.attack() + "  DEF " + sp.defense() + "  SPD " + sp.speed()
+                        + (got ? "  \u2713 caught" : "")).withStyle(ChatFormatting.GOLD));
+                label(left, y + 12, w, Component.literal(l[1]).withStyle(ChatFormatting.GRAY));
+                label(left, y + 24, w, Component.literal("Forms: Mega (mega_core)  MAX (max_crystal)   Relic: " + l[0] + "_relic").withStyle(ChatFormatting.DARK_AQUA));
+                y += 42;
+            }
+            addRenderableWidget(Button.builder(Component.literal("Back"), b -> { hall = false; rebuildWidgets(); }).bounds(cx - 40, y + 6, 80, 16).build());
+            return;
+        }
         if (type == null) {
+            addRenderableWidget(Button.builder(Component.literal("\u2726 Mythic Hall"), b -> { hall = true; rebuildWidgets(); }).bounds(left, y, w, 16).build());
+            y += 18;
             for (Dex.TypeProgress tp : Dex.byType(caught, shiny)) {
                 MythType t = tp.type();
                 addRenderableWidget(Button.builder(Component.literal(cap(t.name()) + "   " + tp.caught() + "/" + tp.total() + "  " + tp.percent() + "%  " + Dex.bar(tp.percent(), 10)

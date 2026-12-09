@@ -592,6 +592,7 @@ public class MythlingEntity extends PathfinderMob {
         double a = Math.toRadians(player.getYRot());
         snapTo(player.getX() - Math.sin(a) * 1.6, player.getY(), player.getZ() + Math.cos(a) * 1.6, player.getYRot(), 0f);
         player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + " came running!"));
+        playSound(species().mythic() ? SoundEvents.LIGHTNING_BOLT_THUNDER : SoundEvents.ENDERMAN_TELEPORT, species().mythic() ? 1.5f : 0.8f, 1.2f);   // arrival from any distance
         return true;
     }
 
