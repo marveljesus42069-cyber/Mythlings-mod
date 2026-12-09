@@ -131,7 +131,7 @@ public final class WingsServer {
                 Vec3 at = nozzle.add(back.scale(i * 0.55));
                 sl.sendParticles(JET, at.x, at.y, at.z, 1, 0.07, 0.07, 0.07, 0);
                 if (i < 3) sl.sendParticles(CORE, at.x, at.y, at.z, 1, 0.02, 0.02, 0.02, 0);
-                if (i % 2 == 0) sl.sendParticles(ParticleTypes.FLAME, at.x, at.y, at.z, 1, 0.05, 0.05, 0.05, 0.02);
+                if (i % 2 == 0) sl.sendParticles(p.isShiftKeyDown() ? ParticleTypes.SOUL_FIRE_FLAME : ParticleTypes.FLAME, at.x, at.y, at.z, 1, 0.05, 0.05, 0.05, 0.02);
             }
             sl.sendParticles(ParticleTypes.ELECTRIC_SPARK, nozzle.x, nozzle.y, nozzle.z, 2, 0.2, 0.2, 0.2, 0.3);
             sl.sendParticles(ParticleTypes.LARGE_SMOKE, nozzle.x + back.x * 3, nozzle.y + back.y * 3, nozzle.z + back.z * 3, 1, 0.1, 0.1, 0.1, 0.01);

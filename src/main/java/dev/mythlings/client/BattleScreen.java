@@ -80,7 +80,22 @@ public class BattleScreen extends Screen {
             lastHp[i] = now[i];
         }
         if (ultra) { flash = 16; shake = 14; }
+        if (v.message() != null && !v.message().isEmpty() && !v.message().equals(lastMessage)) { log.add(v.message()); while (log.size() > 40) log.remove(0); }
         lastMessage = v.message();
+    }
+    private final java.util.List<String> log = new java.util.ArrayList<>();
+    /** Battle log: the last lines of what happened, drawn in the left margin when there is room. */
+    private void drawLog(GuiGraphicsExtractor g) {
+        int w = Math.min(170, (this.width - 330) / 2);
+        if (w < 90) return;
+        int n = Math.min(log.size(), 12), y0 = 8;
+        g.fill(4, y0 - 3, 4 + w, y0 + 11 * 12 + 4, 0x90000008);
+        g.text(this.font, "BATTLE LOG", 8, y0, 0xFFFFD866);
+        for (int i = 0; i < n; i++) {
+            String t = log.get(log.size() - n + i);
+            while (this.font.width(t) > w - 8 && t.length() > 4) t = t.substring(0, t.length() - 4) + "..";
+            g.text(this.font, t, 8, y0 + 11 + i * 11, i == n - 1 ? 0xFFFFFFFF : 0xFF9A9AB4);
+        }
     }
 
     private int[] center(int slot, TeamView v) {
@@ -267,6 +282,7 @@ public class BattleScreen extends Screen {
             g.fill(px, my0, px + pw, my0 + 22, 0xD0000008); g.fill(px, my0, px + pw, my0 + 1, 0xFF3A3A58);
             g.text(this.font, v.message(), px + 6, my0 + 7, 0xFFFFFFFF);
         }
+        drawLog(g);
         super.extractRenderState(g, mx, my, partial);                                              // the buttons
         for (Spark s : sparks) {                                                                    // particles on top
             int a = (int) (255f * s.life / s.max), x = (int) s.x, y = (int) s.y;
