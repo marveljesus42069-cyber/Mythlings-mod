@@ -212,7 +212,10 @@ public class MythlingEntity extends PathfinderMob {
             sl.playSound(null, blockPosition(), net.minecraft.sounds.SoundEvents.ENDER_DRAGON_GROWL, net.minecraft.sounds.SoundSource.HOSTILE, 3f, 0.8f);
             addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.RESISTANCE, 100, 3));
             for (int i = 0; i < dev.mythlings.core.MythicBoss.ADDS_PER_PHASE; i++) {
-                var m = net.minecraft.world.entity.EntityType.ZOMBIE.create(sl, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+                Species addSp = null;
+                for (Species c : Species.all()) if (!c.legendary() && c.type() == species().type()) { if (addSp == null || random.nextInt(4) == 0) addSp = c; }
+                var addType = addSp == null ? null : dev.mythlings.Mythlings.SPECIES_TYPES.get(addSp.id());
+                MythlingEntity m = addType == null ? null : addType.create(sl, net.minecraft.world.entity.EntitySpawnReason.EVENT);
                 if (m == null) continue;
                 m.setPos(getX() + random.nextInt(9) - 4, getY(), getZ() + random.nextInt(9) - 4);
                 sl.addFreshEntity(m);
