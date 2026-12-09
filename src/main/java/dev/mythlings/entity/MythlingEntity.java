@@ -820,6 +820,20 @@ public class MythlingEntity extends PathfinderMob {
     }
 
     /** Server only: the rider casts move {@code idx} (0..4 regular, 5 = Ultra) from the saddle at whatever they are looking at. */
+    /** One action-bar line: the six ride keys with their move and cooldown (ready moves show a dot). */
+    public String moveHud() {
+        String[] keys = {"Z", "X", "C", "V", "B", "N"};
+        java.util.List<Ability> kit = dev.mythlings.core.BattleMoves.forBattle(species(), mythLevel());
+        Form form = activeForm();
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < kit.size() && i < keys.length; i++) {
+            Ability a = kit.get(i); if (form != null) a = dev.mythlings.core.FormMoves.boost(a, form.kind());
+            int cd = cooldownLeft(a.id());
+            if (i > 0) sb.append("  ");
+            sb.append('[').append(keys[i]).append("] ").append(a.name()).append(cd > 0 ? " " + (cd + 19) / 20 + "s" : " \u25CF");
+        }
+        return sb.toString();
+    }
     public void rideCast(Player rider, int idx) {
         if (!(level() instanceof ServerLevel server) || !(rider instanceof ServerPlayer sp) || getControllingPassenger() != rider || pendingAbility != null || inTurnBattle) return;
         java.util.List<Ability> kit = dev.mythlings.core.BattleMoves.forBattle(species(), mythLevel());

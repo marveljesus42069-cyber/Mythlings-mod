@@ -90,6 +90,7 @@ public final class BattleServer {
         List<TurnBattle.Fighter> field = new ArrayList<>();
         for (MythlingEntity a : b.allies) if (a != null) field.add(fighter(a));
         b.tb = new TeamBattle(field, buildBench(p), fighter(foe), new Random(), (tier, f, r) -> rollCatch(b, tier, f, r));
+        b.tb.weather = dev.mythlings.core.BattleField.of(foe.level().isRaining(), foe.level().isThundering());
         BY_PLAYER.put(p.getUUID(), b);
         for (MythlingEntity m : b.allies) if (m != null) { m.setInBattle(true); m.setTarget(null); m.getNavigation().stop(); }
         foe.setInBattle(true); foe.setTarget(null); foe.getNavigation().stop();

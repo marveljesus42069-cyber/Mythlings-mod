@@ -33,6 +33,7 @@ public final class TeamBattle {
     public final TurnBattle.Fighter[] field = new TurnBattle.Fighter[SLOTS];   // null = empty slot
     public final List<TurnBattle.Fighter> bench;
     public final TurnBattle.Fighter foe;
+    public BattleField.Weather weather = BattleField.Weather.CLEAR;
     private final Random rnd;
     private final CatchRoller roller;
     private int round = 0;
@@ -188,6 +189,8 @@ public final class TeamBattle {
         boolean crit = rnd.nextDouble() < TurnBattle.CRIT;
         int atk = (int) Math.round(me.attack * (me.has(TurnBattle.Status.WEAK) ? 0.75 : 1.0));
         double dmg = DamageCalc.damage(a.power(), atk, other.defense, mult, me.shiny, crit);
+        dmg *= BattleField.weatherMult(weather, a.type()) * BattleField.comboMult(other.has(TurnBattle.Status.POISON), other.has(TurnBattle.Status.WEAK), other.has(TurnBattle.Status.BLIND), other.has(TurnBattle.Status.SLOW));
+        if (me != foe) for (TurnBattle.Fighter pal : field) if (pal != null && pal != me && pal.alive() && pal.type == me.type) { dmg *= 1.1; break; }   // double-battle synergy
         if (dmg > 0 && other.has(TurnBattle.Status.GUARD)) dmg = Math.max(1.0, dmg * 0.5);
         other.hp = Math.max(0, other.hp - dmg);
         StringBuilder t = new StringBuilder(me.name + " used " + a.name() + "! " + (other == foe ? "" : other.name + " took ") + Math.round(dmg) + " damage.");

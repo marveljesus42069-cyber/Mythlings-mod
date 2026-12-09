@@ -159,6 +159,8 @@ public final class RideController {
         if (m.tickCount % 4 == 0 && dev.mythlings.core.StaminaBar.show(sf, phase.airborne(), notFullTicks))
             p.sendOverlayMessage(Component.literal(dev.mythlings.core.StaminaBar.bar(sf) + "  " + dev.mythlings.core.StaminaBar.label(sf, pr.flies()))
                     .withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(dev.mythlings.core.StaminaBar.rgb(sf))));
+        if (m.tickCount % 4 == 2 && m.species().mythic())
+            p.sendOverlayMessage(Component.literal(m.moveHud()).withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(0xFFD866)));
         if (m.tickCount % 20 == 0) dev.mythlings.world.QuestServer.record(p, dev.mythlings.core.DailyQuests.Event.RIDE_SECONDS, "", 1);
         m.setRideData(RidePhase.pack(phase, sprinting, bl));
 

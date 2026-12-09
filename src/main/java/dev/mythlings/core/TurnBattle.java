@@ -66,6 +66,7 @@ public final class TurnBattle {
 
     public final Fighter mine, foe;
     private final Random rnd;
+    public BattleField.Weather weather = BattleField.Weather.CLEAR;
     private int round = 0;
     private Outcome outcome = Outcome.ONGOING;
 
@@ -156,6 +157,7 @@ public final class TurnBattle {
                 boolean crit = rnd.nextDouble() < CRIT;
                 int atk = (int) Math.round(me.attack * (me.has(Status.WEAK) ? 0.75 : 1.0));
                 double dmg = DamageCalc.damage(a.power(), atk, other.defense, mult, me.shiny, crit);
+                dmg *= BattleField.weatherMult(weather, a.type()) * BattleField.comboMult(other.has(Status.POISON), other.has(Status.WEAK), other.has(Status.BLIND), other.has(Status.SLOW));
                 if (dmg > 0 && other.has(Status.GUARD)) dmg = Math.max(1.0, dmg * 0.5);
                 other.hp = Math.max(0, other.hp - dmg);
                 StringBuilder t = new StringBuilder(me.name + " used " + a.name() + "! " + Math.round(dmg) + " damage.");
