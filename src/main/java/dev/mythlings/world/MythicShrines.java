@@ -1,0 +1,68 @@
+package dev.mythlings.world;
+
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.ChestBlockEntity;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+import java.util.HashSet;
+import java.util.Set;
+
+/**
+ * Mythic shrines: rare stone altars on the surface that hold a Mythic Relic in a chest. Placed lazily near players in already-loaded chunks;
+ * a chunk gets a shrine only when its position hash says so (about 1 in 600), so the layout is the same on every run and an already-built
+ * altar (gilded blackstone centre) is never rebuilt or refilled.
+ */
+public final class MythicShrines {
+    private MythicShrines() {}
+    private static final Set<Long> DONE = new HashSet<>();
+    private static final String[] SPECIES = dev.mythlings.core.ShrineRule.SPECIES;
+
+    public static int shrineFor(int cx, int cz) { return dev.mythlings.core.ShrineRule.shrineFor(cx, cz); }
+
+    public static void register() {
+        ServerTickEvents.END_SERVER_TICK.register(server -> {
+            if (server.getTickCount() % 100 != 0) return;
+            for (ServerPlayer p : server.getPlayerList().getPlayers()) {
+                if (!(p.level() instanceof ServerLevel level) || level != server.overworld()) continue;
+                int pcx = p.blockPosition().getX() >> 4, pcz = p.blockPosition().getZ() >> 4;
+                for (int dx = -5; dx <= 5; dx++) for (int dz = -5; dz <= 5; dz++) {
+                    int cx = pcx + dx, cz = pcz + dz;
+                    int which = shrineFor(cx, cz);
+                    if (which < 0 || !level.hasChunk(cx, cz)) continue;
+                    if (!DONE.add(((long) cx << 32) ^ (cz & 0xFFFFFFFFL))) continue;
+                    build(level, cx * 16 + 8, cz * 16 + 8, SPECIES[which]);
+                }
+            }
+        });
+    }
+
+    private static void build(ServerLevel level, int x, int z, String species) {
+        int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, x, z);
+        BlockPos c = new BlockPos(x, y, z);
+        if (!level.getFluidState(c.below()).isEmpty() || !level.getFluidState(c).isEmpty()) return;      // not in water
+        if (level.getBlockState(c.below()).is(Blocks.GILDED_BLACKSTONE)) return;                      // already built
+        for (int dx = -3; dx <= 3; dx++) for (int dz = -3; dz <= 3; dz++) {
+            for (int dy = 1; dy <= 6; dy++) level.setBlock(c.offset(dx, dy - 1, dz), Blocks.AIR.defaultBlockState(), 2 | 16 | 32);
+            boolean edge = Math.abs(dx) == 3 || Math.abs(dz) == 3;
+            level.setBlock(c.offset(dx, -1, dz), (edge ? Blocks.CHISELED_STONE_BRICKS : Blocks.POLISHED_BLACKSTONE_BRICKS).defaultBlockState(), 2 | 16 | 32);
+        }
+        for (int dx = -3; dx <= 3; dx += 6) for (int dz = -3; dz <= 3; dz += 6) for (int dy = 0; dy < 4; dy++)
+            level.setBlock(c.offset(dx, dy, dz), (dy == 3 ? Blocks.SOUL_LANTERN : Blocks.POLISHED_BLACKSTONE_BRICK_WALL).defaultBlockState(), 2 | 16 | 32);
+        level.setBlock(c.below(), Blocks.GILDED_BLACKSTONE.defaultBlockState(), 2 | 16 | 32);
+        level.setBlock(c, Blocks.CHEST.defaultBlockState(), 2 | 16 | 32);
+        if (level.getBlockEntity(c) instanceof ChestBlockEntity chest) {
+            var item = BuiltInRegistries.ITEM.getValue(Identifier.fromNamespaceAndPath("mythlings", species + "_relic"));
+            chest.setItem(13, new ItemStack(item));
+            chest.setItem(11, new ItemStack(net.minecraft.world.item.Items.DIAMOND, 8));
+            chest.setItem(15, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE, 1));
+            chest.setChanged();
+        }
+    }
+}

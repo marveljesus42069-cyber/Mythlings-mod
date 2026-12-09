@@ -103,6 +103,7 @@ public class Mythlings implements ModInitializer {
         dev.mythlings.world.Pickup.register();   // put a carried Mythling down (right-click ground / sneak-click)
         dev.mythlings.world.QuestServer.register();   // quest log, daily quests, trainer, market, journal data, hotkey actions
         dev.mythlings.world.CharacterNpcs.register();   // named people of the new structures: stories, guides, gifts, lore milestones
+        dev.mythlings.world.MythicShrines.register();
         dev.mythlings.item.WingsServer.register();   // Mythlite Wings: 50 blocks/second boost + trail
         dev.mythlings.world.StructureGuarantee.register();   // >= 6 of every structure type per world (seed-planned, pasted near players)
 
