@@ -64,5 +64,19 @@ public final class MythicShrines {
             chest.setItem(15, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE, 1));
             chest.setChanged();
         }
+        // Guardians: three wild Mythlings of the Mythic's own type stand watch (a trial before the relic).
+        var mythic = dev.mythlings.core.Species.byId(species);
+        if (mythic != null) {
+            java.util.List<dev.mythlings.core.Species> pool = new java.util.ArrayList<>();
+            for (var cand : dev.mythlings.core.Species.all()) if (cand.type() == mythic.type() && !cand.legendary()) pool.add(cand);
+            for (int i = 0; i < 3 && !pool.isEmpty(); i++) {
+                var sp = pool.get(level.getRandom().nextInt(pool.size()));
+                var type = dev.mythlings.Mythlings.SPECIES_TYPES.get(sp.id());
+                var m = type == null ? null : type.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+                if (m == null) continue;
+                m.setPos(c.getX() + 0.5 + (i - 1) * 2.0, c.getY() + 1, c.getZ() + 3.5);
+                level.addFreshEntity(m);
+            }
+        }
     }
 }
