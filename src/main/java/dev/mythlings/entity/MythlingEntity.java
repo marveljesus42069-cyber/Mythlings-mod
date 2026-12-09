@@ -1038,6 +1038,13 @@ public class MythlingEntity extends PathfinderMob {
             dev.mythlings.world.AttackFx.cosmetic(dev.mythlings.core.FxEvent.FORM_MAX, this);
             playSound(SoundEvents.ENDER_DRAGON_GROWL, 1.0f, 0.8f);
         }
+        if (species().mythic()) {   // Mythic ceremony: rising chord, thunder, then the roar
+            float base = f.kind() == FormKind.MEGA ? 1.0f : 0.6f;
+            playSound(SoundEvents.AMETHYST_BLOCK_RESONATE, 2.0f, base);
+            playSound(SoundEvents.END_PORTAL_SPAWN, 0.6f, base + 0.4f);
+            playSound(SoundEvents.LIGHTNING_BOLT_THUNDER, 2.5f, 0.7f);
+            addEffect(new net.minecraft.world.effect.MobEffectInstance(net.minecraft.world.effect.MobEffects.GLOWING, 60, 0));
+        }
     }
 
     @Override
