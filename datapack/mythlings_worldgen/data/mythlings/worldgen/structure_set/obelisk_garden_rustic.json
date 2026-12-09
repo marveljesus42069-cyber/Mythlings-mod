@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:obelisk_garden_rustic",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 52,
+  "separation": 22,
+  "salt": 2145
+ }
+}

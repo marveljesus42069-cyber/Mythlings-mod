@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:lighthouse_rustic",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 62,
+  "separation": 27,
+  "salt": 2165
+ }
+}

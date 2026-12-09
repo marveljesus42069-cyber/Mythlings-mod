@@ -1,14 +1,14 @@
 {
-  "structures": [
-    {
-      "structure": "mythlings:shrine_forge",
-      "weight": 1
-    }
-  ],
-  "placement": {
-    "type": "minecraft:random_spread",
-    "spacing": 9,
-    "separation": 3,
-    "salt": 2107
+ "structures": [
+  {
+   "structure": "mythlings:shrine_forge",
+   "weight": 1
   }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 8,
+  "separation": 4,
+  "salt": 2107
+ }
 }

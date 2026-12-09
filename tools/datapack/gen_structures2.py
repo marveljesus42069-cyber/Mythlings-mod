@@ -35,7 +35,13 @@ for pack in OUT:
     for t, mem in TAGS.items(): w(os.path.join(pack, "data", "mythlings", "tags", "worldgen", "biome", "has_structure", t + ".json"), {"replace": False, "values": sorted(mem)})
     for sid, build in S2.BUILDERS.items():
         tag, spread, sep, salt = PLACE[sid]
-        os.makedirs(rd(pack, "structure"), exist_ok=True); build().save(rd(pack, "structure", sid + ".nbt"))
+        os.makedirs(rd(pack, "structure"), exist_ok=True); gg = build()
+        for k, v in list(gg.cells.items()):   # FLIPSTAIRS: these builders used `facing` as the low side; Minecraft means the full-block side
+            if "_stairs[facing=" in v:
+                for a, b in (("north", "south"), ("south", "north"), ("east", "west"), ("west", "east")):
+                    if "facing=" + a + "," in v or v.endswith("facing=" + a + "]"): gg.cells[k] = v.replace("facing=" + a, "facing=@" + b, 1); break
+                gg.cells[k] = gg.cells[k].replace("@", "")
+        gg.save(rd(pack, "structure", sid + ".nbt"))
         w(rd(pack, "worldgen", "template_pool", sid + ".json"), {"fallback": "minecraft:empty", "elements": [
             {"weight": 1, "element": {"element_type": "minecraft:single_pool_element", "location": "mythlings:" + sid, "processors": "minecraft:empty", "projection": "rigid"}}]})
         w(rd(pack, "worldgen", "structure", sid + ".json"), {"type": "minecraft:jigsaw", "biomes": "#mythlings:has_structure/" + tag, "step": "surface_structures", "spawn_overrides": {},

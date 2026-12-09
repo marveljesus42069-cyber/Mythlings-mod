@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:stone_circle_frost",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 56,
+  "separation": 24,
+  "salt": 2123
+ }
+}

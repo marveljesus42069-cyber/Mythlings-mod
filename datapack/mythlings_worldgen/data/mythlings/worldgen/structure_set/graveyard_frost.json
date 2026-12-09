@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:graveyard_frost",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 58,
+  "separation": 25,
+  "salt": 2183
+ }
+}

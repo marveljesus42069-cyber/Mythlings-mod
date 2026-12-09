@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:gateway_keep",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 62,
+  "separation": 27,
+  "salt": 2141
+ }
+}

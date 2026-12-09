@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:lighthouse_overgrown",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 70,
+  "separation": 31,
+  "salt": 2169
+ }
+}

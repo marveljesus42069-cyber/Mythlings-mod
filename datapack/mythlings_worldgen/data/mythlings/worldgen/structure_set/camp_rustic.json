@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:camp_rustic",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 42,
+  "separation": 17,
+  "salt": 2155
+ }
+}

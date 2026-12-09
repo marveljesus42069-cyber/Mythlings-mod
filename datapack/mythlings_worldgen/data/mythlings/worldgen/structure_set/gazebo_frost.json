@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:gazebo_frost",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 54,
+  "separation": 23,
+  "salt": 2138
+ }
+}

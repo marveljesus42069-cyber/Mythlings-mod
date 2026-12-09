@@ -137,7 +137,7 @@ for sid in S.BUILDERS:
     ok(not oob, f"{sid}: all blocks inside size")
 for p in files(os.path.join(DP, "mythlings", "worldgen", "structure"), ".json"):
     j = jl(p); ok(j["biomes"].startswith("#mythlings:has_structure/"), f"{os.path.basename(p)}: biome tag")
-    ok(j["start_height"]["absolute"] == -S.FOUND, f"{os.path.basename(p)}: sunk by foundation")
+    ok(j["start_height"]["absolute"] == -(10 if os.path.basename(p).startswith("mythling_citadel") else S.FOUND), f"{os.path.basename(p)}: sunk by foundation")
 
 # 5. mod coupling: legendary sites in Java must match the datapack (structure ids + altar blocks)
 java = open(os.path.join(ROOT, "src/main/java/dev/mythlings/core/LegendarySites.java")).read()

@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:bell_tower_overgrown",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 66,
+  "separation": 29,
+  "salt": 2174
+ }
+}

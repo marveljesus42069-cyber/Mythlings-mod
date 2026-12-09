@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:camp_dune",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 46,
+  "separation": 19,
+  "salt": 2157
+ }
+}

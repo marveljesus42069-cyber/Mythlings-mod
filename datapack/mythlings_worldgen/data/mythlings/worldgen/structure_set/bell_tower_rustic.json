@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:bell_tower_rustic",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 58,
+  "separation": 25,
+  "salt": 2170
+ }
+}

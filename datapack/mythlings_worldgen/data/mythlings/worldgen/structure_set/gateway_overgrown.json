@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:gateway_overgrown",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 68,
+  "separation": 30,
+  "salt": 2144
+ }
+}

@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:well_plaza_dune",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 50,
+  "separation": 21,
+  "salt": 2127
+ }
+}

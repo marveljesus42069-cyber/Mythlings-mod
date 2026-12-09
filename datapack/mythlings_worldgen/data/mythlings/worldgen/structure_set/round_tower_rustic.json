@@ -1,0 +1,14 @@
+{
+ "structures": [
+  {
+   "structure": "mythlings:round_tower_rustic",
+   "weight": 1
+  }
+ ],
+ "placement": {
+  "type": "minecraft:random_spread",
+  "spacing": 54,
+  "separation": 23,
+  "salt": 2105
+ }
+}
