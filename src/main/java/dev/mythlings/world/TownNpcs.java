@@ -37,7 +37,7 @@ import java.util.Set;
  */
 public final class TownNpcs {
     private TownNpcs() {}
-    public static final String HEALER = "mythlings_healer", LOREKEEPER = "mythlings_lorekeeper", QUESTMASTER = "mythlings_questmaster", FOLK = "mythlings_townsfolk", MARKET = "mythlings_market", TRAINER = "mythlings_trainer";
+    public static final String HEALER = "mythlings_healer", LOREKEEPER = "mythlings_lorekeeper", QUESTMASTER = "mythlings_questmaster", FOLK = "mythlings_townsfolk", FORGE = "mythlings_forge", STABLER = "mythlings_stabler", MARKET = "mythlings_market", TRAINER = "mythlings_trainer";
     private static final String HEARD = "mythlings_tale/";
     private static final float FULL = 100000f;   // same sentinel as the Revive Feather: SealedOrbItem clamps to the real max HP on release
 
@@ -46,7 +46,7 @@ public final class TownNpcs {
             if (hand != InteractionHand.MAIN_HAND || !"villager".equals(BuiltInRegistries.ENTITY_TYPE.getKey(entity.getType()).getPath())) return InteractionResult.PASS;
             Set<String> tags = entity.entityTags();
             String role = tags.contains(HEALER) ? HEALER : tags.contains(LOREKEEPER) ? LOREKEEPER : tags.contains(QUESTMASTER) ? QUESTMASTER
-                    : tags.contains(MARKET) ? MARKET : tags.contains(TRAINER) ? TRAINER : tags.contains(FOLK) ? FOLK : null;
+                    : tags.contains(FORGE) ? FORGE : tags.contains(STABLER) ? STABLER : tags.contains(MARKET) ? MARKET : tags.contains(TRAINER) ? TRAINER : tags.contains(FOLK) ? FOLK : null;
             if (role == null) return InteractionResult.PASS;
             // Without editing the town's structure files, a third of the tagged townsfolk work the market stalls and another third are trainers
             // (stable per villager). A datapack that tags villagers mythlings_market / mythlings_trainer gets those roles directly.
@@ -56,12 +56,54 @@ public final class TownNpcs {
                 case HEALER -> heal(sp, entity);
                 case LOREKEEPER -> lore(sp, entity);
                 case QUESTMASTER -> quests(sp);
+                case FORGE -> forge(sp);
+                case STABLER -> stabler(sp);
                 case MARKET -> QuestServer.marketTalk(sp, sp.getMainHandItem());
                 case TRAINER -> QuestServer.trainerTalk(sp);
                 default -> sp.sendSystemMessage(Component.literal("<Townsperson> ").withStyle(ChatFormatting.GRAY).append(Component.literal(TownLore.rumour(level.getRandom().nextInt(10_000))).withStyle(ChatFormatting.WHITE)));
             }
             return InteractionResult.SUCCESS;
         });
+    }
+
+    // ------------------------------------------------------------------ Relic Forge + Mount Stable (Mythic outposts)
+    private static int countItem(ServerPlayer p, Item it) { int n = 0; var inv = p.getInventory(); for (int i = 0; i < inv.getContainerSize(); i++) if (inv.getItem(i).is(it)) n += inv.getItem(i).getCount(); return n; }
+    private static void takeItem(ServerPlayer p, Item it, int n) {
+        var inv = p.getInventory();
+        for (int i = 0; i < inv.getContainerSize() && n > 0; i++) { ItemStack s = inv.getItem(i); if (s.is(it)) { int t = Math.min(n, s.getCount()); s.shrink(t); n -= t; } }
+    }
+    /** Hold a gate item (dragon head, conduit, nether star, totem) and carry 4 Mythlite Ingots + 4 Legendary Essence: the smith forges that Mythic's Relic. */
+    private static void forge(ServerPlayer p) {
+        Item essence = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("mythlings", "legendary_essence"));
+        ItemStack held = p.getMainHandItem();
+        String heldId = BuiltInRegistries.ITEM.getKey(held.getItem()).toString();
+        for (var r : dev.mythlings.core.MythicRelics.all()) {
+            if (!r.gate().equals(heldId)) continue;
+            if (countItem(p, ModItems.MYTHLITE_INGOT) < 4 || countItem(p, essence) < 4) {
+                p.sendSystemMessage(Component.literal("<Relic Smith> ").withStyle(ChatFormatting.GOLD).append(Component.literal("That gate item will do. Bring 4 Mythlite Ingots and 4 Legendary Essence too.").withStyle(ChatFormatting.GRAY)));
+                return;
+            }
+            held.shrink(1); takeItem(p, ModItems.MYTHLITE_INGOT, 4); takeItem(p, essence, 4);
+            Item relic = BuiltInRegistries.ITEM.getValue(net.minecraft.resources.Identifier.fromNamespaceAndPath("mythlings", r.itemId()));
+            if (!p.getInventory().add(new ItemStack(relic))) p.drop(new ItemStack(relic), false);
+            p.level().playSound(null, p.blockPosition(), SoundEvents.ANVIL_USE, net.minecraft.sounds.SoundSource.NEUTRAL, 1f, 0.7f);
+            p.sendSystemMessage(Component.literal("<Relic Smith> ").withStyle(ChatFormatting.GOLD).append(Component.literal("Done. Mind the heat.").withStyle(ChatFormatting.GRAY)));
+            return;
+        }
+        p.sendSystemMessage(Component.literal("<Relic Smith> ").withStyle(ChatFormatting.GOLD).append(Component.literal("I forge Mythic Relics. Hold a dragon head, conduit, nether star or totem of undying, and carry 4 Mythlite Ingots and 4 Legendary Essence.").withStyle(ChatFormatting.GRAY)));
+    }
+    /** Mount Stable: heals the Mythlings you have out and cycles the saddle trail on the nearest one. */
+    private static void stabler(ServerPlayer p) {
+        var out = PartyServer.out(p.level().getServer(), p.getUUID());
+        if (out.isEmpty()) { p.sendSystemMessage(Component.literal("<Stable Hand> Send a Mythling out first.").withStyle(ChatFormatting.GRAY)); return; }
+        MythlingEntity best = null;
+        for (MythlingEntity m : out) { m.heal(m.getMaxHealth()); if (best == null || m.distanceToSqr(p) < best.distanceToSqr(p)) best = m; }
+        String cur = "none";
+        for (String t : best.entityTags()) if (t.startsWith(dev.mythlings.core.SaddleStyles.PREFIX)) cur = t.substring(dev.mythlings.core.SaddleStyles.PREFIX.length());
+        String next = dev.mythlings.core.SaddleStyles.next(cur);
+        best.removeTag(dev.mythlings.core.SaddleStyles.PREFIX + cur);
+        if (!next.equals("none")) best.addTag(dev.mythlings.core.SaddleStyles.PREFIX + next);
+        p.sendSystemMessage(Component.literal("<Stable Hand> Rested and fed. " + best.species().displayName() + " now wears the " + dev.mythlings.core.SaddleStyles.label(next) + " saddle.").withStyle(ChatFormatting.GRAY));
     }
 
     // ------------------------------------------------------------------ Heal Center

@@ -159,6 +159,15 @@ public final class RideController {
         if (m.tickCount % 4 == 0 && dev.mythlings.core.StaminaBar.show(sf, phase.airborne(), notFullTicks))
             p.sendOverlayMessage(Component.literal(dev.mythlings.core.StaminaBar.bar(sf) + "  " + dev.mythlings.core.StaminaBar.label(sf, pr.flies()))
                     .withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(dev.mythlings.core.StaminaBar.rgb(sf))));
+        if (m.tickCount % 2 == 0 && m.getDeltaMovement().horizontalDistanceSqr() > 0.01) {   // saddle trail (chosen at the Mount Stable)
+            for (String tg : m.entityTags()) if (tg.startsWith(dev.mythlings.core.SaddleStyles.PREFIX)) {
+                var part = switch (tg.substring(dev.mythlings.core.SaddleStyles.PREFIX.length())) {
+                    case "ember" -> net.minecraft.core.particles.ParticleTypes.FLAME; case "tide" -> net.minecraft.core.particles.ParticleTypes.DRIPPING_WATER;
+                    case "shade" -> net.minecraft.core.particles.ParticleTypes.PORTAL; case "dawn" -> net.minecraft.core.particles.ParticleTypes.END_ROD;
+                    case "spark" -> net.minecraft.core.particles.ParticleTypes.ELECTRIC_SPARK; default -> net.minecraft.core.particles.ParticleTypes.SNOWFLAKE; };
+                ((net.minecraft.server.level.ServerLevel) m.level()).sendParticles(part, m.getX(), m.getY() + 0.3, m.getZ(), 3, m.getBbWidth() * 0.3, 0.1, m.getBbWidth() * 0.3, 0.02);
+            }
+        }
         if (m.tickCount % 4 == 2 && m.species().mythic())
             p.sendOverlayMessage(Component.literal(m.moveHud()).withStyle(net.minecraft.network.chat.Style.EMPTY.withColor(0xFFD866)));
         if (m.tickCount % 20 == 0) dev.mythlings.world.QuestServer.record(p, dev.mythlings.core.DailyQuests.Event.RIDE_SECONDS, "", 1);

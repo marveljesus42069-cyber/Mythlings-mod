@@ -64,6 +64,7 @@ public final class MythicShrines {
             chest.setItem(15, new ItemStack(net.minecraft.world.item.Items.ENCHANTED_GOLDEN_APPLE, 1));
             chest.setChanged();
         }
+        buildOutpost(level, c.offset(14, 0, 0));
         // Guardians: three wild Mythlings of the Mythic's own type stand watch (a trial before the relic).
         var mythic = dev.mythlings.core.Species.byId(species);
         if (mythic != null) {
@@ -78,5 +79,47 @@ public final class MythicShrines {
                 level.addFreshEntity(m);
             }
         }
+    }
+
+    private static final int F = 2 | 16 | 32;
+    /** A small outpost beside each shrine: a Mount Stable (fenced hay pen + stable hand) and a Relic Forge (anvil, smithing table, blast furnace + smith). */
+    private static void buildOutpost(ServerLevel level, BlockPos o) {
+        int y = level.getHeight(Heightmap.Types.WORLD_SURFACE, o.getX(), o.getZ());
+        BlockPos c = new BlockPos(o.getX(), y, o.getZ());
+        if (!level.getFluidState(c.below()).isEmpty()) return;
+        for (int dx = -6; dx <= 6; dx++) for (int dz = -4; dz <= 4; dz++) {
+            for (int dy = 0; dy <= 4; dy++) level.setBlock(c.offset(dx, dy, dz), Blocks.AIR.defaultBlockState(), F);
+            level.setBlock(c.offset(dx, -1, dz), Blocks.PACKED_MUD.defaultBlockState(), F);
+        }
+        // stable pen on the west half: oak fence ring with hay inside
+        for (int dx = -6; dx <= -1; dx++) for (int dz = -3; dz <= 3; dz++) {
+            boolean edge = dx == -6 || dx == -1 || dz == -3 || dz == 3;
+            if (edge && !(dx == -1 && dz == 0)) level.setBlock(c.offset(dx, 0, dz), Blocks.OAK_FENCE.defaultBlockState(), F);
+            else if (!edge && (dx + dz) % 2 == 0) level.setBlock(c.offset(dx, 0, dz), Blocks.HAY_BLOCK.defaultBlockState(), F);
+        }
+        // forge on the east half
+        level.setBlock(c.offset(3, 0, -2), Blocks.ANVIL.defaultBlockState(), F);
+        level.setBlock(c.offset(4, 0, -2), Blocks.SMITHING_TABLE.defaultBlockState(), F);
+        level.setBlock(c.offset(5, 0, -2), Blocks.BLAST_FURNACE.defaultBlockState(), F);
+        level.setBlock(c.offset(5, 0, 2), Blocks.LAVA_CAULDRON.defaultBlockState(), F);
+        // Battle arena south of the outpost: sand floor ringed by blackstone walls with torches, open on the north side
+        for (int dx = -6; dx <= 6; dx++) for (int dz = 7; dz <= 19; dz++) {
+            BlockPos q = new BlockPos(c.getX() + dx, c.getY(), c.getZ() + dz);
+            for (int dy = 0; dy <= 3; dy++) level.setBlock(q.above(dy), Blocks.AIR.defaultBlockState(), F);
+            level.setBlock(q.below(), (Math.abs(dx) + dz) % 2 == 0 ? Blocks.SMOOTH_SANDSTONE.defaultBlockState() : Blocks.SAND.defaultBlockState(), F);
+            boolean ring = Math.abs(dx) == 6 || dz == 19 || (dz == 7 && Math.abs(dx) > 1);
+            if (ring) { level.setBlock(q, Blocks.POLISHED_BLACKSTONE_BRICK_WALL.defaultBlockState(), F); if ((dx + dz) % 4 == 0) level.setBlock(q.above(), Blocks.SOUL_TORCH.defaultBlockState(), F); }
+        }
+        npc(level, c.offset(4, 0, 0), dev.mythlings.world.TownNpcs.FORGE);
+        npc(level, c.offset(1, 0, 0), dev.mythlings.world.TownNpcs.STABLER);
+    }
+    private static void npc(ServerLevel level, BlockPos at, String tag) {
+        var type = BuiltInRegistries.ENTITY_TYPE.getValue(Identifier.withDefaultNamespace("villager"));
+        var e = type == null ? null : type.create(level, net.minecraft.world.entity.EntitySpawnReason.EVENT);
+        if (e == null) return;
+        e.setPos(at.getX() + 0.5, at.getY(), at.getZ() + 0.5);
+        e.addTag(tag); e.setInvulnerable(true);
+        if (e instanceof net.minecraft.world.entity.Mob mob) { mob.setNoAi(true); mob.setPersistenceRequired(); }
+        level.addFreshEntity(e);
     }
 }
