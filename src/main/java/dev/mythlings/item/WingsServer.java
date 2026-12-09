@@ -60,6 +60,17 @@ public final class WingsServer {
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, amt) -> !(src.is(DamageTypes.FLY_INTO_WALL) && e.getItemBySlot(EquipmentSlot.CHEST).is(MythliteGear.WINGS)));
     }
 
+    /** True when the chunks 3 chunks ahead (along the horizontal look direction) are already loaded. */
+    private static boolean chunksAhead(ServerPlayer p) {
+        if (!(p.level() instanceof ServerLevel sl)) return true;
+        Vec3 look = p.getLookAngle();
+        for (int d : new int[]{16, 32, 48}) {
+            int cx = (int) Math.floor(p.getX() + look.x * d) >> 4, cz = (int) Math.floor(p.getZ() + look.z * d) >> 4;
+            if (!sl.hasChunk(cx, cz)) return false;
+        }
+        return true;
+    }
+
     private static void tick(ServerPlayer p) {
         if (!p.isFallFlying() || !p.getItemBySlot(EquipmentSlot.CHEST).is(MythliteGear.WINGS)) { LAST.remove(p.getUUID()); return; }
 
@@ -67,7 +78,8 @@ public final class WingsServer {
         Long st = START.get(p.getUUID());
         int into = st == null ? -1 : (int) (p.level().getGameTime() - st);
         boolean chg = CHARGED.contains(p.getUUID());
-        double od = Wings.overdriveSpeed(into, chg);
+        boolean ahead = chunksAhead(p);
+        double od = Wings.safeSpeed(Wings.overdriveSpeed(into, chg), ahead);
         if (od > 0 && p.level() instanceof ServerLevel osl) {
             Vec3 look = p.getLookAngle();
             p.setDeltaMovement(look.scale(od)); p.hurtMarked = true; p.fallDistance = 0;
@@ -86,7 +98,7 @@ public final class WingsServer {
 
         // ---- Boost along the look direction (same mechanism as a firework rocket: set the motion and sync it to the client) ----
         Vec3 v = p.getDeltaMovement();
-        double next = Wings.nextSpeed(v.length(), p.getLastClientInput().forward());
+        double next = Wings.safeSpeed(Wings.nextSpeed(v.length(), p.getLastClientInput().forward()), ahead);
         if (p.getLastClientInput().forward()) {
             Vec3 look = p.getLookAngle();
             Vec3 nv = v.add(look.scale(Wings.ACCEL * 1.6)).add(look.scale(next).subtract(v).scale(0.15));
@@ -94,8 +106,8 @@ public final class WingsServer {
             if (len > next && len > 1e-6) nv = nv.scale(next / len);
             p.setDeltaMovement(nv);
             p.hurtMarked = true;
-        } else if (v.length() > Wings.TOP) {
-            p.setDeltaMovement(v.scale(Wings.TOP / v.length()));
+        } else if (v.length() > Wings.safeSpeed(Wings.TOP, ahead)) {
+            p.setDeltaMovement(v.scale(Wings.safeSpeed(Wings.TOP, ahead) / v.length()));
             p.hurtMarked = true;
         }
 
@@ -108,7 +120,7 @@ public final class WingsServer {
         Vec3 dir = d.scale(1.0 / len);
         Vec3 side = new Vec3(-dir.z, 0, dir.x);
         side = side.lengthSqr() < 1e-6 ? new Vec3(1, 0, 0) : side.normalize();
-        int n = Wings.trailPoints(len);
+        int n = Math.min(Wings.trailPoints(len), 10);
         for (int i = 0; i < n; i++) {
             Vec3 at = from.add(d.scale((i + 0.5) / n)).add(0, p.getBbHeight() * 0.7, 0);
             for (int s = -1; s <= 1; s += 2) {

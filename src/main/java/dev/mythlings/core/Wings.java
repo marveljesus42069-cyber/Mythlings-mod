@@ -57,4 +57,9 @@ public final class Wings {
         int n = (int) Math.round(f * 10);
         return "\u2590" + "\u2588".repeat(n) + "\u2591".repeat(10 - n) + "\u258C";
     }
+
+    /** Speed (blocks/tick) allowed while the chunks ahead are not loaded yet: flying faster than the world can generate forces the server to generate
+     *  chunks synchronously and freezes the game, so outrunning the loaded area is capped at 20 blocks/second until the chunks catch up. */
+    public static final double UNLOADED_AHEAD_CAP = 1.0;
+    public static double safeSpeed(double want, boolean chunkAheadLoaded) { return chunkAheadLoaded ? want : Math.min(want, UNLOADED_AHEAD_CAP); }
 }

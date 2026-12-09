@@ -9,6 +9,7 @@ public class BattleFieldTest {
         if (!Wings.meter(-1).contains("\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588\u2588")) f++;
         if (Wings.meter(Wings.OVERDRIVE_TICKS).contains("\u2588")) f++;
         if (Wings.overdriveSpeed(Wings.OVERDRIVE_TICKS + 10, true) <= 0 || Wings.overdriveSpeed(Wings.OVERDRIVE_TICKS + 10, false) != 0) f++;
+        if (Wings.safeSpeed(5.0, false) != 1.0 || Wings.safeSpeed(5.0, true) != 5.0 || Wings.safeSpeed(0.5, false) != 0.5) f++;
         System.out.println(f + " failures");
     }
 }
