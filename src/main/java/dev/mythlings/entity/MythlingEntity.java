@@ -835,6 +835,7 @@ public class MythlingEntity extends PathfinderMob {
         }
         return sb.toString();
     }
+    private LivingEntity lockOn;
     public void rideCast(Player rider, int idx) {
         if (!(level() instanceof ServerLevel server) || !(rider instanceof ServerPlayer sp) || getControllingPassenger() != rider || pendingAbility != null || inTurnBattle) return;
         java.util.List<Ability> kit = dev.mythlings.core.BattleMoves.forBattle(species(), mythLevel());
@@ -851,6 +852,9 @@ public class MythlingEntity extends PathfinderMob {
                 if (d > reach || d < 0.5 || to.normalize().dot(look) < 0.9) continue;
                 if (d < best) { best = d; target = e; }
             }
+            // Lock-on: keep the last target while it is alive and in reach, even if the crosshair drifts off it.
+            if (lockOn != null && lockOn.isAlive() && lockOn.distanceTo(this) <= reach && isValidEnemy(lockOn)) target = lockOn;
+            else lockOn = target;
             if (target == null) { sp.sendOverlayMessage(net.minecraft.network.chat.Component.literal("No target in sight for " + a.name() + ".")); return; }
             if (dev.mythlings.world.BattleServer.intercept(this, target)) return;      // wild Mythlings are always fought turn-based
         } else if (a.kind() == dev.mythlings.core.AbilityKind.AREA) {
