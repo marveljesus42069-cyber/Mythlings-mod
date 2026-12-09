@@ -34,6 +34,15 @@ public final class Wings {
         if (tickInto < 0 || tickInto >= OVERDRIVE_TICKS) return 0;
         return OVERDRIVE_SPEED * Math.min(1.0, (tickInto + 1) / (double) OVERDRIVE_RAMP_TICKS);
     }
+    /** Waiting this long since the last Overdrive (3 minutes) stores an overcharge. */
+    public static final int OVERCHARGE_IDLE_TICKS = 3600;
+    public static final int OVERCHARGE_TICKS = 150;
+    public static boolean overcharged(int sinceLast) { return sinceLast >= OVERCHARGE_IDLE_TICKS; }
+    public static int duration(boolean charged) { return charged ? OVERCHARGE_TICKS : OVERDRIVE_TICKS; }
+    public static double overdriveSpeed(int tickInto, boolean charged) {
+        if (tickInto < 0 || tickInto >= duration(charged)) return 0;
+        return OVERDRIVE_SPEED * Math.min(1.0, (tickInto + 1) / (double) OVERDRIVE_RAMP_TICKS);
+    }
     /** Ticks left on the recharge, given ticks since activation (0 = ready). */
     public static int cooldownLeft(int sinceActivation) { return Math.max(0, OVERDRIVE_COOLDOWN_TICKS - Math.max(0, sinceActivation)); }
 

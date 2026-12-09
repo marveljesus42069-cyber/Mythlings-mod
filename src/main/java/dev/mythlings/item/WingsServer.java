@@ -31,6 +31,7 @@ public final class WingsServer {
 
     /** Player -> server tick the current overdrive started / the tick it may be used again. */
     private static final Map<UUID, Long> START = new HashMap<>();
+    private static final java.util.Set<UUID> CHARGED = new java.util.HashSet<>();
 
     private WingsServer() {}
 
@@ -45,13 +46,15 @@ public final class WingsServer {
             long now = sp.level().getGameTime(); Long st = START.get(sp.getUUID());
             int left = st == null ? 0 : Wings.cooldownLeft((int) (now - st));
             if (left > 0) { sp.sendOverlayMessage(Component.literal("Overdrive recharging: " + (left + 19) / 20 + "s")); return InteractionResult.FAIL; }
+            boolean over = st == null || Wings.overcharged((int) (now - st));
+            if (over && st != null) CHARGED.add(sp.getUUID()); else CHARGED.remove(sp.getUUID());
             START.put(sp.getUUID(), now);
             ServerLevel sl = (ServerLevel) sp.level();
             sl.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.WARDEN_SONIC_BOOM, SoundSource.PLAYERS, 1.2f, 1.4f);
             sl.playSound(null, sp.getX(), sp.getY(), sp.getZ(), SoundEvents.FIREWORK_ROCKET_LAUNCH, SoundSource.PLAYERS, 1.5f, 0.7f);
             sl.sendParticles(ParticleTypes.SONIC_BOOM, sp.getX(), sp.getY() + 1, sp.getZ(), 1, 0, 0, 0, 0);
             sl.sendParticles(net.minecraft.core.particles.ColorParticleOption.create(ParticleTypes.FLASH, 0xFFFFFFFF), sp.getX(), sp.getY() + 1, sp.getZ(), 1, 0, 0, 0, 0);
-            sp.sendOverlayMessage(Component.literal("OVERDRIVE").withStyle(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.BOLD));
+            sp.sendOverlayMessage(Component.literal(CHARGED.contains(sp.getUUID()) ? "OVERCHARGED OVERDRIVE (7.5s)" : "OVERDRIVE").withStyle(net.minecraft.ChatFormatting.AQUA, net.minecraft.ChatFormatting.BOLD));
             return InteractionResult.SUCCESS;
         });
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((e, src, amt) -> !(src.is(DamageTypes.FLY_INTO_WALL) && e.getItemBySlot(EquipmentSlot.CHEST).is(MythliteGear.WINGS)));
@@ -63,12 +66,13 @@ public final class WingsServer {
         // ---- Overdrive: 100 blocks/second straight along the look direction for 5 seconds ----
         Long st = START.get(p.getUUID());
         int into = st == null ? -1 : (int) (p.level().getGameTime() - st);
-        double od = Wings.overdriveSpeed(into);
+        boolean chg = CHARGED.contains(p.getUUID());
+        double od = Wings.overdriveSpeed(into, chg);
         if (od > 0 && p.level() instanceof ServerLevel osl) {
             Vec3 look = p.getLookAngle();
             p.setDeltaMovement(look.scale(od)); p.hurtMarked = true; p.fallDistance = 0;
             jets(osl, p, look, od, into);
-            if (into % 4 == 0) p.sendOverlayMessage(Component.literal("OVERDRIVE " + Wings.meter(into) + " " + (Wings.OVERDRIVE_TICKS - into + 19) / 20 + "s").withStyle(net.minecraft.ChatFormatting.AQUA));
+            if (into % 4 == 0) p.sendOverlayMessage(Component.literal("OVERDRIVE " + Wings.meter(into) + " " + (Wings.duration(chg) - into + 19) / 20 + "s").withStyle(net.minecraft.ChatFormatting.AQUA));
             LAST.put(p.getUUID(), p.position());
             return;
         }
