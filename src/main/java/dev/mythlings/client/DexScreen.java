@@ -23,7 +23,7 @@ public class DexScreen extends Screen {
     private static final int PER_PAGE = 8;
     private MythType type;   // null = overview
     private int page;
-    private boolean hall;   // Mythic Hall page
+    private boolean hall, guide, missingOnly;   // Mythic Hall page
 
     public DexScreen() { super(Component.literal("Listener's Journal")); }
     public void refresh() { rebuildWidgets(); }
@@ -42,6 +42,20 @@ public class DexScreen extends Screen {
         label(left, y, w, Component.literal("Listener's Journal").withStyle(ChatFormatting.BOLD).append(
                 Component.literal("   " + caught.size() + "/" + Species.all().size() + " (" + Dex.overallPercent(caught) + "%)   shinies: " + shiny.size()).withStyle(ChatFormatting.GRAY)));
         y += 18;
+        if (guide) {
+            String[] g = {
+                "Bond: feed Bond Treats to your own Mythling. Trusted unlocks breeding, Devoted unlocks riding moves, Soulbound is the top.",
+                "Stay: sneak + right-click your Mythling with a stick. Repeat to make it follow. The whistle (H) also calls it back.",
+                "Den: craft a Mythling Den (8 planks around a hay bale). A Mythling told to stay within 3 blocks of it gathers goods of its type.",
+                "Breeding: give a Breeding Treat to two same-species Mythlings of yours (Trusted bond, healthy, within 10 blocks). An egg hatches.",
+                "Children mix both parents' stats, can mutate upward, and are more often shiny if a parent is. Legendaries and Mythics do not breed.",
+                "Sleeping in a bed heals every Mythling of yours nearby. Owned Mythlings ignore fall damage.",
+                "Better treats: Feast (+180 bond, half heal) and Mythic (+450 bond, full heal, 20 s wait).",
+                "Mythics are woken with Relics at shrines. Mega Cores and MAX Crystals drop from Mythic fights."};
+            for (String line : g) { label(left, y, w, Component.literal(line).withStyle(ChatFormatting.GRAY)); y += 14; }
+            addRenderableWidget(Button.builder(Component.literal("Back"), b -> { guide = false; rebuildWidgets(); }).bounds(cx - 40, y + 6, 80, 16).build());
+            return;
+        }
         if (hall) {
             String[][] lore = {
                 {"drakon", "Wyrm of the ember sky. Its wings fan the air into firestorms; mounted, it is the fastest flier alive."},
@@ -64,6 +78,8 @@ public class DexScreen extends Screen {
         if (type == null) {
             addRenderableWidget(Button.builder(Component.literal("\u2726 Mythic Hall"), b -> { hall = true; rebuildWidgets(); }).bounds(left, y, w, 16).build());
             y += 18;
+            addRenderableWidget(Button.builder(Component.literal("Care Guide: bond, stay, dens, breeding"), b -> { guide = true; rebuildWidgets(); }).bounds(left, y, w, 16).build());
+            y += 18;
             for (Dex.TypeProgress tp : Dex.byType(caught, shiny)) {
                 MythType t = tp.type();
                 addRenderableWidget(Button.builder(Component.literal(cap(t.name()) + "   " + tp.caught() + "/" + tp.total() + "  " + tp.percent() + "%  " + Dex.bar(tp.percent(), 10)
@@ -74,7 +90,7 @@ public class DexScreen extends Screen {
             return;
         }
         List<Species> list = new ArrayList<>();
-        for (Species s : Species.all()) if (s.type() == type) list.add(s);
+        for (Species s : Species.all()) if (s.type() == type && !(missingOnly && caught.contains(s.id()))) list.add(s);
         int pages = Math.max(1, (list.size() + PER_PAGE - 1) / PER_PAGE);
         page = Math.max(0, Math.min(page, pages - 1));
         long c = list.stream().filter(s -> caught.contains(s.id())).count();
@@ -97,6 +113,7 @@ public class DexScreen extends Screen {
         prev.active = page > 0; next.active = page < pages - 1;
         addRenderableWidget(prev); addRenderableWidget(next);
         label(cx - 30, y + 7, 60, Component.literal((page + 1) + " / " + pages));
+        addRenderableWidget(Button.builder(Component.literal(missingOnly ? "Showing: missing only" : "Showing: all"), b -> { missingOnly = !missingOnly; page = 0; rebuildWidgets(); }).bounds(left, y + 26, 140, 16).build());
         addRenderableWidget(Button.builder(Component.literal("Back"), b -> { type = null; rebuildWidgets(); }).bounds(cx - 40, y + 26, 80, 16).build());
     }
 }

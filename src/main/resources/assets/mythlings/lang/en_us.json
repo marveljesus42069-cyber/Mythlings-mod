@@ -1459,5 +1459,7 @@
   "form.mythlings.mega_cheroxa": "Mega Cheroxa",
   "form.mythlings.max_cheroxa": "MAX Cheroxa",
   "item.mythlings.feast_bond_treat": "Feast Bond Treat",
-  "item.mythlings.mythic_bond_treat": "Mythic Bond Treat"
+  "item.mythlings.mythic_bond_treat": "Mythic Bond Treat",
+  "block.mythlings.mythling_den": "Mythling Den",
+  "item.mythlings.breeding_treat": "Breeding Treat"
 }

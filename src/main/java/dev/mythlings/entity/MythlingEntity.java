@@ -156,6 +156,9 @@ public class MythlingEntity extends PathfinderMob {
         if (!cooldowns.isEmpty()) cooldowns.replaceAll((k, v) -> Math.max(0, v - 1));
         if (boosts.any()) tickBoosts();
         bond.tick();
+        if (inLove > 0) inLove--;
+        if (breedCd > 0) breedCd--;
+        if (staying && isOwned() && tickCount % 100 == 0 && level() instanceof ServerLevel dl) dev.mythlings.world.DenServer.work(dl, this, 100);
         if (isCarried()) tickCarried();
         tickGiant();
         if (getControllingPassenger() instanceof ServerPlayer rider) ride.tick(rider);
@@ -260,6 +263,17 @@ public class MythlingEntity extends PathfinderMob {
         }
     }
 
+    // ---------- Breeding and dens ----------
+    private int inLove, breedCd, denTicks;
+    public boolean isInLove() { return inLove > 0; }
+    public void setInLove() { inLove = dev.mythlings.core.Breeding.LOVE_TICKS; }
+    public int breedCooldown() { return breedCd; }
+    public void afterBreeding() { inLove = 0; breedCd = dev.mythlings.core.Breeding.COOLDOWN; }
+    public String breedBlockedReason() {
+        return dev.mythlings.core.Breeding.blocked(dev.mythlings.core.Breeding.eligibleSpecies(species()), bond.level(), breedCd, getHealth() / getMaxHealth());
+    }
+    public int addDenTicks(int n) { denTicks += n; return denTicks; }
+    public void resetDenTicks() { denTicks = 0; }
     // ---------- Stay / follow (QoL: sneak + right-click with a stick) ----------
     private boolean staying;
     public boolean isStaying() { return staying; }
@@ -1082,6 +1096,7 @@ public class MythlingEntity extends PathfinderMob {
         out.putString("Boosts", boosts.save());
         out.putString("Bond", bond.save());
         if (staying) out.putBoolean("Staying", true);
+        if (breedCd > 0) out.putInt("BreedCd", breedCd);
         if (preferredMove != null) out.putString("PreferredMove", preferredMove);
         if (formTimer.active()) out.putString("Form", formTimer.formId());
         out.putInt("FormTicks", formTimer.remaining());
@@ -1101,6 +1116,7 @@ public class MythlingEntity extends PathfinderMob {
         boosts.load(in.getStringOr("Boosts", ""));
         bond.load(in.getStringOr("Bond", ""));
         staying = in.getBooleanOr("Staying", false);
+        breedCd = Math.max(0, in.getIntOr("BreedCd", 0));
         { String pm = in.getStringOr("PreferredMove", ""); preferredMove = pm.isEmpty() || Ability.byId(pm) == null ? null : pm; }
         if (formTimer.active()) entityData.set(DATA_FORM, formTimer.formId());
         applyFormAttributes(formTimer.active() ? Form.byId(formTimer.formId()) : null);

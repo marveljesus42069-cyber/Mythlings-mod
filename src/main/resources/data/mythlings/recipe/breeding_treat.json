@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:bond_treat",
+    "minecraft:golden_carrot",
+    "minecraft:honey_bottle",
+    "minecraft:egg"
+  ],
+  "result": {
+    "id": "mythlings:breeding_treat",
+    "count": 2
+  }
+}

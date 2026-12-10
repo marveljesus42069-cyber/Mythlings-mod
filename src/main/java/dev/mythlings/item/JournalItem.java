@@ -33,6 +33,7 @@ public class JournalItem extends Item {
         player.sendSystemMessage(Component.literal(sb.toString()));
         player.sendSystemMessage(Component.literal("The Choir: " + Species.all().stream().filter(s -> s.rarity() == Rarity.LEGENDARY && caught.contains(s.id())
                 && dev.mythlings.core.LegendarySummons.all().stream().anyMatch(l -> l.species().equals(s.id()))).count() + "/10 notes heard."));
+        player.sendSystemMessage(Component.literal("Tips: stick + sneak = stay/follow. Den block + staying Mythling = goods. Breeding Treat x2 on same-species Mythlings = egg."));
         return InteractionResult.SUCCESS;
     }
 }

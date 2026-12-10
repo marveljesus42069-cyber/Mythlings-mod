@@ -502,6 +502,7 @@ ITEMS["max_crystal"] = crystal_cluster((255, 110, 60), (255, 160, 60))
 # utility
 ITEMS["bond_treat"] = cookie((235, 150, 90), (160, 80, 50))
 ITEMS["gourmet_bond_treat"] = cookie((255, 205, 80), (200, 120, 30), gold=True)
+ITEMS["breeding_treat"] = cookie((255, 170, 210), (230, 70, 130))
 ITEMS["feast_bond_treat"] = cookie((255, 120, 190), (200, 40, 110), gold=True)
 ITEMS["mythic_bond_treat"] = cookie((140, 255, 220), (60, 180, 255), gold=True)
 ITEMS["experience_crystal"] = exp_crystal()

@@ -18,7 +18,7 @@ import java.util.function.Function;
 
 /** Mythlite blocks. Each registers its block and a matching BlockItem. Textures are animated (see tools/materials.py). */
 public final class ModBlocks {
-    public static Block MYTHLITE_ORE, DEEPSLATE_MYTHLITE_ORE, RAW_MYTHLITE_BLOCK, MYTHLITE_BLOCK;
+    public static Block MYTHLITE_ORE, DEEPSLATE_MYTHLITE_ORE, RAW_MYTHLITE_BLOCK, MYTHLITE_BLOCK, MYTHLING_DEN;
 
     private static Block register(String path, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
         ResourceKey<Block> bk = ResourceKey.create(Registries.BLOCK, Mythlings.id(path));
@@ -29,6 +29,7 @@ public final class ModBlocks {
     }
 
     public static void register() {
+        MYTHLING_DEN = register("mythling_den", Block::new, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_YELLOW).strength(1.0f, 1.0f).sound(SoundType.GRASS));
         // Iron pickaxe or better (needs_iron_tool tag). The ore glows faintly, like the crystals in its texture.
         MYTHLITE_ORE = register("mythlite_ore", p -> new DropExperienceBlock(UniformInt.of(3, 7), p),
                 BlockBehaviour.Properties.of().mapColor(MapColor.STONE).strength(4.0f, 4.0f).requiresCorrectToolForDrops()

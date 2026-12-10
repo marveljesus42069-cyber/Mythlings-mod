@@ -84,6 +84,7 @@ public final class ModItems {
         material("cosmic_core", Rarity.EPIC, true, "A dark sphere with a slow orbit inside it.", "Found in End cities.");
         material("legendary_essence", Rarity.EPIC, true, "Pure legend, bottled by a shrine.", "Found in legendary shrine vaults.");
         utility("bond_treat", new BondTreatItem(25, props("bond_treat", 64, Rarity.COMMON, "Raises bond by 25.", "Once per 2 minutes per Mythling. Use on your own Mythling.")));
+        utility("breeding_treat", new BreedingTreatItem(props("breeding_treat", 16, Rarity.UNCOMMON, "Two same-species Mythlings of yours, one treat each, make an egg.", "Both need Trusted bond, healthy, and no recent egg. Not for Legendaries.")));
         utility("feast_bond_treat", new BondTreatItem(180, 1200, 0.5f, props("feast_bond_treat", 16, Rarity.EPIC, "Raises bond by 180 and heals half its health.", "Only 1 minute until the next treat. Use on your own Mythling.")));
         utility("mythic_bond_treat", new BondTreatItem(450, 400, 1.0f, props("mythic_bond_treat", 8, Rarity.EPIC, "Raises bond by 450 and fully heals.", "Only 20 seconds until the next treat. Use on your own Mythling.")));
         utility("gourmet_bond_treat", new BondTreatItem(80, props("gourmet_bond_treat", 32, Rarity.RARE, "Raises bond by 80.", "Once per 2 minutes per Mythling. Use on your own Mythling.")));
