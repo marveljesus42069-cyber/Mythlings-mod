@@ -137,6 +137,7 @@ public class MythlingEntity extends PathfinderMob {
             case CURIOUS -> goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 12.0f));
             default -> { }
         }
+        goalSelector.addGoal(4, new dev.mythlings.entity.ai.StayGoal(this));
         goalSelector.addGoal(5, new WaterAvoidingRandomStrollGoal(this, 0.8));
         goalSelector.addGoal(6, new LookAtPlayerGoal(this, Player.class, 8.0f));
         goalSelector.addGoal(7, new RandomLookAroundGoal(this));
@@ -259,12 +260,17 @@ public class MythlingEntity extends PathfinderMob {
         }
     }
 
+    // ---------- Stay / follow (QoL: sneak + right-click with a stick) ----------
+    private boolean staying;
+    public boolean isStaying() { return staying; }
+    public void setStaying(boolean v) { staying = v; if (v) getNavigation().stop(); }
     // ---------- Damage taken ----------
     @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         if (captureSeq != null) return false;   // untouchable while inside the orb
         if (inTurnBattle) return false;         // turn-based fights change HP only through BattleServer
         if (isCarried()) return false;          // no damage while being carried
+        if (owner != null && (source.is(net.minecraft.tags.DamageTypeTags.IS_FALL) || source.is(net.minecraft.world.damagesource.DamageTypes.IN_WALL))) return false;   // QoL: owned ones ignore falls and wall-stuck damage
         amount *= (float) boosts.takenMult();
         var attacker = source.getEntity();
         // Owners and their other Mythlings never hurt this one.
@@ -588,7 +594,7 @@ public class MythlingEntity extends PathfinderMob {
             player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + " cannot come right now."));
             return false;
         }
-        setTarget(null); getNavigation().stop();
+        setTarget(null); getNavigation().stop(); staying = false;
         double a = Math.toRadians(player.getYRot());
         snapTo(player.getX() - Math.sin(a) * 1.6, player.getY(), player.getZ() + Math.cos(a) * 1.6, player.getYRot(), 0f);
         player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + " came running!"));
@@ -697,6 +703,13 @@ public class MythlingEntity extends PathfinderMob {
         // Right-click with an empty hand (not sneaking) picks up small/medium Mythlings (PickupRules decides who and when).
         if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && !player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && !Mounts.rideable(species()) && !isCarried()) {
             if (!level().isClientSide() && player instanceof ServerPlayer sp) tryPickUp(sp);
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
+        if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player.isShiftKeyDown() && player.getMainHandItem().is(net.minecraft.world.item.Items.STICK) && owner != null && owner.equals(player.getUUID())) {
+            if (!level().isClientSide()) {
+                setStaying(!staying);
+                player.sendOverlayMessage(net.minecraft.network.chat.Component.literal(species().displayName() + (staying ? " will stay here. Use the stick again to make it follow." : " is following you again.")));
+            }
             return net.minecraft.world.InteractionResult.SUCCESS;
         }
         if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && owner != null && owner.equals(player.getUUID())) {
@@ -1068,6 +1081,7 @@ public class MythlingEntity extends PathfinderMob {
         out.putInt("Wins", wins);
         out.putString("Boosts", boosts.save());
         out.putString("Bond", bond.save());
+        if (staying) out.putBoolean("Staying", true);
         if (preferredMove != null) out.putString("PreferredMove", preferredMove);
         if (formTimer.active()) out.putString("Form", formTimer.formId());
         out.putInt("FormTicks", formTimer.remaining());
@@ -1086,6 +1100,7 @@ public class MythlingEntity extends PathfinderMob {
         wins = Math.max(0, in.getIntOr("Wins", 0));
         boosts.load(in.getStringOr("Boosts", ""));
         bond.load(in.getStringOr("Bond", ""));
+        staying = in.getBooleanOr("Staying", false);
         { String pm = in.getStringOr("PreferredMove", ""); preferredMove = pm.isEmpty() || Ability.byId(pm) == null ? null : pm; }
         if (formTimer.active()) entityData.set(DATA_FORM, formTimer.formId());
         applyFormAttributes(formTimer.active() ? Form.byId(formTimer.formId()) : null);

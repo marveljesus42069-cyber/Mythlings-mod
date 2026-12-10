@@ -94,6 +94,7 @@ public class Mythlings implements ModInitializer {
         dev.mythlings.world.MythlingSpawner.register();
         dev.mythlings.world.LegendaryEncounters.register();
         dev.mythlings.world.SummonCommand.register();
+        dev.mythlings.world.QolEvents.register();
         dev.mythlings.world.ModLoot.register();
         dev.mythlings.entity.RideController.register();   // rider left-click = the Mythling uses its move (Devoted bond or better)
         dev.mythlings.world.TitanSites.register();      // the one Titan per world: site search, saved location, mountain crown
