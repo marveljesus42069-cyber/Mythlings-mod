@@ -33,7 +33,7 @@
   {
    "name": "shinFL",
    "parent": "thighFL",
-   "role": null,
+   "role": "kneeA",
    "at": [
     -9.0,
     19.0,
@@ -229,7 +229,7 @@
   {
    "name": "shinFR",
    "parent": "thighFR",
-   "role": null,
+   "role": "kneeB",
    "at": [
     9.0,
     19.0,
@@ -425,7 +425,7 @@
   {
    "name": "shinBL",
    "parent": "thighBL",
-   "role": null,
+   "role": "kneeB",
    "at": [
     -9.0,
     19.0,
@@ -621,7 +621,7 @@
   {
    "name": "shinBR",
    "parent": "thighBR",
-   "role": null,
+   "role": "kneeA",
    "at": [
     9.0,
     19.0,
@@ -789,7 +789,7 @@
   {
    "name": "body",
    "parent": null,
-   "role": null,
+   "role": "breathe",
    "at": [
     0.0,
     34.0,
@@ -817,7 +817,7 @@
   {
    "name": "chest",
    "parent": "body",
-   "role": null,
+   "role": "breathe",
    "at": [
     0.0,
     36.0,
@@ -1209,7 +1209,7 @@
   {
    "name": "neck",
    "parent": "chest",
-   "role": "wave",
+   "role": "neck",
    "at": [
     0.0,
     48.0,
@@ -1601,7 +1601,7 @@
   {
    "name": "jaw",
    "parent": "skull",
-   "role": null,
+   "role": "jaw",
    "at": [
     0.0,
     53.0,
@@ -2469,7 +2469,7 @@
   {
    "name": "wingForeL",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -26.0,
     50.0,
@@ -2553,7 +2553,7 @@
   {
    "name": "featherL02",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     48.0,
@@ -2581,7 +2581,7 @@
   {
    "name": "featherL03",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     47.5,
@@ -2609,7 +2609,7 @@
   {
    "name": "featherL04",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     47.0,
@@ -2637,7 +2637,7 @@
   {
    "name": "featherL05",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     46.5,
@@ -2665,7 +2665,7 @@
   {
    "name": "featherL06",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     46.0,
@@ -2721,7 +2721,7 @@
   {
    "name": "featherL11",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     49.9,
@@ -2777,7 +2777,7 @@
   {
    "name": "featherL13",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     48.9,
@@ -2805,7 +2805,7 @@
   {
    "name": "featherL14",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     48.4,
@@ -2833,7 +2833,7 @@
   {
    "name": "featherL15",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     47.9,
@@ -2861,7 +2861,7 @@
   {
    "name": "featherL16",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     47.4,
@@ -2889,7 +2889,7 @@
   {
    "name": "featherL20",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     51.8,
@@ -2973,7 +2973,7 @@
   {
    "name": "featherL23",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     50.3,
@@ -3001,7 +3001,7 @@
   {
    "name": "featherL24",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     49.8,
@@ -3029,7 +3029,7 @@
   {
    "name": "featherL25",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     49.3,
@@ -3057,7 +3057,7 @@
   {
    "name": "featherL26",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -10.0,
     48.8,
@@ -3085,7 +3085,7 @@
   {
    "name": "wingGlowL",
    "parent": "wingBaseL",
-   "role": "wingL",
+   "role": "wingTipL",
    "at": [
     -44.0,
     49.0,
@@ -3169,7 +3169,7 @@
   {
    "name": "wingForeR",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     26.0,
     50.0,
@@ -3253,7 +3253,7 @@
   {
    "name": "featherR02",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     48.0,
@@ -3281,7 +3281,7 @@
   {
    "name": "featherR03",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     47.5,
@@ -3309,7 +3309,7 @@
   {
    "name": "featherR04",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     47.0,
@@ -3337,7 +3337,7 @@
   {
    "name": "featherR05",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     46.5,
@@ -3365,7 +3365,7 @@
   {
    "name": "featherR06",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     46.0,
@@ -3421,7 +3421,7 @@
   {
    "name": "featherR11",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     49.9,
@@ -3477,7 +3477,7 @@
   {
    "name": "featherR13",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     48.9,
@@ -3505,7 +3505,7 @@
   {
    "name": "featherR14",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     48.4,
@@ -3533,7 +3533,7 @@
   {
    "name": "featherR15",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     47.9,
@@ -3561,7 +3561,7 @@
   {
    "name": "featherR16",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     47.4,
@@ -3589,7 +3589,7 @@
   {
    "name": "featherR20",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     51.8,
@@ -3673,7 +3673,7 @@
   {
    "name": "featherR23",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     50.3,
@@ -3701,7 +3701,7 @@
   {
    "name": "featherR24",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     49.8,
@@ -3729,7 +3729,7 @@
   {
    "name": "featherR25",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     49.3,
@@ -3757,7 +3757,7 @@
   {
    "name": "featherR26",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     10.0,
     48.8,
@@ -3785,7 +3785,7 @@
   {
    "name": "wingGlowR",
    "parent": "wingBaseR",
-   "role": "wingR",
+   "role": "wingTipR",
    "at": [
     44.0,
     49.0,
@@ -3813,7 +3813,7 @@
   {
    "name": "tail0_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -3841,7 +3841,7 @@
   {
    "name": "tail0_1",
    "parent": "tail0_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -2.7,
     41.5,
@@ -3869,7 +3869,7 @@
   {
    "name": "tail0_2",
    "parent": "tail0_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -7.7,
     44.4,
@@ -3897,7 +3897,7 @@
   {
    "name": "tail0_3",
    "parent": "tail0_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -14.4,
     48.3,
@@ -3925,7 +3925,7 @@
   {
    "name": "tail0_4",
    "parent": "tail0_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -22.0,
     52.7,
@@ -3953,7 +3953,7 @@
   {
    "name": "tail0_5",
    "parent": "tail0_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -29.8,
     57.2,
@@ -3981,7 +3981,7 @@
   {
    "name": "tailTip0",
    "parent": "tail0_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -37.3,
     60.5,
@@ -4009,7 +4009,7 @@
   {
    "name": "tail1_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -4037,7 +4037,7 @@
   {
    "name": "tail1_1",
    "parent": "tail1_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -2.6,
     42.6,
@@ -4065,7 +4065,7 @@
   {
    "name": "tail1_2",
    "parent": "tail1_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -6.7,
     46.7,
@@ -4093,7 +4093,7 @@
   {
    "name": "tail1_3",
    "parent": "tail1_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -12.2,
     52.2,
@@ -4121,7 +4121,7 @@
   {
    "name": "tail1_4",
    "parent": "tail1_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -18.4,
     58.4,
@@ -4149,7 +4149,7 @@
   {
    "name": "tail1_5",
    "parent": "tail1_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -24.8,
     64.8,
@@ -4177,7 +4177,7 @@
   {
    "name": "tailTip1",
    "parent": "tail1_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -30.9,
     69.9,
@@ -4205,7 +4205,7 @@
   {
    "name": "tail2_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -4233,7 +4233,7 @@
   {
    "name": "tail2_1",
    "parent": "tail2_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -1.5,
     42.7,
@@ -4261,7 +4261,7 @@
   {
    "name": "tail2_2",
    "parent": "tail2_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -4.4,
     47.7,
@@ -4289,7 +4289,7 @@
   {
    "name": "tail2_3",
    "parent": "tail2_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -8.3,
     54.4,
@@ -4317,7 +4317,7 @@
   {
    "name": "tail2_4",
    "parent": "tail2_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -12.7,
     62.0,
@@ -4345,7 +4345,7 @@
   {
    "name": "tail2_5",
    "parent": "tail2_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -17.2,
     69.8,
@@ -4373,7 +4373,7 @@
   {
    "name": "tailTip2",
    "parent": "tail2_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -21.5,
     76.3,
@@ -4401,7 +4401,7 @@
   {
    "name": "tail3_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -4429,7 +4429,7 @@
   {
    "name": "tail3_1",
    "parent": "tail3_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -0.9,
     43.5,
@@ -4457,7 +4457,7 @@
   {
    "name": "tail3_2",
    "parent": "tail3_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -2.4,
     49.1,
@@ -4485,7 +4485,7 @@
   {
    "name": "tail3_3",
    "parent": "tail3_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -4.5,
     56.7,
@@ -4513,7 +4513,7 @@
   {
    "name": "tail3_4",
    "parent": "tail3_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -6.7,
     65.2,
@@ -4541,7 +4541,7 @@
   {
    "name": "tail3_5",
    "parent": "tail3_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -9.1,
     73.8,
@@ -4569,7 +4569,7 @@
   {
    "name": "tailTip3",
    "parent": "tail3_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     -11.3,
     81.2,
@@ -4597,7 +4597,7 @@
   {
    "name": "tail4_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -4625,7 +4625,7 @@
   {
    "name": "tail4_1",
    "parent": "tail4_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     43.1,
@@ -4653,7 +4653,7 @@
   {
    "name": "tail4_2",
    "parent": "tail4_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     48.9,
@@ -4681,7 +4681,7 @@
   {
    "name": "tail4_3",
    "parent": "tail4_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     56.7,
@@ -4709,7 +4709,7 @@
   {
    "name": "tail4_4",
    "parent": "tail4_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     65.5,
@@ -4737,7 +4737,7 @@
   {
    "name": "tail4_5",
    "parent": "tail4_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     74.4,
@@ -4765,7 +4765,7 @@
   {
    "name": "tailTip4",
    "parent": "tail4_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     82.1,
@@ -4793,7 +4793,7 @@
   {
    "name": "tail5_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -4821,7 +4821,7 @@
   {
    "name": "tail5_1",
    "parent": "tail5_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.9,
     43.5,
@@ -4849,7 +4849,7 @@
   {
    "name": "tail5_2",
    "parent": "tail5_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     2.4,
     49.1,
@@ -4877,7 +4877,7 @@
   {
    "name": "tail5_3",
    "parent": "tail5_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     4.5,
     56.7,
@@ -4905,7 +4905,7 @@
   {
    "name": "tail5_4",
    "parent": "tail5_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     6.7,
     65.2,
@@ -4933,7 +4933,7 @@
   {
    "name": "tail5_5",
    "parent": "tail5_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     9.1,
     73.8,
@@ -4961,7 +4961,7 @@
   {
    "name": "tailTip5",
    "parent": "tail5_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     11.3,
     81.2,
@@ -4989,7 +4989,7 @@
   {
    "name": "tail6_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -5017,7 +5017,7 @@
   {
    "name": "tail6_1",
    "parent": "tail6_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     1.5,
     42.7,
@@ -5045,7 +5045,7 @@
   {
    "name": "tail6_2",
    "parent": "tail6_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     4.4,
     47.7,
@@ -5073,7 +5073,7 @@
   {
    "name": "tail6_3",
    "parent": "tail6_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     8.3,
     54.4,
@@ -5101,7 +5101,7 @@
   {
    "name": "tail6_4",
    "parent": "tail6_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     12.7,
     62.0,
@@ -5129,7 +5129,7 @@
   {
    "name": "tail6_5",
    "parent": "tail6_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     17.2,
     69.8,
@@ -5157,7 +5157,7 @@
   {
    "name": "tailTip6",
    "parent": "tail6_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     21.5,
     76.3,
@@ -5185,7 +5185,7 @@
   {
    "name": "tail7_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -5213,7 +5213,7 @@
   {
    "name": "tail7_1",
    "parent": "tail7_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     2.6,
     42.6,
@@ -5241,7 +5241,7 @@
   {
    "name": "tail7_2",
    "parent": "tail7_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     6.7,
     46.7,
@@ -5269,7 +5269,7 @@
   {
    "name": "tail7_3",
    "parent": "tail7_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     12.2,
     52.2,
@@ -5297,7 +5297,7 @@
   {
    "name": "tail7_4",
    "parent": "tail7_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     18.4,
     58.4,
@@ -5325,7 +5325,7 @@
   {
    "name": "tail7_5",
    "parent": "tail7_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     24.8,
     64.8,
@@ -5353,7 +5353,7 @@
   {
    "name": "tailTip7",
    "parent": "tail7_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     30.9,
     69.9,
@@ -5381,7 +5381,7 @@
   {
    "name": "tail8_0",
    "parent": "body",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     0.0,
     40.0,
@@ -5409,7 +5409,7 @@
   {
    "name": "tail8_1",
    "parent": "tail8_0",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     2.7,
     41.5,
@@ -5437,7 +5437,7 @@
   {
    "name": "tail8_2",
    "parent": "tail8_1",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     7.7,
     44.4,
@@ -5465,7 +5465,7 @@
   {
    "name": "tail8_3",
    "parent": "tail8_2",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     14.4,
     48.3,
@@ -5493,7 +5493,7 @@
   {
    "name": "tail8_4",
    "parent": "tail8_3",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     22.0,
     52.7,
@@ -5521,7 +5521,7 @@
   {
    "name": "tail8_5",
    "parent": "tail8_4",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     29.8,
     57.2,
@@ -5549,7 +5549,7 @@
   {
    "name": "tailTip8",
    "parent": "tail8_5",
-   "role": "tail",
+   "role": "tail2",
    "at": [
     37.3,
     60.5,

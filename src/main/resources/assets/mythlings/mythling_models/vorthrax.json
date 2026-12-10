@@ -33,7 +33,7 @@
   {
    "name": "shinL",
    "parent": "thighL",
-   "role": null,
+   "role": "kneeA",
    "at": [
     -16.0,
     28.0,
@@ -229,7 +229,7 @@
   {
    "name": "shinR",
    "parent": "thighR",
-   "role": null,
+   "role": "kneeB",
    "at": [
     16.0,
     28.0,
@@ -425,7 +425,7 @@
   {
    "name": "torso",
    "parent": null,
-   "role": null,
+   "role": "breathe",
    "at": [
     0.0,
     64.0,
@@ -481,7 +481,7 @@
   {
    "name": "core",
    "parent": "torso",
-   "role": null,
+   "role": "pulse",
    "at": [
     0.0,
     80.0,
@@ -1349,7 +1349,7 @@
   {
    "name": "neck0",
    "parent": "torso",
-   "role": "wave",
+   "role": "neck",
    "at": [
     0.0,
     96.0,
@@ -1377,7 +1377,7 @@
   {
    "name": "neck1",
    "parent": "neck0",
-   "role": "wave",
+   "role": "neck",
    "at": [
     0.0,
     102.0,
@@ -1405,7 +1405,7 @@
   {
    "name": "neck2",
    "parent": "neck1",
-   "role": "wave",
+   "role": "neck",
    "at": [
     0.0,
     106.0,
@@ -1517,7 +1517,7 @@
   {
    "name": "jaw",
    "parent": "skull",
-   "role": null,
+   "role": "jaw",
    "at": [
     0.0,
     99.0,
@@ -3421,7 +3421,7 @@
   {
    "name": "tail0",
    "parent": "pelvis",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     48.0,
@@ -3477,7 +3477,7 @@
   {
    "name": "tail1",
    "parent": "tail0",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     46.6,
@@ -3505,7 +3505,7 @@
   {
    "name": "tail2",
    "parent": "tail1",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     45.2,
@@ -3561,7 +3561,7 @@
   {
    "name": "tail3",
    "parent": "tail2",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     43.8,
@@ -3589,7 +3589,7 @@
   {
    "name": "tail4",
    "parent": "tail3",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     42.4,
@@ -3645,7 +3645,7 @@
   {
    "name": "tail5",
    "parent": "tail4",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     41.0,
@@ -3673,7 +3673,7 @@
   {
    "name": "tail6",
    "parent": "tail5",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     39.6,
@@ -3729,7 +3729,7 @@
   {
    "name": "tail7",
    "parent": "tail6",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     38.2,
@@ -3757,7 +3757,7 @@
   {
    "name": "tail8",
    "parent": "tail7",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     36.8,
@@ -3813,7 +3813,7 @@
   {
    "name": "tail9",
    "parent": "tail8",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     35.4,
@@ -3841,7 +3841,7 @@
   {
    "name": "tailBlade",
    "parent": "tail9",
-   "role": "wave",
+   "role": "tail2",
    "at": [
     0.0,
     28.0,
@@ -4597,7 +4597,7 @@
   {
    "name": "x_ribGlow0",
    "parent": "torso",
-   "role": null,
+   "role": "pulse",
    "at": [
     0.0,
     66.0,
@@ -4625,7 +4625,7 @@
   {
    "name": "x_ribGlow1",
    "parent": "torso",
-   "role": null,
+   "role": "pulse",
    "at": [
     0.0,
     69.0,
@@ -4653,7 +4653,7 @@
   {
    "name": "x_ribGlow2",
    "parent": "torso",
-   "role": null,
+   "role": "pulse",
    "at": [
     0.0,
     72.0,
@@ -4681,7 +4681,7 @@
   {
    "name": "x_ribGlow3",
    "parent": "torso",
-   "role": null,
+   "role": "pulse",
    "at": [
     0.0,
     75.0,
@@ -4709,7 +4709,7 @@
   {
    "name": "x_ribGlow4",
    "parent": "torso",
-   "role": null,
+   "role": "pulse",
    "at": [
     0.0,
     78.0,
@@ -4737,7 +4737,7 @@
   {
    "name": "x_ribGlow5",
    "parent": "torso",
-   "role": null,
+   "role": "pulse",
    "at": [
     0.0,
     81.0,

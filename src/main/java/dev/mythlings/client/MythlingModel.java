@@ -90,6 +90,7 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
             case HOP -> rootY = -Math.abs((float) Math.sin(pos * 0.9f)) * 3.5f * spd;
             case WADDLE -> rootRoll = (float) Math.sin(pos * 0.5f) * 0.12f * spd;
             case SCUTTLE -> rootY = (float) Math.sin(pos * 3.2f) * 0.3f * spd;
+            case WALK -> { rootY = -Math.abs((float) Math.sin(pos * stride)) * 1.4f * spd; rootRoll = (float) Math.sin(pos * stride) * 0.025f * spd; }   // weight shifts with every step
             case FLOAT -> rootY = (float) Math.sin(age * 0.08f) * 1.2f;
             default -> { }
         }
@@ -120,6 +121,22 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
                 case "wave" -> m.yRot = a.ry + (float) Math.sin(age * (moving ? 0.55f : 0.12f) - ph) * (moving ? 0.5f : 0.2f) + (float) pose.tail * 0.5f;
                 case "spin" -> m.yRot = a.ry + age * 0.08f + ph + (float) pose.spin;
                 case "roll" -> m.zRot = a.rz + age * 0.05f + ph + (float) pose.spin;
+                case "kneeA" -> m.xRot = a.rx - Math.max(0f, -(float) Math.sin(pos * stride)) * 1.0f * spd - 0.12f * spd;   // lower legs fold up while the leg swings forward
+                case "kneeB" -> m.xRot = a.rx - Math.max(0f, (float) Math.sin(pos * stride)) * 1.0f * spd - 0.12f * spd;
+                case "jaw" -> m.xRot = a.rx + 0.04f * (float) Math.sin(age * 0.05f + ph) + (s.animStyle != null ? 0.65f * (float) Math.sin(Math.min(1f, s.animT) * Math.PI) : 0f) + (float) Math.max(0, pose.head) * 0.5f;
+                case "tail2" -> {
+                    m.yRot = a.ry + (float) Math.sin(age * (moving ? 0.3f : 0.1f) - ph) * (moving ? 0.35f : 0.16f) + (float) pose.tail * 0.6f;
+                    m.xRot = a.rx + (float) Math.cos(age * 0.09f - ph * 1.3f) * 0.07f - (float) pose.tail * 0.1f;
+                }
+                case "neck" -> {
+                    m.yRot = a.ry + (float) Math.toRadians(s.yRot) * 0.25f + (float) pose.headYaw * 0.4f + (float) Math.sin(age * 0.035f + ph) * 0.04f;
+                    m.xRot = a.rx + (float) Math.toRadians(s.xRot) * 0.2f + (float) pose.head * 0.4f + (float) Math.sin(age * 0.05f + ph) * 0.03f;
+                }
+                case "wingTipL" -> m.zRot = a.rz + (float) Math.sin(age * flapRate + ph - 0.9f) * (gliding ? 0.05f : 0.55f) + (float) pose.flare * 0.6f;
+                case "wingTipR" -> m.zRot = a.rz - (float) Math.sin(age * flapRate + ph - 0.9f) * (gliding ? 0.05f : 0.55f) - (float) pose.flare * 0.6f;
+                case "flame" -> { m.zRot = a.rz + (float) Math.sin(age * 0.4f + ph * 3f) * 0.25f; m.xRot = a.rx + (float) Math.cos(age * 0.33f + ph * 2f) * 0.15f; }
+                case "pulse" -> { float k = 1f + 0.18f * (float) Math.sin(age * 0.16f + ph); m.xScale = k; m.yScale = k; m.zScale = k; }
+                case "breathe" -> { m.yScale = 1f + 0.035f * (float) Math.sin(age * 0.09f + ph); m.xScale = 1f + 0.02f * (float) Math.sin(age * 0.09f + ph); }
                 case "orbit" -> m.yRot = a.ry - age * 0.03f + ph - (float) pose.spin * 0.5f;
                 case "sway" -> m.zRot = a.rz + (float) Math.sin(age * 0.1f + ph) * 0.12f;
                 case "bob" -> m.y = a.by + (float) Math.sin(age * 0.07f + ph) * 1.5f;

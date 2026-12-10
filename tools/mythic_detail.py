@@ -126,3 +126,216 @@ def cheroxa(d, P, L):
     d(P("x_eye3Ring", 0, 62, 43.5, 10, 10, 1, "rad", parent="skullB", off=(-5, -2, 0), feat=("glow",)))
     d(P("x_tailBlade", 0, 14, -92, 2, 12, 8, "rad", parent="tailBulb", role="wave", phase=3.2, off=(-1, 0, -4), rot=(0, 0, 0), feat=("glow",)))
     orbit_ring(d, P, "fallout", "rad", "mut", 30, 30, 10)
+
+
+# ====================================================================================================== ROLES (animation)
+def post(sid, parts):
+    """Give the parts of a finished Mythic model the richer animation roles (knees, jaws, necks, tail pitch, wing tips, flames, pulsing glows, breathing)."""
+    by = {p["name"]: p for p in parts}
+    for p in parts:
+        n = p["name"]; par = by.get(p["parent"]) if p["parent"] else None
+        if par and par.get("role") in ("legA", "legB") and (n.startswith(("shin", "loLeg", "tenB", "tenC")) ):
+            p["role"] = "kneeA" if par["role"] == "legA" else "kneeB"
+        elif n.startswith("jaw") and n not in ("jawU",) and not n.startswith("jawU"):
+            p["role"] = "jaw"
+        elif n.startswith("neck") and p.get("role") == "wave":
+            p["role"] = "neck"
+        elif p.get("role") in ("tail", "wave") and n.startswith(("tail", "scorp", "tailRoot", "m_tail", "x_tail")):
+            p["role"] = "tail2"
+        elif p.get("role") in ("wingL", "wingR") and n.startswith(("wingFore", "wingClaw", "wingGlow", "x_wspike")):
+            p["role"] = "wingTipL" if p["role"] == "wingL" else "wingTipR"
+        elif p.get("role") in ("wingL", "wingR") and n.startswith(("sail", "finger", "feather")):
+            idx = int("".join(ch for ch in n.split(n[:6] if n.startswith(("sail",)) else n[:7])[-1] if ch.isdigit()) or 0) if False else 0
+            late = sum(ord(c) for c in n) % 3 == 0 or n[-1] in "3456789"
+            if late: p["role"] = "wingTipL" if p["role"] == "wingL" else "wingTipR"
+        elif n.startswith(("x_flame", "m_flame", "x_ribbon", "x_whisker", "x_tendril", "x_drip")):
+            p["role"] = "flame" if n.startswith(("x_flame", "m_flame")) else p.get("role") or "sway"
+        elif n.startswith(("pust", "x_tumourGlow", "core", "sonar", "x_lure", "x_eye3Ring", "x_seal", "m_core", "m_eyeGlow", "x_ribGlow")) and not p.get("role"):
+            p["role"] = "pulse"
+        elif n in ("barrel", "torso", "hull", "body", "chest") and not p.get("role"):
+            p["role"] = "breathe"
+    return parts
+
+
+def ring(d, P, name, col, col2, r, cx, cy, cz, n, w, h, dd, role="roll", phase=0.0, spoke=0):
+    """A vertical ring (in the xy plane) spinning around its own centre, like a halo wheel or sun disc."""
+    d(P(f"m_{name}", cx, cy, cz, 1, 1, 1, col, role=role, phase=phase))
+    for i in range(n):
+        a = math.radians(i * 360 / n)
+        d(P(f"m_{name}{i}", r * math.cos(a), r * math.sin(a), 0, w, h, dd, col if i % 2 == 0 else col2, parent=f"m_{name}", off=(-w / 2, -h / 2, -dd / 2), feat=("glow",)))
+        if spoke and i % 2 == 0:
+            d(P(f"m_{name}s{i}", r * .5 * math.cos(a), r * .5 * math.sin(a), 0, 2, spoke, 1, col2, parent=f"m_{name}", off=(-1, -spoke / 2, -.5), rot=(0, 0, math.degrees(a) - 90), feat=("glow",)))
+
+
+def tendril(d, P, name, p0, thetas, seg, w0, w1, cols, parent, roll=0.0, tip=None, phase0=0.0):
+    from mythics import chain
+    end, prev = chain(d, P, name, p0, thetas, seg, w0, w1, cols, parent, role="tail2", phase0=phase0, feat=("veins",), roll=roll)
+    if tip:
+        ex, ey, ez = end
+        d(P(f"{name}Tip", ex, ey - 1, ez, w1 + 2, w1 + 2, w1 + 2, tip, parent=prev, role="tail2", phase=phase0 + 4, off=(-(w1 + 2) / 2, 0, -(w1 + 2) / 2), feat=("glow",)))
+
+
+# ====================================================================================================== FORMS (structural, not just bigger)
+def form_drakon(kind, d, P, L):
+    mx = kind == "max"
+    for s, n in ((-1, "L"), (1, "R")):
+        role = "wingL" if s < 0 else "wingR"; tip = "wingTipL" if s < 0 else "wingTipR"
+        # armour plating down the flanks, glowing seams between the plates
+        for i in range(6):
+            d(P(f"m_plate{n}{i}", s * 11.6, 40 + (i % 2) * 5, 16 - i * 6.5, 2, 9, 6, "plate" if i % 2 else "plate2", parent="barrel", feat=("bands", "spots")))
+            d(P(f"m_seam{n}{i}", s * 11.9, 45, 13 - i * 6.5, 1, 11, 1, "fire", parent="barrel", feat=("glow",)))
+        # antlers: three tines sweeping back from each brow
+        for k in range(3 + mx):
+            d(P(f"m_antler{n}{k}", s * (5 + k * 1.5), 72 + k * 2, 36 - k * 3, 2, 12 + k * 4, 2, "horn" if k % 2 == 0 else "bone", parent="skull", off=(-1, 0, -1), rot=(-40 - k * 14, 0, s * (14 + k * 10))))
+            d(P(f"m_antlerTip{n}{k}", s * (9 + k * 5), 80 + k * 6, 30 - k * 8, 2, 5, 2, "fire", parent="skull", off=(-1, 0, -1), rot=(-55 - k * 14, 0, s * (18 + k * 10)), feat=("glow",)))
+        # a second, smaller pair of flame-edged wings behind the main pair
+        bx = s * 10
+        d(P(f"m_wing2Base{n}", bx, 52, -8, 4, 4, 4, "bone", role=role, phase=.6, off=(-2, -2, -2)))
+        d(P(f"m_wing2Arm{n}", bx, 53, -8, 22, 3, 3, "fur2", parent=f"m_wing2Base{n}", role=role, phase=.6, off=(0, -1.5, -1.5) if s > 0 else (-22, -1.5, -1.5)))
+        for k in range(5):
+            ln = 28 - k * 3
+            d(P(f"m_wing2Sail{n}{k}", bx, 52.5 - k * .4, -8, ln, 1, 6, "mem2" if k % 2 else "fire", parent=f"m_wing2Base{n}", role=tip, phase=.7 + k * .05, off=(0, -.5, -3) if s > 0 else (-ln, -.5, -3), rot=(0, s * (k * 9 - 6), -s * k * 1.5), feat=("glow",) if k % 2 == 0 else ("veins",)))
+        # flame sheet along the front wing edge
+        d(P(f"m_wingFire{n}", bx, 60, 12, 36, 1, 3, "fire", parent=f"wingBase{n}", role=tip, phase=.3, off=(0, -.5, -1.5) if s > 0 else (-36, -.5, -1.5), feat=("glow",)))
+        for k in range(4):
+            d(P(f"m_thighMagma{n}{k}", s * 14.7, 28 + k * 4, (16 if k % 2 else -16), 1, 3, 5, "fire", parent="barrel", feat=("glow",)))
+    for i in range(8):                                                                                      # a mane of living fire around the neck
+        a = math.radians(i * 45)
+        d(P(f"m_flame{i}", 6 * math.cos(a), 60 + 5 * math.sin(a), 30, 4, 9, 4, "fire" if i % 2 else "crimson", parent="neck", role="flame", phase=i * .5, off=(-2, 0, -2), feat=("glow",)))
+    d(P("m_stinger2", 0, 70, -64, 3, 10, 3, "venom", parent="barrel", role="tail2", phase=6, off=(-1.5, 0, -1.5), rot=(130, 0, 0), feat=("glow",)))
+    if mx:
+        for i in range(5):                                                                                  # exposed ribcage burning from inside
+            for s, n in ((-1, "L"), (1, "R")):
+                d(P(f"m_rib{n}{i}", s * 10.5, 52 - i * 2.4, 14 - i * 5.5, 5, 2, 2, "bone", parent="barrel", off=(-2.5 if s > 0 else -2.5, 0, -1), rot=(0, 0, s * -30)))
+        d(P("m_furnace", 0, 48, 4, 14, 5, 36, "fire", parent="barrel", feat=("glow",)))
+        for i in range(7):                                                                                  # crown of great horns behind the head
+            a = math.radians(-70 + i * 23)
+            d(P(f"m_crown{i}", 11 * math.sin(a), 74 + 8 * math.cos(a), 28, 3, 20 - abs(i - 3) * 2, 3, "horn" if i % 2 else "bone", parent="skull", off=(-1.5, 0, -1.5), rot=(-50, 0, math.degrees(a)), feat=("bands",)))
+        for k in range(5):
+            for s, n in ((-1, "L"), (1, "R")):
+                d(P(f"m_wingBlade{n}{k}", s * (16 + k * 7), 60, 12, 3, 22 - k * 2, 2, "bone", parent=f"wingBase{n}", role="wingTipL" if s < 0 else "wingTipR", phase=k * .1, off=(-1.5, -22 + k * 2, -1), rot=(0, 0, s * (4 + k * 3))))
+        ring(d, P, "wheel", "fire", "crimson", 34, 0, 66, -18, 16, 4, 4, 3, spoke=10)
+        for i in range(10): d(P(f"m_lava{i}", (i % 3 - 1) * 2, 52, 56 + i, 1, 4 + i % 3, 1, "fire", parent="jaw", role="flame", phase=i * .4, off=(-.5, -6, 0), feat=("glow",)))
+
+
+def form_nerox(kind, d, P, L):
+    mx = kind == "max"; cy = 46
+    for i in range(6):                                                                                      # glowing rings around the hull, like an abyssal fish
+        d(P(f"m_band{i}", 0, cy + 11, 20 - i * 8, 29, 1, 2, "glow", parent="hull", off=(-14.5, 0, -1), feat=("glow",)))
+        d(P(f"m_bandTop{i}", 0, cy + 24, 20 - i * 8, 18, 5, 6, "plate" if i % 2 else "plate2", parent="hull", off=(-9, 0, -3), feat=("bands", "spots")))
+    for k in range(2 + mx):                                                                             # kraken tendrils curl up from the back
+        for s in (-1, 1):
+            tendril(d, P, f"m_krak{k}{'L' if s < 0 else 'R'}", (s * (8 + k * 3), cy + 22, 14 - k * 9), [-40, -10, 25, 55, 85, 110, 130][: 7 if mx else 5], 7, 7, 3, ("tent", "tent2"), "hull", roll=s * (28 + k * 24), tip="glow", phase0=k * .8)
+    for s, n in ((-1, "L"), (1, "R")):
+        d(P(f"m_finBig{n}", s * 14, cy + 3, 8, 34, 2, 18, "orca", parent="hull", role="sway", phase=s, off=(0, -1, -9) if s > 0 else (-34, -1, -9), rot=(0, 0, s * -22), feat=("veins",)))
+        d(P(f"m_finGlow{n}", s * 36, cy - 6, 8, 2, 1, 16, "glow", parent="hull", role="sway", phase=s, off=(-1, 0, -8), feat=("glow",)))
+        d(P(f"m_maw{n}", s * 5, cy - 2, 55, 3, 3, 14, "glow", parent="jawL", off=(-1.5, 0, 0), feat=("glow",)))
+    d(P("m_sail", 0, cy + 28, -2, 2, 26, 22, "orca", parent="hull", off=(-1, 0, -11), rot=(-10, 0, 0), feat=("veins",)))
+    d(P("m_sailEdge", 0, cy + 50, -4, 2, 3, 20, "glow", parent="hull", off=(-1, 0, -10), rot=(-10, 0, 0), feat=("glow",)))
+    if mx:
+        for i in range(10):                                                                                 # crown of horns ringing the skull
+            a = math.radians(i * 36)
+            d(P(f"m_horn{i}", 10 * math.cos(a), cy + 18 + 4 * math.sin(a), 44, 3, 12 + (i % 2) * 6, 3, "horn2" if i % 2 else "horn", parent="skull", off=(-1.5, 0, -1.5), rot=(-25, 0, math.degrees(a) - 90 if False else (i - 4.5) * 9)))
+        ring(d, P, "disc", "glow", "silver", 26, 0, cy + 40, 30, 18, 4, 4, 2, spoke=8)
+        for z in (-8, -16):
+            d(P(f"m_fluke{z}", 0, cy + 4, z - 64, 40, 2, 12, "orca", parent="tail3", role="tail2", phase=3, off=(-20, 0, -6), feat=("veins",)))
+        for i in range(8): d(P(f"m_bellySpike{i}", ((i % 2) * 2 - 1) * 6, cy - 2, 20 - i * 6, 3, 6, 3, "horn", parent="hull", off=(-1.5, -6, -1.5), rot=(0, 0, ((i % 2) * 2 - 1) * 20)))
+
+
+def form_vorthrax(kind, d, P, L):
+    mx = kind == "max"
+    for s, n, role in ((-1, "L", "legB"), (1, "R", "legA")):                                                # the alien's second pair of arms
+        d(L(f"m_uarm{n}", s * 18, 70, 12, 7, 14, 7, "skin2", role=role, feat=("veins",)))
+        d(L(f"m_farm{n}", s * 18, 56, 18, 6, 14, 6, "skin", parent=f"m_uarm{n}", role="kneeB" if s < 0 else "kneeA", feat=("veins",)))
+        d(P(f"m_hand{n}", s * 18, 43, 22, 7, 5, 6, "skin2", parent=f"m_uarm{n}", off=(-3.5, 0, -3)))
+        for k in (-2, 0, 2): d(P(f"m_claw{n}{k}", s * 18 + k, 42, 27, 1, 2, 8, "bone", parent=f"m_uarm{n}", off=(-.5, 0, 0)))
+        for i in range(6):                                                                                  # crystal wings: fans of blades from the shoulder blades
+            ln = 30 - i * 3
+            d(P(f"m_cwing{n}{i}", s * 10, 92 - i * 4, -2, 3, ln, 2, "crystal" if i % 2 == 0 else "crystal2", parent="torso", role="wingTipL" if s < 0 else "wingTipR", phase=i * .1, off=(-1.5, 0, -1), rot=(-12, 0, s * (50 - i * 9)), feat=("glow",)))
+        d(P(f"m_pauldron{n}", s * 26, 96, 6, 12, 8, 14, "plate2", parent="torso", off=(-6, 0, -7), feat=("bands",)))
+    for i in range(4): d(P(f"m_chestCage{i}", 0, 70 + i * 6, 18.7, 20, 1, 2, "plate", parent="torso", off=(-10, 0, 0), feat=("bands",)))
+    d(P("m_coreBig", 0, 74, 19.3, 16, 16, 1, "glow", parent="torso", off=(-8, 0, 0), feat=("glowface",), role="pulse"))
+    d(P("m_clubTail", 0, 28, -146, 14, 14, 18, "plate", parent="tail9", role="tail2", phase=6, off=(-7, 0, -9), feat=("bands", "spots")))
+    for i in range(5): d(P(f"m_clubSpike{i}", (i - 2) * 5, 36, -146, 2, 8, 2, "crystal", parent="tail9", role="tail2", phase=6, off=(-1, 0, -1), feat=("glow",)))
+    if mx:
+        ring(d, P, "halo", "crystal", "crystal2", 24, 0, 122, 30, 14, 5, 5, 3, spoke=12)
+        for i in range(9):                                                                                  # a spine of giant crystals
+            d(P(f"m_giant{i}", 0, 96 - i * 5, 10 - i * 8, 7, 22 - i, 7, "crystal2" if i % 2 else "crystal", parent="torso", role="sway", phase=i * .3, off=(-3.5, 0, -3.5), rot=(-8, 0, 0), feat=("glow",)))
+        d(P("m_thirdEye", 0, 118, 52, 5, 5, 1, "eye", parent="skull", off=(-2.5, 0, 0), feat=("glowface",), role="pulse"))
+        for s, n in ((-1, "L"), (1, "R")):
+            d(P(f"m_cannon{n}", s * 32, 104, 8, 6, 6, 18, "plate", parent="torso", off=(-3, 0, -2), feat=("bands",)))
+            d(P(f"m_cannonGlow{n}", s * 32, 105, 26, 4, 4, 2, "glow", parent="torso", off=(-2, 0, 0), feat=("glow",), role="pulse"))
+            for k in range(3): d(P(f"m_legPlate{n}{k}", s * 25.5, 58 - k * 10, -4, 2, 8, 14, "plate2", parent="pelvis", off=(-1, 0, -7), feat=("bands",)))
+
+
+def form_amaterasu(kind, d, P, L):
+    from mythics import chain
+    mx = kind == "max"
+    extra = range(9, 12 + 4 * mx)                                                                           # three more tails in Mega, seven more in MAX
+    for k in extra:
+        a = (k - 10.5 - (2 if mx else 0)) * 17.0 if False else ((k - 9) - (1 if not mx else 3)) * 17.0
+        end, prev = chain(d, P, f"m_tail{k}_", (0, 40, -20), [-60, -42, -24, -8, 6, 14], 9, 8, 3, ("white", "fur", "white"), "body", role="tail2", phase0=k * .35, roll=a, feat=("veins",))
+        ex, ey, ez = end
+        d(P(f"m_tailTip{k}", ex, ey - 1, ez, 5, 8, 5, "gold", parent=prev, role="tail2", phase=k * .35 + 3, off=(-2.5, 0, -2.5), rot=(10, 0, a), feat=("glow",)))
+    d(P("m_breast", 0, 44, 25.2, 12, 10, 1, "gold", parent="chest", feat=("glow", "bands")))
+    d(P("m_breastGem", 0, 48, 26, 4, 4, 1, "violet", parent="chest", feat=("glow",), role="pulse"))
+    for s, n in ((-1, "L"), (1, "R")):
+        d(P(f"m_mask{n}", s * 4.4, 59, 38.6, 4, 6, 1, "gold", parent="skull", feat=("glow", "bands")))
+        d(P(f"m_plume{n}", s * 5, 68, 30, 2, 14, 3, "white", parent="skull", role="flame", phase=s, off=(-1, 0, -1.5), rot=(-35, 0, s * 18), feat=("glow",)))
+        d(P(f"m_gauntlet{n}", s * 9, 24, 14, 7, 6, 8, "gold", parent="body", off=(-3.5, 0, -4), feat=("glow", "bands")))
+        # a second pair of smaller wings below the first
+        bx = s * 9; role = "wingL" if s < 0 else "wingR"
+        d(P(f"m_wing2Base{n}", bx, 44, 0, 4, 4, 4, "gold", role=role, phase=.5, off=(-2, -2, -2)))
+        for k in range(5):
+            ln = 34 - k * 4
+            d(P(f"m_wing2Feather{n}{k}", bx, 44 - k * .5, 0, ln, 2, 6, "white" if k % 2 == 0 else "gold2", parent=f"m_wing2Base{n}", role="wingTipL" if s < 0 else "wingTipR", phase=.5 + k * .05, off=(0, -1, -3) if s > 0 else (-ln, -1, -3), rot=(0, s * (k * 8 - 4), -s * (k * 1.4 + 3)), feat=("veins", "stripes")))
+    ring(d, P, "sun", "gold", "violet", 20, 0, 82, 14, 16, 4, 4, 2, spoke=9)
+    if mx:
+        for pair in range(2):                                                                               # MAX: six wings in all
+            for s, n in ((-1, "L"), (1, "R")):
+                bx = s * 8; role = "wingL" if s < 0 else "wingR"; y = 54 + pair * 6
+                d(P(f"m_wing3Base{n}{pair}", bx, y, 14, 4, 4, 4, "gold", role=role, phase=.9 + pair * .4, off=(-2, -2, -2)))
+                for k in range(5):
+                    ln = 30 - k * 3 - pair * 4
+                    d(P(f"m_wing3Feather{n}{pair}{k}", bx, y - k * .5, 14, ln, 2, 5, "gold" if k % 2 == 0 else "white", parent=f"m_wing3Base{n}{pair}", role="wingTipL" if s < 0 else "wingTipR", phase=.9 + pair * .4 + k * .05,
+                        off=(0, -1, -2.5) if s > 0 else (-ln, -1, -2.5), rot=(0, s * (k * 7 - 3), -s * (k * 1.2 + 10 + pair * 14)), feat=("glow",) if k % 2 == 0 else ("veins",)))
+        for i in range(8):                                                                                  # crown of golden blades
+            a = math.radians(i * 45)
+            d(P(f"m_blade{i}", 9 * math.cos(a), 78 + 9 * math.sin(a), 20, 2, 16, 2, "gold" if i % 2 else "white", parent="halo", off=(-1, 0, -1), rot=(0, 0, math.degrees(a) - 90), feat=("glow",)))
+        ring(d, P, "disc2", "violet", "gold", 30, 0, 82, 12, 20, 3, 3, 2, role="spin")
+
+
+def form_cheroxa(kind, d, P, L):
+    from mythics import chain
+    mx = kind == "max"
+    # head C buds from the back: a third mouth, two more eyes
+    d(P("m_neckC0", 0, 34, 12, 9, 12, 9, "mut", parent="body", role="neck", phase=2, off=(-4.5, 0, -4.5), rot=(-8, 0, 0), feat=("veins", "spots")))
+    d(P("m_neckC1", 0, 45, 12, 8, 10, 8, "mut", parent="m_neckC0", role="neck", phase=2.4, off=(-4, 0, -4), rot=(10, 0, 0), feat=("veins",)))
+    d(P("m_skullC", 0, 54, 14, 13, 9, 14, "skin", parent="m_neckC1", role="head", off=(-6.5, 0, -4), rot=(20, 0, 0), feat=("spots", "veins")))
+    d(P("m_snoutC", 0, 54, 28, 9, 6, 14, "skin2", parent="m_skullC", off=(-4.5, 0, -3)))
+    d(P("m_jawC", 0, 51, 27, 9, 3, 14, "belly", parent="m_skullC", role="jaw", off=(-4.5, 0, -3), rot=(12, 0, 0)))
+    for i in range(4):
+        for s in (-1, 1): d(P(f"m_toothC{i}{'L' if s < 0 else 'R'}", s * 3.5, 55, 30 + i * 3, 1, 3, 1, "tooth", parent="m_skullC", off=(-.5, -3, -.5)))
+    for s, n in ((-1, "L"), (1, "R")):
+        d(P(f"m_eyeC{n}", s * 5.6, 59, 24, 1, 3, 3, "eye", parent="m_skullC", feat=("glowface",), role="pulse"))
+        d(P(f"m_cheekEye{n}", s * 10.1, 34, 52, 1, 2, 2, "eye", parent="skullA", feat=("glowface",)))
+    for i in range(6 if not mx else 10):                                                                    # radioactive crystals bursting through the hide
+        x = ((i * 53) % 21) - 10
+        d(P(f"m_crystal{i}", x, 33, 24 - i * (4 if not mx else 5), 4, 12 + (i % 3) * 5, 4, "rad" if i % 2 else "glow", parent="body", off=(-2, 0, -2), rot=(-8, 0, x * 1.5), feat=("glow",), role="pulse"))
+    for i in range(5):                                                                                      # ribs breaking out of the flanks
+        for s, n in ((-1, "L"), (1, "R")):
+            d(P(f"m_rib{n}{i}", s * 15.6, 20 + (i % 2) * 2, 20 - i * 9, 2, 12, 2, "tooth", parent="body", off=(-1, 0, -1), rot=(0, 0, s * 25)))
+    if mx:
+        d(P("m_neckD0", 0, 34, -12, 9, 11, 9, "mut", parent="body", role="neck", phase=3, off=(-4.5, 0, -4.5), rot=(0, 0, 14), feat=("veins", "spots")))
+        d(P("m_skullD", 0, 44, -12, 11, 8, 12, "skin", parent="m_neckD0", role="head", off=(-5.5, 0, -3), rot=(15, 0, 14), feat=("spots", "veins")))
+        d(P("m_snoutD", 0, 44, 0, 8, 5, 10, "skin2", parent="m_skullD", off=(-4, 0, -2), rot=(0, 0, 0)))
+        d(P("m_jawD", 0, 41, -1, 8, 3, 10, "belly", parent="m_skullD", role="jaw", off=(-4, 0, -2), rot=(10, 0, 0)))
+        for s in (-1, 1): d(P(f"m_eyeD{'L' if s < 0 else 'R'}", s * 4.7, 48, -4, 1, 3, 3, "eye", parent="m_skullD", feat=("glowface",)))
+        for i in range(10):                                                                                 # eyes all over the body, all of them looking
+            d(P(f"m_bodyEye{i}", ((-1) ** i) * 15.2, 18 + (i % 4) * 3, 24 - i * 5.5, 1, 3, 3, "eye", parent="body", feat=("glowface",), role="pulse", phase=i * .6))
+        for i in range(4):                                                                                  # the tail splits in two
+            d(P(f"m_tail2{i}", 8 + i * 1.5, 14 - i * .6, -64 - i * 10, 9 - i * 2, 9 - i * 2, 10, "skin" if i % 2 else "skin2", parent="tail0", role="tail2", phase=i * .5 + 1, off=(-4, 0, -5), feat=("spots",)))
+        d(P("m_tail2Bulb", 10, 12, -104, 8, 8, 9, "rad", parent="tail0", role="tail2", phase=3, off=(-4, 0, -4), feat=("glow",)))
+        d(P("m_crater", 0, 33, -6, 12, 2, 12, "rad", parent="body", off=(-6, 0, -6), feat=("glow",), role="pulse"))
+        for i in range(8):
+            d(P(f"m_geyser{i}", 0, 36 + i * 3, -6, 2, 3, 2, "rad", parent="body", role="flame", phase=i * .6, off=(-1, 0, -1), feat=("glow",)))
