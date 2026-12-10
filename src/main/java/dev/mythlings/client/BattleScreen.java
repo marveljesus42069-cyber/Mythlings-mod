@@ -139,6 +139,7 @@ public class BattleScreen extends Screen {
     }
 
     @Override public boolean isPauseScreen() { return false; }
+    @Override public void extractBackground(GuiGraphicsExtractor g, int mx, int my, float partial) { }   // no blur or darkening of the world
     @Override public boolean shouldCloseOnEsc() { return false; }   // Esc must not abandon a fight; Run does
 
     // ------------------------------------------------------------------------------------------------------------------ widgets
@@ -263,11 +264,8 @@ public class BattleScreen extends Screen {
     @Override
     public void extractRenderState(GuiGraphicsExtractor g, int mx, int my, float partial) {
         TeamView v = ClientBattle.view();
-        g.fillGradient(0, 0, this.width, this.height, 0xC0080814, 0xE0101028);                      // arena backdrop
-        for (int i = 0; i < 40; i++) {                                                              // drifting starfield
-            int sx = (i * 977 + age * (1 + i % 3) / 3) % Math.max(1, this.width), sy = (i * 619) % Math.max(1, this.height);
-            g.fill(sx, sy, sx + 1, sy + 1, fade(0xFFFFFFFF, 40 + (i * 37 + age * 3) % 60));
-        }
+        // The world stays visible so you can watch the attacks: only thin cinema bars, no dark backdrop.
+        g.fill(0, 0, this.width, 14, 0xB0000008); g.fill(0, this.height - 14, this.width, this.height, 0xB0000008);
         int ox = shake > 0 ? rnd.nextInt(5) - 2 : 0, oy = shake > 0 ? rnd.nextInt(5) - 2 : 0;
         g.pose().pushMatrix(); g.pose().translate(ox, oy);
         if (v != null) {

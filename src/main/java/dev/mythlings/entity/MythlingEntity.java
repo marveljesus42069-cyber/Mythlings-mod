@@ -293,7 +293,6 @@ public class MythlingEntity extends PathfinderMob {
             if (attacker instanceof MythlingEntity m && owner.equals(m.owner)) return false;
         }
         // Mythlite weapons (sword, axe, pickaxe, shovel, hoe) hit Mythlings for +20%.
-        if (attacker instanceof LivingEntity le && !(attacker instanceof MythlingEntity)) amount *= dev.mythlings.item.MythliteGear.outgoingMult(le);
         // Our own hit() already applied the defense stat; everything else goes through it here.
         if (attacker != null && !(attacker instanceof MythlingEntity)) {
             amount = (float) DamageCalc.incoming(amount, statDefense(), isShiny());
@@ -493,7 +492,6 @@ public class MythlingEntity extends PathfinderMob {
         int def = target instanceof MythlingEntity m ? m.statDefense() : 50;
         boolean crit = random.nextFloat() < boosts.critChance(0.0625f);
         double dmg = DamageCalc.damage(a.power(), statAttack(), def, mult, isShiny(), crit);
-        if (!(target instanceof MythlingEntity)) dmg *= dev.mythlings.item.MythliteGear.incomingMult(target);   // Mythlite armor: -5% per piece (-20% full set)
         if (dmg > 0 && target.hurtServer(server, damageSources().mobAttack(this), (float) dmg)) {
             if (!target.isAlive()) awardKillXp(target);
             else if (a.effect() != null) applyEffect(target, a);

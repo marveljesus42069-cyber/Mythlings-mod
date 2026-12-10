@@ -51,6 +51,25 @@ public final class BattleServer {
         PayloadTypeRegistry.serverboundPlay().register(BattleActionPayload.TYPE, BattleActionPayload.CODEC);
         ServerPlayNetworking.registerGlobalReceiver(BattleActionPayload.TYPE, (payload, ctx) -> choose(ctx.player(), payload.choice()));
         ServerTickEvents.END_SERVER_TICK.register(server -> tickAll(server));
+        // Battles only start when YOU choose: sneak + attack a wild Mythling while one of yours is out.
+        net.fabricmc.fabric.api.event.player.AttackEntityCallback.EVENT.register((player, level, hand, entity, hit) -> {
+            if (level.isClientSide() || !player.isShiftKeyDown() || !(entity instanceof MythlingEntity foe) || foe.isOwned()) return net.minecraft.world.InteractionResult.PASS;
+            if (player instanceof ServerPlayer sp && level instanceof ServerLevel sl) challenge(sp, sl, foe);
+            return net.minecraft.world.InteractionResult.FAIL;
+        });
+    }
+
+    /** Player-started battle: the first free Mythling of yours that is out fights the wild one. */
+    public static void challenge(ServerPlayer p, ServerLevel level, MythlingEntity foe) {
+        if (BY_PLAYER.containsKey(p.getUUID()) || inBattle(foe)) return;
+        Long until = COOLDOWN.get(foe.getUUID());
+        if (until != null && level.getGameTime() < until) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("It does not want to fight right now.")); return; }
+        if (foe.isVehicle() || foe.isCapturing() || foe.distanceTo(p) > MAX_DIST) return;
+        MythlingEntity mine = null;
+        for (MythlingEntity o : dev.mythlings.party.PartyServer.out(level.getServer(), p.getUUID()))
+            if (mine == null && o.isAlive() && !inBattle(o) && !o.isVehicle() && !o.isCapturing() && o.distanceTo(foe) < MAX_DIST) mine = o;
+        if (mine == null) { p.sendOverlayMessage(net.minecraft.network.chat.Component.literal("Send out a Mythling first, then sneak + attack a wild one to challenge it.")); return; }
+        start(p, mine, foe);
     }
 
     public static boolean inBattle(MythlingEntity m) {
@@ -66,14 +85,7 @@ public final class BattleServer {
         if (!(target instanceof MythlingEntity other) || !(attacker.level() instanceof ServerLevel level)) return false;
         if (attacker.isOwned() == other.isOwned()) return false;            // wild vs wild and owned vs owned: not part of this system
         MythlingEntity mine = attacker.isOwned() ? attacker : other, foe = attacker.isOwned() ? other : attacker;
-        if (inBattle(mine) || inBattle(foe)) return true;
-        ServerPlayer p = level.getServer().getPlayerList().getPlayer(mine.getOwnerUuid());
-        if (p == null || BY_PLAYER.containsKey(p.getUUID()) || mine.isVehicle() || foe.isVehicle()) return true;   // owner offline or already busy: no fight
-        Long until = COOLDOWN.get(foe.getUUID());
-        if (until != null && level.getGameTime() < until) return true;
-        if (mine.distanceTo(p) > MAX_DIST || foe.distanceTo(p) > MAX_DIST) return true;
-        start(p, mine, foe);
-        return true;
+        return true;   // no automatic battles: walking up to a wild Mythling does nothing until you sneak + attack it
     }
 
     private static boolean freeToJoin(MythlingEntity o, MythlingEntity foe, ServerPlayer p) {
@@ -280,6 +292,7 @@ public final class BattleServer {
             MythlingEntity target = e.actor() == 0 ? b.foe : (e.target() >= 0 ? b.allies[e.target()] : firstAlly(b));
             if (a != null && actor != null && target != null) actor.showMove(a, target, !e.hit());
         }
+        try { b.player.lookAt(net.minecraft.commands.arguments.EntityAnchorArgument.Anchor.EYES, b.foe.getEyePosition()); } catch (RuntimeException ignored) { }
         syncHp(b, e);
         b.lastText = e.text();
         send(b, TeamView.ANIMATING, "");

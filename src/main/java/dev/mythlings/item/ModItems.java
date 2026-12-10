@@ -96,7 +96,6 @@ public final class ModItems {
         utility("quest_log", new QuestLogItem(props("quest_log", 1, Rarity.UNCOMMON, "Right-click to open your quests.", "Shows daily quests, town quests and the trainer's challenge.")));
         RAW_MYTHLITE = simple("raw_mythlite");
         MYTHLITE_INGOT = simple("mythlite_ingot");
-        MythliteGear.register();   // Mythlite armor + tools (diamond-level; -20% damage from Mythlings in a full set, +20% vs Mythlings)
         utility("mythling_tracker", new TrackerItem(props("mythling_tracker", 1, Rarity.UNCOMMON, "Right-click to find the nearest wild Mythling within 64 blocks.", "Sneak + right-click only looks for rare or better.")));
     }
 

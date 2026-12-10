@@ -47,6 +47,7 @@ public class DexScreen extends Screen {
                 "Bond: feed Bond Treats to your own Mythling. Trusted unlocks breeding, Devoted unlocks riding moves, Soulbound is the top.",
                 "Stay: sneak + right-click your Mythling with a stick. Repeat to make it follow. The whistle (H) also calls it back.",
                 "Den: craft a Mythling Den (8 planks around a hay bale). A Mythling told to stay within 3 blocks of it gathers goods of its type.",
+                "Battles: with a Mythling out, sneak + attack a wild one to challenge it. Nothing starts by itself.",
                 "Breeding: give a Breeding Treat to two same-species Mythlings of yours (Trusted bond, healthy, within 10 blocks). An egg hatches.",
                 "Children mix both parents' stats, can mutate upward, and are more often shiny if a parent is. Legendaries and Mythics do not breed.",
                 "Sleeping in a bed heals every Mythling of yours nearby. Owned Mythlings ignore fall damage.",
