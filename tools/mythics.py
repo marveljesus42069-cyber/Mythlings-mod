@@ -4,6 +4,7 @@
   VORTHRAX    (SHADE)   an unnamed kaiju crossed with an unnamed alien: armoured reptile frame, long alien skull, glowing violet crystal plates, energy maw.
   AMATERASU   (RADIANT) dark kitsune + kitsune + celestial lion + griffin: black-and-white lion-fox, nine great tails, golden griffin wings, a halo."""
 import math
+import mythic_detail as DT
 
 
 def chain(d, P, prefix, p0, thetas, seg, w0, w1, cols, parent, role="wave", phase0=0.0, feat=(), roll=0.0, glow_from=None, glow_col=None):
@@ -121,6 +122,7 @@ def drakon(P, L, species, kind=None):
     d(P("bulb", ex, ey - 2, ez, 8, 8, 8, "venom", parent=prev, role="tail", phase=5.5, off=(-4, 0, -4), feat=("glow",)))
     d(P("stinger", ex, ey - 8, ez + 3, 3, 12, 3, "bone", parent=prev, role="tail", phase=5.6, off=(-1.5, 0, -1.5), rot=(150, 0, 0)))
     d(P("stingTip", ex, ey - 17, ez + 8, 2, 5, 2, "venom", parent=prev, role="tail", phase=5.7, off=(-1, 0, -1), rot=(150, 0, 0), feat=("glow",)))
+    DT.drakon(d, P, L)
     extras(d, P, kind, "drakon", HEIGHT["drakon"])
     species(nm("drakon", kind), TEX, 26, pal(kind, dict(fur="#17141a", fur2="#2c2430", crimson="#c4162c", ember="#7a1020", fire="#ff7a1a", eye="#ff2a2a", bone="#e6dcc8", horn="#3a2a2a",
             mem="#5c0f1c", mem2="#8a1a2e", plate="#241a22", plate2="#42202c", venom="#ff4a3a", black="#0a0810", glow="#ff3a2a", accent="#c4162c", spot="#ff5a2a", belly="#7a1020", band="#10080c")), D,
@@ -184,6 +186,7 @@ def nerox(P, L, species, kind=None):
         d(L(f"tenC{n}", s * (20 + sw * 2), cy - 31, z0, 5, 14, 5, "tent", parent=f"tenA{n}", feat=("veins",)))
         d(P(f"tenTip{n}", s * (21 + sw * 2), 1, z0 + 1, 4, 4, 8, "tent2", parent=f"tenA{n}", off=(-2, 0, -4)))
         for i in range(3): d(P(f"sucker{n}{i}", s * (14 + i * 2.6 + .5), cy - 4 - i * 14, z0 + 4.6, 2, 2, 1, "glow", parent=f"tenA{n}", feat=("glow",)))
+    DT.nerox(d, P, L)
     extras(d, P, kind, "nerox", HEIGHT["nerox"])
     species(nm("nerox", kind), TEX, 58, pal(kind, dict(orca="#0e1620", shark="#46607a", white="#eef3f6", silver="#8ea2b2", plate="#7e8a94", plate2="#5a6670", horn="#d8d0b4", horn2="#f4eed8", tooth="#f4f4ee",
             eye="#7affff", tent="#3a2a66", tent2="#5a3f9a", glow="#4ff0ff", accent="#4ff0ff", spot="#6a86a0", belly="#eef3f6", band="#33404a")), D,
@@ -247,6 +250,7 @@ def vorthrax(P, L, species, kind=None):
         if i % 2 == 0: d(P(f"tcrys{i}", 0, 48 - i * 1.4 + h, z - 2, 4, 10 - i * .5, 4, "crystal", parent=f"tail{i}", role="wave", phase=i * .5, off=(-2, 0, -2), rot=(-14, 0, 0), feat=("glow",)))
         prev = f"tail{i}"; z -= 12
     d(P("tailBlade", 0, 28, z - 2, 6, 6, 18, "plate", parent=prev, role="wave", phase=5.2, off=(-3, 0, -9), feat=("bands",)))
+    DT.vorthrax(d, P, L)
     extras(d, P, kind, "vorthrax", HEIGHT["vorthrax"])
     species(nm("vorthrax", kind), TEX, 74, pal(kind, dict(skin="#2a2430", skin2="#40324a", plate="#1a1620", plate2="#2c2438", bone="#d8d0e0", crystal="#a24bff", crystal2="#d28bff", glow="#c070ff", eye="#fff0a0",
             accent="#a24bff", spot="#5a4a78", belly="#40324a", band="#100c16")), D,
@@ -315,6 +319,7 @@ def amaterasu(P, L, species, kind=None):
     for i in range(5):
         a = math.radians(i * 72)
         d(P(f"orb{i}", 26 * math.cos(a), 56 + (i % 2) * 8, 26 * math.sin(a), 3, 3, 3, "violet" if i % 2 else "gold", parent="orbs", off=(-1.5, -1.5, -1.5), feat=("glow",)))
+    DT.amaterasu(d, P, L)
     extras(d, P, kind, "amaterasu", HEIGHT["amaterasu"])
     species(nm("amaterasu", kind), TEX, 112, pal(kind, dict(fur="#14111c", white="#f4f0ff", gold="#f2b94a", gold2="#d4922a", violet="#8f4bff", eye="#ffe27a", black="#0a0810", glow="#b58cff",
             accent="#f2b94a", spot="#5a4a78", belly="#f4f0ff", band="#2a2236")), D,
@@ -345,7 +350,7 @@ def cheroxa(P, L, species, kind=None):
     d(P("lump", -9, 34, -6, 10, 8, 10, "mut", parent="body", off=(-5, 0, -5), feat=("spots", "veins")))      # a mutated growth
     d(P("lumpEye", -9, 38, 0, 3, 3, 1, "eye", parent="body", off=(-1.5, 0, 0), feat=("glowface",)))
     # tail, segmented, ending in a glowing bulb
-    prev = "body"; z = -26
+    prev = "body"; z = -20
     for i in range(5):
         w = 24 - i * 4; h = 15 - i * 2.4
         d(P(f"tail{i}", 0, 15 - i * .6, z, w, h, 12, "skin" if i % 2 == 0 else "skin2", parent=prev, role="wave", phase=i * .5, off=(-w / 2, 0, -12), feat=("spots",)))
@@ -379,6 +384,7 @@ def cheroxa(P, L, species, kind=None):
     d(P("eye3", 0, 62, 44, 6, 6, 2, "eye", parent="skullB", off=(-3, 0, 0), feat=("glowface",)))              # the third eye, huge, in the middle of head B's forehead
     d(P("eye3Pupil", 0, 64, 45.2, 2, 4, 1, "scute", parent="skullB", off=(-1, 0, 0)))
     for i in range(3): d(P(f"hornB{i}", (i - 1) * 5, 64, 30, 2, 6 + i % 2 * 3, 2, "rad", parent="skullB", off=(-1, 0, -1), rot=(-25, 0, 0), feat=("glow",)))
+    DT.cheroxa(d, P, L)
     extras(d, P, kind, "cheroxa", HEIGHT["cheroxa"])
     species(nm("cheroxa", kind), TEX, 90, pal(kind, dict(skin="#4a5a2a", skin2="#6b7a2a", belly="#c8d27a", scute="#2a3318", rad="#7dff2a", glow="#7dff2a", accent="#7dff2a", eye="#e6ff3a",
             tooth="#e8e6c0", mut="#b03a8a", spot="#2f3a1a", band="#1c2410")), D,

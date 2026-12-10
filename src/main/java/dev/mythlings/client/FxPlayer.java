@@ -46,7 +46,7 @@ public final class FxPlayer {
         Minecraft mc = Minecraft.getInstance();
         if (mc.level == null || mc.player == null || m.isInvisible()) return;
         double d2 = mc.player.distanceToSqr(m);
-        if (d2 > 48 * 48) return;
+        if (d2 > 32 * 32 || (d2 > 16 * 16 && (m.tickCount & 1) == 1)) return;   // optimisation: fewer ambient particles when far away
         int flags = (m.isShiny() ? dev.mythlings.core.FxEvent.SHINY : 0) | (m.species().legendary() ? dev.mythlings.core.FxEvent.LEGENDARY : 0);
         dev.mythlings.core.Form form = m.activeForm();
         if (form != null) flags |= form.kind() == dev.mythlings.core.FormKind.MEGA ? dev.mythlings.core.FxEvent.MEGA : dev.mythlings.core.FxEvent.MAX;

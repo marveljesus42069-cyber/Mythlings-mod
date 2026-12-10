@@ -32,12 +32,7 @@ public class ThreatScanGoal extends Goal {
         double r = range();
         Player p = m.level().getNearestPlayer(m, r);
         if (p != null && !p.isCreative() && !p.isSpectator()) return p;
-        if (m.species().temperament() == Temperament.AGGRESSIVE) {
-            return m.level().getEntitiesOfClass(MythlingEntity.class, m.getBoundingBox().inflate(r),
-                            e -> e != m && e.isOwned() && e.isAlive())
-                    .stream().min(Comparator.comparingDouble(m::distanceToSqr)).orElse(null);
-        }
-        return null;
+        return null;   // wild Mythlings no longer hunt owned ones (battles are player-started), which also removes a per-tick entity scan
     }
 
     @Override public boolean canContinueToUse() {
