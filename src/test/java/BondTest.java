@@ -17,6 +17,8 @@ public class BondTest {
         Bond c = new Bond(); c.load(b.save());
         check(c.points() == b.points() && c.level() == 4, "save/load round trip");
         c.load("x,y"); check(c.points() == 0, "bad data resets safely");
+        Bond q = new Bond(); check(q.feed(450, 400) && q.points() == 450, "better treat gains");
+        for (int i = 0; i < 400; i++) q.tick(); check(q.feed(180, 1200), "better treat has a shorter wait");
         System.out.println("BondTest passed");
     }
 }

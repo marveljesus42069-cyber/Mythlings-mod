@@ -1457,5 +1457,7 @@
   "entity.mythlings.cheroxa": "Cheroxa",
   "item.mythlings.cheroxa_relic": "Cheroxa Relic",
   "form.mythlings.mega_cheroxa": "Mega Cheroxa",
-  "form.mythlings.max_cheroxa": "MAX Cheroxa"
+  "form.mythlings.max_cheroxa": "MAX Cheroxa",
+  "item.mythlings.feast_bond_treat": "Feast Bond Treat",
+  "item.mythlings.mythic_bond_treat": "Mythic Bond Treat"
 }

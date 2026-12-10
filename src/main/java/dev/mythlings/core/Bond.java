@@ -30,6 +30,11 @@ public final class Bond {
         if (treatCooldown > 0 || points >= MAX) return false;
         add(gain); treatCooldown = TREAT_COOLDOWN; return true;
     }
+    /** Better treats: gain plus a shorter wait before the next one. */
+    public boolean feed(int gain, int cooldown) {
+        if (treatCooldown > 0 || points >= MAX) return false;
+        add(gain); treatCooldown = Math.max(1, Math.min(TREAT_COOLDOWN, cooldown)); return true;
+    }
     public void tick() { if (treatCooldown > 0) treatCooldown--; }
 
     public String save() { return points + "," + treatCooldown; }

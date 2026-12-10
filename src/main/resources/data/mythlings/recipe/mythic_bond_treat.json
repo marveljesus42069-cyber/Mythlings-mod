@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:feast_bond_treat",
+    "mythlings:feast_bond_treat",
+    "mythlings:legendary_essence",
+    "mythlings:mythlite_ingot"
+  ],
+  "result": {
+    "id": "mythlings:mythic_bond_treat",
+    "count": 1
+  }
+}

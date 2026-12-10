@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "mythlings:gourmet_bond_treat",
+    "mythlings:gourmet_bond_treat",
+    "minecraft:golden_apple",
+    "minecraft:honey_block"
+  ],
+  "result": {
+    "id": "mythlings:feast_bond_treat",
+    "count": 1
+  }
+}
