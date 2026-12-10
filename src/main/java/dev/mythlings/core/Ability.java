@@ -141,7 +141,17 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         ranged("celestial_dive", "Celestial Dive", MythType.RADIANT, 150, 80, 26, "minecraft:glowing", 100);
         add(new Ability("sunlit_mend", "Sunlit Mend", MythType.RADIANT, AbilityKind.HEAL, 40, 380, 0, 0, null, 0));
         add(new Ability("eclipse_flare", "Eclipse Flare", MythType.SHADE, AbilityKind.AREA, 150, 190, 0, 12.0, "minecraft:blindness", 120));
+        melee("twin_bite", "Twin Bite", MythType.VENOM, 145, 45, 5.5, "minecraft:poison", 140);
+        ranged("gamma_breath", "Gamma Breath", MythType.VENOM, 155, 85, 26, "minecraft:poison", 120);
+        melee("tail_lash", "Tail Lash", MythType.VENOM, 135, 45, 6.5, "minecraft:slowness", 100);
+        add(new Ability("meltdown_nova", "Meltdown Nova", MythType.VENOM, AbilityKind.AREA, 150, 190, 0, 12.0, "minecraft:poison", 140));
+        add(new Ability("mutant_hide", "Mutant Hide", MythType.VENOM, AbilityKind.SELF_GUARD, 0, 260, 0, 0, "minecraft:resistance", 200));
+        add(new Ability("isotope_mend", "Isotope Mend", MythType.VENOM, AbilityKind.HEAL, 40, 380, 0, 0, null, 0));
         // ---- Mythic form moves ----
+        melee("fallout_crush", "Fallout Crush", MythType.VENOM, 115, 55, 6.0, "minecraft:poison", 120);
+        add(new Ability("chain_reaction", "Chain Reaction", MythType.VENOM, AbilityKind.AREA, 118, 190, 0, 9.0, "minecraft:poison", 140));
+        ranged("critical_mass", "Critical Mass", MythType.VENOM, 142, 95, 22, "minecraft:poison", 140);
+        add(new Ability("extinction_event", "Extinction Event", MythType.VENOM, AbilityKind.AREA, 142, 225, 0, 11.0, "minecraft:poison", 180));
         ranged("emberstorm_dive", "Emberstorm Dive", MythType.FLAME, 115, 70, 18, "minecraft:slowness", 80);
         add(new Ability("venom_nova", "Venom Nova", MythType.VENOM, AbilityKind.AREA, 115, 190, 0, 9.0, "minecraft:poison", 120));
         ranged("wyrmfire_apocalypse", "Wyrmfire Apocalypse", MythType.FLAME, 140, 95, 20, "minecraft:slowness", 100);

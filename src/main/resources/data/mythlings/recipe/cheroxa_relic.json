@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MEM",
+    "EXE",
+    "MEM"
+  ],
+  "key": {
+    "M": "mythlings:mythlite_ingot",
+    "E": "mythlings:legendary_essence",
+    "X": "minecraft:spider_eye"
+  },
+  "result": {
+    "id": "mythlings:cheroxa_relic",
+    "count": 1
+  }
+}

@@ -22,7 +22,7 @@ def chain(d, P, prefix, p0, thetas, seg, w0, w1, cols, parent, role="wave", phas
 
 
 TEX = 1024
-HEIGHT = {"drakon": 76, "nerox": 70, "vorthrax": 118, "amaterasu": 72}      # tallest authored y (px) of each base model, for the form crowns
+HEIGHT = {"drakon": 76, "nerox": 70, "vorthrax": 118, "amaterasu": 72, "cheroxa": 54}      # tallest authored y (px) of each base model, for the form crowns
 SIZE = {"mega": 1.25, "max": 1.6}
 
 def nm(n, kind): return n if not kind else f"{kind}_{n}"
@@ -46,15 +46,15 @@ def pal(kind, d):
 def extras(d, P, kind, sid, top):
     """What makes a Mega / MAX body: an orbiting ring of light, a crown of spires, a ground sigil; MAX adds a second ring and a halo of blades."""
     if not kind: return
-    mx = kind == "max"; col = {"drakon": "crimson", "nerox": "glow", "vorthrax": "crystal", "amaterasu": "gold"}[sid]; col2 = {"drakon": "fire", "nerox": "silver", "vorthrax": "crystal2", "amaterasu": "violet"}[sid]
+    mx = kind == "max"; col = {"drakon": "crimson", "nerox": "glow", "vorthrax": "crystal", "amaterasu": "gold", "cheroxa": "rad"}[sid]; col2 = {"drakon": "fire", "nerox": "silver", "vorthrax": "crystal2", "amaterasu": "violet", "cheroxa": "mut"}[sid]
     d(P("aura", 0, top * .55, 0, 1, 1, 1, col, role="orbit"))
-    n = 14 if mx else 10; R = 30 if sid != "vorthrax" else 38
+    n = 14 if mx else 10; R = {"vorthrax": 38, "cheroxa": 42}.get(sid, 30)
     for i in range(n):
         a = math.radians(i * 360 / n)
         d(P(f"auraBead{i}", R * math.cos(a), top * .55 + (i % 3) * 3, R * math.sin(a), 3, 3, 3, col if i % 2 == 0 else col2, parent="aura", off=(-1.5, -1.5, -1.5), feat=("glow",)))
     d(P("sigil", 0, 0, 0, 1, 1, 1, col, role="orbit", phase=1))
     for i in range(8 if not mx else 12):
-        a = math.radians(i * 360 / (8 if not mx else 12)); r = 34 if sid != "vorthrax" else 44
+        a = math.radians(i * 360 / (8 if not mx else 12)); r = {"vorthrax": 44, "cheroxa": 48}.get(sid, 34)
         d(P(f"sigilRune{i}", r * math.cos(a), 0, r * math.sin(a), 5, 1, 5, col if i % 2 == 0 else col2, parent="sigil", off=(-2.5, 0, -2.5), feat=("glow",)))
     for i in range(5 if not mx else 9):                                                                    # a crown of floating spires above the head
         a = math.radians(i * 360 / (5 if not mx else 9))
@@ -321,6 +321,71 @@ def amaterasu(P, L, species, kind=None):
             shiny_override=dict(fur="#f4f0ff", white="#14111c", gold="#9ad8ff", gold2="#5a9ad0", violet="#ff4bb0", eye="#9affe0", glow="#ff8cd8", accent="#9ad8ff", spot="#a08ab8", belly="#14111c", band="#d8d0e8"))
 
 
+# ============================================================================================================== CHEROXA
+def cheroxa(P, L, species, kind=None):
+    D = []; d = D.append
+    # six legs, three pairs, splayed like a croc's; the lower legs are thin and wrong
+    for z, pair in ((22, "F"), (4, "M"), (-14, "B")):
+        for n, role in (("L", "legA" if pair != "M" else "legB"), ("R", "legB" if pair != "M" else "legA")):
+            s = -1 if n == "L" else 1; t = pair + n
+            d(L(f"upLeg{t}", s * 18, 19, z, 9, 11, 10, "skin", role=role, rot=(0, 0, s * -14), feat=("spots", "veins")))
+            d(L(f"loLeg{t}", s * 22, 9, z, 6, 9, 6, "skin2", parent=f"upLeg{t}", feat=("veins",)))
+            d(P(f"foot{t}", s * 23, 0, z + 3, 9, 3, 12, "skin", parent=f"upLeg{t}", off=(-4.5, 0, -6)))
+            for k in (-3, 0, 3): d(P(f"claw{t}{k}", s * 23 + k, 0, z + 11, 2, 2, 5, "tooth", parent=f"upLeg{t}", off=(-1, 0, 0)))
+    # long armoured body
+    d(P("body", 0, 15, 4, 30, 18, 54, "skin", feat=("spots", "veins")))
+    d(P("belly", 0, 14, 4, 22, 2, 50, "belly", parent="body", feat=("stripes",)))
+    for i in range(9):                                                                                      # back scutes with glowing tips
+        for s, n in ((-1, "L"), (1, "R")):
+            d(P(f"scute{n}{i}", s * 7, 33, 28 - i * 6, 6, 3, 5, "scute", parent="body", off=(-3, 0, -2.5), feat=("bands",)))
+            d(P(f"scuteTip{n}{i}", s * 7, 36, 28 - i * 6, 2, 3 + (i % 3), 2, "rad", parent="body", off=(-1, 0, -1), feat=("glow",)))
+    for i in range(5):                                                                                      # radioactive pustules and cracks
+        d(P(f"pust{i}", (-1) ** i * (14.6 if i % 2 else 8), 24 + i % 3 * 3, 22 - i * 9, 4, 4, 4, "rad", parent="body", off=(-2, 0, -2), feat=("glow",)))
+        d(P(f"crack{i}", (-1) ** (i + 1) * 15.2, 18 + i * 2, 18 - i * 8, 1, 9, 3, "rad", parent="body", feat=("glowface",)))
+    d(P("lump", -9, 34, -6, 10, 8, 10, "mut", parent="body", off=(-5, 0, -5), feat=("spots", "veins")))      # a mutated growth
+    d(P("lumpEye", -9, 38, 0, 3, 3, 1, "eye", parent="body", off=(-1.5, 0, 0), feat=("glowface",)))
+    # tail, segmented, ending in a glowing bulb
+    prev = "body"; z = -26
+    for i in range(5):
+        w = 24 - i * 4; h = 15 - i * 2.4
+        d(P(f"tail{i}", 0, 15 - i * .6, z, w, h, 12, "skin" if i % 2 == 0 else "skin2", parent=prev, role="wave", phase=i * .5, off=(-w / 2, 0, -12), feat=("spots",)))
+        d(P(f"tspike{i}", 0, 15 - i * .6 + h, z - 6, 3, 5, 3, "rad", parent=f"tail{i}", role="wave", phase=i * .5, off=(-1.5, 0, -1.5), feat=("glow",)))
+        prev = f"tail{i}"; z -= 12
+    d(P("tailBulb", 0, 12, z, 9, 9, 10, "rad", parent=prev, role="wave", phase=3, off=(-4.5, 0, -5), feat=("glow",)))
+    # neck and HEAD A (the big one)
+    d(P("neckA", 0, 20, 34, 20, 14, 12, "skin2", parent="body", role="wave", off=(-10, 0, -4), feat=("veins",)))
+    d(P("skullA", 0, 24, 44, 20, 12, 18, "skin", parent="neckA", role="head", off=(-10, 0, -6), feat=("spots", "veins")))
+    d(P("snoutA", 0, 24, 62, 14, 9, 28, "skin2", parent="skullA", off=(-7, 0, -6)))
+    d(P("snoutTipA", 0, 26, 88, 16, 8, 4, "skin", parent="skullA", off=(-8, 0, 0)))
+    d(P("jawA", 0, 19, 60, 14, 5, 28, "belly", parent="skullA", off=(-7, 0, -6), rot=(14, 0, 0)))
+    d(P("mawA", 0, 22, 62, 10, 2, 24, "mut", parent="skullA", off=(-5, 0, -4), feat=("glow",)))
+    for i in range(7):
+        for s, n in ((-1, "L"), (1, "R")):
+            d(P(f"toothA{n}{i}", s * 6.5, 24, 66 + i * 3, 1, 4, 1, "tooth", parent="skullA", off=(-.5, -4, -.5)))
+            d(P(f"ltoothA{n}{i}", s * 6, 23, 64 + i * 3, 1, 4, 1, "tooth", parent="jawA", off=(-.5, 0, -.5)))
+    for s, n in ((-1, "L"), (1, "R")):                                                                     # raised croc eyes: eyes 1 and 2
+        d(P(f"eyeBulge{n}", s * 7, 36, 46, 5, 4, 6, "skin2", parent="skullA", off=(-2.5, 0, -3)))
+        d(P(f"eye{n}", s * 9.6, 38, 46, 1, 3, 4, "eye", parent="skullA", feat=("glowface",)))
+    # HEAD B bursts out of the top of head A's skull on a thick fleshy stalk
+    d(P("stalk0", 0, 34, 40, 11, 12, 11, "mut", parent="skullA", role="wave", phase=1.2, off=(-5.5, 0, -5.5), rot=(-18, 0, 0), feat=("veins", "spots")))
+    d(P("stalk1", 0, 45, 36, 9, 12, 9, "mut", parent="stalk0", role="wave", phase=1.6, off=(-4.5, 0, -4.5), rot=(-20, 0, 0), feat=("veins",)))
+    d(P("skullB", 0, 56, 33, 15, 10, 16, "skin", parent="stalk1", role="head", off=(-7.5, 0, -5), rot=(15, 0, 0), feat=("spots", "veins")))
+    d(P("snoutB", 0, 57, 50, 10, 7, 18, "skin2", parent="skullB", off=(-5, 0, -4)))
+    d(P("jawB", 0, 53, 48, 10, 4, 18, "belly", parent="skullB", off=(-5, 0, -4), rot=(18, 0, 0)))
+    d(P("mawB", 0, 55, 50, 7, 2, 15, "rad", parent="skullB", off=(-3.5, 0, -3), feat=("glow",)))
+    for i in range(5):
+        for s, n in ((-1, "L"), (1, "R")):
+            d(P(f"toothB{n}{i}", s * 4.5, 57, 52 + i * 3, 1, 3, 1, "tooth", parent="skullB", off=(-.5, -3, -.5)))
+    d(P("eye3", 0, 62, 44, 6, 6, 2, "eye", parent="skullB", off=(-3, 0, 0), feat=("glowface",)))              # the third eye, huge, in the middle of head B's forehead
+    d(P("eye3Pupil", 0, 64, 45.2, 2, 4, 1, "scute", parent="skullB", off=(-1, 0, 0)))
+    for i in range(3): d(P(f"hornB{i}", (i - 1) * 5, 64, 30, 2, 6 + i % 2 * 3, 2, "rad", parent="skullB", off=(-1, 0, -1), rot=(-25, 0, 0), feat=("glow",)))
+    extras(d, P, kind, "cheroxa", HEIGHT["cheroxa"])
+    species(nm("cheroxa", kind), TEX, 90, pal(kind, dict(skin="#4a5a2a", skin2="#6b7a2a", belly="#c8d27a", scute="#2a3318", rad="#7dff2a", glow="#7dff2a", accent="#7dff2a", eye="#e6ff3a",
+            tooth="#e8e6c0", mut="#b03a8a", spot="#2f3a1a", band="#1c2410")), D,
+            shiny_override=dict(skin="#4a5a68", skin2="#6a7a88", belly="#d8dce0", scute="#2a3038", rad="#ff8a1a", glow="#ff8a1a", accent="#ff8a1a", eye="#ffe04a", tooth="#f0eee0", mut="#3a6ab0",
+                                spot="#2a3440", band="#181e26"))
+
+
 def build(P, L, species):
     r = lambda v: max(1, int(round(v)))
     def make(f):
@@ -332,4 +397,4 @@ def build(P, L, species):
         return P2, L2
     for kind in (None, "mega", "max"):
         P2, L2 = make(SIZE.get(kind, 1.0))
-        for fn in (drakon, nerox, vorthrax, amaterasu): fn(P2, L2, species, kind)
+        for fn in (drakon, nerox, vorthrax, amaterasu, cheroxa): fn(P2, L2, species, kind)

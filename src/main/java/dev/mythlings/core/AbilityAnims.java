@@ -47,7 +47,15 @@ public final class AbilityAnims {
         m(AnimStyle.FLARE, "sonar_pulse", "dawn_roar");
         m(AnimStyle.BEAM, "riptide_rush");
         m(AnimStyle.SPIN, "tail_scythe");
-        m(AnimStyle.BURST, "eclipse_flare");
+        m(AnimStyle.BURST, "eclipse_flare", "chain_reaction", "extinction_event");
+        m(AnimStyle.BONK, "twin_bite");
+        m(AnimStyle.DECREE, "gamma_breath");
+        m(AnimStyle.WHIP, "tail_lash");
+        m(AnimStyle.CATACLYSM, "meltdown_nova");
+        m(AnimStyle.BASTION, "mutant_hide");
+        m(AnimStyle.REVERIE, "isotope_mend");
+        m(AnimStyle.LUNGE, "fallout_crush");
+        m(AnimStyle.BEAM, "critical_mass");
         // Legendary exclusives
         m(AnimStyle.DECREE, "dawnbeam", "umbral_lance", "crescendo", "aurora_lance", "thorn_lance", "pendulum_beam", "venom_lance");
         m(AnimStyle.CATACLYSM, "radiant_nova", "landslide", "whiteout", "eruption", "bloom_nova", "chime_blast", "miasma_bloom");

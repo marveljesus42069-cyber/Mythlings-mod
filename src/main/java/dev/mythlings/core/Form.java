@@ -74,6 +74,10 @@ public record Form(String id, String baseId, FormKind kind, String displayName, 
             "Nine tails burn gold, and a halo of beads orbits the crown.", "solar_tail_whirl", "golden_dawn");
         add("max_amaterasu", "amaterasu", FormKind.MAX, "MAX Amaterasu", 1.6f, 1.70, 1.40, 1.30, 0.90,
             "A dawn and an eclipse at once, each trying to outshine the other.", "sun_goddess_blaze", "eclipse_sovereign");
+        add("mega_cheroxa", "cheroxa", FormKind.MEGA, "Mega Cheroxa", 1.25f, 1.15, 1.35, 1.20, 1.15,
+            "Both heads glow now. The third eye never blinks, and the ground around it stops growing things.", "fallout_crush", "chain_reaction");
+        add("max_cheroxa", "cheroxa", FormKind.MAX, "MAX Cheroxa", 1.6f, 1.70, 1.40, 1.30, 0.90,
+            "A walking reactor with two opinions. Please do not stand where it is looking.", "critical_mass", "extinction_event");
     }
 
     public static Form byId(String id) { return BY_ID.get(id); }

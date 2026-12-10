@@ -2,8 +2,8 @@
 """Writes the data side of the four Mythics: relic item definitions/models, recipes, lang entries. Safe to re-run. Run from the repo root."""
 import json, os
 R = "src/main/resources"; A = f"{R}/assets/mythlings"; D = f"{R}/data/mythlings"
-GATE = {"drakon": "minecraft:dragon_head", "nerox": "minecraft:conduit", "vorthrax": "minecraft:nether_star", "amaterasu": "minecraft:totem_of_undying"}
-NAMES = {"drakon": "Drakon", "nerox": "Nerox", "vorthrax": "Vorthrax", "amaterasu": "Amaterasu"}
+GATE = {"drakon": "minecraft:dragon_head", "nerox": "minecraft:conduit", "vorthrax": "minecraft:nether_star", "amaterasu": "minecraft:totem_of_undying", "cheroxa": "minecraft:spider_eye"}
+NAMES = {"drakon": "Drakon", "nerox": "Nerox", "vorthrax": "Vorthrax", "amaterasu": "Amaterasu", "cheroxa": "Cheroxa"}
 def w(p, o):
     os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(o, open(p, "w"), indent=2)
 lp = f"{A}/lang/en_us.json"; lang = json.load(open(lp))

@@ -14,6 +14,7 @@ public final class MythicRelics {
         add("nerox",     "minecraft:conduit",       "The ground sweats. Something enormous is surfacing through the earth, and it is grinning.");
         add("vorthrax",  "minecraft:nether_star",   "Violet light cracks the sky. No one named what is coming, so it came anyway.");
         add("amaterasu", "minecraft:totem_of_undying", "Dawn arrives early, and it has nine tails.");
+        add("cheroxa",   "minecraft:spider_eye",    "The grass goes grey, then glows. Something with too many heads is climbing out of the mud.");
     }
     public static Collection<Relic> all() { return Collections.unmodifiableCollection(BY.values()); }
     public static Optional<Relic> forSpecies(String id) { return Optional.ofNullable(BY.get(id)); }

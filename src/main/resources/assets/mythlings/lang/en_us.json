@@ -1453,5 +1453,9 @@
   "key.mythlings.move3": "Mount: Move 3",
   "key.mythlings.move4": "Mount: Move 4",
   "key.mythlings.move5": "Mount: Move 5",
-  "key.mythlings.ultra": "Mount: Ultra move"
+  "key.mythlings.ultra": "Mount: Ultra move",
+  "entity.mythlings.cheroxa": "Cheroxa",
+  "item.mythlings.cheroxa_relic": "Cheroxa Relic",
+  "form.mythlings.mega_cheroxa": "Mega Cheroxa",
+  "form.mythlings.max_cheroxa": "MAX Cheroxa"
 }

@@ -47,7 +47,8 @@ public class DexScreen extends Screen {
                 {"drakon", "Wyrm of the ember sky. Its wings fan the air into firestorms; mounted, it is the fastest flier alive."},
                 {"nerox", "Tide leviathan of the deep trenches. Crushes ships and armour alike; carries riders through any ocean."},
                 {"vorthrax", "Colossal shade-beast of the void. Too vast to ride, it ends the stoutest fortress in a breath."},
-                {"amaterasu", "Nine-tailed dawn goddess. Her light mends allies and her eclipse flare scorches the sky."}};
+                {"amaterasu", "Nine-tailed dawn goddess. Her light mends allies and her eclipse flare scorches the sky."},
+                {"cheroxa", "Six legs, two heads, three eyes. The second head grew out of the first and has opinions. It glows in the dark and so does everything it bites."}};
             for (String[] l : lore) {
                 Species sp = Species.byId(l[0]); if (sp == null) continue;
                 boolean got = caught.contains(sp.id());

@@ -10,8 +10,8 @@ public class Stage5Test {
         int withForm = 0;
         for (Species s : Species.all()) if (!Form.forSpecies(s.id()).isEmpty()) withForm++;
         check(withForm > 0 && withForm < Species.all().size() / 2, "only some species have forms (" + withForm + " of " + Species.all().size() + ")");
-        check(Form.all().stream().filter(f -> f.kind() == FormKind.MEGA).count() == 13, "13 mega forms");
-        check(Form.all().stream().filter(f -> f.kind() == FormKind.MAX).count() == 12, "12 MAX forms");
+        check(Form.all().stream().filter(f -> f.kind() == FormKind.MEGA).count() == 14, "14 mega forms");
+        check(Form.all().stream().filter(f -> f.kind() == FormKind.MAX).count() == 13, "13 MAX forms");
         Set<String> perKind = new HashSet<>();
         for (Form f : Form.all()) {
             Species base = Species.byId(f.baseId());
