@@ -86,7 +86,7 @@ def amaterasu(d, P, L):
         d(P(f"x_shoulder{n}", s * 10, 52, 18, 6, 4, 8, "gold", parent="chest", off=(-3, 0, -4), feat=("glow", "bands")))
         d(P(f"x_cheekFur{n}", s * 7, 55, 36, 4, 6, 5, "white", parent="skull", role="sway", phase=s, off=(-2, 0, -2), rot=(0, 0, s * 30)))
         d(P(f"x_whiskerL{n}", s * 4, 57, 47, 10, 1, 1, "gold", parent="skull", role="sway", phase=s + 1, off=(0 if s > 0 else -10, 0, 0), rot=(0, s * 20, 0), feat=("glow",)))
-        d(P(f"x_horn{n}", s * 3, 66, 36, 2, 12, 2, "gold", parent="skull", off=(-1, 0, -1), rot=(-30, 0, s * 12), feat=("glow",)))
+        d(P(f"x_horn{n}", s * 3, 70, 36, 2, 12, 2, "gold", parent="skull", off=(-1, 0, -1), rot=(-30, 0, s * 12), feat=("glow",)))
         for z in (14, -14):
             d(P(f"x_anklet{n}{z}", s * 9, 14, z, 7, 2, 8, "gold", parent="body", off=(-3.5, 0, -4), feat=("glow",)))
             d(P(f"x_fluff{n}{z}", s * 9, 30, z, 11, 5, 11, "white", parent="body", role="sway", phase=z * .1, off=(-5.5, 0, -5.5)))
@@ -101,7 +101,7 @@ def amaterasu(d, P, L):
         d(P(f"x_haloRing{i}", 7 * math.cos(a), 80 + 7 * math.sin(a), 22.5, 2, 2, 1, "gold", parent="x_haloRing", off=(-1, -1, 0), feat=("glow",)))
     for k in range(9):                                                                                      # a glowing seal on each tail
         d(P(f"x_seal{k}", 0, 54, -26 - k * 0, 2, 2, 2, "violet", parent=f"tail{k}_0", role="tail", phase=k * .35, off=(-1, 3, 2), feat=("glow",)))
-    d(P("x_foreRunes", 0, 61, 38.6, 5, 1, 1, "violet", parent="skull", off=(-2.5, 0, 0), feat=("glow",)))
+    d(P("x_foreRunes", 0, 65, 41.4, 7, 1, 1, "violet", parent="skull", off=(-2.5, 0, 0), feat=("glow",)))
     orbit_ring(d, P, "petals", "gold", "white", 22, 44, 8)
 
 
@@ -339,3 +339,38 @@ def form_cheroxa(kind, d, P, L):
         d(P("m_crater", 0, 33, -6, 12, 2, 12, "rad", parent="body", off=(-6, 0, -6), feat=("glow",), role="pulse"))
         for i in range(8):
             d(P(f"m_geyser{i}", 0, 36 + i * 3, -6, 2, 3, 2, "rad", parent="body", role="flame", phase=i * .6, off=(-1, 0, -1), feat=("glow",)))
+
+
+# ---------------------------------------------------------------------------------------------------- hierarchy fix
+def _rm(a, b, c):
+    """Minecraft part rotation (radians) as a 3x3 matrix: Rz * Ry * Rx."""
+    ca, sa, cb, sb, cc, sc = math.cos(a), math.sin(a), math.cos(b), math.sin(b), math.cos(c), math.sin(c)
+    return [[cc * cb, cc * sb * sa - sc * ca, cc * sb * ca + sc * sa],
+            [sc * cb, sc * sb * sa + cc * ca, sc * sb * ca - cc * sa],
+            [-sb, cb * sa, cb * ca]]
+
+def _mm(A, B): return [[sum(A[i][k] * B[k][j] for k in range(3)) for j in range(3)] for i in range(3)]
+def _T(A): return [[A[j][i] for j in range(3)] for i in range(3)]
+def _mv(A, v): return [sum(A[i][k] * v[k] for k in range(3)) for i in range(3)]
+
+def fix(parts):
+    """The runtime turns a child's absolute 'at' into an offset inside the parent's ROTATED frame, so anything parented to a rotated part drifts.
+    Re-derive every 'at' and 'rot' so each pivot lands where it was authored and each part keeps the authored (world) rotation."""
+    by = {}; I = [[1, 0, 0], [0, 1, 0], [0, 0, 1]]
+    for p in parts:
+        par = by.get(p["parent"]) if p["parent"] else None
+        world_at = list(p["at"]); p["at_world"] = list(world_at); rw = _rm(*[math.radians(v) for v in p["rot"]])
+        if par is None:
+            p["_w"] = (world_at, rw); by[p["name"]] = p; continue
+        pw, prw = par["_w"]
+        d_model = [world_at[0] - pw[0], -(world_at[1] - pw[1]), -(world_at[2] - pw[2])]        # authored delta in model axes
+        loc = _mv(_T(prw), d_model)                                                           # into the parent's frame
+        pa = par["at"]                                                                       # the (already fixed) parent 'at'
+        p["at"] = [round(pa[0] + loc[0], 2), round(pa[1] - loc[1], 2), round(pa[2] - loc[2], 2)]
+        r = _mm(_T(prw), rw)
+        b = math.asin(max(-1, min(1, -r[2][0])))
+        if abs(math.cos(b)) > 1e-6: a = math.atan2(r[2][1], r[2][2]); c = math.atan2(r[1][0], r[0][0])
+        else: a = math.atan2(-r[1][2], r[1][1]); c = 0
+        p["rot"] = [round(math.degrees(a), 2), round(math.degrees(b), 2), round(math.degrees(c), 2)]
+        p["_w"] = (world_at, rw); by[p["name"]] = p
+    for p in parts: p.pop("_w", None)

@@ -487,7 +487,7 @@ def main():
             seen.add(p["name"])
             if any(not float(n).is_integer() for n in p["box"][3:]): problems.append(f"{sid}:{p['name']} non-integer size")
             if p["col"] not in spec["palette"]: problems.append(f"{sid}:{p['name']} unknown colour {p['col']}")
-        top = max(p["at"][1] + p["box"][1] + p["box"][4] for p in spec["parts"])
+        top = max(p.get("at_world", p["at"])[1] + p["box"][1] + p["box"][4] for p in spec["parts"])
         want = want_h * 16; tol = max(3.0, want * 0.15)
         if abs(top - want) > tol: problems.append(f"{sid}: model height {top}px vs hitbox {want:.1f}px (tol {tol:.1f})")
         used = pack(spec["parts"], spec["tex"])

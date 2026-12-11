@@ -84,20 +84,21 @@ def drakon(P, L, species, kind=None):
     for i in range(8): d(P(f"ruff{i}", (i - 3.5) * 3, 56 + (i % 2) * 2, 26, 3, 6 + (i % 3) * 2, 3, "fur2" if i % 2 else "crimson", parent="chest", role="sway", phase=i * .4, off=(-1.5, 0, -1.5), rot=(-8, 0, (i - 3.5) * 4)))
     # neck + wolf head
     d(P("neck", 0, 52, 28, 14, 14, 12, "fur", parent="chest", role="wave", off=(-7, 0, -6), rot=(18, 0, 0)))
-    d(P("skull", 0, 60, 38, 15, 13, 14, "fur", parent="neck", role="head", off=(-7.5, 0, -6), feat=("veins",)))
-    d(P("snout", 0, 60, 50, 9, 7, 12, "fur2", parent="skull", off=(-4.5, 0, -2)))
-    d(P("nose", 0, 66, 61, 4, 3, 3, "black", parent="skull", off=(-2, 0, 0)))
-    d(P("jaw", 0, 56, 47, 8, 4, 13, "fur2", parent="skull", off=(-4, 0, -3), rot=(-14, 0, 0)))
-    d(P("fireMaw", 0, 58, 48, 6, 2, 9, "fire", parent="skull", off=(-3, 0, -3), feat=("glow",)))
+    d(P("skull", 0, 60, 38, 20, 16, 18, "fur2", parent="neck", role="head", off=(-10, 0, -8), feat=("veins",)))
+    d(P("snout", 0, 60, 48, 11, 9, 17, "fur", parent="skull", off=(-5.5, 0, 0)))
+    d(P("snoutBridge", 0, 69, 50, 9, 2, 14, "fur", parent="skull", off=(-4.5, 0, 0)))
+    d(P("nose", 0, 63, 64.5, 6, 5, 3, "black", parent="skull", off=(-3, 0, 0)))
+    d(P("jaw", 0, 60, 46, 9, 4, 17, "fur2", parent="skull", off=(-4.5, -4, 0), rot=(-14, 0, 0)))
+    d(P("fireMaw", 0, 60, 47, 7, 2, 13, "fire", parent="skull", off=(-3.5, -1, 0), feat=("glow",)))
     for s, n in ((-1, "L"), (1, "R")):
-        d(P(f"ear{n}", s * 5, 72, 36, 4, 9, 3, "fur", parent="skull", role="sway", phase=s, off=(-2, 0, -1.5), rot=(-6, 0, s * 10)))
-        d(P(f"earIn{n}", s * 5, 72, 38, 2, 6, 1, "crimson", parent="skull", off=(-1, 0, 0), rot=(-6, 0, s * 10)))
-        d(P(f"eye{n}", s * 5.4, 68, 45, 3, 2, 1, "eye", parent="skull", feat=("glowface",)))
-        d(P(f"brow{n}", s * 5.4, 70, 44, 5, 2, 4, "fur2", parent="skull", off=(-2.5, 0, -1)))
-        d(P(f"horn{n}", s * 6, 71, 31, 3, 11, 3, "horn", parent="skull", off=(-1.5, 0, -1.5), rot=(-40, 0, s * 12)))
+        d(P(f"ear{n}", s * 7, 76, 34, 5, 11, 3, "fur", parent="skull", role="sway", phase=s, off=(-2.5, 0, -1.5), rot=(-6, 0, s * 10)))
+        d(P(f"earIn{n}", s * 7, 76, 36, 3, 8, 1, "crimson", parent="skull", off=(-1.5, 0, 0), rot=(-6, 0, s * 10)))
+        d(P(f"eye{n}", s * 6.5, 70, 48, 3, 2, 1, "eye", parent="skull", off=(-1.5, 0, 0), feat=("glowface",)))
+        d(P(f"brow{n}", s * 6.5, 72, 47, 6, 2, 5, "fur2", parent="skull", off=(-3, 0, -1)))
+        d(P(f"horn{n}", s * 8, 74, 32, 4, 14, 4, "horn", parent="skull", off=(-2, 0, -2), rot=(-60, 0, s * 14)))
         for i in range(4):
-            d(P(f"fang{n}{i}", s * 4, 60, 44 + i * 3, 1, 3, 1, "bone", parent="skull", off=(-.5, -3, -.5)))
-            d(P(f"lfang{n}{i}", s * 3.5, 57, 46 + i * 3, 1, 2, 1, "bone", parent="jaw", off=(-.5, 0, -.5)))
+            d(P(f"fang{n}{i}", s * 4.5, 60, 52 + i * 3, 1, 3, 1, "bone", parent="skull", off=(-.5, -3, -.5)))
+            d(P(f"lfang{n}{i}", s * 3.8, 60.5, 50 + i * 3, 1, 2, 1, "bone", parent="jaw", off=(-.5, 0, -.5)))
     # dragon wings: arm, finger bones, membrane sails (alien_dragon pattern: sails share the base's role so they flap together)
     for s, n, role in ((-1, "L", "wingL"), (1, "R", "wingR")):
         bx = s * 12
@@ -150,12 +151,12 @@ def nerox(P, L, species, kind=None):
         d(P(f"finTip{n}", s * 30, cy - 2, 8, 6, 1, 7, "silver", parent="hull", role="sway", phase=s, off=(-3, 0, -3)))
     # head: broad shark head, rhino brow armour and horns, orca melon that glows for echolocation
     d(P("neck", 0, cy + 2, 28, 26, 20, 10, "orca", parent="hull"))
-    d(P("skull", 0, cy + 2, 40, 26, 20, 16, "shark", parent="neck", role="head", off=(-13, 0, -8), feat=("veins",)))
+    d(P("skull", 0, cy + 2, 40, 28, 22, 18, "shark", parent="neck", role="head", off=(-14, 0, -9), feat=("veins",)))
     d(P("melon", 0, cy + 17, 42, 14, 6, 10, "orca", parent="skull", off=(-7, 0, -5)))
     d(P("sonar", 0, cy + 22, 42, 8, 1, 8, "glow", parent="skull", off=(-4, 0, -4), feat=("glow",)))
-    d(P("snout", 0, cy + 2, 52, 22, 12, 12, "shark", parent="skull", off=(-11, 0, -2)))
-    d(P("jawU", 0, cy + 2, 56, 24, 4, 12, "white", parent="skull", off=(-12, 0, -4)))
-    d(P("jawL", 0, cy - 5, 50, 22, 4, 20, "white", parent="skull", off=(-11, 0, -4), rot=(-12, 0, 0)))
+    d(P("snout", 0, cy + 2, 52, 24, 14, 16, "shark", parent="skull", off=(-12, 0, -2)))
+    d(P("jawU", 0, cy + 2, 56, 26, 4, 14, "white", parent="skull", off=(-13, 0, -4)))
+    d(P("jawL", 0, cy - 5, 50, 24, 4, 24, "white", parent="skull", off=(-12, 0, -4), rot=(-12, 0, 0)))
     for r_ in range(2):
         for i in range(8):
             d(P(f"toothU{r_}{i}", (i - 3.5) * 3, cy + 1 - r_, 56 + r_ * 3, 1, 4, 1, "tooth", parent="skull", off=(-.5, -4, -.5)))
@@ -168,15 +169,18 @@ def nerox(P, L, species, kind=None):
     for s, n in ((-1, "L"), (1, "R")):
         d(P(f"eye{n}", s * 13.2, cy + 11, 50, 1, 4, 4, "eye", parent="skull", feat=("glowface",)))
         for i in range(3): d(P(f"gill{n}{i}", s * 13.2, cy + 2 + i * 3, 36 - i * 1.5, 1, 2, 6, "plate2", parent="skull"))
-    # tail: thick body taper to horizontal orca flukes
+    # tail: heavy muscular taper that rises, ending in a shark's vertical caudal fin and orca flukes
     prev = "hull"; z = -26
-    for i in range(4):
-        w = 24 - i * 5; h = 20 - i * 4
-        d(P(f"tail{i}", 0, cy + 2 + i * 1.2, z, w, h, 10, "orca" if i % 2 == 0 else "shark", parent=prev, role="wave", phase=i * .55, off=(-w / 2, 0, -10), feat=("veins",)))
+    for i in range(5):
+        w = 26 - i * 4.4; h = 22 - i * 3.6
+        d(P(f"tail{i}", 0, cy + 2 + i * 2.2, z, w, h, 10, "orca" if i % 2 == 0 else "shark", parent=prev, role="wave", phase=i * .55, off=(-w / 2, 0, -10), feat=("veins",)))
         prev = f"tail{i}"; z -= 10
-    d(P("flukeL", -9, cy + 6, z - 2, 18, 2, 12, "orca", parent=prev, role="wave", phase=2.6, off=(-9, 0, -6), rot=(0, 0, 8)))
-    d(P("flukeR", 9, cy + 6, z - 2, 18, 2, 12, "orca", parent=prev, role="wave", phase=2.6, off=(-9, 0, -6), rot=(0, 0, -8)))
-    d(P("flukeMid", 0, cy + 6, z, 8, 3, 6, "silver", parent=prev, role="wave", phase=2.7, off=(-4, 0, -3)))
+    ty = cy + 2 + 4 * 2.2
+    d(P("flukeU", 0, ty + 6, z + 2, 3, 20, 11, "orca", parent=prev, role="wave", phase=2.6, off=(-1.5, 0, -8), rot=(-28, 0, 0), feat=("veins",)))
+    d(P("flukeD", 0, ty + 3, z + 2, 3, 13, 9, "shark", parent=prev, role="wave", phase=2.6, off=(-1.5, -13, -7), rot=(24, 0, 0)))
+    d(P("flukeL", -9, ty + 6, z - 2, 20, 3, 13, "orca", parent=prev, role="wave", phase=2.6, off=(-20, 0, -6), rot=(0, 0, 8)))
+    d(P("flukeR", 9, ty + 6, z - 2, 20, 3, 13, "orca", parent=prev, role="wave", phase=2.6, off=(0, 0, -6), rot=(0, 0, -8)))
+    d(P("flukeMid", 0, ty + 6, z, 10, 4, 8, "silver", parent=prev, role="wave", phase=2.7, off=(-5, 0, -4)))
     # eight tentacles hang from under the hull and act as legs: three bending segments, suckers glowing
     spots = [(-1, 22), (1, 22), (-1, 10), (1, 10), (-1, -4), (1, -4), (-1, -18), (1, -18)]
     for k, (s, z0) in enumerate(spots):
@@ -283,18 +287,18 @@ def amaterasu(P, L, species, kind=None):
     for i in range(10):                                                                                     # celestial mane: ring of gold/white fluff
         a = math.radians(i * 36)
         d(P(f"mane{i}", 5.5 * math.cos(a) * 1.5, 56 + 6 * math.sin(a), 29, 5, 7, 6, "gold" if i % 2 == 0 else "white", parent="neck", role="sway", phase=i * .3, off=(-2.5, -3, -3), feat=("glow",) if i % 2 == 0 else ()))
-    d(P("skull", 0, 56, 33, 12, 10, 11, "fur", parent="neck", role="head", off=(-6, 0, -5), feat=("veins",)))
-    d(P("snout", 0, 56, 43, 6, 5, 9, "white", parent="skull", off=(-3, 0, -1)))
-    d(P("nose", 0, 60, 52, 3, 2, 2, "black", parent="skull", off=(-1.5, 0, 0)))
-    d(P("jaw", 0, 53, 41, 5, 2, 8, "white", parent="skull", off=(-2.5, 0, -2), rot=(-10, 0, 0)))
+    d(P("skull", 0, 56, 33, 17, 14, 15, "fur", parent="neck", role="head", off=(-8.5, 0, -7), feat=("veins",)))
+    d(P("snout", 0, 56, 41, 9, 7, 13, "white", parent="skull", off=(-4.5, 0, 0)))
+    d(P("nose", 0, 59, 54, 4, 3, 3, "black", parent="skull", off=(-2, 0, 0)))
+    d(P("jaw", 0, 56, 40, 7, 3, 12, "white", parent="skull", off=(-3.5, -3, -1), rot=(-10, 0, 0)))
     for s, n in ((-1, "L"), (1, "R")):
-        d(P(f"ear{n}", s * 4, 65, 31, 4, 12, 3, "fur", parent="skull", role="sway", phase=s, off=(-2, 0, -1.5), rot=(-8, 0, s * 12)))
-        d(P(f"earIn{n}", s * 4, 65, 33, 2, 9, 1, "violet", parent="skull", off=(-1, 0, 0), rot=(-8, 0, s * 12), feat=("glow",)))
-        d(P(f"earTip{n}", s * 7.2, 76, 30, 2, 3, 2, "gold", parent="skull", off=(-1, 0, -1), rot=(-8, 0, s * 12), feat=("glow",)))
-        d(P(f"eye{n}", s * 4.8, 60, 38.2, 3, 2, 1, "eye", parent="skull", feat=("glowface",)))
-        d(P(f"mark{n}", s * 4.8, 58, 38.2, 2, 4, 1, "violet", parent="skull", feat=("glow",)))                # the dark kitsune's face-paint
-        for i in range(3): d(P(f"fang{n}{i}", s * 2.5, 55, 42 + i * 2.5, 1, 2, 1, "white", parent="skull", off=(-.5, -2, -.5)))
-    d(P("crest", 0, 66, 36, 4, 2, 4, "gold", parent="skull", off=(-2, 0, -2), feat=("glow",)))
+        d(P(f"ear{n}", s * 6, 71, 28, 5, 15, 4, "fur", parent="skull", role="sway", phase=s, off=(-2.5, 0, -2), rot=(-8, 0, s * 12)))
+        d(P(f"earIn{n}", s * 6, 71, 30, 3, 11, 1, "violet", parent="skull", off=(-1.5, 0, 0), rot=(-8, 0, s * 12), feat=("glow",)))
+        d(P(f"earTip{n}", s * 9.5, 85, 27, 3, 4, 3, "gold", parent="skull", off=(-1.5, 0, -1.5), rot=(-8, 0, s * 12), feat=("glow",)))
+        d(P(f"eye{n}", s * 6.2, 62, 41.2, 4, 3, 1, "eye", parent="skull", off=(-2, 0, 0), feat=("glowface",)))
+        d(P(f"mark{n}", s * 6.2, 58.5, 41.2, 3, 5, 1, "violet", parent="skull", off=(-1.5, 0, 0), feat=("glow",)))                # the dark kitsune's face-paint
+        for i in range(3): d(P(f"fang{n}{i}", s * 3.5, 56, 46 + i * 3, 1, 3, 1, "white", parent="skull", off=(-.5, -3, -.5)))
+    d(P("crest", 0, 70, 36, 5, 3, 5, "gold", parent="skull", off=(-2.5, 0, -2.5), feat=("glow",)))
     d(P("halo", 0, 80, 22, 2, 2, 2, "gold", role="orbit"))                                                  # a halo of golden beads behind the head
     for i in range(10):
         a = math.radians(i * 36)
@@ -412,4 +416,4 @@ def build(P, L, species):
             fn(P2, L2, species, kind)
         _SP = species.__globals__["SPECIES"]
         for sid in ("drakon", "nerox", "vorthrax", "amaterasu", "cheroxa"):
-            DT.post(sid, _SP[nm(sid, kind)]["parts"])
+            DT.post(sid, _SP[nm(sid, kind)]["parts"]); DT.fix(_SP[nm(sid, kind)]["parts"])
