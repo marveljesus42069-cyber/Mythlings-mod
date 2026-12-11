@@ -136,6 +136,8 @@ def post(sid, parts):
         n = p["name"]; par = by.get(p["parent"]) if p["parent"] else None
         if par and par.get("role") in ("legA", "legB") and (n.startswith(("shin", "loLeg", "tenB", "tenC")) ):
             p["role"] = "kneeA" if par["role"] == "legA" else "kneeB"
+        elif n.startswith(("e_ball", "e_pupil", "eA_", "eB_")):
+            p["role"] = "blink"; p["phase"] = 0.0 if n.endswith("L") else 0.0
         elif n.startswith("jaw") and n not in ("jawU",) and not n.startswith("jawU"):
             p["role"] = "jaw"
         elif n.startswith("neck") and p.get("role") == "wave":
@@ -374,3 +376,23 @@ def fix(parts):
         p["rot"] = [round(math.degrees(a), 2), round(math.degrees(b), 2), round(math.degrees(c), 2)]
         p["_w"] = (world_at, rw); by[p["name"]] = p
     for p in parts: p.pop("_w", None)
+
+
+def eyes(sid, d, P):
+    """Big, readable eyes: a glowing eyeball with a dark slit pupil, on every Mythic (and so on every Mega / MAX form)."""
+    cy = 46
+    for s, n in ((-1, "L"), (1, "R")):
+        def eye(par, x, y, z, front, w, h, pc, pw, ph, tag="e"):
+            if front:   # facing forward (+z)
+                d(P(f"{tag}_ball{n}", s * x, y, z, w, h, 1, "eye", parent=par, off=(-w / 2, 0, 0), feat=("glowface", "glow")))
+                d(P(f"{tag}_pupil{n}", s * x, y + (h - ph) / 2, z + .6, pw, ph, 1, pc, parent=par, off=(-pw / 2, 0, 0)))
+            else:       # facing sideways
+                d(P(f"{tag}_ball{n}", s * x, y, z, 1, h, w, "eye", parent=par, off=(-.5, 0, -w / 2), feat=("glowface", "glow")))
+                d(P(f"{tag}_pupil{n}", s * (x + .6), y + (h - ph) / 2, z, 1, ph, pw, pc, parent=par, off=(-.5, 0, -pw / 2)))
+        if sid == "drakon": eye("skull", 7.5, 68, 48.2, True, 7, 6, "black", 2, 5)
+        elif sid == "nerox": eye("skull", 14.2, cy + 7, 42, False, 9, 9, "orca", 3, 7)
+        elif sid == "vorthrax": eye("skull", 7.8, 109, 48, False, 10, 8, "plate", 2, 7)
+        elif sid == "amaterasu": eye("skull", 6.5, 61, 41.6, True, 8, 7, "black", 2, 5)
+        elif sid == "cheroxa":
+            eye("skullA", 10.2, 36, 46, False, 7, 6, "scute", 2, 4, "eA")
+            eye("skullB", 7.8, 59.5, 40, False, 7, 6, "scute", 2, 4, "eB")
