@@ -77,6 +77,14 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
             if (s.animStyle != null) pose.add(AnimCurves.attack(s.animStyle, s.animT));
             if (s.ridden) pose.add(AnimCurves.ride(s.ridePhase, s.rideSprint, s.rideT, s.vy, spd, age));   // takeoff, flight, glide, landing, sprint lean
         }
+        // A legendary Mythling now and then rears up and roars when it stands idle: head back, jaw wide, wings flared, chest swelling.
+        float roar = 0;
+        if (legendary && s.animStyle == null && !s.ridden && !moving && !s.airborne && s.hurt <= 0f && s.capture == null) {
+            float c = (age + personality.phase() * 60f) % 520f;
+            if (c < 64f) roar = (float) Math.sin(Math.PI * c / 64f);
+        }
+        if (roar > 0) { pose.pitch -= 0.12 * roar; pose.sy += 0.035 * roar; pose.flare += 0.5 * roar; pose.dy -= 1.0 * roar; }
+        float lunge = s.animStyle != null ? (float) Math.sin(Math.PI * Math.min(1f, Math.max(0f, s.animT))) : 0f;   // 0 -> 1 -> 0 over an attack
         float attackBoost = s.animStyle != null ? 1f : 0f;
         boolean flapping = s.ridden && (s.ridePhase == RidePhase.TAKEOFF || s.ridePhase == RidePhase.FLIGHT || s.ridePhase == RidePhase.LANDING);
         boolean gliding = s.ridden && s.ridePhase == RidePhase.GLIDE;
@@ -112,10 +120,10 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
                 case "head" -> {
                     float calm = 1f - spd;     // an idle Mythling slowly scans its surroundings and nods; walking steadies the head
                     m.yRot = a.ry + (float) Math.toRadians(s.yRot) * 0.8f + (float) pose.headYaw + (float) Math.sin(age * 0.021f + ph) * 0.22f * calm;
-                    m.xRot = a.rx + (float) Math.toRadians(s.xRot) * 0.8f + (float) pose.head + (float) Math.sin(age * 0.033f + ph * 2f) * 0.06f * calm - (float) Math.abs(Math.sin(pos * stride)) * 0.05f * spd;
+                    m.xRot = a.rx + (float) Math.toRadians(s.xRot) * 0.8f + (float) pose.head + (float) Math.sin(age * 0.033f + ph * 2f) * 0.06f * calm - (float) Math.abs(Math.sin(pos * stride)) * 0.05f * spd - 0.45f * roar;
                 }
-                case "legA" -> m.xRot = a.rx + (float) Math.cos(pos * stride) * 1.2f * spd + (float) pose.tuck;
-                case "legB" -> m.xRot = a.rx - (float) Math.cos(pos * stride) * 1.2f * spd + (float) pose.tuck;
+                case "legA" -> m.xRot = a.rx + (float) Math.cos(pos * stride) * 1.2f * spd + (float) pose.tuck - 0.15f * lunge;
+                case "legB" -> m.xRot = a.rx - (float) Math.cos(pos * stride) * 1.2f * spd + (float) pose.tuck + 0.15f * lunge;   // front/back legs brace against the strike
                 case "wingL" -> m.zRot = a.rz + (float) Math.sin(age * flapRate + ph) * (gliding ? 0.05f : legendary ? 0.45f : 0.7f) + (float) pose.flare;
                 case "wingR" -> m.zRot = a.rz - (float) Math.sin(age * flapRate + ph) * (gliding ? 0.05f : legendary ? 0.45f : 0.7f) - (float) pose.flare;
                 case "tail" -> m.yRot = a.ry + (float) Math.sin(age * 0.15f + ph) * 0.3f + (float) pose.tail;
@@ -124,16 +132,16 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
                 case "roll" -> m.zRot = a.rz + age * 0.05f + ph + (float) pose.spin;
                 case "kneeA" -> m.xRot = a.rx - Math.max(0f, -(float) Math.sin(pos * stride)) * 1.0f * spd - 0.12f * spd;   // lower legs fold up while the leg swings forward
                 case "kneeB" -> m.xRot = a.rx - Math.max(0f, (float) Math.sin(pos * stride)) * 1.0f * spd - 0.12f * spd;
-                case "jaw" -> m.xRot = a.rx + 0.04f * (float) Math.sin(age * 0.05f + ph) + (s.animStyle != null ? 0.65f * (float) Math.sin(Math.min(1f, s.animT) * Math.PI) : 0f) + (float) Math.max(0, pose.head) * 0.5f;
+                case "jaw" -> m.xRot = a.rx + 0.04f * (float) Math.sin(age * 0.05f + ph) + (s.animStyle != null ? 0.65f * (float) Math.sin(Math.min(1f, s.animT) * Math.PI) : 0f) + (float) Math.max(0, pose.head) * 0.5f + 0.75f * roar;
                 case "tail2" -> {
-                    m.yRot = a.ry + (float) Math.sin(age * (moving ? 0.3f : 0.1f) - ph) * (moving ? 0.35f : 0.16f) + (float) Math.cos(pos * stride - ph) * 0.18f * spd + (float) pose.tail * 0.6f;
+                    m.yRot = a.ry + (float) Math.sin(age * (moving ? 0.3f : 0.1f) - ph) * (moving ? 0.35f : 0.16f) + (float) Math.cos(pos * stride - ph) * 0.18f * spd + (float) pose.tail * 0.6f + (float) Math.sin(age * 0.6f - ph) * 0.18f * roar;
                     float snap = (float) Math.pow(Math.max(0, Math.sin(age * 0.045f + ph * 0.3f)), 12);   // now and then the whole tail whips
                     m.yRot += snap * 0.35f * (1f - spd) * (ph % 2 < 1 ? 1 : -1);
                     m.xRot = a.rx + (float) Math.cos(age * 0.09f - ph * 1.3f) * 0.07f - (float) pose.tail * 0.1f;
                 }
                 case "neck" -> {
                     m.yRot = a.ry + (float) Math.toRadians(s.yRot) * 0.25f + (float) pose.headYaw * 0.4f + (float) Math.sin(age * 0.035f + ph) * 0.04f;
-                    m.xRot = a.rx + (float) Math.toRadians(s.xRot) * 0.2f + (float) pose.head * 0.4f + (float) Math.sin(age * 0.05f + ph) * 0.03f + (float) Math.sin(pos * stride * 2f) * 0.05f * spd;
+                    m.xRot = a.rx + (float) Math.toRadians(s.xRot) * 0.2f + (float) pose.head * 0.4f + (float) Math.sin(age * 0.05f + ph) * 0.03f + (float) Math.sin(pos * stride * 2f) * 0.05f * spd - 0.28f * roar + 0.4f * lunge;   // the neck rears for a roar, strikes forward on an attack
                 }
                 case "wingTipL" -> m.zRot = a.rz + (float) Math.sin(age * flapRate + ph - 0.9f) * (gliding ? 0.05f : 0.55f) + (float) pose.flare * 0.6f;
                 case "wingTipR" -> m.zRot = a.rz - (float) Math.sin(age * flapRate + ph - 0.9f) * (gliding ? 0.05f : 0.55f) - (float) pose.flare * 0.6f;
