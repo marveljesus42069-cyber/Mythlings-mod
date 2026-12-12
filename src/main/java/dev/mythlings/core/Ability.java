@@ -147,7 +147,17 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("meltdown_nova", "Meltdown Nova", MythType.VENOM, AbilityKind.AREA, 150, 190, 0, 12.0, "minecraft:poison", 140));
         add(new Ability("mutant_hide", "Mutant Hide", MythType.VENOM, AbilityKind.SELF_GUARD, 0, 260, 0, 0, "minecraft:resistance", 200));
         add(new Ability("isotope_mend", "Isotope Mend", MythType.VENOM, AbilityKind.HEAL, 40, 380, 0, 0, null, 0));
+        melee("void_rend", "Void Rend", MythType.SHADE, 145, 45, 6.0, "minecraft:slowness", 100);
+        ranged("singularity_breath", "Singularity Breath", MythType.SHADE, 155, 90, 28, "minecraft:blindness", 100);
+        melee("blade_lash", "Blade Lash", MythType.SHADE, 140, 50, 7.5, "minecraft:slowness", 80);
+        add(new Ability("event_horizon", "Event Horizon", MythType.SHADE, AbilityKind.AREA, 150, 190, 0, 12.0, "minecraft:blindness", 120));
+        add(new Ability("chitin_phase", "Chitin Phase", MythType.SHADE, AbilityKind.SELF_GUARD, 0, 260, 0, 0, "minecraft:resistance", 200));
+        add(new Ability("stellar_mend", "Stellar Mend", MythType.SHADE, AbilityKind.HEAL, 40, 380, 0, 0, null, 0));
         // ---- Mythic form moves ----
+        melee("gravity_maw", "Gravity Maw", MythType.SHADE, 115, 55, 6.0, "minecraft:slowness", 120);
+        add(new Ability("rift_collapse", "Rift Collapse", MythType.SHADE, AbilityKind.AREA, 118, 190, 0, 9.0, "minecraft:blindness", 120));
+        ranged("supernova_lance", "Supernova Lance", MythType.SHADE, 145, 100, 26, "minecraft:blindness", 120);
+        add(new Ability("heat_death", "Heat Death", MythType.SHADE, AbilityKind.AREA, 142, 225, 0, 11.0, "minecraft:weakness", 160));
         melee("fallout_crush", "Fallout Crush", MythType.VENOM, 115, 55, 6.0, "minecraft:poison", 120);
         add(new Ability("chain_reaction", "Chain Reaction", MythType.VENOM, AbilityKind.AREA, 118, 190, 0, 9.0, "minecraft:poison", 140));
         ranged("critical_mass", "Critical Mass", MythType.VENOM, 142, 95, 22, "minecraft:poison", 140);

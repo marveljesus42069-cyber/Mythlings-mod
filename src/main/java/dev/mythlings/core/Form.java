@@ -78,6 +78,10 @@ public record Form(String id, String baseId, FormKind kind, String displayName, 
             "Both heads glow now. The third eye never blinks, and the ground around it stops growing things.", "fallout_crush", "chain_reaction");
         add("max_cheroxa", "cheroxa", FormKind.MAX, "MAX Cheroxa", 1.6f, 1.70, 1.40, 1.30, 0.90,
             "A walking reactor with two opinions. Please do not stand where it is looking.", "critical_mass", "extinction_event");
+        add("mega_eclydrax", "eclydrax", FormKind.MEGA, "Mega Eclydrax", 1.25f, 1.15, 1.35, 1.20, 1.15,
+            "Its cores split the armour open. Another pair of arms unfolds, and the wings learn to cut.", "gravity_maw", "rift_collapse");
+        add("max_eclydrax", "eclydrax", FormKind.MAX, "MAX Eclydrax", 1.6f, 1.70, 1.40, 1.30, 0.90,
+            "Pieces of itself orbit it now, and the stars behind it are the wrong way round.", "supernova_lance", "heat_death");
     }
 
     public static Form byId(String id) { return BY_ID.get(id); }

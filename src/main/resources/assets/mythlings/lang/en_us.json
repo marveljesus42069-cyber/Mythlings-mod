@@ -1451,5 +1451,9 @@
   "item.mythlings.feast_bond_treat": "Feast Bond Treat",
   "item.mythlings.mythic_bond_treat": "Mythic Bond Treat",
   "block.mythlings.mythling_den": "Mythling Den",
-  "item.mythlings.breeding_treat": "Breeding Treat"
+  "item.mythlings.breeding_treat": "Breeding Treat",
+  "entity.mythlings.eclydrax": "Eclydrax",
+  "item.mythlings.eclydrax_relic": "Eclydrax Relic",
+  "form.mythlings.mega_eclydrax": "Mega Eclydrax",
+  "form.mythlings.max_eclydrax": "MAX Eclydrax"
 }

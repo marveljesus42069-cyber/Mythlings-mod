@@ -23,7 +23,7 @@ def chain(d, P, prefix, p0, thetas, seg, w0, w1, cols, parent, role="wave", phas
 
 
 TEX = 1024
-HEIGHT = {"drakon": 76, "nerox": 70, "vorthrax": 118, "amaterasu": 72, "cheroxa": 54}      # tallest authored y (px) of each base model, for the form crowns
+HEIGHT = {"drakon": 76, "nerox": 70, "vorthrax": 118, "amaterasu": 72, "cheroxa": 54, "eclydrax": 82}      # tallest authored y (px) of each base model, for the form crowns
 SIZE = {"mega": 1.25, "max": 1.6}
 
 def nm(n, kind): return n if not kind else f"{kind}_{n}"
@@ -47,7 +47,7 @@ def pal(kind, d):
 def extras(d, P, kind, sid, top):
     """What makes a Mega / MAX body: an orbiting ring of light, a crown of spires, a ground sigil; MAX adds a second ring and a halo of blades."""
     if not kind: return
-    mx = kind == "max"; col = {"drakon": "crimson", "nerox": "glow", "vorthrax": "crystal", "amaterasu": "gold", "cheroxa": "rad"}[sid]; col2 = {"drakon": "fire", "nerox": "silver", "vorthrax": "crystal2", "amaterasu": "violet", "cheroxa": "mut"}[sid]
+    mx = kind == "max"; col = {"drakon": "crimson", "nerox": "glow", "vorthrax": "crystal", "amaterasu": "gold", "cheroxa": "rad", "eclydrax": "glow"}[sid]; col2 = {"drakon": "fire", "nerox": "silver", "vorthrax": "crystal2", "amaterasu": "violet", "cheroxa": "mut", "eclydrax": "accent"}[sid]
     d(P("aura", 0, top * .55, 0, 1, 1, 1, col, role="orbit"))
     n = 14 if mx else 10; R = {"vorthrax": 38, "cheroxa": 42}.get(sid, 30)
     for i in range(n):
@@ -406,6 +406,16 @@ def cheroxa(P, L, species, kind=None):
                                 spot="#2a3440", band="#181e26"))
 
 
+def eclydrax(P, L, species, kind=None):
+    import sys, eclydrax as E
+    M = sys.modules[__name__]; D = E.build(P, L, species, kind, M); d = D.append
+    DT.eyes_done = True
+    if kind: E.mega(kind, d, P, L, M)
+    if kind == "max": E.maxx(d, P, L, M)
+    extras(d, P, kind, "eclydrax", HEIGHT["eclydrax"])
+    species(nm("eclydrax", kind), TEX, 38, pal(kind, dict(E.PAL)), D, shiny_override=dict(E.SHINY))
+
+
 def build(P, L, species):
     r = lambda v: max(1, int(round(v)))
     def make(f):
@@ -417,8 +427,8 @@ def build(P, L, species):
         return P2, L2
     for kind in (None, "mega", "max"):
         P2, L2 = make(SIZE.get(kind, 1.0))
-        for fn in (drakon, nerox, vorthrax, amaterasu, cheroxa):
+        for fn in (drakon, nerox, vorthrax, amaterasu, cheroxa, eclydrax):
             fn(P2, L2, species, kind)
         _SP = species.__globals__["SPECIES"]
-        for sid in ("drakon", "nerox", "vorthrax", "amaterasu", "cheroxa"):
+        for sid in ("drakon", "nerox", "vorthrax", "amaterasu", "cheroxa", "eclydrax"):
             DT.post(sid, _SP[nm(sid, kind)]["parts"]); DT.fix(_SP[nm(sid, kind)]["parts"])

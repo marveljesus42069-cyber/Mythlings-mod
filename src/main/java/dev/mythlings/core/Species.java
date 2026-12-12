@@ -129,6 +129,9 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("cheroxa", "Cheroxa", MythType.VENOM, Rarity.MYTHIC, 215, 195, 165, 100, 5.0f, 4.2f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "A crocodile that got too close to something glowing. Six legs, three eyes, and a second head growing out of the first, which argues with it constantly.",
             "twin_bite", "gamma_breath", "tail_lash", "meltdown_nova", "mutant_hide", "isotope_mend");
+        add("eclydrax", "Eclydrax", MythType.SHADE, Rarity.MYTHIC, 205, 205, 155, 138, 4.6f, 6.1f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "A void dragon that learned to be a machine, or a machine that learned to be a dragon. Four eyes, a tail that does not seem to end, and a sky it keeps cutting open.",
+            "void_rend", "singularity_breath", "blade_lash", "event_horizon", "chitin_phase", "stellar_mend");
 
         // <generated:species-calls>
         roster0();

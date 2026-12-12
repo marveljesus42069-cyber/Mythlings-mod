@@ -46,6 +46,7 @@ public final class FxTheme {
         SPECIES.put("vorthrax",              new int[]{0xC070FF, 0xFFF0A0, 0x2A2430});
         SPECIES.put("amaterasu",             new int[]{0xF2B94A, 0x8F4BFF, 0xF4F0FF});
         SPECIES.put("cheroxa",               new int[]{0x7DFF2A, 0xB03A8A, 0x2A3318});
+        SPECIES.put("eclydrax",              new int[]{0x19E6FF, 0xA64BFF, 0x0C0B13});
         SPECIES.put("ruinmaw",               new int[]{0xFF4A1A, 0xFFB347, 0x2A1C1C});
         SPECIES.put("cragtyrant",            new int[]{0xFFB23A, 0x8A8E94, 0x4C5056});
         SPECIES.put("hollowstar",            new int[]{0x59F0FF, 0xFFD36A, 0x0B1030});

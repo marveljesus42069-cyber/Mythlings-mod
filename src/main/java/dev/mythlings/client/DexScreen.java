@@ -63,6 +63,7 @@ public class DexScreen extends Screen {
                 {"nerox", "Tide leviathan of the deep trenches. Crushes ships and armour alike; carries riders through any ocean."},
                 {"vorthrax", "Colossal shade-beast of the void. Too vast to ride, it ends the stoutest fortress in a breath."},
                 {"amaterasu", "Nine-tailed dawn goddess. Her light mends allies and her eclipse flare scorches the sky."},
+                {"eclydrax", "Void dragon, alien machine, cosmic serpent. Four eyes, a skull that sweeps back like a blade, and a tail that cuts the sky open at the end of it."},
                 {"cheroxa", "Six legs, two heads, three eyes. The second head grew out of the first and has opinions. It glows in the dark and so does everything it bites."}};
             for (String[] l : lore) {
                 Species sp = Species.byId(l[0]); if (sp == null) continue;

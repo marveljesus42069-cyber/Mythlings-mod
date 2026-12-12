@@ -11,6 +11,7 @@ final class MountSeats {
         TABLE.put("drakon", new Seat(Mounts.Kind.FLYING, 4.0, -0.1));
         TABLE.put("nerox", new Seat(Mounts.Kind.WATER, 4.3, 0.0));
         TABLE.put("vorthrax", new Seat(Mounts.Kind.GROUND, 6.6, 0.1));
+        TABLE.put("eclydrax", new Seat(Mounts.Kind.FLYING, 4.3, -0.1));
         TABLE.put("cheroxa", new Seat(Mounts.Kind.GROUND, 3.0, -0.1));
         TABLE.put("amaterasu", new Seat(Mounts.Kind.FLYING, 3.7, -0.1));
         TABLE.put("alien_dragon", new Seat(Mounts.Kind.FLYING, 2.062, -0.08));
