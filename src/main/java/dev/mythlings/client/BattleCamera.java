@@ -26,10 +26,10 @@ public final class BattleCamera {
     public static void start() {
         Minecraft mc = Minecraft.getInstance();
         if (cam != null || mc.level == null || mc.player == null) return;
-        Entity e = EntityType.MARKER.create(mc.level, EntitySpawnReason.LOAD);
+        Entity e = EntityType.ARMOR_STAND.create(mc.level, EntitySpawnReason.LOAD);
         if (e == null) return;
         cam = e; age = 0; pos = null; look = null;
-        e.snapTo(mc.player.getX(), mc.player.getEyeY(), mc.player.getZ(), mc.player.getYRot(), mc.player.getXRot());
+        e.snapTo(mc.player.getX(), mc.player.getY(), mc.player.getZ(), mc.player.getYRot(), mc.player.getXRot());
         mc.setCameraEntity(e);
     }
 
@@ -83,7 +83,7 @@ public final class BattleCamera {
         float yaw = (float) (Math.toDegrees(Math.atan2(-d.x, d.z)));
         float pitch = (float) (-Math.toDegrees(Math.atan2(d.y, d.horizontalDistance())));
         cam.xo = cam.getX(); cam.yo = cam.getY(); cam.zo = cam.getZ(); cam.xRotO = cam.getXRot(); cam.yRotO = cam.getYRot();
-        cam.snapTo(pos.x, pos.y, pos.z, yaw, pitch);
+        cam.snapTo(pos.x, pos.y - cam.getEyeHeight(), pos.z, yaw, pitch);
     }
 
     /** Pull the camera in along the line to the target if a block is in the way, so it never films the inside of a wall. */
