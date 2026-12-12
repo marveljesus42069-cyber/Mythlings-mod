@@ -118,6 +118,10 @@ public class Mythlings implements ModInitializer {
                 player.addTag(STARTER_TAG);
                 player.getInventory().add(new ItemStack(ModItems.ORBS.get(dev.mythlings.core.OrbTier.BASIC), 10));
             }
+            if (!player.entityTags().contains("mythlings_guide_book")) {     // the field guide: once per player, existing players get it on their next join
+                player.addTag("mythlings_guide_book");
+                player.getInventory().add(dev.mythlings.world.MythlingGuide.create());
+            }
         });
     }
 }

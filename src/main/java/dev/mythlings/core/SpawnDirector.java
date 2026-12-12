@@ -13,7 +13,7 @@ public final class SpawnDirector {
     private SpawnDirector() {}
 
     public static final int INTERVAL = 60;                 // ticks between spawn cycles per player (3 s)
-    public static final int CAP = 16;                      // wild Mythlings allowed near one player
+    public static final int CAP = 20;                      // wild Mythlings allowed near one player
     public static final int CAP_RADIUS = 80;               // blocks
     public static final int MIN_DIST = 18, MAX_DIST = 46;  // where new ones appear
     public static final int ATTEMPTS = 8;                  // positions tried per cycle
@@ -21,14 +21,28 @@ public final class SpawnDirector {
 
     public static boolean wantsMore(int nearbyWild) { return nearbyWild < CAP; }
 
-    /** Weighted pick (weights are the habitat rule weights); empty when there are no candidates. */
+    /** Share of picks that go to each rarity tier (renormalised over the tiers that have candidates), so rarity decides how often something
+     *  appears no matter how many species share a habitat. Within a tier the habitat rule weights decide. */
+    static int tierWeight(Rarity r) { return switch (r) { case COMMON -> 55; case UNCOMMON -> 27; case RARE -> 13; case EPIC -> 5; default -> 0; }; }
+
+    /** Tiered weighted pick; empty when there are no candidates. */
     public static Optional<Habitat.Rule> pick(List<Habitat.Rule> candidates, RandomGenerator rnd) {
+        if (candidates.isEmpty()) return Optional.empty();
+        long tiers = 0;
+        for (Rarity t : Rarity.values()) if (candidates.stream().anyMatch(r -> r.species().rarity() == t)) tiers += Math.max(1, tierWeight(t));
+        long roll = (long) (rnd.nextDouble() * tiers);
+        Rarity chosen = null;
+        for (Rarity t : Rarity.values()) {
+            if (candidates.stream().noneMatch(r -> r.species().rarity() == t)) continue;
+            chosen = t; roll -= Math.max(1, tierWeight(t)); if (roll < 0) break;
+        }
+        final Rarity tier = chosen;
+        List<Habitat.Rule> pool = candidates.stream().filter(r -> r.species().rarity() == tier).toList();
         long total = 0;
-        for (Habitat.Rule r : candidates) total += Math.max(1, r.weight());
-        if (total <= 0) return Optional.empty();
-        long roll = (long) (rnd.nextDouble() * total);
-        for (Habitat.Rule r : candidates) { roll -= Math.max(1, r.weight()); if (roll < 0) return Optional.of(r); }
-        return Optional.of(candidates.get(candidates.size() - 1));
+        for (Habitat.Rule r : pool) total += Math.max(1, r.weight());
+        long w = (long) (rnd.nextDouble() * total);
+        for (Habitat.Rule r : pool) { w -= Math.max(1, r.weight()); if (w < 0) return Optional.of(r); }
+        return Optional.of(pool.get(pool.size() - 1));
     }
 
     /** Group size for one spawn, never more than the room left under the cap. */

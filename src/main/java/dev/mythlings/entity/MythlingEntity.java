@@ -702,6 +702,11 @@ public class MythlingEntity extends PathfinderMob {
     /** Sneak + right-click with an empty hand (owner only) cycles the preferred move: Auto -> move 1 -> ... -> Auto. Never required. */
     @Override
     public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        // Offering a fish to an ordinary Mythling is how Mittens is summoned (see world/MittensRite).
+        if (player.getItemInHand(hand).is(net.minecraft.tags.ItemTags.FISHES) && dev.mythlings.world.MittensRite.ordinary(species())) {
+            if (!level().isClientSide() && player instanceof ServerPlayer sp) dev.mythlings.world.MittensRite.tryFeed(sp, this, player.getItemInHand(hand));
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
         // Right-click with an empty hand (not sneaking) climbs on a rideable Mythling, if its bond/level allow it.
         if (hand == net.minecraft.world.InteractionHand.MAIN_HAND && !player.isShiftKeyDown() && player.getMainHandItem().isEmpty() && Mounts.rideable(species())) {
             if (!level().isClientSide()) {
