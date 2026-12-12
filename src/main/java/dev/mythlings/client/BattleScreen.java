@@ -39,7 +39,6 @@ public class BattleScreen extends Screen {
 
     private static net.minecraft.client.CameraType savedCamera;      // the player's own camera, restored when the battle screen goes away
     @Override public void removed() {
-        BattleCamera.stop();
         if (savedCamera != null) { Minecraft.getInstance().options.setCameraType(savedCamera); savedCamera = null; }
         super.removed();
     }
@@ -162,7 +161,7 @@ public class BattleScreen extends Screen {
         TeamView v = ClientBattle.view();
         if (v == null) { onClose(); return; }
         pw = Math.min(this.width / 3 + 30, 270); px = this.width - pw - 8; py = Math.max(18, this.height / 2 - 120);   // the panel hugs the right edge so the fight in the middle stays visible
-        if (savedCamera == null) { var o = Minecraft.getInstance().options; savedCamera = o.getCameraType(); o.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); BattleCamera.start(); }   // a director camera frames both fighters; the third-person view is the fallback
+        if (savedCamera == null) { var o = Minecraft.getInstance().options; savedCamera = o.getCameraType(); o.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }   // pull the camera back to see both fighters
         foeY = py; mineY = py + 70; int fields = Math.max(1, v.field().size());
         int y = mineY + fields * mineH + 30;                       // message box sits above this
         boolean choose = v.phase() == TeamView.CHOOSE;
@@ -231,7 +230,6 @@ public class BattleScreen extends Screen {
             for (int i = 0; i < 2; i++) target[i + 1] = i < v.field().size() ? frac(v.field().get(i).hp(), v.field().get(i).maxHp()) : 0;
             for (int i = 0; i < 3; i++) { if (age < 3) shown[i] = target[i]; else shown[i] += (target[i] - shown[i]) * 0.16f; }
         }
-        BattleCamera.tick();
         if (flash > 0) flash--; if (shake > 0) shake--;
         for (int i = sparks.size() - 1; i >= 0; i--) {
             Spark s = sparks.get(i); s.x += s.vx; s.y += s.vy; s.vy += s.g; s.vx *= 0.985f;
