@@ -123,7 +123,7 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("vorthrax", "Vorthrax", MythType.SHADE, Rarity.MYTHIC, 228, 205, 172, 88, 5.2f, 8.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "Nobody has ever named either of its parents, the kaiju or the alien. It adapts to whatever hurts it, then gets curious about the thing that did.",
             "void_breath", "adapt_armor", "tail_scythe", "crystal_storm", "regenerate", "colossal_crush");
-        add("amaterasu", "Amaterasu", MythType.RADIANT, Rarity.MYTHIC, 198, 188, 142, 134, 3.4f, 5.75f, Temperament.NEUTRAL, MoveStyle.WALK,
+        add("amaterasu", "Amaterasu", MythType.RADIANT, Rarity.MYTHIC, 198, 188, 142, 134, 3.6f, 7.0f, Temperament.NEUTRAL, MoveStyle.WALK,
             "A dark kitsune who crowned itself with dawn. Nine tails, gold-feathered wings, and a roar that sounds like sunrise coming for you.",
             "dawn_roar", "nine_tail_sweep", "mirage_veil", "celestial_dive", "sunlit_mend", "eclipse_flare");
         add("cheroxa", "Cheroxa", MythType.VENOM, Rarity.MYTHIC, 215, 195, 165, 100, 5.0f, 4.2f, Temperament.TERRITORIAL, MoveStyle.WALK,

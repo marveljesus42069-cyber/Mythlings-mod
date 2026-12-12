@@ -273,72 +273,11 @@ def vorthrax(P, L, species, kind=None):
 
 # ============================================================================================================== AMATERASU
 def amaterasu(P, L, species, kind=None):
-    D = []; d = D.append
-    for z, sides in ((14, (("L", "legA"), ("R", "legB"))), (-14, (("L", "legB"), ("R", "legA")))):
-        for n, role in sides:
-            s = -1 if n == "L" else 1; t = f"{'F' if z > 0 else 'B'}{n}"
-            d(L(f"thigh{t}", s * 9, 34, z, 8, 16, 9, "fur", role=role, feat=("veins",)))
-            d(L(f"shin{t}", s * 9, 19, z - 1, 5, 12, 5, "white", parent=f"thigh{t}"))
-            d(P(f"paw{t}", s * 9, 0, z + 2, 7, 5, 10, "white", parent=f"shin{t}", off=(-3.5, 0, -5)))
-            for k in (-2, 0, 2): d(P(f"claw{t}{k}", s * 9 + k * 1.2, 0, z + 7, 1, 2, 4, "gold", parent=f"paw{t}", off=(-.5, 0, 0)))
-            d(P(f"band{t}", s * 9, 30, z, 10, 2, 11, "gold", parent=f"thigh{t}", off=(-5, 0, -5.5), feat=("glow",)))
-    d(P("body", 0, 34, 0, 18, 17, 38, "fur", feat=("veins", "stripes")))
-    d(P("chest", 0, 36, 18, 20, 18, 12, "white", parent="body", feat=("belly",)))
-    d(P("belly", 0, 33, 0, 14, 3, 36, "white", parent="body", feat=("belly",)))
-    for i in range(6): d(P(f"rune{i}", 0, 51, 15 - i * 6, 6, 1, 3, "violet", parent="body", feat=("glow",)))   # glowing markings that light up with abilities
-    for s, n in ((-1, "L"), (1, "R")):
-        for i in range(3): d(P(f"sideRune{n}{i}", s * 9.4, 42 + i * 3, 10 - i * 12, 1, 2, 7, "gold", parent="body", feat=("glow",)))
-    # neck + lion mane + fox head
-    d(P("neck", 0, 48, 24, 12, 14, 10, "fur", parent="chest", role="wave", off=(-6, 0, -5), rot=(16, 0, 0)))
-    for i in range(10):                                                                                     # celestial mane: ring of gold/white fluff
-        a = math.radians(i * 36)
-        d(P(f"mane{i}", 5.5 * math.cos(a) * 1.5, 56 + 6 * math.sin(a), 29, 5, 7, 6, "gold" if i % 2 == 0 else "white", parent="neck", role="sway", phase=i * .3, off=(-2.5, -3, -3), feat=("glow",) if i % 2 == 0 else ()))
-    d(P("skull", 0, 56, 33, 17, 14, 15, "fur", parent="neck", role="head", off=(-8.5, 0, -7), feat=("veins",)))
-    d(P("snout", 0, 56, 41, 9, 7, 13, "white", parent="skull", off=(-4.5, 0, 0)))
-    d(P("nose", 0, 59, 54, 4, 3, 3, "black", parent="skull", off=(-2, 0, 0)))
-    d(P("jaw", 0, 56, 40, 7, 3, 12, "white", parent="skull", off=(-3.5, -3, -1), rot=(-10, 0, 0)))
-    for s, n in ((-1, "L"), (1, "R")):
-        d(P(f"ear{n}", s * 6, 71, 28, 5, 15, 4, "fur", parent="skull", role="sway", phase=s, off=(-2.5, 0, -2), rot=(-8, 0, s * 12)))
-        d(P(f"earIn{n}", s * 6, 71, 30, 3, 11, 1, "violet", parent="skull", off=(-1.5, 0, 0), rot=(-8, 0, s * 12), feat=("glow",)))
-        d(P(f"earTip{n}", s * 9.5, 85, 27, 3, 4, 3, "gold", parent="skull", off=(-1.5, 0, -1.5), rot=(-8, 0, s * 12), feat=("glow",)))
-        d(P(f"eye{n}", s * 6.2, 62, 41.2, 4, 3, 1, "eye", parent="skull", off=(-2, 0, 0), feat=("glowface",)))
-        d(P(f"mark{n}", s * 6.2, 58.5, 41.2, 3, 5, 1, "violet", parent="skull", off=(-1.5, 0, 0), feat=("glow",)))                # the dark kitsune's face-paint
-        for i in range(3): d(P(f"fang{n}{i}", s * 3.5, 56, 46 + i * 3, 1, 3, 1, "white", parent="skull", off=(-.5, -3, -.5)))
-    d(P("crest", 0, 70, 36, 5, 3, 5, "gold", parent="skull", off=(-2.5, 0, -2.5), feat=("glow",)))
-    d(P("halo", 0, 80, 22, 2, 2, 2, "gold", role="orbit"))                                                  # a halo of golden beads behind the head
-    for i in range(10):
-        a = math.radians(i * 36)
-        d(P(f"haloBead{i}", 11 * math.cos(a), 80 + 11 * math.sin(a), 22, 3, 3, 3, "gold" if i % 2 == 0 else "violet", parent="halo", off=(-1.5, -1.5, -1.5), feat=("glow",)))
-    # griffin wings: golden feather rows
-    for s, n, role in ((-1, "L", "wingL"), (1, "R", "wingR")):
-        bx = s * 10
-        d(P(f"wingBase{n}", bx, 48, 8, 5, 5, 5, "gold", role=role, off=(-2.5, -2.5, -2.5)))
-        d(P(f"wingArm{n}", bx, 50, 8, 18, 4, 4, "white", parent=f"wingBase{n}", role=role, off=(0, -2, -2) if s > 0 else (-18, -2, -2), feat=("veins",)))
-        d(P(f"wingFore{n}", s * 26, 50, 8, 4, 4, 4, "gold", parent=f"wingBase{n}", role=role, off=(-2, -2, -2)))
-        for r_, (ln0, y0, col) in enumerate(((46, 49, "gold"), (40, 50.4, "white"), (32, 51.8, "gold2"))):
-            for k in range(7):                                                                              # overlapping feathers fanned out from the wrist, longest at the front
-                ln = ln0 - k * 2 - (k % 2) * 2
-                d(P(f"feather{n}{r_}{k}", bx, y0 - k * .5, 8, ln, 2, 7, col if k % 2 == 0 else ("white" if col == "gold" else "gold"), parent=f"wingBase{n}", role=role,
-                    phase=.08 + k * .05 + r_ * .02, off=(0, -1, -3.5) if s > 0 else (-ln, -1, -3.5), rot=(0, s * (k * 7 - 3 + r_ * 2), -s * (k * 1.2 + r_ * 2)), feat=("veins", "stripes")))
-        d(P(f"wingGlow{n}", s * 44, 49, 0, 3, 1, 14, "violet", parent=f"wingBase{n}", role=role, off=(-1.5, -.5, -7), feat=("glow",)))
-    # nine great fluffy tails fanned behind in an arc
-    for k in range(9):
-        a = (k - 4) * 15.0
-        thetas = [-70 + k % 2 * 4, -50, -30, -12, 4, 16]
-        end, prev = chain(d, P, f"tail{k}_", (0, 40, -20), thetas, 9, 9, 3, ("fur", "white", "fur"), "body", role="tail", phase0=k * .35, roll=a, feat=("veins",))
-        ex, ey, ez = end
-        d(P(f"tailTip{k}", ex, ey - 1, ez, 5, 8, 5, "violet" if k % 2 == 0 else "gold", parent=prev, role="tail", phase=k * .35 + 3, off=(-2.5, 0, -2.5), rot=(10, 0, a), feat=("glow",)))
-    d(P("orbs", 0, 60, 0, 1, 1, 1, "gold", role="orbit", phase=2))
-    for i in range(5):
-        a = math.radians(i * 72)
-        d(P(f"orb{i}", 26 * math.cos(a), 56 + (i % 2) * 8, 26 * math.sin(a), 3, 3, 3, "violet" if i % 2 else "gold", parent="orbs", off=(-1.5, -1.5, -1.5), feat=("glow",)))
-    DT.amaterasu(d, P, L)
-    DT.eyes("amaterasu", d, P)
-    if kind: DT.form_amaterasu(kind, d, P, L)
+    import sys, amaterasu2 as A
+    M = sys.modules[__name__]; D = A.build(P, L, species, kind, M); d = D.append
+    if kind: A.mega(kind, d, P, L, M)
     extras(d, P, kind, "amaterasu", HEIGHT["amaterasu"])
-    species(nm("amaterasu", kind), TEX, 112, pal(kind, dict(fur="#14111c", white="#f4f0ff", gold="#f2b94a", gold2="#d4922a", violet="#8f4bff", eye="#ffe27a", black="#0a0810", glow="#b58cff",
-            accent="#f2b94a", spot="#5a4a78", belly="#f4f0ff", band="#2a2236")), D,
-            shiny_override=dict(fur="#f4f0ff", white="#14111c", gold="#9ad8ff", gold2="#5a9ad0", violet="#ff4bb0", eye="#9affe0", glow="#ff8cd8", accent="#9ad8ff", spot="#a08ab8", belly="#14111c", band="#d8d0e8"))
+    species(nm("amaterasu", kind), TEX, 112, pal(kind, dict(A.PAL)), D, shiny_override=dict(A.SHINY))
 
 
 # ============================================================================================================== CHEROXA
