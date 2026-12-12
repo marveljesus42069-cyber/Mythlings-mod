@@ -15,14 +15,24 @@ public final class MythlingGuide {
     private MythlingGuide() {}
 
     static final String[] PAGES = {
-        "FIELD GUIDE TO MYTHLINGS\n\nWelcome, Listener.\n\nMythlings roam the world: on land, in the water, in caves and in the sky. This book tells you how to befriend them.\n\nTurn the page.",
-        "1. CATCHING\n\nYou start with 10 Orbs. Throw one at a wild Mythling. Weaken it first: low health and a better orb mean a better chance. Rarer Mythlings are harder to catch.\n\nA caught Mythling rests in its orb. Right-click the orb to send it out.",
-        "2. YOUR PARTY\n\nSneak + empty hand on your Mythling cycles its favourite move.\n\nStick + sneak on it makes it stay or follow.\n\nEmpty hand on a small one picks it up. Big ones can be ridden.",
-        "3. BATTLES\n\nFight wild Mythlings with your own. Moves have types, and types beat each other: Flame melts Frost, Tide douses Flame, and so on.\n\nIf yours faints it seals itself into an orb with 1 HP. Heal it at a Heal Center or with a Revive Feather.",
-        "4. TOOLS\n\nListener's Journal: your collection, habitats and silhouettes.\nQuest Log: what the townsfolk asked.\nScanner: reads a Mythling's stats.\nTracker: points to a species.\nWhistle: calls your party.\nBond and Breeding Treats: friendship and eggs.",
-        "5. TOWNS\n\nVillages of Mythling-lovers hide in the world. Their people tell lore and give quests, and they heal your party. Talk to everyone: the old ones know where the legends sleep.",
-        "6. LEGENDS\n\nLegendary Mythlings sleep at shrines and wake only for a ritual. Mythics are higher still: find their relics and their shrines, and bring friends.\n\nThere are also rumours of a very small, very divine cat.",
-        "7. A RUMOUR\n\nThe cat is said to love one offering above all others.\n\nHold a fish. Try to feed it to an ordinary Mythling.\n\nThen mind your manners.\n\nGood luck, Listener."
+        "FIELD GUIDE TO MYTHLINGS\n\nWelcome, Listener.\n\nMythlings roam on land, in water, in caves and in the sky. This book shows how to befriend them.",
+        "1. CATCHING\n\nYou start with 10 Orbs. Throw one at a wild Mythling. Weaken it first: low health and a better orb help. Rarer ones resist more.",
+        "2. YOUR PARTY\n\nRight-click an orb to send your Mythling out.\n\nSneak + empty hand: pick its favourite move.\nStick + sneak: stay or follow.\nBig ones can be ridden.",
+        "3. BATTLES\n\nMoves have types: Flame melts Frost, Tide douses Flame, and so on.\n\nA fainted Mythling seals into an orb with 1 HP. Heal it at a Heal Center or with a Revive Feather.",
+        "4. TOWNS\n\nHidden villages of Mythling-lovers tell lore, give quests and heal your party. Talk to everyone: the old ones know where the legends sleep.",
+        "5. LEGENDS\n\nLegendaries sleep at shrines and wake for a ritual. Mythics are higher still: find their relics and shrines.\n\nAlso, rumour of a very small, very divine cat.",
+        "RECIPES: START\n\nMythlite: mine Mythlite ore, smelt the Raw Mythlite (furnace or blast furnace). 9 ingots = block.\n\nHealing Berry: sweet berries + glow berries.",
+        "ORBS\n\nBasic: iron nuggets in a plus, redstone in the middle.\nImproved: Basic + gold ingot.\nAdvanced: Improved + diamond.\nRare: Advanced + 2 amethyst shards + ender pearl.\nLegendary: Rare + Cosmic Core + Legendary Essence.",
+        "TOOLS\n\nJournal: book + Mythlite + ink sac.\nQuest Log: book + feather + gold nugget.\nScanner: spyglass + Mythlite + redstone.\nTracker: compass + Mythlite + amethyst.\nWhistle: iron + Mythlite + string.",
+        "TREATS\n\nBond Treat: wheat + sugar + berry.\nGourmet: 2 Bond + golden carrot + honey bottle.\nFeast: 2 Gourmet + golden apple + honey block.\nBreeding: Bond + golden carrot + honey bottle + egg.",
+        "DEN & EXP\n\nMythling Den: planks in a ring around a hay block.\n\nExperience Crystal: 2 amethyst shards + emerald + lapis.\n\nRevive Feather: feather + berry + glowstone + Mythlite.",
+        "HEALING\n\nMinor: bottle + 2 berries + redstone.\nGreater: 2 Minor + gold + glowstone.\nSupreme: 2 Greater + diamond + Mythlite.\nRecovery Kit: Greater + leather + paper + berry.",
+        "CURES (bottle + berry +)\n\nBurn: snowball.\nFreeze: blaze powder.\nPoison: honey bottle.\nParalysis: amethyst shard.\nConfusion: sugar.\nFull Remedy: all five cures + Mythlite.",
+        "BOOSTS (bottle + berry +)\n\nAttack: blaze powder + gunpowder.\nDefense: iron + leather.\nSpeed: sugar + feather.\nEnergy: 2 lapis + redstone.",
+        "EVOLUTION STONES\n\nEach is 1 Mythlite + 2 of:\nFlame: blaze powder\nTide: prismarine shard\nGrove: moss block\nSpark: copper ingot\nFrost: packed ice\nGale: feather\nStone: deepslate\nVenom: fermented spider eye\nShade: echo shard\nRadiant: glowstone dust\nGear: iron ingot\nNormal: amethyst shard",
+        "MEGA & MAX\n\nMega Core: nether star centre, 4 Mythlite, 4 echo shards.\n\nMax Crystal: heavy core centre, 2 Mythlite block, 4 Mythlite ingot, 4 breeze rods.",
+        "MYTHIC RELICS\n\nMythlite, Legendary Essence and a rare item, in a ring:\nDrakon: dragon head\nNerox: conduit\nVorthrax: nether star\nAmaterasu: totem\nCheroxa: spider eye\nEclydrax: end crystal",
+        "A RUMOUR\n\nThe small cat is said to love one offering above all others.\n\nHold a fish. Try to feed it to an ordinary Mythling.\n\nThen mind your manners.\n\nGood luck, Listener."
     };
 
     public static ItemStack create() {
