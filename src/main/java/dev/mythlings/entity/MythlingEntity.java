@@ -146,6 +146,9 @@ public class MythlingEntity extends PathfinderMob {
         targetSelector.addGoal(1, new OwnerAssistGoal(this));
         if (s.temperament() != Temperament.PEACEFUL) targetSelector.addGoal(2, new WildRetaliateGoal(this));
         if (s.temperament().hostile) targetSelector.addGoal(3, new ThreatScanGoal(this));
+        // Mittens holds every ordinary Mythling beneath her, and about 7 in 10 of the wild ones she cannot stand (decided per creature by its id, so it is stable).
+        if (s.id().equals("mittens")) targetSelector.addGoal(2, new net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal<>(this, MythlingEntity.class, 10, true, false,
+                (other, lvl) -> other instanceof MythlingEntity m && !m.isOwned() && dev.mythlings.world.MittensRite.ordinary(m.species()) && Math.floorMod(m.getUUID().hashCode(), 10) < 7));
     }
 
     @Override
