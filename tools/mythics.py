@@ -120,9 +120,12 @@ def drakon(P, L, species, kind=None):
     thetas = [-100, -78, -54, -30, -6, 18, 42, 66, 92]
     end, prev = chain(d, P, "scorp", (0, 50, -36), thetas, 10, 9, 5, ("plate", "plate2"), "barrel", role="tail", phase0=0.3, feat=("bands", "veins"))
     ex, ey, ez = end
-    d(P("bulb", ex, ey - 2, ez, 8, 8, 8, "venom", parent=prev, role="tail", phase=5.5, off=(-4, 0, -4), feat=("glow",)))
-    d(P("stinger", ex, ey - 8, ez + 3, 3, 12, 3, "bone", parent=prev, role="tail", phase=5.6, off=(-1.5, 0, -1.5), rot=(150, 0, 0)))
-    d(P("stingTip", ex, ey - 17, ez + 8, 2, 5, 2, "venom", parent=prev, role="tail", phase=5.7, off=(-1, 0, -1), rot=(150, 0, 0), feat=("glow",)))
+    d(P("bulb", ex, ey, ez + 2, 10, 10, 10, "venom", parent=prev, role="tail", phase=5.5, off=(-5, -5, -5), feat=("glow",)))
+    d(P("bulbPlate", ex, ey + 5, ez + 2, 12, 3, 8, "plate", parent=prev, role="tail", phase=5.5, off=(-6, 0, -4)))
+    d(P("stinger", ex, ey - 3, ez + 6, 5, 15, 5, "bone", parent=prev, role="tail", phase=5.6, off=(-2.5, 0, -2.5), rot=(140, 0, 0)))
+    d(P("stingTip", ex, ey - 14.5, ez + 15.6, 3, 10, 3, "venom", parent=prev, role="tail", phase=5.7, off=(-1.5, 0, -1.5), rot=(168, 0, 0), feat=("glow",)))
+    d(P("stingBarbL", ex - 2.5, ey - 11, ez + 13, 1, 6, 2, "bone", parent=prev, role="tail", phase=5.7, off=(-.5, 0, -1), rot=(140, 0, 30)))
+    d(P("stingBarbR", ex + 2.5, ey - 11, ez + 13, 1, 6, 2, "bone", parent=prev, role="tail", phase=5.7, off=(-.5, 0, -1), rot=(140, 0, -30)))
     DT.drakon(d, P, L)
     DT.eyes("drakon", d, P)
     if kind: DT.form_drakon(kind, d, P, L)

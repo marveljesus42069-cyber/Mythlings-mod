@@ -118,7 +118,7 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("hollow_nova", "Hollow Nova", MythType.SHADE, AbilityKind.AREA, 125, 170, 0, 11.0, "minecraft:blindness", 100));
         // ---- Mythics: Drakon, Nerox, Vorthrax, Amaterasu ----
         ranged("dragonfire", "Dragonfire", MythType.FLAME, 150, 80, 24, "minecraft:slowness", 80);
-        melee("scorpion_sting", "Scorpion Sting", MythType.VENOM, 130, 45, 5.0, "minecraft:poison", 160);
+        melee("scorpion_sting", "Scorpion Sting", MythType.VENOM, 190, 40, 6.5, "minecraft:poison", 260);
         melee("rend_armor", "Rend Armour", MythType.FLAME, 140, 50, 4.5, "minecraft:weakness", 120);
         add(new Ability("sky_dive", "Sky Dive", MythType.FLAME, AbilityKind.AREA, 145, 180, 0, 12.0, "minecraft:slowness", 100));
         add(new Ability("pack_howl", "Pack Howl", MythType.FLAME, AbilityKind.SELF_GUARD, 0, 260, 0, 0, "minecraft:resistance", 200));

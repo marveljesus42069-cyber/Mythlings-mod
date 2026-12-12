@@ -126,7 +126,13 @@ public class MythlingModel extends EntityModel<MythlingRenderState> {
                 case "legB" -> m.xRot = a.rx - (float) Math.cos(pos * stride) * 1.2f * spd + (float) pose.tuck + 0.15f * lunge;   // front/back legs brace against the strike
                 case "wingL" -> m.zRot = a.rz + (float) Math.sin(age * flapRate + ph) * (gliding ? 0.05f : legendary ? 0.45f : 0.7f) + (float) pose.flare;
                 case "wingR" -> m.zRot = a.rz - (float) Math.sin(age * flapRate + ph) * (gliding ? 0.05f : legendary ? 0.45f : 0.7f) - (float) pose.flare;
-                case "tail" -> m.yRot = a.ry + (float) Math.sin(age * 0.15f + ph) * 0.3f + (float) pose.tail;
+                case "tail" -> {
+                    m.yRot = a.ry + (float) Math.sin(age * 0.15f + ph) * 0.3f + (float) pose.tail;
+                    if (s.animStyle == dev.mythlings.core.AnimStyle.WHIP) {   // a scorpion-style strike: the tail coils back, then snaps forward over the head
+                        float t = Math.min(1f, Math.max(0f, s.animT));
+                        m.xRot = a.rx + (t < 0.35f ? -0.07f * (t / 0.35f) : 0.13f * (float) Math.sin(Math.PI * (t - 0.35f) / 0.65f));
+                    }
+                }
                 case "wave" -> m.yRot = a.ry + (float) Math.sin(age * (moving ? 0.55f : 0.12f) - ph) * (moving ? 0.5f : 0.2f) + (float) pose.tail * 0.5f;
                 case "spin" -> m.yRot = a.ry + age * 0.08f + ph + (float) pose.spin;
                 case "roll" -> m.zRot = a.rz + age * 0.05f + ph + (float) pose.spin;
