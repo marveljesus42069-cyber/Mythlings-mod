@@ -207,68 +207,11 @@ def nerox(P, L, species, kind=None):
 
 # ============================================================================================================== VORTHRAX
 def vorthrax(P, L, species, kind=None):
-    D = []; d = D.append
-    for s, n, role in ((-1, "L", "legA"), (1, "R", "legB")):                                               # huge reptile legs
-        d(L(f"thigh{n}", s * 16, 52, -4, 18, 26, 20, "skin", role=role, feat=("spots", "veins")))
-        d(L(f"shin{n}", s * 16, 28, 2, 12, 22, 12, "skin2", parent=f"thigh{n}", feat=("spots",)))
-        d(P(f"foot{n}", s * 16, 0, 8, 16, 6, 24, "skin", parent=f"shin{n}", off=(-8, 0, -14)))
-        for k in (-5, 0, 5): d(P(f"toeClaw{n}{int(k)}", s * 16 + k, 0, 20, 4, 5, 8, "bone", parent=f"foot{n}", off=(-2, 0, 0)))
-        d(P(f"kneeSpike{n}", s * 20, 46, 8, 4, 12, 4, "plate", parent=f"thigh{n}", off=(-2, 0, -2), rot=(-35, 0, s * 25)))
-    d(P("pelvis", 0, 50, -6, 30, 18, 26, "skin"))
-    d(P("torso", 0, 64, 4, 34, 36, 28, "skin2", feat=("spots", "veins"), rot=(10, 0, 0)))
-    d(P("plateBelly", 0, 60, 16, 22, 30, 3, "plate", parent="torso", feat=("bands",)))
-    d(P("core", 0, 80, 18.3, 10, 10, 2, "glow", parent="torso", feat=("glowface",)))                       # the energy core in its chest
-    for i in range(4): d(P(f"corRay{i}", 0, 85, 18.6, 2, 16 - i * 3, 1, "glow", parent="torso", off=(-1, -8 + i, 0), rot=(0, 0, i * 45), feat=("glowface",)))
-    for i in range(6):                                                                                      # dark armour plating down the sides
-        for s, n in ((-1, "L"), (1, "R")):
-            d(P(f"scute{n}{i}", s * 17.4, 70 + (i % 3) * 7 - 6, 4 - (i // 3) * 12 + 8, 2, 7, 10, "plate" if i % 2 == 0 else "plate2", parent="torso", feat=("spots",)))
-    # arms: powerful, clawed
-    for s, n, role in ((-1, "L", "legB"), (1, "R", "legA")):
-        d(P(f"shoulder{n}", s * 22, 90, 6, 14, 14, 14, "plate", parent="torso", feat=("spots", "bands")))
-        d(L(f"uarm{n}", s * 24, 88, 8, 11, 22, 11, "skin2", role=role, feat=("veins",)))
-        d(L(f"farm{n}", s * 24, 68, 16, 9, 20, 9, "skin", parent=f"uarm{n}", feat=("veins",)))
-        d(P(f"hand{n}", s * 24, 50, 22, 11, 8, 8, "skin2", parent=f"farm{n}", off=(-5.5, 0, -4)))
-        for k in (-3.5, 0, 3.5): d(P(f"fclaw{n}{int(k * 2)}", s * 24 + k, 49, 28, 2, 3, 12, "bone", parent=f"farm{n}", off=(-1, 0, 0), rot=(18, 0, 0)))
-    # neck and the long alien skull
-    prev = "torso"
-    for i, (y, z, w) in enumerate(((96, 14, 18), (102, 22, 16), (106, 30, 14))):
-        d(P(f"neck{i}", 0, y, z, w, 12, 14, "skin" if i % 2 == 0 else "skin2", parent=prev, role="wave", phase=i * .5, off=(-w / 2, 0, -7), feat=("veins",)))
-        prev = f"neck{i}"
-    d(P("skull", 0, 106, 40, 15, 12, 36, "skin2", parent=prev, role="head", off=(-7.5, 0, -6), feat=("veins",)))     # long elongated cranium
-    d(P("cranium", 0, 110, 22, 13, 12, 22, "skin", parent="skull", off=(-6.5, 0, -2), rot=(14, 0, 0)))
-    d(P("snoutTip", 0, 105, 66, 11, 8, 12, "skin", parent="skull", off=(-5.5, 0, 0)))
-    d(P("jaw", 0, 99, 56, 13, 6, 28, "skin2", parent="skull", off=(-6.5, 0, -4), rot=(-20, 0, 0)))
-    d(P("maw", 0, 100, 56, 9, 2, 22, "glow", parent="skull", off=(-4.5, 0, -2), feat=("glow",)))
-    for i in range(9):
-        for s, n in ((-1, "L"), (1, "R")):
-            d(P(f"tooth{n}{i}", s * 6.5, 106, 40 + i * 3.4, 1, 5, 1, "bone", parent="skull", off=(-.5, -5, -.5)))
-            d(P(f"ltooth{n}{i}", s * 6, 100, 42 + i * 3.2, 1, 5, 1, "bone", parent="jaw", off=(-.5, 0, -.5)))
-    for s, n in ((-1, "L"), (1, "R")):
-        d(P(f"eye{n}", s * 7.6, 112, 46, 1, 3, 6, "eye", parent="skull", feat=("glowface",)))
-        d(P(f"brow{n}", s * 7, 115, 44, 3, 2, 12, "plate", parent="skull", off=(-1.5, 0, -6)))
-    for i in range(5): d(P(f"spike{i}", 0, 118 - i * 1.5, 14 - i * 4, 3, 9 - i, 3, "plate", parent="cranium", off=(-1.5, 0, -1.5), rot=(-20, 0, 0)))
-    # glowing violet crystal dorsal plates down the neck, back and tail, biggest at the shoulders
-    for i in range(7):
-        z = 18 - i * 9 if i < 3 else 6 - (i - 2) * 10
-        h = 14 + 6 * math.sin(i / 6 * math.pi)
-        d(P(f"crys{i}", 0, 88 - i * 4.5, -4 - i * 5.5, 5, h, 5, "crystal", parent="torso", role="sway", phase=i * .35, off=(-2.5, 0, -2.5), rot=(-10, 0, 0), feat=("glow",)))
-        for s in (-1, 1): d(P(f"crysSide{i}{'L' if s < 0 else 'R'}", s * 5, 86 - i * 4.5, -3 - i * 5.5, 3, h * .6, 3, "crystal2", parent="torso", role="sway", phase=i * .35 + .2, off=(-1.5, 0, -1.5), rot=(-10, 0, s * 18), feat=("glow",)))
-    # long heavy tail with crystals along its spine
-    prev = "pelvis"; z = -20
-    for i in range(10):
-        w = 24 - i * 2; h = 20 - i * 1.6
-        d(P(f"tail{i}", 0, 48 - i * 1.4, z, w, h, 12, "skin" if i % 2 == 0 else "skin2", parent=prev, role="wave", phase=i * .5, off=(-w / 2, 0, -12), feat=("spots",) if i < 6 else ()))
-        if i % 2 == 0: d(P(f"tcrys{i}", 0, 48 - i * 1.4 + h, z - 2, 4, 10 - i * .5, 4, "crystal", parent=f"tail{i}", role="wave", phase=i * .5, off=(-2, 0, -2), rot=(-14, 0, 0), feat=("glow",)))
-        prev = f"tail{i}"; z -= 12
-    d(P("tailBlade", 0, 28, z - 2, 6, 6, 18, "plate", parent=prev, role="wave", phase=5.2, off=(-3, 0, -9), feat=("bands",)))
-    DT.vorthrax(d, P, L)
-    DT.eyes("vorthrax", d, P)
-    if kind: DT.form_vorthrax(kind, d, P, L)
+    import sys, vorthrax2 as V
+    M = sys.modules[__name__]; D = V.build(P, L, species, kind, M); d = D.append
+    if kind: V.mega(kind, d, P, L, M)
     extras(d, P, kind, "vorthrax", HEIGHT["vorthrax"])
-    species(nm("vorthrax", kind), TEX, 74, pal(kind, dict(skin="#2a2430", skin2="#40324a", plate="#1a1620", plate2="#2c2438", bone="#d8d0e0", crystal="#a24bff", crystal2="#d28bff", glow="#c070ff", eye="#fff0a0",
-            accent="#a24bff", spot="#5a4a78", belly="#40324a", band="#100c16")), D,
-            shiny_override=dict(skin="#2e3a30", skin2="#44604a", plate="#1c2a20", plate2="#2c4232", bone="#f0f0d0", crystal="#ff7a2a", crystal2="#ffc06a", glow="#ff9a3a", eye="#9affb0",
-                                accent="#ff7a2a", spot="#6a8a5a", belly="#44604a", band="#101c14"))
+    species(nm("vorthrax", kind), TEX, 74, pal(kind, dict(V.PAL)), D, shiny_override=dict(V.SHINY))
 
 
 # ============================================================================================================== AMATERASU

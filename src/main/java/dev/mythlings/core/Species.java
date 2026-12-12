@@ -120,7 +120,7 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
         add("nerox", "Nerox", MythType.TIDE, Rarity.MYTHIC, 215, 182, 168, 105, 4.4f, 5.8f, Temperament.NEUTRAL, MoveStyle.WALK,
             "Orca, shark, rhino and octopus, and cleverer than all four. It plays tricks with tides and keeps score of every one of them.",
             "tentacle_crush", "rhino_charge", "sonar_pulse", "riptide_rush", "thick_hide", "tide_ward");
-        add("vorthrax", "Vorthrax", MythType.SHADE, Rarity.MYTHIC, 228, 205, 172, 88, 5.2f, 8.8f, Temperament.TERRITORIAL, MoveStyle.WALK,
+        add("vorthrax", "Vorthrax", MythType.SHADE, Rarity.MYTHIC, 228, 205, 172, 88, 5.6f, 9.5f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "Nobody has ever named either of its parents, the kaiju or the alien. It adapts to whatever hurts it, then gets curious about the thing that did.",
             "void_breath", "adapt_armor", "tail_scythe", "crystal_storm", "regenerate", "colossal_crush");
         add("amaterasu", "Amaterasu", MythType.RADIANT, Rarity.MYTHIC, 198, 188, 142, 134, 3.6f, 7.0f, Temperament.NEUTRAL, MoveStyle.WALK,
