@@ -1,5 +1,6 @@
 package dev.mythlings.client;
 
+import net.minecraft.client.Minecraft;
 import dev.mythlings.core.BattleMoves;
 import dev.mythlings.core.OrbTier;
 import dev.mythlings.core.TeamBattle;
@@ -35,6 +36,12 @@ public class BattleScreen extends Screen {
     private int px, py, pw;                              // panel
     private int foeY, mineY, mineH = 34;
     private String lastMessage = "";
+
+    private static net.minecraft.client.CameraType savedCamera;      // the player's own camera, restored when the battle screen goes away
+    @Override public void removed() {
+        if (savedCamera != null) { Minecraft.getInstance().options.setCameraType(savedCamera); savedCamera = null; }
+        super.removed();
+    }
 
     public BattleScreen() { super(Component.literal("Battle")); }
 
@@ -153,7 +160,8 @@ public class BattleScreen extends Screen {
     protected void init() {
         TeamView v = ClientBattle.view();
         if (v == null) { onClose(); return; }
-        pw = Math.min(this.width - 16, 340); px = (this.width - pw) / 2; py = Math.max(4, this.height / 2 - 120);
+        pw = Math.min(this.width / 3 + 30, 270); px = this.width - pw - 8; py = Math.max(18, this.height / 2 - 120);   // the panel hugs the right edge so the fight in the middle stays visible
+        if (savedCamera == null) { var o = Minecraft.getInstance().options; savedCamera = o.getCameraType(); o.setCameraType(net.minecraft.client.CameraType.THIRD_PERSON_BACK); }   // pull the camera back to see both fighters
         foeY = py; mineY = py + 70; int fields = Math.max(1, v.field().size());
         int y = mineY + fields * mineH + 30;                       // message box sits above this
         boolean choose = v.phase() == TeamView.CHOOSE;
@@ -270,7 +278,7 @@ public class BattleScreen extends Screen {
         g.pose().pushMatrix(); g.pose().translate(ox, oy);
         if (v != null) {
             card(g, px, foeY, pw, 40, v.foe(), shown[0], false, true);
-            g.centeredText(this.font, "- ROUND " + (v.round() + 1) + " -", this.width / 2, foeY + 46, 0xFF8A8AA8);
+            g.centeredText(this.font, "- ROUND " + (v.round() + 1) + " -", px + pw / 2, foeY + 46, 0xFF8A8AA8);
             for (int i = 0; i < v.field().size(); i++) {
                 TeamView.Side s = v.field().get(i);
                 if (s.empty()) continue;
