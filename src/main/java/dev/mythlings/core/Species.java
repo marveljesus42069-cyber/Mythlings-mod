@@ -103,6 +103,11 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Not a note and not a rest: the place where the song falls out of the world. It does not hate you. It only pulls.",
             "gravity_well", "singularity", "spaghettify", "event_horizon", "veil_mend");
 
+        // ---- Mittens: a small black cat in white mittens who is, in her own opinion, the god of everything (legendary, no natural spawn; summon like the Blackhole). ----
+        add("mittens", "Mittens", MythType.RADIANT, Rarity.LEGENDARY, 140, 170, 100, 115, 1.2f, 1.95f, Temperament.TERRITORIAL, MoveStyle.WALK,
+            "Small, black, and entirely certain she made the sun. She accepts tribute in fish, and every table in the world has already been judged and found lacking.",
+            "smite_paw", "knock_it_off", "decree_of_mittens", "ninefold_nova", "divine_zoomies", "worship_mend");
+
         add("ruinmaw", "Ruinmaw", MythType.FLAME, Rarity.EPIC, 175, 155, 105, 78, 3.8f, 7.7f, Temperament.AGGRESSIVE, MoveStyle.WALK,
             "A gaunt, seam-cracked colossus with a jaw in three hinges and eyes too small for its face. It does not hunt. It simply arrives, and the ground remembers.",
             "calamity_beam", "tong_swing", "seam_burst", "wax_drip", "hearth_hug");

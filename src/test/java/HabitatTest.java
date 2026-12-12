@@ -60,7 +60,7 @@ public class HabitatTest {
             check(structures.add(s.structure()) && altars.add(s.altar()), s.species() + ": own structure and altar block");
             check(s.useRadius() >= 8, s.species() + ": orb use radius is sensible");
         }
-        for (Species s : Species.all()) if (s.legendary() && !s.mythic() && !s.id().equals("blackhole") && Evolution.previous(s.id()).isEmpty()) check(LegendarySites.forSpecies(s.id()).isPresent(), s.id() + " has a shrine");
+        for (Species s : Species.all()) if (s.legendary() && !s.mythic() && !s.id().equals("blackhole") && !s.id().equals("mittens") && Evolution.previous(s.id()).isEmpty()) check(LegendarySites.forSpecies(s.id()).isPresent(), s.id() + " has a shrine");
 
         // datapack coupling (skipped if the datapack folder is absent, e.g. tests run on a stripped checkout)
         Path dp = Paths.get("datapack/mythlings_worldgen/data/mythlings/tags/worldgen/biome/habitat");

@@ -26,7 +26,7 @@ public class Stage4Test {
 
         // ---- roster integrity ----
         Collection<Species> all = Species.all();
-        check(all.size() == 1269, "1268 creatures (+5 Mythics; +3 titan-scale Epics; 29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
+        check(all.size() == 1270, "1270 creatures (+5 Mythics; +3 titan-scale Epics; 29 handwritten + 496 + 480 + 152 generated + Blackhole + Solarith + Lunarith + 24 bog + 16 bog mounts + 60 wild2), got " + all.size());
         Set<String> names = new HashSet<>();
         String[] banned = {"fang", "paw", "horn", "wing", "claw"};
         int maxTitanClass = 0, maxOrdinaryTotal = 0, minLegendaryTotal = Integer.MAX_VALUE; int legendaries = 0;
@@ -41,7 +41,7 @@ public class Stage4Test {
             else if (java.util.Set.of("ruinmaw", "cragtyrant", "hollowstar").contains(s.id())) { maxTitanClass = Math.max(maxTitanClass, total); }   // Titan-class Epics may rival the weakest legendaries
             else maxOrdinaryTotal = Math.max(maxOrdinaryTotal, total);
         }
-        check(legendaries == 13, "13 legendaries (10 Choir + Blackhole + Auralith's Solarith and Lunarith)");
+        check(legendaries == 14, "14 legendaries (10 Choir + Mittens + Blackhole + Auralith's Solarith and Lunarith)");
         check(maxTitanClass > maxOrdinaryTotal && maxTitanClass < 530, "Titan-class Epics (Ruinmaw, Cragtyrant, Hollowstar) are the strongest non-legendaries but stay below the top legendaries (" + maxTitanClass + ")");
         check(minLegendaryTotal > maxOrdinaryTotal, "every legendary out-stats every ordinary (" + minLegendaryTotal + " > " + maxOrdinaryTotal + ")");
         // every Mythling has exactly 4 damaging attacks (support moves are extra)

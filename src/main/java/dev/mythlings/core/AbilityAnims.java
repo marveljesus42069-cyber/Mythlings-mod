@@ -116,7 +116,11 @@ public final class AbilityAnims {
         m(AnimStyle.FLARE, "heat_shimmer", "petal_storm", "storm_sneeze", "shiver_wave", "breeze_burst", "gleam_gavotte");
     }
     private static void gen2() {
-        m(AnimStyle.DECREE, "singularity");
+        m(AnimStyle.DECREE, "singularity", "decree_of_mittens");
+        m(AnimStyle.LUNGE, "smite_paw");
+        m(AnimStyle.BURST, "knock_it_off", "ninefold_nova");
+        m(AnimStyle.SPIN, "divine_zoomies");
+        m(AnimStyle.REVERIE, "worship_mend");
         m(AnimStyle.CATACLYSM, "event_horizon");
     }
     // </generated:anim-methods>
