@@ -59,7 +59,7 @@ public final class MittensRite {
         level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1.0, m.getZ(), 60, 0.6, 0.9, 0.6, 0.05);
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, m.getX(), m.getY() + 0.8, m.getZ(), 40, 0.5, 0.7, 0.5, 0.3);
         level.playSound(null, m.blockPosition(), SoundEvents.AMETHYST_BLOCK_RESONATE, SoundSource.NEUTRAL, 1.5f, 0.8f);
-        level.playSound(null, m.blockPosition(), SoundEvents.CAT_AMBIENT, SoundSource.NEUTRAL, 1.5f, 0.7f);
+        level.playSound(null, m.blockPosition(), SoundEvents.PLAYER_LEVELUP, SoundSource.NEUTRAL, 1.2f, 0.6f);
         player.sendSystemMessage(Component.literal("The " + fed.species().displayName() + " sniffs the fish and backs away, bowing. Something small and black steps out of the air. 'That,' says Mittens, 'is mine.'"));
         return true;
     }
