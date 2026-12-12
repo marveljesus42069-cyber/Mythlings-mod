@@ -12,11 +12,32 @@ jobs:
         with: { distribution: temurin, java-version: '25' }
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '9.8.0' }
-      - name: Dedicated server smoke test
+      - name: Install a virtual display and software GL
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq xvfb libgl1-mesa-dri libglx-mesa0 libegl1 mesa-utils imagemagick xdotool libxrandr2 libxinerama1 libxcursor1 libxi6 libopenal1 pulseaudio >/dev/null
+      - name: Compile
+        run: gradle classes --no-daemon
+      - name: Start the dedicated server
         run: |
           mkdir -p run && echo "eula=true" > run/eula.txt
-          printf 'view-distance=4\nonline-mode=false\nlevel-type=normal\n' > run/server.properties
-          (sleep 150; echo stop > /dev/null) &
-          timeout 280 gradle runServer --no-daemon 2>&1 | tee /tmp/server.log || true
-          echo "===== LOG SCAN"
-          grep -nE "Exception|Error|FATAL|Done \(|Crash|crash" /tmp/server.log | head -60
+          printf 'online-mode=false\nview-distance=6\nspawn-protection=0\ndifficulty=peaceful\n' > run/server.properties
+          JAVA_TOOL_OPTIONS=-Dmythlings.smoke=true nohup gradle runServer --no-daemon > /tmp/server.log 2>&1 &
+          for i in $(seq 1 60); do grep -q 'Done (' /tmp/server.log && break; sleep 3; done
+          grep -c 'Done (' /tmp/server.log
+      - name: Run a headless client that joins and looks at the Mythlings
+        run: |
+          mkdir -p /tmp/shots
+          (sleep 70; DISPLAY=:99 import -window root /tmp/shots/a.png; sleep 25; DISPLAY=:99 import -window root /tmp/shots/b.png) &
+          xvfb-run -n 99 -s "-screen 0 1280x720x24" timeout 150 gradle runClient --no-daemon --args="--quickPlayMultiplayer localhost:25565 --username Tester --width 1280 --height 720" > /tmp/client.log 2>&1 || true
+          echo "== client log (errors)"; grep -nE "Exception|Error|FATAL|Crash|crash|SMOKE|Caused by" /tmp/client.log | head -60
+          echo "== server log (errors)"; grep -nE "Exception|Error|FATAL|SMOKE|Caused by|joined|Tester" /tmp/server.log | head -40
+          ls run/crash-reports 2>/dev/null && cat run/crash-reports/*.txt | head -80
+          ls -la /tmp/shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: smoke
+          path: |
+            /tmp/shots
+            /tmp/client.log
+            /tmp/server.log
+            run/crash-reports

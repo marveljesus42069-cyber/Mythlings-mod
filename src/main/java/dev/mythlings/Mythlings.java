@@ -58,6 +58,7 @@ public class Mythlings implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        dev.mythlings.world.SmokeHook.init();
         ModBlocks.register();
         dev.mythlings.world.ModParticles.register();
         dev.mythlings.world.FxParticles.register();
