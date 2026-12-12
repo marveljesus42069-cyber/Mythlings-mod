@@ -26,7 +26,8 @@ public final class BattleCamera {
     public static void start() {
         Minecraft mc = Minecraft.getInstance();
         if (cam != null || mc.level == null || mc.player == null) return;
-        Entity e = EntityType.ARMOR_STAND.create(mc.level, EntitySpawnReason.LOAD);
+        EntityType<?> mt = net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getValue(net.minecraft.resources.Identifier.withDefaultNamespace("marker"));
+        Entity e = mt == null ? null : mt.create(mc.level, EntitySpawnReason.LOAD);
         if (e == null) return;
         cam = e; age = 0; pos = null; look = null;
         e.snapTo(mc.player.getX(), mc.player.getY(), mc.player.getZ(), mc.player.getYRot(), mc.player.getXRot());
