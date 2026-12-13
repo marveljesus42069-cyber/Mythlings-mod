@@ -41,6 +41,7 @@ public final class BiscuitRite {
             player.sendOverlayMessage(Component.literal("Biscuit is still busy fetching (" + secs + " s)."));
             return true;
         }
+        if (UniqueLegends.taken(level.getServer(), "biscuit")) { player.sendOverlayMessage(Component.literal("There is only one Biscuit in this world, and he is already out there being a very good boy.")); return true; }
         if (!level.getEntitiesOfClass(MythlingEntity.class, player.getBoundingBox().inflate(64), m -> m.species().id().equals("biscuit") && !m.isOwned()).isEmpty()) {
             player.sendOverlayMessage(Component.literal("Biscuit is already here, and he saw the bone first."));
             return true;
@@ -55,6 +56,7 @@ public final class BiscuitRite {
         m.setHealth(m.getMaxHealth());
         level.addFreshEntity(m);
         if (!player.hasInfiniteMaterials()) bone.shrink(1);
+        UniqueLegends.mark(level.getServer(), "biscuit");
         LAST.put(player.getUUID(), now);
         level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1.0, m.getZ(), 60, 0.6, 0.9, 0.6, 0.05);
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, m.getX(), m.getY() + 0.8, m.getZ(), 40, 0.5, 0.7, 0.5, 0.3);

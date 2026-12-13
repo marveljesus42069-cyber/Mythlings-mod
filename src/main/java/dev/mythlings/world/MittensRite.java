@@ -41,6 +41,7 @@ public final class MittensRite {
             player.sendOverlayMessage(Component.literal("The fish smells of recent divinity. Mittens is still busy being worshipped (" + secs + " s)."));
             return true;
         }
+        if (UniqueLegends.taken(level.getServer(), "mittens")) { player.sendOverlayMessage(Component.literal("There is only one Mittens in this world, and she is already out there somewhere. She would like you to stop asking.")); return true; }
         if (!level.getEntitiesOfClass(MythlingEntity.class, player.getBoundingBox().inflate(64), m -> m.species().id().equals("mittens") && !m.isOwned()).isEmpty()) {
             player.sendOverlayMessage(Component.literal("Mittens is already here. She saw the fish before you did."));
             return true;
@@ -55,6 +56,7 @@ public final class MittensRite {
         m.setHealth(m.getMaxHealth());
         level.addFreshEntity(m);
         if (!player.hasInfiniteMaterials()) fish.shrink(1);
+        UniqueLegends.mark(level.getServer(), "mittens");
         LAST.put(player.getUUID(), now);
         level.sendParticles(ParticleTypes.END_ROD, m.getX(), m.getY() + 1.0, m.getZ(), 60, 0.6, 0.9, 0.6, 0.05);
         level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, m.getX(), m.getY() + 0.8, m.getZ(), 40, 0.5, 0.7, 0.5, 0.3);
