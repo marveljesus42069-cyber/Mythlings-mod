@@ -119,6 +119,18 @@ public class Mythlings implements ModInitializer {
                 player.addTag(STARTER_TAG);
                 player.getInventory().add(new ItemStack(ModItems.ORBS.get(dev.mythlings.core.OrbTier.BASIC), 10));
             }
+            if (!player.entityTags().contains("mythlings_kit_v2")) {         // the rest of the starter kit, once per player (existing players get it on their next join too)
+                player.addTag("mythlings_kit_v2");
+                String[][] kit = {{"listeners_journal", "1"}, {"quest_log", "1"}, {"mythling_scanner", "1"}, {"mythling_tracker", "1"}, {"mythling_whistle", "1"},
+                        {"heal_center", "1"}, {"minor_healing_potion", "5"}, {"healing_berry", "8"}, {"bond_treat", "4"}, {"revive_feather", "1"}};
+                for (String[] k : kit) {
+                    var item = BuiltInRegistries.ITEM.getValue(id(k[0]));
+                    if (item != null && item != net.minecraft.world.item.Items.AIR) player.getInventory().add(new ItemStack(item, Integer.parseInt(k[1])));
+                }
+                player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.BREAD, 16));
+                player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.TORCH, 16));
+                player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.COD, 2));        // a little tribute, in case a certain someone comes calling
+            }
             if (!player.entityTags().contains("mythlings_guide_book")) {     // the field guide: once per player, existing players get it on their next join
                 player.addTag("mythlings_guide_book");
                 player.getInventory().add(dev.mythlings.world.MythlingGuide.create());
