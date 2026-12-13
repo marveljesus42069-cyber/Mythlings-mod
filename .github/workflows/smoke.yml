@@ -26,9 +26,10 @@ jobs:
       - name: Run a headless client that joins and looks at the Mythlings
         run: |
           mkdir -p /tmp/shots
-          (sleep 70; DISPLAY=:99 import -window root /tmp/shots/a.png; sleep 25; DISPLAY=:99 import -window root /tmp/shots/b.png) &
-          xvfb-run -n 99 -s "-screen 0 1280x720x24" timeout 150 gradle runClient --no-daemon --args="--quickPlayMultiplayer localhost:25565 --username Tester --width 1280 --height 720" > /tmp/client.log 2>&1 || true
-          echo "== CLIENT TAIL"; grep -vE "flite|narrator|OpenAL|UnsatisfiedLink|Suppressed|^\s+at |fabric-|^\s+- " /tmp/client.log | tail -70 | cut -c1-300
+          (for t in 60 100 140 180; do sleep 40; for pid in $(jps -q); do jstack $pid 2>/dev/null | awk '/"Render thread"/{f=1} f{print} /^$/{if(f)exit}' | head -25 | sed "s/^/[JSTACK t=$t pid=$pid] /"; done; done > /tmp/jstack.log 2>&1) &
+          xvfb-run -n 99 -s "-screen 0 1280x720x24" timeout 230 gradle runClient --no-daemon --args="--quickPlayMultiplayer localhost:25565 --username Tester --width 1280 --height 720" > /tmp/client.log 2>&1 || true
+          echo "== JSTACK"; cat /tmp/jstack.log | cut -c1-220 | head -120
+          echo "== CLIENT TAIL"; grep -vE "flite|narrator|OpenAL|UnsatisfiedLink|Suppressed|^\s+at |fabric-|^\s+- " /tmp/client.log | tail -25 | cut -c1-300
           echo "== SERVER TAIL"; grep -vE "^\s+at |fabric-|^\s+- " /tmp/server.log | tail -40 | cut -c1-300
           ls run/crash-reports 2>/dev/null && head -60 run/crash-reports/*.txt
       - uses: actions/upload-artifact@v4
