@@ -26,6 +26,7 @@ public final class MythlingGuide {
         "TOOLS\n\nJournal: book + Mythlite + ink sac.\nQuest Log: book + feather + gold nugget.\nScanner: spyglass + Mythlite + redstone.\nTracker: compass + Mythlite + amethyst.\nWhistle: iron + Mythlite + string.",
         "TREATS\n\nBond Treat: wheat + sugar + berry.\nGourmet: 2 Bond + golden carrot + honey bottle.\nFeast: 2 Gourmet + golden apple + honey block.\nBreeding: Bond + golden carrot + honey bottle + egg.",
         "DEN & EXP\n\nMythling Den: planks in a ring around a hay block.\n\nExperience Crystal: 2 amethyst shards + emerald + lapis.\n\nRevive Feather: feather + berry + glowstone + Mythlite.",
+        "HEAL CENTER\n\nCraft it: red dye in a plus, Mythlite ingot in the middle, 3 quartz blocks below. Right-click it to heal your party and every Sealed Orb you carry.\n\nTowns have free ones with a nurse.",
         "HEALING\n\nMinor: bottle + 2 berries + redstone.\nGreater: 2 Minor + gold + glowstone.\nSupreme: 2 Greater + diamond + Mythlite.\nRecovery Kit: Greater + leather + paper + berry.",
         "CURES (bottle + berry +)\n\nBurn: snowball.\nFreeze: blaze powder.\nPoison: honey bottle.\nParalysis: amethyst shard.\nConfusion: sugar.\nFull Remedy: all five cures + Mythlite.",
         "BOOSTS (bottle + berry +)\n\nAttack: blaze powder + gunpowder.\nDefense: iron + leather.\nSpeed: sugar + feather.\nEnergy: 2 lapis + redstone.",

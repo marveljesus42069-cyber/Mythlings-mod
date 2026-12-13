@@ -18,7 +18,7 @@ import java.util.function.Function;
 
 /** Mythlite blocks. Each registers its block and a matching BlockItem. Textures are animated (see tools/materials.py). */
 public final class ModBlocks {
-    public static Block MYTHLITE_ORE, DEEPSLATE_MYTHLITE_ORE, RAW_MYTHLITE_BLOCK, MYTHLITE_BLOCK, MYTHLING_DEN;
+    public static Block MYTHLITE_ORE, DEEPSLATE_MYTHLITE_ORE, RAW_MYTHLITE_BLOCK, MYTHLITE_BLOCK, MYTHLING_DEN, HEAL_CENTER;
 
     private static Block register(String path, Function<BlockBehaviour.Properties, Block> factory, BlockBehaviour.Properties props) {
         ResourceKey<Block> bk = ResourceKey.create(Registries.BLOCK, Mythlings.id(path));
@@ -43,6 +43,8 @@ public final class ModBlocks {
         MYTHLITE_BLOCK = register("mythlite_block", Block::new,
                 BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).strength(5.0f, 6.0f).requiresCorrectToolForDrops()
                         .sound(SoundType.AMETHYST).lightLevel(s -> 7));
+        HEAL_CENTER = register("heal_center", HealCenterBlock::new, BlockBehaviour.Properties.of().mapColor(MapColor.SNOW).strength(2.0f, 6.0f)
+                .sound(SoundType.AMETHYST).lightLevel(s -> 10));
     }
     private ModBlocks() {}
 }

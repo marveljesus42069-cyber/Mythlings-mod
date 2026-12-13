@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " R ",
+    "RMR",
+    "QQQ"
+  ],
+  "key": {
+    "R": "minecraft:red_dye",
+    "M": "mythlings:mythlite_ingot",
+    "Q": "minecraft:quartz_block"
+  },
+  "result": {
+    "id": "mythlings:heal_center",
+    "count": 1
+  }
+}

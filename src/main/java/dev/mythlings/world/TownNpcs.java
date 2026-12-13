@@ -107,7 +107,10 @@ public final class TownNpcs {
     }
 
     // ------------------------------------------------------------------ Heal Center
-    private static void heal(ServerPlayer p, net.minecraft.world.entity.Entity nurse) {
+    private static void heal(ServerPlayer p, net.minecraft.world.entity.Entity nurse) { healAt(p, nurse.position(), "Nurse"); }
+
+    /** Heals the player's party and Sealed Orbs; used by the town nurse and by the craftable Heal Center block. */
+    public static void healAt(ServerPlayer p, net.minecraft.world.phys.Vec3 at, String who) {
         int healed = 0;
         for (MythlingEntity m : PartyServer.out(p.level().getServer(), p.getUUID())) {
             boolean hurt = m.getHealth() < m.getMaxHealth() || !m.getActiveEffects().isEmpty() || m.isOnFire();
@@ -130,9 +133,11 @@ public final class TownNpcs {
             healed++;
         }
         p.heal(p.getMaxHealth());
-        if (nurse.level() instanceof ServerLevel sl) AttackFx.cosmeticAt(sl, dev.mythlings.core.FxEvent.REVIVE, nurse.position(), dev.mythlings.core.MythType.RADIANT, 1.8f);
-        nurse.playSound(SoundEvents.AMETHYST_BLOCK_CHIME, 1.0f, 1.3f);
-        p.sendSystemMessage(Component.literal("<Nurse> ").withStyle(ChatFormatting.LIGHT_PURPLE).append(Component.literal(healed == 0
+        if (p.level() instanceof ServerLevel sl) {
+            AttackFx.cosmeticAt(sl, dev.mythlings.core.FxEvent.REVIVE, at, dev.mythlings.core.MythType.RADIANT, 1.8f);
+            sl.playSound(null, net.minecraft.core.BlockPos.containing(at), SoundEvents.AMETHYST_BLOCK_CHIME, net.minecraft.sounds.SoundSource.BLOCKS, 1.0f, 1.3f);
+        }
+        p.sendSystemMessage(Component.literal("<" + who + "> ").withStyle(ChatFormatting.LIGHT_PURPLE).append(Component.literal(healed == 0
                 ? "Everyone looks perfectly well. Come back whenever you need us."
                 : "All done. " + healed + " of your partners " + (healed == 1 ? "is" : "are") + " good as new. Take care of each other!").withStyle(ChatFormatting.WHITE)));
     }
