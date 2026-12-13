@@ -398,6 +398,12 @@ public record Ability(String id, String name, MythType type, AbilityKind kind, i
         add(new Ability("snowfall_volley", "Snowfall Volley", MythType.FROST, AbilityKind.RANGED, 80, 65, 15, 0.0, "minecraft:slowness", 60));
         add(new Ability("tong_swing", "Searing Swing", MythType.FLAME, AbilityKind.MELEE, 95, 60, 3.8, 0.0, null, 0));
         add(new Ability("cinder_blast", "Cinder Blast", MythType.FLAME, AbilityKind.RANGED, 85, 70, 14, 0.0, null, 0));
+        melee("good_boy_bonk", "Good Boy Bonk", MythType.NORMAL, 120, 24, 2.6, "minecraft:slowness", 40);
+        ranged("fetch_stick", "Fetch!", MythType.NORMAL, 115, 90, 16, "minecraft:weakness", 40);
+        add(new Ability("happy_zoomies", "Happy Zoomies", MythType.NORMAL, AbilityKind.SELF_GUARD, 0, 240, 0, 0, "minecraft:speed", 160));
+        add(new Ability("loyal_howl", "Loyal Howl", MythType.NORMAL, AbilityKind.AREA, 110, 200, 0, 9.0, "minecraft:slowness", 80));
+        add(new Ability("stand_guard", "Stand Guard", MythType.NORMAL, AbilityKind.SELF_GUARD, 0, 260, 0, 0, "minecraft:resistance", 200));
+        add(new Ability("belly_rubs", "Belly Rubs", MythType.NORMAL, AbilityKind.HEAL, 40, 360, 0, 0, null, 0));
         melee("smite_paw", "Smite Paw", MythType.RADIANT, 125, 26, 2.8, "minecraft:glowing", 80);
         add(new Ability("knock_it_off", "Knock It Off The Table", MythType.NORMAL, AbilityKind.AREA, 100, 150, 0, 7.0, "minecraft:weakness", 100));
         ranged("decree_of_mittens", "Decree of Mittens", MythType.RADIANT, 135, 110, 18, "minecraft:blindness", 80);

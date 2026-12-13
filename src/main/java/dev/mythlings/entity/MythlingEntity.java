@@ -705,6 +705,11 @@ public class MythlingEntity extends PathfinderMob {
     /** Sneak + right-click with an empty hand (owner only) cycles the preferred move: Auto -> move 1 -> ... -> Auto. Never required. */
     @Override
     public net.minecraft.world.InteractionResult mobInteract(net.minecraft.world.entity.player.Player player, net.minecraft.world.InteractionHand hand) {
+        // Offering a bone to an ordinary Mythling is how Biscuit is summoned (see world/BiscuitRite).
+        if (player.getItemInHand(hand).is(net.minecraft.world.item.Items.BONE) && dev.mythlings.world.BiscuitRite.ordinary(species())) {
+            if (!level().isClientSide() && player instanceof ServerPlayer sp) dev.mythlings.world.BiscuitRite.tryFeed(sp, this, player.getItemInHand(hand));
+            return net.minecraft.world.InteractionResult.SUCCESS;
+        }
         // Offering a fish to an ordinary Mythling is how Mittens is summoned (see world/MittensRite).
         if (player.getItemInHand(hand).is(net.minecraft.tags.ItemTags.FISHES) && dev.mythlings.world.MittensRite.ordinary(species())) {
             if (!level().isClientSide() && player instanceof ServerPlayer sp) dev.mythlings.world.MittensRite.tryFeed(sp, this, player.getItemInHand(hand));

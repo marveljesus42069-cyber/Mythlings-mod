@@ -33,6 +33,7 @@ public final class MythlingGuide {
         "EVOLUTION STONES\n\nEach is 1 Mythlite + 2 of:\nFlame: blaze powder\nTide: prismarine shard\nGrove: moss block\nSpark: copper ingot\nFrost: packed ice\nGale: feather\nStone: deepslate\nVenom: fermented spider eye\nShade: echo shard\nRadiant: glowstone dust\nGear: iron ingot\nNormal: amethyst shard",
         "MEGA & MAX\n\nMega Core: nether star centre, 4 Mythlite, 4 echo shards.\n\nMax Crystal: heavy core centre, 2 Mythlite block, 4 Mythlite ingot, 4 breeze rods.",
         "MYTHIC RELICS\n\nMythlite, Legendary Essence and a rare item, in a ring:\nDrakon: dragon head\nNerox: conduit\nVorthrax: nether star\nAmaterasu: totem\nCheroxa: spider eye\nEclydrax: end crystal",
+        "ANOTHER RUMOUR\n\nA big golden dog is said to bound in for anyone who offers a bone to an ordinary Mythling. He is not a god. He is a very good boy.",
         "A RUMOUR\n\nThe small cat is said to love one offering above all others.\n\nHold a fish. Try to feed it to an ordinary Mythling.\n\nThen mind your manners.\n\nGood luck, Listener."
     };
 

@@ -29,7 +29,7 @@ public final class MittensRite {
     private static final Map<UUID, Long> LAST = new HashMap<>();
 
     /** An ordinary Mythling: not a legendary, not a Mythic, and not Mittens herself. */
-    public static boolean ordinary(Species s) { return !s.legendary() && !s.mythic() && !s.id().equals("mittens"); }
+    public static boolean ordinary(Species s) { return !s.legendary() && !s.mythic() && !s.id().equals("mittens") && !s.id().equals("biscuit"); }
 
     /** Returns true when the rite happened (the caller then consumes the interaction). Server side only. */
     public static boolean tryFeed(ServerPlayer player, MythlingEntity fed, ItemStack fish) {

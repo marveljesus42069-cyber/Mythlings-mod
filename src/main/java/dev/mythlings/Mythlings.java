@@ -129,7 +129,8 @@ public class Mythlings implements ModInitializer {
                 }
                 player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.BREAD, 16));
                 player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.TORCH, 16));
-                player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.COD, 2));        // a little tribute, in case a certain someone comes calling
+                player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.COD, 2));
+                player.getInventory().add(new ItemStack(net.minecraft.world.item.Items.BONE, 2));       // and one for a very good dog        // a little tribute, in case a certain someone comes calling
             }
             if (!player.entityTags().contains("mythlings_guide_book")) {     // the field guide: once per player, existing players get it on their next join
                 player.addTag("mythlings_guide_book");

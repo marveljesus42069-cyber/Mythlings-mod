@@ -103,6 +103,11 @@ public record Species(String id, String displayName, MythType type, Rarity rarit
             "Not a note and not a rest: the place where the song falls out of the world. It does not hate you. It only pulls.",
             "gravity_well", "singularity", "spaghettify", "event_horizon", "veil_mend");
 
+        // ---- Biscuit: a big golden dog who is simply delighted to be here. The humble counterpart to Mittens (legendary, no natural spawn; offer a bone to an ordinary Mythling). ----
+        add("biscuit", "Biscuit", MythType.NORMAL, Rarity.LEGENDARY, 160, 125, 135, 100, 1.5f, 1.7f, Temperament.CURIOUS, MoveStyle.WALK,
+            "A very large, very golden dog who has no idea he is a legend. He thinks every Mythling is a friend he has not met yet, and he is always right about the good ones.",
+            "good_boy_bonk", "fetch_stick", "happy_zoomies", "loyal_howl", "stand_guard", "belly_rubs");
+
         // ---- Mittens: a small black cat in white mittens who is, in her own opinion, the god of everything (legendary, no natural spawn; summon like the Blackhole). ----
         add("mittens", "Mittens", MythType.RADIANT, Rarity.LEGENDARY, 140, 170, 100, 115, 1.2f, 1.95f, Temperament.TERRITORIAL, MoveStyle.WALK,
             "Small, black, and entirely certain she made the sun. She accepts tribute in fish, and every table in the world has already been judged and found lacking.",

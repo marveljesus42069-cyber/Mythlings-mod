@@ -206,6 +206,8 @@ import blackhole
 blackhole.build(part, limb, species)
 import mittens
 mittens.build(part, limb, species)
+import biscuit
+biscuit.build(part, limb, species)
 import kaiju
 kaiju.build(part, limb, species)
 import mythics
