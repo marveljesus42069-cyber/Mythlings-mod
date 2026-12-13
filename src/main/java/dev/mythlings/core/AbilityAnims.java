@@ -117,9 +117,9 @@ public final class AbilityAnims {
     }
     private static void gen2() {
         m(AnimStyle.DECREE, "singularity", "decree_of_mittens");
-        m(AnimStyle.LUNGE, "smite_paw", "good_boy_bonk");
+        m(AnimStyle.LUNGE, "smite_paw", "good_boy_bonk", "mighty_tackle");
         m(AnimStyle.DECREE, "fetch_stick");
-        m(AnimStyle.SPIN, "happy_zoomies", "stand_guard");
+        m(AnimStyle.SPIN, "happy_zoomies");
         m(AnimStyle.BURST, "loyal_howl");
         m(AnimStyle.REVERIE, "belly_rubs");
         m(AnimStyle.BURST, "knock_it_off", "ninefold_nova");
