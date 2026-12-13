@@ -34,6 +34,19 @@ public final class SmokeHook {
                 level.addFreshEntity(m);
                 i++;
             }
+            // exercise the features added recently: the fish rite and a turn-based battle
+            try {
+                dev.mythlings.core.Species ord = null;
+                for (dev.mythlings.core.Species sp : dev.mythlings.core.Species.all()) if (MittensRite.ordinary(sp) && sp.rarity() == dev.mythlings.core.Rarity.COMMON) { ord = sp; break; }
+                MythlingEntity foe = Mythlings.SPECIES_TYPES.get(ord.id()).create(level, EntitySpawnReason.EVENT);
+                foe.snapTo(p.getX() + 3, p.getY() + 1, p.getZ() + 3, 0f, 0f);
+                level.addFreshEntity(foe);
+                var fish = new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.COD, 3);
+                boolean ok = MittensRite.tryFeed(p, foe, fish);
+                System.out.println("[SMOKE] fish rite ran=" + ok + " fish left=" + fish.getCount());
+                dev.mythlings.world.BattleServer.challenge(p, level, foe);
+                System.out.println("[SMOKE] battle challenge returned for " + ord.id());
+            } catch (Throwable t) { System.out.println("[SMOKE] FEATURE TEST FAILED"); t.printStackTrace(System.out); }
             System.out.println("[SMOKE] spawned " + i + " mythlings; inventory has " + p.getInventory().getContainerSize() + " slots");
         });
     }
