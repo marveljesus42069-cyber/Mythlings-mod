@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "framesaver",
+  "version": "${version}",
+  "name": "FrameSaver",
+  "description": "Small client-side performance mod: background FPS cap, culling of hidden and distant objects, particle limit.",
+  "license": "MIT",
+  "environment": "client",
+  "mixins": ["framesaver.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.5",
+    "minecraft": "~26.2",
+    "java": ">=25"
+  }
+}

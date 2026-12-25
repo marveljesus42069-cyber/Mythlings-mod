@@ -1,0 +1,13 @@
+{
+  "required": true,
+  "package": "dev.framesaver.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "client": [
+    "BlockEntityRenderDispatcherMixin",
+    "EntityRendererMixin",
+    "FramerateLimitTrackerMixin",
+    "MinecraftMixin",
+    "ParticleEngineMixin"
+  ],
+  "injectors": { "defaultRequire": 1 }
+}
