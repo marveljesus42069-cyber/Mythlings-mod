@@ -69,6 +69,13 @@ public class FrameSaverTest implements FabricClientGameTest {
 			context.waitTicks(40);
 			context.takeScreenshot("framesaver-wall-removed");
 
+			long[] hidden = hiddenCounts(context);
+			context.waitTicks(40);
+			long[] stillHidden = hiddenCounts(context);
+			if (hidden[0] != stillHidden[0] || hidden[1] != stillHidden[1]) {
+				throw new AssertionError("Things in plain sight were hidden");
+			}
+
 			// With the wall gone the cows are only skipped by the mob distance
 			long before = context.computeOnClient(client -> Stats.culledEntities);
 			context.runOnClient(client -> Config.get().mobDistance = 10);
@@ -76,6 +83,10 @@ public class FrameSaverTest implements FabricClientGameTest {
 			long after = context.computeOnClient(client -> Stats.culledEntities);
 			if (after <= before) throw new AssertionError("The mob distance did nothing");
 		}
+	}
+
+	private static long[] hiddenCounts(ClientGameTestContext context) {
+		return context.computeOnClient(client -> new long[] {Stats.hiddenEntities, Stats.hiddenBlockEntities});
 	}
 
 	private static double measure(ClientGameTestContext context, boolean enabled) {

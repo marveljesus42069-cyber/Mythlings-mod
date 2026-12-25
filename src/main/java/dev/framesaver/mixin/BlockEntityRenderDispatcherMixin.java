@@ -49,7 +49,7 @@ public class BlockEntityRenderDispatcherMixin {
 		// Banners are two blocks tall, upwards when standing and downwards on a wall
 		if (blockEntity instanceof BannerBlockEntity) box = box.expandTowards(0, 1, 0).expandTowards(0, -1, 0);
 
-		if (WallCheck.hidden(blockEntity, box)) {
+		if (WallCheck.BLOCK_ENTITIES.hidden(blockEntity, box)) {
 			Stats.hiddenBlockEntities++;
 			cir.setReturnValue(null);
 		}

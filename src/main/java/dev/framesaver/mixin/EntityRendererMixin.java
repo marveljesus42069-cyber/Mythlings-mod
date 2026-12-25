@@ -35,7 +35,7 @@ public class EntityRendererMixin {
 			return false;
 		}
 
-		if (config.hideBehindWalls && canHide(entity) && WallCheck.hidden(entity, entity.getBoundingBox().inflate(0.5))) {
+		if (config.hideBehindWalls && canHide(entity) && WallCheck.ENTITIES.hidden(entity, entity.getBoundingBox().inflate(0.5))) {
 			Stats.hiddenEntities++;
 			return false;
 		}
