@@ -1,0 +1,16 @@
+{
+  "package": "dev.isxander.controlify.platform.fabric.mixins",
+  "required": true,
+  "minVersion": "0.8",
+  "mixinextras": {
+    "minVersion": "0.5.0-beta.4"
+  },
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "CreativeModeInventoryScreenAccessor",
+    "KeyBindingRegistryImplAccessor"
+  ]
+}
